@@ -1,4 +1,72 @@
 package Coleccion;
 
+import CriteriosPertenencia.CriterioCategoria;
+
+import java.time.LocalDateTime;
+
+
 public class Hecho {
+    String titulo;
+    String descripcion;
+    String categoria;
+    String contenidoMultimedia; //mm como queda esta variable;
+    LocalDateTime fechaDelHecho;
+    LocalDateTime fechaDeCarga;
+    Ubicacion ubicacion;
+    TipoOrigen origen;
+    boolean eliminado;
+    String etiqueta;
+
+
+    public Hecho(String titulo, String descripcion, String categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho) {
+        this.titulo = titulo;
+        this.descripcion = descripcion;
+        this.categoria = categoria;
+        this.ubicacion = ubicacion;
+        this.fechaDelHecho = fechaDelHecho;
+        this.fechaDeCarga = LocalDateTime.now();
+        this.origen = origen;
+    }
+
+    public String getTitulo() {
+        return titulo;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public String getCategoria() {
+        return categoria;
+    }
+
+    public String getContenidoMultimedia() {
+        return contenidoMultimedia;
+    }
+
+    public LocalDateTime getFechaDelHecho() {
+        return fechaDelHecho;
+    }
+
+    public LocalDateTime getFechaDeCarga() {
+        return fechaDeCarga;
+    }
+
+    public Ubicacion getUbicacion() {
+        return ubicacion;
+    }
+
+    public TipoOrigen getOrigen() {
+        return origen;
+    }
+
+    public boolean isEliminado() {
+        return eliminado;
+    }
+
+    public String getEtiqueta() {
+        return etiqueta;
+    }
+//Todos los campos pueden ser utilizados por cualquier visitante como filtro de busqueda
+
 }

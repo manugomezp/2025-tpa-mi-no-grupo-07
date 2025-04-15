@@ -3,6 +3,11 @@ package Coleccion;
 public class Ubicacion {
 
   String referencia;
-  Integer latitud;
-  Integer longitud;
+  double latitud;
+  double longitud;
+
+  public Ubicacion(double latitud, double longitud) {
+    this.latitud = latitud;
+    this.longitud = longitud;
+  }
 }
