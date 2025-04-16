@@ -19,7 +19,9 @@ public class SolicitudDeEliminacion {
     public void aceptarEliminacion(){
         hecho.eliminado = true;
     }
-
+    public void rechazarEliminacion(){
+        //TODO DELETEAR ESTA ENTIDAD (SELF DELETE)
+    }
     public Hecho getHecho() {
         return hecho;
     }

@@ -16,17 +16,22 @@ public class   Administrador {
         this.contrasenia = contrasenia;
     }
 
-    private Coleccion crearColeccion(String titulo, String descripcion) {
+    public Coleccion crearColeccion(String titulo, String descripcion) {
         return new Coleccion(titulo, descripcion);
+        //TODO fijarse si le debemos pasar algo más, o hacer otra cosa
+        //Criterio de pertenencia etc etc
     }
+}
+    public void aceptarSolicitud(SolicitudDeEliminacion solicitudDeEliminacion) {
+        solicitudDeEliminacion.aceptarEliminacion();
 
-    private void rechazarSolicitudEliminarHecho(SolicitudDeEliminacion solicitudDeElminacion) {
-        // Borrar solicitud de eliminacion(?)
+}
+    public void rechazarSolicitudEliminarHecho(SolicitudDeEliminacion solicitudDeElminacion) {
+        // Borrar solicitud de eliminacion(SI)
         solicitudDeElminacion = null;
     }
 
-    private void aceptarSolicitud(SolicitudDeEliminacion solicitudDeEliminacion) {
-        solicitudDeEliminacion.aceptarEliminacion();
+    public void importarCSV(String rutaArchivo){
+        //TODO
 
-    }
 }

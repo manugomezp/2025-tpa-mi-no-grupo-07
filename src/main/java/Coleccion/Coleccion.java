@@ -1,6 +1,7 @@
 package Coleccion;
 
 import CriteriosPertenencia.criterioDePertenencia;
+import Fuentes.Fuente;
 
 import java.util.List;
 
