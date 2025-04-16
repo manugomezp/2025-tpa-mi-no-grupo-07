@@ -3,15 +3,15 @@ package Usuario;
 import Coleccion.Coleccion;
 import Coleccion.Hecho;
 import java.util.List;
-import Coleccion.SolicitudDeElminacion;
+import Coleccion.SolicitudDeEliminacion;
 
 public class   Administrador {
-    String nombre;
+    String nombreCompleto;
     String usuario;
     String contrasenia;
 
-    public Administrador(String nombre, String usuario, String contrasenia) {
-        this.nombre = nombre;
+    public Administrador(String nombreCompleto, String usuario, String contrasenia) {
+        this.nombreCompleto = nombreCompleto;
         this.usuario = usuario;
         this.contrasenia = contrasenia;
     }
@@ -20,14 +20,13 @@ public class   Administrador {
         return new Coleccion(titulo, descripcion);
     }
 
-    private void rechazarSolicitudEliminarHecho(SolicitudDeElminacion solicitudDeElminacion) {
+    private void rechazarSolicitudEliminarHecho(SolicitudDeEliminacion solicitudDeElminacion) {
         // Borrar solicitud de eliminacion(?)
         solicitudDeElminacion = null;
-
     }
 
-    private void aceptarSolicitud(SolicitudDeElminacion solicitudDeElminacion) {
-        solicitudDeElminacion.aceptarEliminacion(solicitudDeElminacion.getHecho());
+    private void aceptarSolicitud(SolicitudDeEliminacion solicitudDeEliminacion) {
+        solicitudDeEliminacion.aceptarEliminacion();
 
     }
 }

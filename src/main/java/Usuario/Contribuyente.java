@@ -1,7 +1,7 @@
 package Usuario;
 
 import Coleccion.Hecho;
-import Coleccion.SolicitudDeElminacion;
+import Coleccion.SolicitudDeEliminacion;
 import Coleccion.TipoOrigen;
 import Coleccion.Ubicacion;
 import CriteriosPertenencia.CriterioCategoria;
@@ -20,10 +20,18 @@ public class Contribuyente {
     }
 
     private void solicitarEliminacion(Hecho hecho, String descripcion){
-        SolicitudDeElminacion nuevaSolicitudEliminacion = new SolicitudDeElminacion(hecho,descripcion,this);
+        SolicitudDeEliminacion nuevaSolicitudEliminacion = new SolicitudDeEliminacion(hecho,descripcion,this);
     }
+    /*
     private Hecho subir(String titulo,String descripcion, String categoria, Ubicacion ubicacion,LocalDateTime fechaDelHecho){
         TipoOrigen origen = TipoOrigen.CARGA_MANUAL;
         return new Hecho(titulo,descripcion,categoria,ubicacion,origen,fechaDelHecho);
+    }
+    */
+
+    private void subirHecho(String titulo,String descripcion, String categoria, Ubicacion ubicacion,LocalDateTime fechaDelHecho){
+        TipoOrigen origen = TipoOrigen.CARGA_MANUAL;
+        Hecho nuevoHecho = new Hecho(titulo,descripcion,categoria,ubicacion,origen,fechaDelHecho);
+        // TODO Agregar el hecho a la fuente dinámica
     }
 }

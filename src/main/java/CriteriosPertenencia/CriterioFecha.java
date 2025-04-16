@@ -10,6 +10,7 @@ public class CriterioFecha implements criterioDePertenencia {
   Date fecha_final;
 
   public List<Hecho> cumpleCriterio(List<Hecho> hechos) {
-
+    //TODO
+    return hechos;
   }
 }

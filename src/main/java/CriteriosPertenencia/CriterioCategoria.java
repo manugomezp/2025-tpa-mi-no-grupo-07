@@ -8,6 +8,8 @@ public class CriterioCategoria implements criterioDePertenencia {
   String categoria;
 
   public List<Hecho> cumpleCriterio(List<Hecho> hechos) {
-
+    //TODO
+    return hechos;
   }
+
 }

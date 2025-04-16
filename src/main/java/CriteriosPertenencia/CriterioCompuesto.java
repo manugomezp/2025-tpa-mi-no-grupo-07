@@ -9,6 +9,7 @@ public class CriterioCompuesto implements criterioDePertenencia {
   List<criterioDePertenencia> criterios = new ArrayList<>();
 
   public List<Hecho> cumpleCriterio(List<Hecho> hechos) {
-
+    //TODO
+    return hechos;
   }
 }

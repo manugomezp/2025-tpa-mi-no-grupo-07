@@ -9,6 +9,7 @@ public class CriterioUbicacion implements criterioDePertenencia {
   Ubicacion ubicacion;
 
   public List<Hecho> cumpleCriterio(List<Hecho> hechos) {
-
+    //TODO
+    return hechos;
   }
 }
