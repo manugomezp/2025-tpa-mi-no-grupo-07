@@ -5,7 +5,7 @@ import Coleccion.Hecho;
 import java.util.List;
 import Coleccion.SolicitudDeEliminacion;
 
-public class   Administrador {
+public class Administrador {
     String nombreCompleto;
     String usuario;
     String contrasenia;
@@ -21,11 +21,12 @@ public class   Administrador {
         //TODO fijarse si le debemos pasar algo más, o hacer otra cosa
         //Criterio de pertenencia etc etc
     }
-}
+
     public void aceptarSolicitud(SolicitudDeEliminacion solicitudDeEliminacion) {
         solicitudDeEliminacion.aceptarEliminacion();
 
 }
+
     public void rechazarSolicitudEliminarHecho(SolicitudDeEliminacion solicitudDeElminacion) {
         // Borrar solicitud de eliminacion(SI)
         solicitudDeElminacion = null;
@@ -34,4 +35,5 @@ public class   Administrador {
     public void importarCSV(String rutaArchivo){
         //TODO
 
+}
 }

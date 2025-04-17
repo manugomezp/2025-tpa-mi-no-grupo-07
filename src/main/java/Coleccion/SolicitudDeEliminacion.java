@@ -1,13 +1,22 @@
 package Coleccion;
 
 import Usuario.Contribuyente;
+import lombok.Getter;
+import lombok.Setter;
 
+@Getter
+@Setter
 public class SolicitudDeEliminacion {
     Hecho hecho;
     String descripcion;
     Contribuyente solicitante;
     boolean pendiente;
 
+    //NO SE XQ NO ME TOMA EL GETTER, TUEV QUE HACER ESTO
+    public boolean isPendiente() {
+        return pendiente;
+    }
+    ///////////////////////////////////////////
 
     public SolicitudDeEliminacion(Hecho hecho, String descripcion, Contribuyente solicitante) {
         this.hecho = hecho;

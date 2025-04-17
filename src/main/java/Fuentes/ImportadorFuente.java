@@ -43,7 +43,7 @@ public class ImportadorFuente {
             lector.close();
 
         }*/
-    public void  importarFuente(Fuente fuente) throws IOException{
+    /*public void  importarFuente(Fuente fuente) throws IOException{
         return switch (fuente.tipo) {
             case ESTATICA ->
                     String String rutaFuente = fuente.getRuta();
@@ -84,6 +84,6 @@ public class ImportadorFuente {
             case PROXY   -> "Fuente tipo proxy activa.";
                             //TODO proximas entregas
         };
-    }
+    }*/
 
 }

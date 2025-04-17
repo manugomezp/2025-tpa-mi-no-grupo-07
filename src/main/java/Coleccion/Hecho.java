@@ -28,6 +28,8 @@ public class Hecho {
         this.origen = origen;
     }
 
+
+
     public String getTitulo() {
         return titulo;
     }
