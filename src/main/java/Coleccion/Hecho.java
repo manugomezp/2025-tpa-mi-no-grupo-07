@@ -1,21 +1,30 @@
 package Coleccion;
 
 import CriteriosPertenencia.CriterioCategoria;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 
-
+@Getter
+@Setter
 public class Hecho {
-    String titulo;
-    String descripcion;
-    String categoria;
-    String contenidoMultimedia; //mm como queda esta variable;
-    LocalDateTime fechaDelHecho;
-    LocalDateTime fechaDeCarga;
-    Ubicacion ubicacion;
-    TipoOrigen origen;
-    boolean eliminado;
-    String etiqueta;
+    private String titulo;
+    private String descripcion;
+    private String categoria;
+    private String contenidoMultimedia; //mm como queda esta variable;
+    private LocalDateTime fechaDelHecho;
+    private LocalDateTime fechaDeCarga;
+    private Ubicacion ubicacion;
+    private TipoOrigen origen;
+    private boolean eliminado;
+    private String etiqueta;
+
+
+    //ELIMINAR CUANDO ANDEN GETTER Y SETTER
+    public void setEliminado(boolean eliminado) {
+        this.eliminado = eliminado;
+    }
 
 
     public Hecho(String titulo, String descripcion, String categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho) {
@@ -27,6 +36,8 @@ public class Hecho {
         this.fechaDeCarga = LocalDateTime.now();
         this.origen = origen;
     }
+
+
 
     public String getTitulo() {
         return titulo;

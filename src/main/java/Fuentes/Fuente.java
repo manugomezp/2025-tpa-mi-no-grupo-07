@@ -12,11 +12,10 @@ import java.util.List;
 import static Coleccion.TipoOrigen.CARGA_DATASET;
 
 public class Fuente {
-    String nombre;
-    TipoFuente tipo;
-    String ruta;
-    List<Hecho> hechos;
-    
+    private String nombre;
+    private TipoFuente tipo;
+    private String ruta;
+    private List<Hecho> hechos;
 
     public String getRuta() {
         return ruta;
