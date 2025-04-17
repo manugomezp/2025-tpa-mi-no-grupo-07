@@ -30,7 +30,7 @@ public class Fuente {
     }
     public void importarFuenteCSV(){
         //NO ME AGARRA EL SELF!!! AHHHHHHHHHHHHHHHHH
-        this.setHechos(this.importadorAdapter.importarCSV(self));
+        this.setHechos(this.importadorAdapter.importarCSV(this));
     }
 
     public void setHechos(List<Hecho> i_hechos){
