@@ -7,10 +7,10 @@ import lombok.Setter;
 @Getter
 @Setter
 public class SolicitudDeEliminacion {
-    Hecho hecho;
-    String descripcion;
-    Contribuyente solicitante;
-    boolean pendiente;
+    private Hecho hecho;
+    private String descripcion;
+    private Contribuyente solicitante;
+    private boolean pendiente;
 
     //NO SE XQ NO ME TOMA EL GETTER, TUVE QUE HACER ESTO
     public boolean isPendiente() {
@@ -26,7 +26,7 @@ public class SolicitudDeEliminacion {
     }
 
     public void aceptarEliminacion(){
-        hecho.eliminado = true;
+        hecho.setEliminado(true);
     }
     public void rechazarEliminacion(){
         //TODO DELETEAR ESTA ENTIDAD (SELF DELETE)

@@ -1,10 +1,13 @@
 package Coleccion;
 
 import CriteriosPertenencia.CriterioCategoria;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 
-
+@Getter
+@Setter
 public class Hecho {
     private String titulo;
     private String descripcion;
@@ -16,6 +19,12 @@ public class Hecho {
     private TipoOrigen origen;
     private boolean eliminado;
     private String etiqueta;
+
+
+    //ELIMINAR CUANDO ANDEN GETTER Y SETTER
+    public void setEliminado(boolean eliminado) {
+        this.eliminado = eliminado;
+    }
 
 
     public Hecho(String titulo, String descripcion, String categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho) {

@@ -25,10 +25,11 @@ public class Administrador {
     public void aceptarSolicitud(SolicitudDeEliminacion solicitudDeEliminacion) {
         solicitudDeEliminacion.aceptarEliminacion();
 
-}
+    }
 
     public void rechazarSolicitudEliminarHecho(SolicitudDeEliminacion solicitudDeElminacion) {
-        // Borrar solicitud de eliminacion(SI)
+        // Borrar solicitud de eliminacion
+        //ESTO NO NULLEA EL OBJETO!!!!!!!!!!!
         solicitudDeElminacion = null;
     }
 
