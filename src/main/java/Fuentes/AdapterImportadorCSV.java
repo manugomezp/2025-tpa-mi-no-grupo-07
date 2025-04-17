@@ -2,16 +2,16 @@ package Fuentes;
 
 import Coleccion.Hecho;
 import Coleccion.Ubicacion;
-
+import Coleccion.TipoOrigen;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import Fuentes.Fuente;
 
-public class AdapterImportadorCSV {
+public class AdapterImportadorCSV implements ImportadorFuente{
     ImportadorCSV importadorCSV;
 
+    @Override
     public List<Hecho> importarCSV(Fuente fuente){
         //Traigo los datos crudos del CSV
     List<String[]> dataCSV =  this.importadorCSV.ImportarArchivoCSV(fuente.getRuta());
@@ -21,13 +21,14 @@ public class AdapterImportadorCSV {
     // Salto la primera línea (headers) y proceso el resto
     for (int i = 1; i < dataCSV.size(); i++) {
         String[] fila = dataCSV.get(i);
-        Hecho hecho = new Hecho();
-        
-        // Asumiendo que el orden de las columnas es: fecha, descripcion, ubicacion
-        hecho.setFecha(LocalDateTime.parse(fila[0], DateTimeFormatter.ISO_LOCAL_DATE_TIME));
-        hecho.setDescripcion(fila[1]);
-        hecho.setUbicacion(new Ubicacion(fila[2]));
-        hecho.setOrigen(CARGA_DATASET);
+        Hecho hecho = new Hecho(
+            fila[0],
+            fila[1],
+            fila[2],
+            new Ubicacion(Double.parseDouble(fila[3]) , Double.parseDouble(fila[4])),
+            TipoOrigen.CARGA_DATASET,
+            LocalDateTime.parse(fila[5])
+        );
         
         hechos.add(hecho);
     }

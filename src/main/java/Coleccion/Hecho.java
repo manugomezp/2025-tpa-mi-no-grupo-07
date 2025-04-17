@@ -34,7 +34,7 @@ public class Hecho {
         this.ubicacion = ubicacion;
         this.fechaDelHecho = fechaDelHecho;
         this.fechaDeCarga = LocalDateTime.now();
-        this.origen = origen;
+        this.origen = origen; //No va en el constructor... no puedo
     }
 
 

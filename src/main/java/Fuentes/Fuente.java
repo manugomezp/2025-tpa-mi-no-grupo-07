@@ -16,12 +16,25 @@ public class Fuente {
     private TipoFuente tipo;
     private String ruta;
     private List<Hecho> hechos;
+    private ImportadorFuente importadorAdapter;
+
+    public Fuente(String nombre, TipoFuente tipo, String ruta) {
+        this.nombre = nombre;
+        this.tipo = tipo;
+        this.ruta = ruta;
+        this.hechos = new ArrayList<>();
+    }
 
     public String getRuta() {
         return ruta;
     }
-    public void importarFuente(){
-        //TODO importadorFuente.importarFuente(self);
+    public void importarFuenteCSV(){
+        //NO ME AGARRA EL SELF!!! AHHHHHHHHHHHHHHHHH
+        this.setHechos(this.importadorAdapter.importarCSV(self));
+    }
+
+    public void setHechos(List<Hecho> i_hechos){
+        this.hechos = i_hechos;
     }
 //Importar fuente no podriamos hacer que devuelva una lista de hechos?
 }
