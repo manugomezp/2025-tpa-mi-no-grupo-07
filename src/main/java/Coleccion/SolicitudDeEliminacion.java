@@ -12,7 +12,7 @@ public class SolicitudDeEliminacion {
     Contribuyente solicitante;
     boolean pendiente;
 
-    //NO SE XQ NO ME TOMA EL GETTER, TUEV QUE HACER ESTO
+    //NO SE XQ NO ME TOMA EL GETTER, TUVE QUE HACER ESTO
     public boolean isPendiente() {
         return pendiente;
     }

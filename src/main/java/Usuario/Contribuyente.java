@@ -13,9 +13,9 @@ import java.time.LocalDateTime;
 @Setter
 public class Contribuyente {
 
-    String nombre;
-    String apellido;
-    Integer edad;
+    private String nombre;
+    private String apellido;
+    private Integer edad;
 
 
     public Contribuyente(String nombre) {

@@ -6,9 +6,9 @@ import java.util.List;
 import Coleccion.SolicitudDeEliminacion;
 
 public class Administrador {
-    String nombreCompleto;
-    String usuario;
-    String contrasenia;
+    private String nombreCompleto;
+    private String usuario;
+    private String contrasenia;
 
     public Administrador(String nombreCompleto, String usuario, String contrasenia) {
         this.nombreCompleto = nombreCompleto;

@@ -6,16 +6,16 @@ import java.time.LocalDateTime;
 
 
 public class Hecho {
-    String titulo;
-    String descripcion;
-    String categoria;
-    String contenidoMultimedia; //mm como queda esta variable;
-    LocalDateTime fechaDelHecho;
-    LocalDateTime fechaDeCarga;
-    Ubicacion ubicacion;
-    TipoOrigen origen;
-    boolean eliminado;
-    String etiqueta;
+    private String titulo;
+    private String descripcion;
+    private String categoria;
+    private String contenidoMultimedia; //mm como queda esta variable;
+    private LocalDateTime fechaDelHecho;
+    private LocalDateTime fechaDeCarga;
+    private Ubicacion ubicacion;
+    private TipoOrigen origen;
+    private boolean eliminado;
+    private String etiqueta;
 
 
     public Hecho(String titulo, String descripcion, String categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho) {
