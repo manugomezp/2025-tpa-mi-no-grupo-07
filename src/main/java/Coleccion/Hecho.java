@@ -4,6 +4,7 @@ import CriteriosPertenencia.CriterioCategoria;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Getter
@@ -13,7 +14,7 @@ public class Hecho {
     private String descripcion;
     private String categoria;
     private String contenidoMultimedia; //mm como queda esta variable;
-    private LocalDateTime fechaDelHecho;
+    private LocalDate fechaDelHecho;
     private LocalDateTime fechaDeCarga;
     private Ubicacion ubicacion;
     private TipoOrigen origen;
@@ -27,7 +28,7 @@ public class Hecho {
     }
 
 
-    public Hecho(String titulo, String descripcion, String categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho) {
+    public Hecho(String titulo, String descripcion, String categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDate fechaDelHecho) {
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.categoria = categoria;
@@ -55,7 +56,7 @@ public class Hecho {
         return contenidoMultimedia;
     }
 
-    public LocalDateTime getFechaDelHecho() {
+    public LocalDate getFechaDelHecho() {
         return fechaDelHecho;
     }
 

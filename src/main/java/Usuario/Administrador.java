@@ -3,6 +3,7 @@ package Usuario;
 import Coleccion.Coleccion;
 import Coleccion.Hecho;
 import java.util.List;
+import Fuentes.Fuente;
 import Coleccion.SolicitudDeEliminacion;
 
 public class Administrador {
@@ -33,8 +34,7 @@ public class Administrador {
         solicitudDeElminacion = null;
     }
 
-    public void importarCSV(String rutaArchivo){
-        //TODO
-
-}
+    public void importarCSV(Fuente fuente){
+        fuente.importarFuenteCSV();
+    }
 }

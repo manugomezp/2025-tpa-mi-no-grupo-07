@@ -8,7 +8,7 @@ import Usuario.Contribuyente;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
@@ -23,7 +23,7 @@ public class solicitudesEliminacionTests {
         Contribuyente contribuyente = new Contribuyente("Al Simmons");
         Ubicacion gralPazAlturaMadero = new Ubicacion(-34.682621, -58.491059);
         Hecho hecho = new Hecho("Choque en Gral Paz","Choque de un camion con un utilitario a la altura de Madero",
-                "Accidentes automovilisticos",gralPazAlturaMadero, TipoOrigen.CARGA_DATASET, LocalDateTime.now());
+                "Accidentes automovilisticos",gralPazAlturaMadero, TipoOrigen.CARGA_DATASET, LocalDate.now());
         SolicitudDeEliminacion solicitud = contribuyente.solicitarEliminacion(hecho,"Este hecho no es reelevante para el sistema");
 
         Assertions.assertTrue(solicitud.isPendiente());
@@ -34,7 +34,7 @@ public class solicitudesEliminacionTests {
         Administrador admin = new Administrador("Mark Scott", "lumonMrScott","iMissMrC4s3y");
         Ubicacion gralPazAlturaMadero = new Ubicacion(-34.682621, -58.491059);
         Hecho hecho = new Hecho("Choque en Gral Paz","Choque de un camion con un utilitario a la altura de Madero",
-                "Accidentes automovilisticos",gralPazAlturaMadero, TipoOrigen.CARGA_DATASET, LocalDateTime.now());
+                "Accidentes automovilisticos",gralPazAlturaMadero, TipoOrigen.CARGA_DATASET, LocalDate.now());
         SolicitudDeEliminacion solicitud = contribuyente.solicitarEliminacion(hecho,"Este hecho no es reelevante para el sistema");
         admin.aceptarSolicitud(solicitud);
         Assertions.assertTrue(hecho.isEliminado());
@@ -45,7 +45,7 @@ public class solicitudesEliminacionTests {
         Administrador admin = new Administrador("Mark Scott", "lumonMrScott","iMissMrC4s3y");
         Ubicacion gralPazAlturaMadero = new Ubicacion(-34.682621, -58.491059);
         Hecho hecho = new Hecho("Choque en Gral Paz","Choque de un camion con un utilitario a la altura de Madero",
-                "Accidentes automovilisticos",gralPazAlturaMadero, TipoOrigen.CARGA_DATASET, LocalDateTime.now());
+                "Accidentes automovilisticos",gralPazAlturaMadero, TipoOrigen.CARGA_DATASET, LocalDate.now());
         SolicitudDeEliminacion solicitud = contribuyente.solicitarEliminacion(hecho,"Este hecho no es reelevante para el sistema");
         admin.rechazarSolicitudEliminarHecho(solicitud);
         Assertions.assertFalse(hecho.isEliminado());

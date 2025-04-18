@@ -29,13 +29,22 @@ public class Fuente {
         return ruta;
     }
     public void importarFuenteCSV(){
-        //NO ME AGARRA EL SELF!!! AHHHHHHHHHHHHHHHHH
+        
         this.setHechos(this.importadorAdapter.importarCSV(this));
+    }
+
+    public List<Hecho> getHechos(){
+        return this.hechos;
     }
 
     public void setHechos(List<Hecho> i_hechos){
         this.hechos = i_hechos;
     }
 //Importar fuente no podriamos hacer que devuelva una lista de hechos?
+
+	public void setImportadorAdapter(ImportadorFuente importador) {
+		// TODO Auto-generated method stub
+		this.importadorAdapter = importador;
+	}
 }
 

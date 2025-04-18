@@ -3,13 +3,19 @@ package Fuentes;
 import Coleccion.Hecho;
 import Coleccion.Ubicacion;
 import Coleccion.TipoOrigen;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import Fuentes.Fuente;
 
 public class AdapterImportadorCSV implements ImportadorFuente{
     ImportadorCSV importadorCSV;
+
+
+    public AdapterImportadorCSV(){
+        setImportadorCSV();
+    }
 
     @Override
     public List<Hecho> importarCSV(Fuente fuente){
@@ -27,12 +33,16 @@ public class AdapterImportadorCSV implements ImportadorFuente{
             fila[2],
             new Ubicacion(Double.parseDouble(fila[3]) , Double.parseDouble(fila[4])),
             TipoOrigen.CARGA_DATASET,
-            LocalDateTime.parse(fila[5])
+            LocalDate.parse(fila[5], DateTimeFormatter.ofPattern("dd/MM/yyyy"))
         );
         
         hechos.add(hecho);
     }
     
     return hechos;
+    }
+
+    private void setImportadorCSV(){
+        this.importadorCSV = new ImportadorCSV();
     }
 }

@@ -9,6 +9,8 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
+import java.time.LocalDate;
+
 @Getter
 @Setter
 public class Contribuyente {
@@ -33,7 +35,7 @@ public class Contribuyente {
     }
     */
 
-    public void subirHecho(String titulo,String descripcion, String categoria, Ubicacion ubicacion,LocalDateTime fechaDelHecho){
+    public void subirHecho(String titulo,String descripcion, String categoria, Ubicacion ubicacion,LocalDate fechaDelHecho){
         TipoOrigen origen = TipoOrigen.CARGA_MANUAL;
         Hecho nuevoHecho = new Hecho(titulo,descripcion,categoria,ubicacion,origen,fechaDelHecho);
         // TODO Agregar el hecho a la fuente dinámica
