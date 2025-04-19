@@ -1,10 +1,10 @@
-package Usuario;
+package ar.edu.utn.frba.dds.Usuario;
 
-import Coleccion.Hecho;
-import Coleccion.SolicitudDeEliminacion;
-import Coleccion.TipoOrigen;
-import Coleccion.Ubicacion;
-import CriteriosPertenencia.CriterioCategoria;
+import ar.edu.utn.frba.dds.Coleccion.Hecho;
+import ar.edu.utn.frba.dds.Coleccion.SolicitudDeEliminacion;
+import ar.edu.utn.frba.dds.Coleccion.TipoOrigen;
+import ar.edu.utn.frba.dds.Coleccion.Ubicacion;
+import ar.edu.utn.frba.dds.CriteriosPertenencia.CriterioCategoria;
 import lombok.Getter;
 import lombok.Setter;
 

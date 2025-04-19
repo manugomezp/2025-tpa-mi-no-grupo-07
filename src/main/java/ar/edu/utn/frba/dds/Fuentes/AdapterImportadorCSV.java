@@ -1,13 +1,13 @@
-package Fuentes;
+package ar.edu.utn.frba.dds.Fuentes;
 
-import Coleccion.Hecho;
-import Coleccion.Ubicacion;
-import Coleccion.TipoOrigen;
+import ar.edu.utn.frba.dds.Coleccion.Hecho;
+import ar.edu.utn.frba.dds.Coleccion.Ubicacion;
+import ar.edu.utn.frba.dds.Coleccion.TipoOrigen;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
-import Fuentes.Fuente;
+import ar.edu.utn.frba.dds.Fuentes.Fuente;
 
 public class AdapterImportadorCSV implements ImportadorFuente{
     ImportadorCSV importadorCSV;

@@ -1,10 +1,10 @@
-package Usuario;
+package ar.edu.utn.frba.dds.Usuario;
 
-import Coleccion.Coleccion;
-import Coleccion.Hecho;
+import ar.edu.utn.frba.dds.Coleccion.Coleccion;
+import ar.edu.utn.frba.dds.Coleccion.Hecho;
 import java.util.List;
-import Fuentes.Fuente;
-import Coleccion.SolicitudDeEliminacion;
+import ar.edu.utn.frba.dds.Fuentes.Fuente;
+import ar.edu.utn.frba.dds.Coleccion.SolicitudDeEliminacion;
 
 public class Administrador {
     private String nombreCompleto;

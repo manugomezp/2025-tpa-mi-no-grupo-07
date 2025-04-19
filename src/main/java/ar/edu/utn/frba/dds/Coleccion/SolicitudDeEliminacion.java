@@ -1,4 +1,4 @@
-package Coleccion;
+package ar.edu.utn.frba.dds.Coleccion;
 
 import Usuario.Contribuyente;
 import lombok.Getter;

@@ -1,6 +1,6 @@
-package Coleccion;
+package ar.edu.utn.frba.dds.Coleccion;
 
-import CriteriosPertenencia.CriterioCategoria;
+import ar.edu.utn.frba.dds.CriteriosPertenencia.CriterioCategoria;
 import lombok.Getter;
 import lombok.Setter;
 

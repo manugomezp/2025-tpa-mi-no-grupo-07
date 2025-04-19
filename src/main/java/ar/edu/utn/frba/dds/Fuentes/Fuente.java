@@ -1,15 +1,15 @@
-package Fuentes;
+package ar.edu.utn.frba.dds.Fuentes;
 
-import Coleccion.Hecho;
-import Coleccion.TipoFuente;
-import Coleccion.Ubicacion;
+import ar.edu.utn.frba.dds.Coleccion.Hecho;
+import ar.edu.utn.frba.dds.Coleccion.TipoFuente;
+import ar.edu.utn.frba.dds.Coleccion.Ubicacion;
 
 import java.io.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-import static Coleccion.TipoOrigen.CARGA_DATASET;
+import static ar.edu.utn.frba.dds.Coleccion.TipoOrigen.CARGA_DATASET;
 
 public class Fuente {
     private String nombre;
@@ -29,7 +29,6 @@ public class Fuente {
         return ruta;
     }
     public void importarFuenteCSV(){
-        
         this.setHechos(this.importadorAdapter.importarCSV(this));
     }
 

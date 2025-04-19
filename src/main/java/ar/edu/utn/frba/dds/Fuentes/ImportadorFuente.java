@@ -1,6 +1,6 @@
-package Fuentes;
+package ar.edu.utn.frba.dds.Fuentes;
 
-import Coleccion.Hecho;
+import ar.edu.utn.frba.dds.Coleccion.Hecho;
 import java.util.List;
 
 

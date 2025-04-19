@@ -1,6 +1,6 @@
-package CriteriosPertenencia;
+package ar.edu.utn.frba.dds.CriteriosPertenencia;
 
-import Coleccion.Hecho;
+import ar.edu.utn.frba.dds.Coleccion.Hecho;
 import java.util.List;
 
 public interface criterioDePertenencia {
