@@ -1,10 +1,10 @@
 package ar.edu.utn.frba.dds.fuentes;
 
-import Coleccion.TipoFuente;
+import ar.edu.utn.frba.dds.Coleccion.TipoFuente;
 
-import Fuentes.AdapterImportadorCSV;
-import Fuentes.Fuente;
-import Usuario.Administrador;
+import ar.edu.utn.frba.dds.Fuentes.AdapterImportadorCSV;
+import ar.edu.utn.frba.dds.Fuentes.Fuente;
+import ar.edu.utn.frba.dds.Usuario.Administrador;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;

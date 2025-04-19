@@ -1,8 +1,8 @@
 package ar.edu.utn.frba.dds.personas;
 
-import Coleccion.*;
-import Usuario.Administrador;
-import Usuario.Contribuyente;
+import ar.edu.utn.frba.dds.Coleccion.*;
+import ar.edu.utn.frba.dds.Usuario.Administrador;
+import ar.edu.utn.frba.dds.Usuario.Contribuyente;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 

@@ -1,10 +1,10 @@
 package ar.edu.utn.frba.dds.personas;
-import Coleccion.Hecho;
-import Coleccion.SolicitudDeEliminacion;
-import Coleccion.TipoOrigen;
-import Coleccion.Ubicacion;
-import Usuario.Administrador;
-import Usuario.Contribuyente;
+import ar.edu.utn.frba.dds.Coleccion.Hecho;
+import ar.edu.utn.frba.dds.Coleccion.SolicitudDeEliminacion;
+import ar.edu.utn.frba.dds.Coleccion.TipoOrigen;
+import ar.edu.utn.frba.dds.Coleccion.Ubicacion;
+import ar.edu.utn.frba.dds.Usuario.Administrador;
+import ar.edu.utn.frba.dds.Usuario.Contribuyente;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
