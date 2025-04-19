@@ -15,19 +15,18 @@ public class importacionCSVTest {
 public void comoAdministradorPuedoImportarCsvAUnaFuente() {
     
     Administrador admin = new Administrador("Tralalero Tralalá","ttralala", "porKoaleroporKoala");
-
-    // Crear una fuente de datos CSV
-    Fuente fuenteCSV = new Fuente("Accidentes 2024", TipoFuente.ESTATICA, "F:/DdS/2025-tpa-mi-no-grupo-07/src/main/ArchivosFuentesEstaticas/desastres_sanitarios_contaminacion_argentina.csv");
-    
-    //Creo un objeto del importador para adjuntarlo a mi Fuente
+    String rutaArchivo = "src/main/ArchivosFuentesEstaticas/desastres_naturales_argentina.csv";
+    Fuente fuenteCSV = new Fuente("Accidentes 2024", TipoFuente.ESTATICA, rutaArchivo);
     AdapterImportadorCSV adapterImportadorCSV = new AdapterImportadorCSV();
     fuenteCSV.setImportadorAdapter(adapterImportadorCSV);
 
-    //Importo como Administrador el CSV a la fuente
+    // Act
     admin.importarCSV(fuenteCSV);
     
-    // Verificar que los hechos se importaron correctamente
-    Assertions.assertEquals(10000, fuenteCSV.getHechos().size());
+    // Assert
+    Assertions.assertNotNull(fuenteCSV.getHechos(), "La lista de hechos no debería ser null");
+    Assertions.assertFalse(fuenteCSV.getHechos().isEmpty(), "La lista de hechos no debería estar vacía");
+    Assertions.assertEquals(15000, fuenteCSV.getHechos().size(), "La cantidad de hechos importados no coincide con lo esperado");
 }
 
 
