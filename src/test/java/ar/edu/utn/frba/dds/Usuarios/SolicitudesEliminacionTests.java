@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds.personas;
+package ar.edu.utn.frba.dds.Usuarios;
 import ar.edu.utn.frba.dds.Coleccion.Hecho;
 import ar.edu.utn.frba.dds.Coleccion.SolicitudDeEliminacion;
 import ar.edu.utn.frba.dds.Coleccion.TipoOrigen;
@@ -14,7 +14,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
 
-public class solicitudesEliminacionTests {
+public class SolicitudesEliminacionTests {
 
 
 

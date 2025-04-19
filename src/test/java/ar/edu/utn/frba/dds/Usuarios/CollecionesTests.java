@@ -1,15 +1,13 @@
-package ar.edu.utn.frba.dds.personas;
+package ar.edu.utn.frba.dds.Usuarios;
 
 import ar.edu.utn.frba.dds.Coleccion.*;
 import ar.edu.utn.frba.dds.Usuario.Administrador;
-import ar.edu.utn.frba.dds.Usuario.Contribuyente;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import java.time.LocalDateTime;
 import java.time.LocalDate;
 
-public class collecionesTests {
+public class CollecionesTests {
 
 
     @Test

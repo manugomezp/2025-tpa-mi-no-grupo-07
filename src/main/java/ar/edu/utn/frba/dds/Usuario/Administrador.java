@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.Usuario;
 
 import ar.edu.utn.frba.dds.Coleccion.Coleccion;
+import ar.edu.utn.frba.dds.CriteriosPertenencia.*;
 import ar.edu.utn.frba.dds.Coleccion.Hecho;
 import java.util.List;
 import ar.edu.utn.frba.dds.Fuentes.Fuente;
@@ -27,6 +28,7 @@ public class Administrador {
         solicitudDeEliminacion.aceptarEliminacion();
 
     }
+
 
     public void rechazarSolicitudEliminarHecho(SolicitudDeEliminacion solicitudDeElminacion) {
         // Borrar solicitud de eliminacion

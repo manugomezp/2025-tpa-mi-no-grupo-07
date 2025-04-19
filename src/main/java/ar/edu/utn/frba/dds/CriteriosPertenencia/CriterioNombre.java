@@ -3,7 +3,7 @@ package ar.edu.utn.frba.dds.CriteriosPertenencia;
 import ar.edu.utn.frba.dds.Coleccion.Hecho;
 import java.util.List;
 
-public class CriterioNombre implements criterioDePertenencia {
+public class CriterioNombre implements CriterioDePertenencia {
 
   private String nombre;
 

@@ -1,6 +1,6 @@
 package ar.edu.utn.frba.dds.Coleccion;
 
-import Usuario.Contribuyente;
+import ar.edu.utn.frba.dds.Usuario.Contribuyente;
 import lombok.Getter;
 import lombok.Setter;
 

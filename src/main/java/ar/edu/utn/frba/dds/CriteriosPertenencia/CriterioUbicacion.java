@@ -4,7 +4,7 @@ import ar.edu.utn.frba.dds.Coleccion.Hecho;
 import ar.edu.utn.frba.dds.Coleccion.Ubicacion;
 import java.util.List;
 
-public class CriterioUbicacion implements criterioDePertenencia {
+public class CriterioUbicacion implements CriterioDePertenencia {
 
   private Ubicacion ubicacion;
 

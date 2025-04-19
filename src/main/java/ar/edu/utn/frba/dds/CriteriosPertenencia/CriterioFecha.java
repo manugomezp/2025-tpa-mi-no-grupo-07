@@ -4,7 +4,7 @@ import ar.edu.utn.frba.dds.Coleccion.Hecho;
 import java.time.LocalDate;
 import java.util.List;
 
-public class CriterioFecha implements criterioDePertenencia {
+public class CriterioFecha implements CriterioDePertenencia {
 
   private LocalDate fecha_inicial;
   private LocalDate fecha_final;
