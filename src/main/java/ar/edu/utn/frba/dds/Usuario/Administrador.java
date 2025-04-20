@@ -18,10 +18,8 @@ public class Administrador {
         this.contrasenia = contrasenia;
     }
 
-    public Coleccion crearColeccion(String titulo, String descripcion) {
-        return new Coleccion(titulo, descripcion);
-        //TODO fijarse si le debemos pasar algo más, o hacer otra cosa
-        //Criterio de pertenencia etc etc
+    public Coleccion crearColeccion(String titulo, String descripcion, Fuente fuente) {
+        return new Coleccion(titulo, descripcion, fuente);
     }
 
     public void aceptarSolicitud(SolicitudDeEliminacion solicitudDeEliminacion) {

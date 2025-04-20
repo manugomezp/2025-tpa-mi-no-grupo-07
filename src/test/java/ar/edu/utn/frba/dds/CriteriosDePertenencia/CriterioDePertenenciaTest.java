@@ -2,16 +2,22 @@ package ar.edu.utn.frba.dds.CriteriosDePertenencia;
 
 import ar.edu.utn.frba.dds.Coleccion.Coleccion;
 import ar.edu.utn.frba.dds.CriteriosPertenencia.*;
+import ar.edu.utn.frba.dds.Fuentes.Fuente;
 import ar.edu.utn.frba.dds.Coleccion.Hecho;
+import ar.edu.utn.frba.dds.Coleccion.TipoFuente;
 import ar.edu.utn.frba.dds.Coleccion.TipoOrigen;
 import ar.edu.utn.frba.dds.Coleccion.Ubicacion;
 import ar.edu.utn.frba.dds.Usuario.Administrador;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+
+
+
 
 public class CriterioDePertenenciaTest {
 
@@ -50,23 +56,40 @@ public class CriterioDePertenenciaTest {
             TipoOrigen.CARGA_MANUAL,
             LocalDate.of(2016, 6, 4)
     );
+    List<Hecho> listaDeHechos = new ArrayList<>();
+    Fuente unaFuente = new Fuente("Dummy", TipoFuente.ESTATICA, "dummy/dummy.csv");
+    Administrador unAdmin = new Administrador("Malcom Braida", "kakoSL21", "abcde");
+        
+    Coleccion laColeccion;
+
+    @BeforeEach
+    void setUp() {
+        
+        this.listaDeHechos.add(caidaAvionStaFe);
+        this.listaDeHechos.add(derrumbeEnRoqueSPenia);
+        this.listaDeHechos.add(accidenteEnPasoANivel);
+        this.listaDeHechos.add(caidaAvionOlavarria);
+        this.listaDeHechos.add(accidenteMaqIndustrial);
+        this.unaFuente.setHechos(listaDeHechos);
+        //Un admin crea la colección
+        this.laColeccion = this.unAdmin.crearColeccion("Hechos 2000/10",
+     "Aquí se encuentran los hechos de la decada 2000/10",
+     unaFuente);
+     
+    }
 
     @Test
     public void testCriterioFecha() {
 
+        
         CriterioFecha criterioFecha = new CriterioFecha(LocalDate.of(2000, 1, 1), LocalDate.of(2010, 1, 1));
-        Administrador unAdmin = new Administrador("Malcom Braida", "kakoSL21", "abcde");
-        Coleccion laColeccion = unAdmin.crearColeccion("Hechos 2000/10", "Aquí se encuentran los hechos de la decada 2000/10");
+        
+
         laColeccion.setCriterioDePertenencia(criterioFecha);
+        laColeccion.agregarHechos();
+        
 
-        List<Hecho> listaDeHechos = new ArrayList<>();
-        listaDeHechos.add(caidaAvionStaFe);
-        listaDeHechos.add(derrumbeEnRoqueSPenia);
-        listaDeHechos.add(accidenteEnPasoANivel);
-        listaDeHechos.add(caidaAvionOlavarria);
-        listaDeHechos.add(accidenteMaqIndustrial);
-
-        laColeccion.agregarHechos(listaDeHechos);
+        // laColeccion.agregarHechos(listaDeHechos);
 
         Assertions.assertNotNull(laColeccion);
         Assertions.assertEquals(3, laColeccion.getHechos().size());
@@ -89,18 +112,9 @@ public class CriterioDePertenenciaTest {
         criterioCompuesto.addCriterio(criterioFecha);
         criterioCompuesto.addCriterio(criterioCategoria);
 
-        Administrador unAdmin = new Administrador("Malcom Braida", "kakoSL21", "abcde");
-        Coleccion laColeccion = unAdmin.crearColeccion("Hechos 2000/10", "Aquí se encuentran los hechos de la decada 2000/10");
+       
         laColeccion.setCriterioDePertenencia(criterioCompuesto);
-
-        List<Hecho> listaDeHechos = new ArrayList<>();
-        listaDeHechos.add(caidaAvionStaFe);
-        listaDeHechos.add(derrumbeEnRoqueSPenia);
-        listaDeHechos.add(accidenteEnPasoANivel);
-        listaDeHechos.add(caidaAvionOlavarria);
-        listaDeHechos.add(accidenteMaqIndustrial);
-
-        laColeccion.agregarHechos(listaDeHechos);
+        laColeccion.agregarHechos();
 
         Assertions.assertNotNull(laColeccion);
         Assertions.assertEquals(2, laColeccion.getHechos().size());

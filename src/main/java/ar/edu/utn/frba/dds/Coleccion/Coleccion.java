@@ -19,19 +19,18 @@ public class Coleccion {
     private CriterioDePertenencia criterioDePertenencia;
 
 // TODO. El administrador podria crear la coleccion sin haberle asignado hechos?
-    public Coleccion(String titulo, String descripcion) {
+    public Coleccion(String titulo, String descripcion, Fuente fuente) {
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.hechos = new ArrayList<>();
+        this.fuente = fuente;
     }
     //BORRAR, NO SE XQ NO ME ANDAN LOS GETTERS
     public List<Hecho> getHechos() { return hechos; }///////////
-
-    public void agregarHechos(List<Hecho> listaDeHechos){
-        List<Hecho> cumplenCriterio = criterioDePertenencia.cumpleCriterio(listaDeHechos);
+    public void setFuente(Fuente fuente){this.fuente = fuente; }
+    public void agregarHechos(){
+        List<Hecho> cumplenCriterio = criterioDePertenencia.cumpleCriterio(this.fuente.getHechos());
         hechos.addAll(cumplenCriterio);
     }
-
-
 
 }
