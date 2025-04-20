@@ -16,7 +16,7 @@ import static org.mockito.Mockito.verify;
 
 public class SolicitudesEliminacionTests {
 
-
+    // TODO UTILIZAR LOS HECHOS DEL DOC
 
     @Test
     public void testRealizarSolicitudDeEliminacion() {
