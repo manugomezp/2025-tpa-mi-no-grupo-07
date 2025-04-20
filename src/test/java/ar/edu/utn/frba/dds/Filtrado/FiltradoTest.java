@@ -81,7 +81,7 @@ public class FiltradoTest {
         criterioCompuesto.addCriterio(criterioCategoria);
         criterioCompuesto.addCriterio(criterioTitulo);
 
-        Assertions.assertEquals(0,  laColeccion.Filtrado(criterioCompuesto).size());
+        Assertions.assertEquals(0,  laColeccion.filtrado(criterioCompuesto).size());
 
     }
 }
