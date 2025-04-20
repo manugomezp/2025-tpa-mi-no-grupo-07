@@ -81,25 +81,13 @@ public class CriterioDePertenenciaTest {
     @Test
     public void testCriterioFecha() {
 
-        
         CriterioFecha criterioFecha = new CriterioFecha(LocalDate.of(2000, 1, 1), LocalDate.of(2010, 1, 1));
-        
 
         laColeccion.setCriterioDePertenencia(criterioFecha);
         laColeccion.agregarHechos();
-        
-
-        // laColeccion.agregarHechos(listaDeHechos);
 
         Assertions.assertNotNull(laColeccion);
         Assertions.assertEquals(3, laColeccion.getHechos().size());
-
-//        List<Hecho> listaFiltrada = new ArrayList<>();
-//        listaFiltrada.add(caidaAvionOlavarria);
-//        listaFiltrada.add(caidaAvionStaFe);
-//        listaFiltrada.add(accidenteMaqIndustrial);
-//
-//        Assertions.assertArrayEquals(listaFiltrada, laColeccion.getHechos());
 
     }
 

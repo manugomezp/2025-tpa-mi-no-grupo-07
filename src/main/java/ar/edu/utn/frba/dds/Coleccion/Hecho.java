@@ -6,6 +6,8 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Getter
 @Setter
@@ -19,13 +21,13 @@ public class Hecho {
     private Ubicacion ubicacion;
     private TipoOrigen origen;
     private boolean eliminado;
-    private String etiqueta;
+    private List<String> etiqueta;
 
 
     //ELIMINAR CUANDO ANDEN GETTER Y SETTER
-    public void setEliminado(boolean eliminado) {
-        this.eliminado = eliminado;
-    }
+//    public void setEliminado(boolean eliminado) {
+//        this.eliminado = eliminado;
+//    }
 
 
     public Hecho(String titulo, String descripcion, String categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDate fechaDelHecho) {
@@ -36,49 +38,50 @@ public class Hecho {
         this.fechaDelHecho = fechaDelHecho;
         this.fechaDeCarga = LocalDateTime.now();
         this.origen = origen; //No va en el constructor... no puedo
+        this.etiqueta = new ArrayList<>();
     }
 
 
 
-    public String getTitulo() {
-        return titulo;
-    }
-
-    public String getDescripcion() {
-        return descripcion;
-    }
-
-    public String getCategoria() {
-        return categoria;
-    }
-
-    public String getContenidoMultimedia() {
-        return contenidoMultimedia;
-    }
-
-    public LocalDate getFechaDelHecho() {
-        return fechaDelHecho;
-    }
-
-    public LocalDateTime getFechaDeCarga() {
-        return fechaDeCarga;
-    }
-
-    public Ubicacion getUbicacion() {
-        return ubicacion;
-    }
-
-    public TipoOrigen getOrigen() {
-        return origen;
-    }
-
-    public boolean isEliminado() {
-        return eliminado;
-    }
-
-    public String getEtiqueta() {
-        return etiqueta;
-    }
+//    public String getTitulo() {
+//        return titulo;
+//    }
+//
+//    public String getDescripcion() {
+//        return descripcion;
+//    }
+//
+//    public String getCategoria() {
+//        return categoria;
+//    }
+//
+//    public String getContenidoMultimedia() {
+//        return contenidoMultimedia;
+//    }
+//
+//    public LocalDate getFechaDelHecho() {
+//        return fechaDelHecho;
+//    }
+//
+//    public LocalDateTime getFechaDeCarga() {
+//        return fechaDeCarga;
+//    }
+//
+//    public Ubicacion getUbicacion() {
+//        return ubicacion;
+//    }
+//
+//    public TipoOrigen getOrigen() {
+//        return origen;
+//    }
+//
+//    public boolean isEliminado() {
+//        return eliminado;
+//    }
+//
+//    public List<String> getEtiqueta() {
+//        return etiqueta;
+//    }
 //Todos los campos pueden ser utilizados por cualquier visitante como filtro de busqueda
 
 }
