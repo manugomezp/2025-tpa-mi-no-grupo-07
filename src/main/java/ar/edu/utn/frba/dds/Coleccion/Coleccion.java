@@ -33,4 +33,9 @@ public class Coleccion {
         hechos.addAll(cumplenCriterio);
     }
 
+    public List<Hecho> Filtrado(CriterioDePertenencia criterioDePertenencia){
+        List<Hecho> hechosAFiltrar = hechos;
+        return criterioDePertenencia.cumpleCriterio(hechosAFiltrar);
+    }
+
 }

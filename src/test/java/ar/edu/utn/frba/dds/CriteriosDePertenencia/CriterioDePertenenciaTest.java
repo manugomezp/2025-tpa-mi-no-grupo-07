@@ -59,7 +59,7 @@ public class CriterioDePertenenciaTest {
     List<Hecho> listaDeHechos = new ArrayList<>();
     Fuente unaFuente = new Fuente("Dummy", TipoFuente.ESTATICA, "dummy/dummy.csv");
     Administrador unAdmin = new Administrador("Malcom Braida", "kakoSL21", "abcde");
-        
+
     Coleccion laColeccion;
 
     @BeforeEach
