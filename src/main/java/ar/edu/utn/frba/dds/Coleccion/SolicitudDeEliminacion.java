@@ -7,8 +7,6 @@ import lombok.Setter;
 @Getter
 @Setter
 public class SolicitudDeEliminacion {
-    // TODO VALIDACIÓN DE AL MENOS 500 CARACTERES
-    // TODO ATRIBUTO ESTADO PARA LA SOLICITUD
 
     private Hecho hecho;
     private String descripcion;
@@ -18,7 +16,11 @@ public class SolicitudDeEliminacion {
 
     public SolicitudDeEliminacion(Hecho hecho, String descripcion, Contribuyente solicitante) {
         this.hecho = hecho;
-        this.descripcion = descripcion;
+        if (descripcion.length() >= 500 ){
+            this.descripcion = descripcion;
+        }else {
+            throw new IllegalArgumentException("La descripción debe tener al menos 500 caracteres.");
+        }
         this.solicitante = solicitante;
         this.pendiente = true;
     }

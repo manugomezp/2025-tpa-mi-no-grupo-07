@@ -32,7 +32,11 @@ public class Coleccion {
         List<Hecho> cumplenCriterio = criterioDePertenencia.cumpleCriterio(this.fuente.getHechos());
         hechos.addAll(cumplenCriterio);
     }
-
+    public void agregarHecho(Hecho hecho){
+        if(!hecho.getEliminado()){
+            this.hechos.add(hecho);
+        }
+    }
     public List<Hecho> Filtrado(CriterioDePertenencia criterioDePertenencia){
         List<Hecho> hechosAFiltrar = hechos;
         return criterioDePertenencia.cumpleCriterio(hechosAFiltrar);

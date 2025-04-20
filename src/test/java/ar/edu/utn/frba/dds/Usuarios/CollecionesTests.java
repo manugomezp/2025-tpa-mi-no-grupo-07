@@ -54,14 +54,18 @@ public class CollecionesTests {
                 "Accidentes automovilisticos",gralPazAlturaMadero, TipoOrigen.CARGA_DATASET, LocalDate.now());
         Fuente unaFuente = new Fuente("Dummy", TipoFuente.ESTATICA, "dummy/dummy.csv");
         Administrador admin = new Administrador("Mark Scott", "lumonMrScott","iMissMrC4s3y");
-        // TODO OBTENER LOS HECHOS (VARIOS) A PARTIR DE LA COLECCIÓN
-        
-        
-        
-        Coleccion accidentesLaMatanza;
-        accidentesLaMatanza = admin.crearColeccion("Accidentes automovilisticos LMTZA","Accidentes automovilisticos en La Matanza",unaFuente);
-        accidentesLaMatanza.getHechos().add(hecho);
-        Assertions.assertNotNull(accidentesLaMatanza);
-        Assertions.assertEquals(1, accidentesLaMatanza.getHechos().size());
+
+        Coleccion coleccionPrueba;
+        coleccionPrueba = admin.crearColeccion("Colección prueba","Esto es una prueba",unaFuente);
+        //Agregamos los hechos por defecto, además del dummy creado por nosotros
+        coleccionPrueba.getHechos().add(hecho);
+        coleccionPrueba.getHechos().add(caidaAvionOlavarria);
+        coleccionPrueba.getHechos().add(accidenteMaqIndustrial);
+        coleccionPrueba.getHechos().add(caidaAvionStaFe);
+        coleccionPrueba.getHechos().add(accidenteEnPasoANivel);
+        coleccionPrueba.getHechos().add(derrumbeEnRoqueSPenia);
+        //En total son 6
+        Assertions.assertNotNull(coleccionPrueba);
+        Assertions.assertEquals(6, coleccionPrueba.getHechos().size());
     }
 }
