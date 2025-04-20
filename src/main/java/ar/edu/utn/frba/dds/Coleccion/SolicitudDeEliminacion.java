@@ -10,13 +10,7 @@ public class SolicitudDeEliminacion {
     private Hecho hecho;
     private String descripcion;
     private Contribuyente solicitante;
-    private boolean pendiente;
-
-    //NO SE XQ NO ME TOMA EL GETTER, TUVE QUE HACER ESTO
-    public boolean isPendiente() {
-        return pendiente;
-    }
-    ///////////////////////////////////////////
+    private Boolean pendiente;
 
     public SolicitudDeEliminacion(Hecho hecho, String descripcion, Contribuyente solicitante) {
         this.hecho = hecho;
@@ -29,9 +23,6 @@ public class SolicitudDeEliminacion {
         hecho.setEliminado(true);
     }
     public void rechazarEliminacion(){
-        //TODO DELETEAR ESTA ENTIDAD (SELF DELETE)
-    }
-    public Hecho getHecho() {
-        return hecho;
+
     }
 }

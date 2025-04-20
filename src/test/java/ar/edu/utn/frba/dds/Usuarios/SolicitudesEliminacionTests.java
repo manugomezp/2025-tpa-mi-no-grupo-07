@@ -26,7 +26,7 @@ public class SolicitudesEliminacionTests {
                 "Accidentes automovilisticos",gralPazAlturaMadero, TipoOrigen.CARGA_DATASET, LocalDate.now());
         SolicitudDeEliminacion solicitud = contribuyente.solicitarEliminacion(hecho,"Este hecho no es reelevante para el sistema");
 
-        Assertions.assertTrue(solicitud.isPendiente());
+        Assertions.assertTrue(solicitud.getPendiente());
     }
     @Test
     public void testAceptarSolicitudDeEliminacion() {
@@ -37,7 +37,7 @@ public class SolicitudesEliminacionTests {
                 "Accidentes automovilisticos",gralPazAlturaMadero, TipoOrigen.CARGA_DATASET, LocalDate.now());
         SolicitudDeEliminacion solicitud = contribuyente.solicitarEliminacion(hecho,"Este hecho no es reelevante para el sistema");
         admin.aceptarSolicitud(solicitud);
-        Assertions.assertTrue(hecho.isEliminado());
+        Assertions.assertTrue(hecho.getEliminado());
     }
     @Test
     public void testRechazarSolicitudDeEliminacion() {
@@ -48,7 +48,7 @@ public class SolicitudesEliminacionTests {
                 "Accidentes automovilisticos",gralPazAlturaMadero, TipoOrigen.CARGA_DATASET, LocalDate.now());
         SolicitudDeEliminacion solicitud = contribuyente.solicitarEliminacion(hecho,"Este hecho no es reelevante para el sistema");
         admin.rechazarSolicitudEliminarHecho(solicitud);
-        Assertions.assertFalse(hecho.isEliminado());
+        Assertions.assertNull(hecho.getEliminado());
         //Assertions.assertNull(solicitud);  //TODO ver como hacemos para "eliminar" la solicitud
     }
 }

@@ -20,7 +20,7 @@ public class Hecho {
     private LocalDateTime fechaDeCarga;
     private Ubicacion ubicacion;
     private TipoOrigen origen;
-    private boolean eliminado;
+    private Boolean eliminado;
     private List<String> etiqueta;
 
 
@@ -75,10 +75,7 @@ public class Hecho {
 //        return origen;
 //    }
 //
-//    public boolean isEliminado() {
-//        return eliminado;
-//    }
-//
+
 //    public List<String> getEtiqueta() {
 //        return etiqueta;
 //    }
