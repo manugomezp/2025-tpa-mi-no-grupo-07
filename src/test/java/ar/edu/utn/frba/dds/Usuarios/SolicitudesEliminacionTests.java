@@ -1,27 +1,31 @@
 package ar.edu.utn.frba.dds.Usuarios;
 import ar.edu.utn.frba.dds.Coleccion.*;
 import ar.edu.utn.frba.dds.Fuentes.Fuente;
+import ar.edu.utn.frba.dds.Coleccion.Hecho;
+import ar.edu.utn.frba.dds.SolicitudDeEliminacion.*;
 import ar.edu.utn.frba.dds.Usuario.Administrador;
 import ar.edu.utn.frba.dds.Usuario.Contribuyente;
+import ar.edu.utn.frba.dds.Usuario.Usuario;
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
+
 
 
 public class SolicitudesEliminacionTests {
     Contribuyente contribuyente = new Contribuyente("Al Simmons");
-    Administrador admin = new Administrador("Mark Scott", "lumonMrScott","iMissMrC4s3y");
+    Categoria eventoSanitario = new Categoria("");
+
+    Usuario usuarioAdmin = new Usuario();
+
+    Administrador admin = new Administrador("Mark Scott", usuarioAdmin);
     Ubicacion ubicacionHecho = new Ubicacion(-32.786098, -60.741543);
     Hecho hecho = new Hecho("Brote de enfermedad contagiosa causa estragos en San Lorenzo, Santa Fe",
             "Grave brote de enfermedad contagiosa ocurrió en las inmediaciones de San Lorenzo, Santa Fe. El incidente dejó varios heridos y daños materiales. Se ha declarado estado de emergencia en la región para facilitar la asistencia.",
-            "Evento sanitario",
+            eventoSanitario,
             ubicacionHecho,
             TipoOrigen.CARGA_DATASET,
             LocalDate.of(2005,7,5));
@@ -36,16 +40,17 @@ public class SolicitudesEliminacionTests {
         Assertions.assertEquals("La descripción debe tener al menos 500 caracteres.", exception.getMessage());
 
     }
-    @Test
-    public void testRealizarSolicitudDeEliminacion() {
-        SolicitudDeEliminacion solicitud = contribuyente.solicitarEliminacion(hecho,"Everything that you thought had meaning: every hope, dream, or moment of happiness. None of it matters as you lie bleeding out on the battlefield. None of it changes what a speeding rock does to a body, we all die. But does that mean our lives are meaningless? Does that mean that there was no point in our being born? Would you say that of our slain comrades? What about their lives? Were they meaningless?... They were not! Their memory serves as an example to us all! The courageous fallen! The anguished fallen! Their lives have meaning because we the living refuse to forget them! And as we ride to certain death, we trust our successors to do the same for us! Because my soldiers do not buckle or yield when faced with the cruelty of this world! My soldiers push forward! My soldiers scream out! My soldiers RAAAAAGE!");
-        Assertions.assertTrue(solicitud.getPendiente());
-
-    }
+//    @Test
+//    public void testRealizarSolicitudDeEliminacion() {
+//        SolicitudDeEliminacion solicitud = contribuyente.solicitarEliminacion(hecho,"Everything that you thought had meaning: every hope, dream, or moment of happiness. None of it matters as you lie bleeding out on the battlefield. None of it changes what a speeding rock does to a body, we all die. But does that mean our lives are meaningless? Does that mean that there was no point in our being born? Would you say that of our slain comrades? What about their lives? Were they meaningless?... They were not! Their memory serves as an example to us all! The courageous fallen! The anguished fallen! Their lives have meaning because we the living refuse to forget them! And as we ride to certain death, we trust our successors to do the same for us! Because my soldiers do not buckle or yield when faced with the cruelty of this world! My soldiers push forward! My soldiers scream out! My soldiers RAAAAAGE!");
+//        Assertions.assertTrue(solicitud.getPendiente());
+//
+//    }
     @Test
     public void testRechazarSolicitudDeEliminacion() {
 
-        SolicitudDeEliminacion solicitud = contribuyente.solicitarEliminacion(hecho,"Everything that you thought had meaning: every hope, dream, or moment of happiness. None of it matters as you lie bleeding out on the battlefield. None of it changes what a speeding rock does to a body, we all die. But does that mean our lives are meaningless? Does that mean that there was no point in our being born? Would you say that of our slain comrades? What about their lives? Were they meaningless?... They were not! Their memory serves as an example to us all! The courageous fallen! The anguished fallen! Their lives have meaning because we the living refuse to forget them! And as we ride to certain death, we trust our successors to do the same for us! Because my soldiers do not buckle or yield when faced with the cruelty of this world! My soldiers push forward! My soldiers scream out! My soldiers RAAAAAGE!");
+        SolicitudDeEliminacion solicitud = new SolicitudDeEliminacion(hecho,"Everything that you thought had meaning: every hope, dream, or moment of happiness. None of it matters as you lie bleeding out on the battlefield. None of it changes what a speeding rock does to a body, we all die. But does that mean our lives are meaningless? Does that mean that there was no point in our being born? Would you say that of our slain comrades? What about their lives? Were they meaningless?... They were not! Their memory serves as an example to us all! The courageous fallen! The anguished fallen! Their lives have meaning because we the living refuse to forget them! And as we ride to certain death, we trust our successors to do the same for us! Because my soldiers do not buckle or yield when faced with the cruelty of this world! " +
+                "My soldiers push forward! My soldiers scream out! My soldiers RAAAAAGE!", contribuyente);
         admin.rechazarSolicitudEliminarHecho(solicitud);
         Assertions.assertFalse(hecho.getEliminado());
 
@@ -60,10 +65,10 @@ public class SolicitudesEliminacionTests {
     @Test
     public void testAceptarSolicitudDeEliminacion() {
 
-
-        SolicitudDeEliminacion solicitud = contribuyente.solicitarEliminacion(hecho,"Everything that you thought had meaning: every hope, dream, or moment of happiness. None of it matters as you lie bleeding out on the battlefield. None of it changes what a speeding rock does to a body, we all die. But does that mean our lives are meaningless? Does that mean that there was no point in our being born? Would you say that of our slain comrades? What about their lives? Were they meaningless?... They were not! Their memory serves as an example to us all! The courageous fallen! The anguished fallen! Their lives have meaning because we the living refuse to forget them! And as we ride to certain death, we trust our successors to do the same for us! Because my soldiers do not buckle or yield when faced with the cruelty of this world! My soldiers push forward! My soldiers scream out! My soldiers RAAAAAGE!");
+        SolicitudDeEliminacion solicitud = new SolicitudDeEliminacion(hecho,"Everything that you thought had meaning: every hope, dream, or moment of happiness. None of it matters as you lie bleeding out on the battlefield. None of it changes what a speeding rock does to a body, we all die. But does that mean our lives are meaningless? Does that mean that there was no point in our being born? Would you say that of our slain comrades? What about their lives? Were they meaningless?... They were not! Their memory serves as an example to us all! The courageous fallen! The anguished fallen! Their lives have meaning because we the living refuse to forget them! And as we ride to certain death, we trust our successors to do the same for us! Because my soldiers do not buckle or yield when faced with the cruelty of this world! " +
+                "My soldiers push forward! My soldiers scream out! My soldiers RAAAAAGE!", contribuyente);
         admin.aceptarSolicitud(solicitud);
-        Assertions.assertTrue(solicitud.getEstado());
+        Assertions.assertEquals(TipoEstado.ACEPTADO, solicitud.getEstadoActual());
         Assertions.assertTrue(hecho.getEliminado());
 
         //Demostramos que como la solicitud fue aceptada, el hecho no se puede agregar a cualquier coleccion

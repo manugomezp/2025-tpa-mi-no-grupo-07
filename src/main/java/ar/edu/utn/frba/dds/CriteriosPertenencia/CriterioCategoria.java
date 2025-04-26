@@ -1,13 +1,14 @@
 package ar.edu.utn.frba.dds.CriteriosPertenencia;
 
+import ar.edu.utn.frba.dds.Coleccion.Categoria;
 import ar.edu.utn.frba.dds.Coleccion.Hecho;
 import java.util.List;
 
 public class CriterioCategoria implements CriterioDePertenencia {
 
-  private String categoria;
+  private Categoria categoria;
 
-  public CriterioCategoria(String categoria) {
+  public CriterioCategoria(Categoria categoria) {
     this.categoria = categoria;
   }
 

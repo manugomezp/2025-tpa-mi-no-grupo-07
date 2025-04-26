@@ -2,16 +2,11 @@ package ar.edu.utn.frba.dds.Fuentes;
 
 import ar.edu.utn.frba.dds.Coleccion.Hecho;
 import ar.edu.utn.frba.dds.Coleccion.TipoFuente;
-import ar.edu.utn.frba.dds.Coleccion.Ubicacion;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.io.*;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-
-import static ar.edu.utn.frba.dds.Coleccion.TipoOrigen.CARGA_DATASET;
 
 public class Fuente {
     private String nombre;

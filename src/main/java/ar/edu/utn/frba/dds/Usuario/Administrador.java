@@ -1,25 +1,13 @@
 package ar.edu.utn.frba.dds.Usuario;
-
-import ar.edu.utn.frba.dds.Coleccion.Coleccion;
-import ar.edu.utn.frba.dds.CriteriosPertenencia.*;
-import ar.edu.utn.frba.dds.Coleccion.Hecho;
-import java.util.List;
-import ar.edu.utn.frba.dds.Fuentes.Fuente;
-import ar.edu.utn.frba.dds.Coleccion.SolicitudDeEliminacion;
+import ar.edu.utn.frba.dds.SolicitudDeEliminacion.SolicitudDeEliminacion;
 
 public class Administrador {
     private String nombreCompleto;
-    private String usuario;
-    private String contrasenia;
+    private Usuario usuario;
 
-    public Administrador(String nombreCompleto, String usuario, String contrasenia) {
+    public Administrador(String nombreCompleto, Usuario usuario) {
         this.nombreCompleto = nombreCompleto;
         this.usuario = usuario;
-        this.contrasenia = contrasenia;
-    }
-
-    public Coleccion crearColeccion(String titulo, String descripcion, Fuente fuente) {
-        return new Coleccion(titulo, descripcion, fuente);
     }
 
     public void aceptarSolicitud(SolicitudDeEliminacion solicitudDeEliminacion) {
@@ -32,9 +20,5 @@ public class Administrador {
         // Borrar solicitud de eliminacion
         //ESTO NO NULLEA EL OBJETO!!!!!!!!!!!
         solicitudDeElminacion = null;
-    }
-
-    public void importarCSV(Fuente fuente){
-        fuente.importarFuenteCSV();
     }
 }

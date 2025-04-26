@@ -14,14 +14,14 @@ public class ImportacionCSVTest {
 @Test
 public void comoAdministradorPuedoImportarCsvAUnaFuente() {
     
-    Administrador admin = new Administrador("Tralalero Tralalá","ttralala", "porKoaleroporKoala");
+   // Administrador admin = new Administrador("Tralalero Tralalá","ttralala", "porKoaleroporKoala");
     String rutaArchivo = "src/main/ArchivosFuentesEstaticas/desastres_naturales_argentina.csv";
     Fuente fuenteCSV = new Fuente("Accidentes 2024", TipoFuente.ESTATICA, rutaArchivo);
     AdapterImportadorCSV adapterImportadorCSV = new AdapterImportadorCSV();
     fuenteCSV.setImportadorAdapter(adapterImportadorCSV);
 
     // Act
-    admin.importarCSV(fuenteCSV);
+    fuenteCSV.importarFuenteCSV();
     
     // Assert
     Assertions.assertNotNull(fuenteCSV.getHechos(), "La lista de hechos no debería ser null");

@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.Fuentes;
 
+import ar.edu.utn.frba.dds.Coleccion.Categoria;
 import ar.edu.utn.frba.dds.Coleccion.Hecho;
 import ar.edu.utn.frba.dds.Coleccion.Ubicacion;
 import ar.edu.utn.frba.dds.Coleccion.TipoOrigen;
@@ -7,7 +8,6 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
-import ar.edu.utn.frba.dds.Fuentes.Fuente;
 
 public class AdapterImportadorCSV implements ImportadorFuente{
     ImportadorCSV importadorCSV;
@@ -30,7 +30,8 @@ public class AdapterImportadorCSV implements ImportadorFuente{
         Hecho hecho = new Hecho(
             fila[0],
             fila[1],
-            fila[2],
+            //fila[2],
+            new Categoria(""),
             new Ubicacion(Double.parseDouble(fila[3]) , Double.parseDouble(fila[4])),
             TipoOrigen.CARGA_DATASET,
             LocalDate.parse(fila[5], DateTimeFormatter.ofPattern("dd/MM/yyyy"))
