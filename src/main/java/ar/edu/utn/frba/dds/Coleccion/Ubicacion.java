@@ -5,14 +5,13 @@ public class Ubicacion {
   private String referencia;
   private double latitud;
   private double longitud;
-  private double distanciaMaximaKm = 10.00;
 
   public Ubicacion(double latitud, double longitud) {
     this.latitud = latitud;
     this.longitud = longitud;
   }
 
-  public boolean estaCerca(double otraLatitud, double otraLongitud) {
+  public boolean estaCerca(double otraLatitud, double otraLongitud, double distanciaMaximaKm) {
     double radioTierra = 6371; // Radio de la Tierra en kilómetros
 
     double dLat = Math.toRadians(otraLatitud - this.latitud);
