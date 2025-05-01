@@ -73,7 +73,7 @@ public class FiltradoTest {
         this.listaDeHechos.add(accPasoNivelPehuajo);
         this.listaDeHechos.add(caidaAvionOlavarria);
         this.listaDeHechos.add(accidenteMaqIndustrial);
-        this.unaFuente.setHechos(listaDeHechos);
+        //this.unaFuente.setHechos(listaDeHechos);
         //Un admin crea la colección
         this.laColeccion = new Coleccion("Hechos 2000/10",
                 "Aquí se encuentran los hechos de la decada 2000/10",

@@ -1,11 +1,14 @@
 package ar.edu.utn.frba.dds.Fuentes;
 
+import ar.edu.utn.frba.dds.Coleccion.Hecho;
 import ar.edu.utn.frba.dds.Coleccion.TipoFuente;
 
 import ar.edu.utn.frba.dds.Usuario.Administrador;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
 
 
 public class ImportacionCSVTest {
@@ -20,13 +23,11 @@ public void comoAdministradorPuedoImportarCsvAUnaFuente() {
     AdapterImportadorCSV adapterImportadorCSV = new AdapterImportadorCSV();
     fuenteCSV.setImportadorAdapter(adapterImportadorCSV);
 
-    // Act
-    fuenteCSV.importarFuenteCSV();
-    
+    List<Hecho> hechosImportados = fuenteCSV.importarHechos();
     // Assert
-    Assertions.assertNotNull(fuenteCSV.getHechos(), "La lista de hechos no debería ser null");
-    Assertions.assertFalse(fuenteCSV.getHechos().isEmpty(), "La lista de hechos no debería estar vacía");
-    Assertions.assertEquals(15000, fuenteCSV.getHechos().size(), "La cantidad de hechos importados no coincide con lo esperado");
+    Assertions.assertNotNull(hechosImportados, "La lista de hechos no debería ser null");
+    Assertions.assertFalse(hechosImportados.isEmpty(), "La lista de hechos no debería estar vacía");
+    Assertions.assertEquals(15000, hechosImportados.size(), "La cantidad de hechos importados no coincide con lo esperado");
     }
 
 

@@ -7,7 +7,8 @@ import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
-
+@Setter
+@Getter
 public class Fuente {
     private String nombre;
     private TipoFuente tipo;
@@ -20,6 +21,9 @@ public class Fuente {
         this.nombre = nombre;
         this.tipo = tipo;
         this.ruta = ruta;
+    }
+    public List<Hecho> importarHechos() {
+        return this.importadorAdapter.importarCSV(this);
     }
 
 }

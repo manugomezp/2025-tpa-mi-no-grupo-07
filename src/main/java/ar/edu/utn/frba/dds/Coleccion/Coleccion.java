@@ -28,7 +28,7 @@ public class Coleccion {
     public List<Hecho> getHechos() { return hechos; }///////////
     public void setFuente(Fuente fuente){this.fuente = fuente; }
     public void agregarHechos(){
-        List<Hecho> cumplenCriterio = criterioDePertenencia.cumpleCriterio(this.fuente.getHechos());
+        List<Hecho> cumplenCriterio = criterioDePertenencia.cumpleCriterio(this.fuente.importarHechos());
         hechos.addAll(cumplenCriterio);
     }
     public void agregarHecho(Hecho hecho){

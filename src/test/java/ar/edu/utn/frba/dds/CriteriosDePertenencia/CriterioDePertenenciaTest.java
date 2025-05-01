@@ -60,6 +60,7 @@ public class CriterioDePertenenciaTest {
     Fuente unaFuente = new Fuente("Dummy", TipoFuente.ESTATICA, "dummy/dummy.csv");
 
 
+
     Coleccion laColeccion;
 
     @BeforeEach
@@ -70,10 +71,12 @@ public class CriterioDePertenenciaTest {
         this.listaDeHechos.add(accPasoNivelPehuajo);
         this.listaDeHechos.add(caidaAvionOlavarria);
         this.listaDeHechos.add(accidenteMaqIndustrial);
-        this.unaFuente.setHechos(listaDeHechos);
+        //this.unaFuente.setHechos(listaDeHechos);
+        //AGREGO LOS HECHOS MANUALMENTYE A LA COLECCION DADO QUE NO HAY UNA FUENTE CON LOS MISMOS
         this.laColeccion = new Coleccion("Hechos 2000/10",
                 "Aquí se encuentran los hechos de la decada 2000/10",
                 unaFuente);
+
     }
 
     @Test
