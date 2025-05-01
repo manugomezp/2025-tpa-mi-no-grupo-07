@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.SolicitudDeEliminacion;
 
 import ar.edu.utn.frba.dds.Coleccion.Hecho;
+import ar.edu.utn.frba.dds.Usuario.Administrador;
 import ar.edu.utn.frba.dds.Usuario.Contribuyente;
 import lombok.Getter;
 import lombok.Setter;
@@ -12,7 +13,8 @@ public class SolicitudDeEliminacion {
     private Hecho hecho;
     private String descripcion;
     private Contribuyente solicitante;
-    private Estado estado = new Estado();
+    private Administrador adminEncargado;
+    private Estado estado;
 
     public SolicitudDeEliminacion(Hecho hecho, String descripcion, Contribuyente solicitante) {
         this.hecho = hecho;
@@ -22,8 +24,8 @@ public class SolicitudDeEliminacion {
             throw new IllegalArgumentException("La descripción debe tener al menos 500 caracteres.");
         }
         this.solicitante = solicitante;
-
-        estado.setEstadoActual(TipoEstado.PENDIENTE);
+        this.estado = new Estado();
+        estado.setEstadoActual(estado.getEstadoActual());
     }
 
     public void aceptarEliminacion(){

@@ -41,6 +41,7 @@ interface criterioPertenencia {
 + List<Hecho> cumpleCriterio(List<Hecho> hechos)
 }
 
+
 class CriterioTitulo {
 - String titulo
 + List<Hecho> cumpleCriterio(List<Hecho> hechos)
@@ -73,7 +74,7 @@ class Hecho {
 - String titulo
 - String descripcion
 - Categoria categoria
-- String contenidoMultimedia
+- ContenidoMultimedia contenidoMultimedia
 - LocalDate fechaDelHecho
 - LocalDateTime fechaDeCarga
 - Ubicacion ubicacion
@@ -81,6 +82,17 @@ class Hecho {
 - Boolean eliminado
 - List<Etiqueta> etiquetas
 - Fuente fuente
++ Integer edad()
+}
+
+class ContenidoMultimedia {
+- String ruta
+- TipoMultimedia tipo
+}
+
+enum TipoMultimedia {
+FOTO
+VIDEO
 }
 
 class Ubicacion {
@@ -100,7 +112,8 @@ class SolicitudDeEliminacion {
 - Hecho hecho
 - String descripcion
 - Contribuyente solicitante
-- List<Estado> estados
+- Administrador adminEncargado
+- Estado estado
 + void aceptarEliminacion()
 + void rechazarEliminacion()
 }
@@ -108,9 +121,6 @@ class SolicitudDeEliminacion {
 class Administrador {
 - String nombreCompleto
 - Usuario usuario
-+ Coleccion crearColecion()
-+ void aceptarSolicitud(SolicitudDeEliminacion solicitud)
-+ void rechazarSolicitud(SolicitudDeEliminacion solicitud)
 }
 
 class Contribuyente {
@@ -137,7 +147,7 @@ class Etiqueta {
 class Estado {
 - TipoDeEstado estadoActual
 - Administrador responsable
-- LocalDate fecha
+- LocalDate fechaSeteo
 - String observaciones
 }
 
@@ -162,12 +172,14 @@ criterioPertenencia "*"<-- CriterioCompuesto
 Coleccion -->"*" Hecho
 Hecho --> Fuente
 Hecho --> Ubicacion
+Hecho --> ContenidoMultimedia
+ContenidoMultimedia --> TipoMultimedia
 TipoOrigen <- Hecho
 Etiqueta <- Hecho
 Ubicacion <- CriterioUbicacion
 Hecho <--- SolicitudDeEliminacion
 Contribuyente <- SolicitudDeEliminacion
-Administrador .> SolicitudDeEliminacion
+Administrador <- SolicitudDeEliminacion
 Contribuyente --> Usuario
 Administrador --> Usuario
 Hecho -> Categoria

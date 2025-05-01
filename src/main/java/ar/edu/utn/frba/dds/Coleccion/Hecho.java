@@ -4,6 +4,7 @@ import ar.edu.utn.frba.dds.Coleccion.Categoria;
 import ar.edu.utn.frba.dds.Coleccion.Etiqueta;
 import ar.edu.utn.frba.dds.Coleccion.TipoOrigen;
 import ar.edu.utn.frba.dds.Coleccion.Ubicacion;
+import ar.edu.utn.frba.dds.Fuentes.Fuente;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -25,9 +26,10 @@ public class Hecho {
     private TipoOrigen origen;
     private Boolean eliminado = false;
     private List<Etiqueta> etiqueta;
+    private Fuente fuente;
 
 
-    public Hecho(String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDate fechaDelHecho) {
+    public Hecho(String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDate fechaDelHecho, Fuente fuente) {
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.categoria = categoria;
@@ -36,6 +38,8 @@ public class Hecho {
         this.fechaDeCarga = LocalDateTime.now();
         this.origen = origen; //No va en el constructor... no puedo
         this.etiqueta = new ArrayList<>();
+        this.fuente = fuente;
     }
+
 
 }
