@@ -3,6 +3,7 @@ package ar.edu.utn.frba.dds.CriteriosDePertenencia;
 import ar.edu.utn.frba.dds.Coleccion.*;
 import ar.edu.utn.frba.dds.CriteriosPertenencia.*;
 import ar.edu.utn.frba.dds.Fuentes.Fuente;
+import ar.edu.utn.frba.dds.Fuentes.ImportadorFuente;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -13,6 +14,17 @@ import java.util.List;
 
 
 
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 public class CriterioDePertenenciaTest {
 
@@ -50,65 +62,62 @@ public class CriterioDePertenenciaTest {
             LocalDate.of(2020, 1, 27)
     );
     Hecho derrumbeEnRoqueSPenia = new Hecho("Devastador Derrumbe en obra en construcción afecta a Presidencia Roque Sáenz Peña",
-            "Grave caída de aeronave ocurrió en las inmediaciones de Olavarría, Buenos Aires. El incidente provocó pánico entre los residentes locales. Voluntarios de diversas organizaciones se han sumado a las tareas de auxilio.",
+            "Descripción de derrumbe en obra.",
             derrumbeObraEnConstruccion,
             new Ubicacion(-26.780008, -60.458782),
             TipoOrigen.CARGA_MANUAL,
             LocalDate.of(2016, 6, 4)
     );
-    List<Hecho> listaDeHechos = new ArrayList<>();
-    Fuente unaFuente = new Fuente("Dummy", TipoFuente.ESTATICA, "dummy/dummy.csv");
 
-
-
+    List<Hecho> listaDeHechos;
+    Fuente unaFuente;
     Coleccion laColeccion;
 
     @BeforeEach
     void setUp() {
-        
-        this.listaDeHechos.add(caidaAvionStaFe);
-        this.listaDeHechos.add(derrumbeEnRoqueSPenia);
-        this.listaDeHechos.add(accPasoNivelPehuajo);
-        this.listaDeHechos.add(caidaAvionOlavarria);
-        this.listaDeHechos.add(accidenteMaqIndustrial);
-        //this.unaFuente.setHechos(listaDeHechos);
-        //AGREGO LOS HECHOS MANUALMENTYE A LA COLECCION DADO QUE NO HAY UNA FUENTE CON LOS MISMOS
-        this.laColeccion = new Coleccion("Hechos 2000/10",
-                "Aquí se encuentran los hechos de la decada 2000/10",
-                unaFuente);
+        // Armo la lista de hechos
+        listaDeHechos = new ArrayList<>();
+        listaDeHechos.add(caidaAvionStaFe);
+        listaDeHechos.add(derrumbeEnRoqueSPenia);
+        listaDeHechos.add(accPasoNivelPehuajo);
+        listaDeHechos.add(caidaAvionOlavarria);
+        listaDeHechos.add(accidenteMaqIndustrial);
 
+        // Creo el mock del importador
+        ImportadorFuente importadorMock = Mockito.mock(ImportadorFuente.class);
+        when(importadorMock.importarCSV(any(Fuente.class))).thenReturn(listaDeHechos);
+
+        // Asigno la fuente con el mock
+        unaFuente = new Fuente("Dummy", TipoFuente.ESTATICA, "dummy/dummy.csv");
+        unaFuente.setImportadorAdapter(importadorMock);
+
+        // Creo la colección
+        this.laColeccion = new Coleccion("Hechos 2000/10", "Aquí se encuentran los hechos de la decada 2000/10", unaFuente);
     }
 
     @Test
     public void testCriterioFecha() {
-
         CriterioFecha criterioFecha = new CriterioFecha(LocalDate.of(2000, 1, 1), LocalDate.of(2010, 1, 1));
-
         laColeccion.setCriterioDePertenencia(criterioFecha);
         laColeccion.agregarHechos();
 
-        Assertions.assertNotNull(laColeccion);
-        Assertions.assertEquals(3, laColeccion.getHechos().size());
-
+        assertNotNull(laColeccion);
+        assertEquals(3, laColeccion.getHechos().size());
     }
 
     @Test
     public void testCriterioCompuesto() {
-
         CriterioFecha criterioFecha = new CriterioFecha(LocalDate.of(2000, 1, 1), LocalDate.of(2010, 1, 1));
         CriterioCategoria criterioCategoria = new CriterioCategoria(caidaAeronave);
         CriterioCompuesto criterioCompuesto = new CriterioCompuesto();
         criterioCompuesto.addCriterio(criterioFecha);
         criterioCompuesto.addCriterio(criterioCategoria);
 
-       
         laColeccion.setCriterioDePertenencia(criterioCompuesto);
         laColeccion.agregarHechos();
 
-        Assertions.assertNotNull(laColeccion);
-        Assertions.assertEquals(2, laColeccion.getHechos().size());
-
+        assertNotNull(laColeccion);
+        assertEquals(2, laColeccion.getHechos().size());
     }
-
-
 }
+

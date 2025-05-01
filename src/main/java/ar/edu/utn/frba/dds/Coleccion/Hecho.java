@@ -41,15 +41,15 @@ public class Hecho {
         this.fuente = fuente;
     }
 
-
-    public Hecho(String titulo, String descripcion, Categoria caidaAeronave, Ubicacion ubicacion, TipoOrigen tipoOrigen, LocalDate of) {
+    //CONSTRUCTOR PARA TESTS
+    public Hecho(String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen tipoOrigen, LocalDate fechaDelHecho) {
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.categoria = categoria;
         this.ubicacion = ubicacion;
         this.fechaDelHecho = fechaDelHecho;
         this.fechaDeCarga = LocalDateTime.now();
-        this.origen = origen; //No va en el constructor... no puedo
+        this.origen = TipoOrigen.CARGA_DATASET; //No va en el constructor... no puedo
         this.etiqueta = new ArrayList<>();
         this.fuente = null;
     }
