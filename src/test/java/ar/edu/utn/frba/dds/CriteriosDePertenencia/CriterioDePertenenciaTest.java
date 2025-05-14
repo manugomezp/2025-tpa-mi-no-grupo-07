@@ -1,10 +1,11 @@
 package ar.edu.utn.frba.dds.CriteriosDePertenencia;
 
-import ar.edu.utn.frba.dds.Coleccion.*;
-import ar.edu.utn.frba.dds.CriteriosPertenencia.*;
-import ar.edu.utn.frba.dds.Fuentes.Fuente;
-import ar.edu.utn.frba.dds.Fuentes.ImportadorFuente;
-import org.junit.jupiter.api.Assertions;
+import ar.edu.utn.frba.dds.models.entities.Coleccion.*;
+import ar.edu.utn.frba.dds.models.entities.CriteriosPertenencia.CriterioCategoria;
+import ar.edu.utn.frba.dds.models.entities.CriteriosPertenencia.CriterioCompuesto;
+import ar.edu.utn.frba.dds.models.entities.CriteriosPertenencia.CriterioFecha;
+import ar.edu.utn.frba.dds.models.entities.Fuentes.Fuente;
+import ar.edu.utn.frba.dds.models.entities.Fuentes.ImportadorFuente;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -13,15 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-
-
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
-
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;

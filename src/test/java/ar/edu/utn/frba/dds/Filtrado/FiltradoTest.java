@@ -1,11 +1,10 @@
 package ar.edu.utn.frba.dds.Filtrado;
 
 
-import ar.edu.utn.frba.dds.Coleccion.*;
-import ar.edu.utn.frba.dds.CriteriosPertenencia.*;
-import ar.edu.utn.frba.dds.Fuentes.Fuente;
-import ar.edu.utn.frba.dds.Coleccion.Hecho;
-import ar.edu.utn.frba.dds.Usuario.Administrador;
+import ar.edu.utn.frba.dds.models.entities.Coleccion.Coleccion;
+import ar.edu.utn.frba.dds.models.entities.CriteriosPertenencia.*;
+import ar.edu.utn.frba.dds.models.entities.Coleccion.*;
+import ar.edu.utn.frba.dds.models.entities.Fuentes.Fuente;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

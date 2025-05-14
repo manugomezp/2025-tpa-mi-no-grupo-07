@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.Etiquetado;
 
-import ar.edu.utn.frba.dds.Coleccion.*;
+import ar.edu.utn.frba.dds.models.entities.Coleccion.Etiqueta;
+import ar.edu.utn.frba.dds.models.entities.Coleccion.*;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 

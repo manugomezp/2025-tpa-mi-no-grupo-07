@@ -1,11 +1,13 @@
 package ar.edu.utn.frba.dds.Usuarios;
-import ar.edu.utn.frba.dds.Coleccion.*;
-import ar.edu.utn.frba.dds.Fuentes.Fuente;
-import ar.edu.utn.frba.dds.Coleccion.Hecho;
-import ar.edu.utn.frba.dds.SolicitudDeEliminacion.*;
-import ar.edu.utn.frba.dds.Usuario.Administrador;
-import ar.edu.utn.frba.dds.Usuario.Contribuyente;
-import ar.edu.utn.frba.dds.Usuario.Usuario;
+import ar.edu.utn.frba.dds.models.entities.Coleccion.*;
+import ar.edu.utn.frba.dds.models.entities.Coleccion.*;
+import ar.edu.utn.frba.dds.models.entities.Fuentes.Fuente;
+import ar.edu.utn.frba.dds.models.entities.SolicitudDeEliminacion.*;
+import ar.edu.utn.frba.dds.models.entities.Usuario.Administrador;
+import ar.edu.utn.frba.dds.models.entities.Usuario.Contribuyente;
+import ar.edu.utn.frba.dds.models.entities.Usuario.Usuario;
+import ar.edu.utn.frba.dds.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
+import ar.edu.utn.frba.dds.models.entities.SolicitudDeEliminacion.TipoEstado;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
