@@ -1,8 +1,8 @@
 package __tpa_mi_no_grupo_07.controllers;
 
 
-import __tpa_mi_no_grupo_07.test.models.dtos.Coleccion.*;
-import __tpa_mi_no_grupo_07.test.models.dtos.SolicitudEliminacion.*;
+import __tpa_mi_no_grupo_07.models.entities.Coleccion.*;
+import __tpa_mi_no_grupo_07.models.entities.SolicitudDeEliminacion.*;
 
 
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.ColeccionDTO;
