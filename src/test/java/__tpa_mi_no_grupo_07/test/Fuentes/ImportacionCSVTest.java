@@ -1,10 +1,10 @@
-package __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.Fuentes;
+package __tpa_mi_no_grupo_07.test.Fuentes;
 
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Coleccion.TipoFuente;
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Fuentes.AdapterImportadorCSV;
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Usuario.Administrador;
 
+
+import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoFuente;
+import __tpa_mi_no_grupo_07.models.entities.Fuentes.AdapterImportadorCSV;
+import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 

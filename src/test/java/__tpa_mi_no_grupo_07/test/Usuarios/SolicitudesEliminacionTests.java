@@ -1,11 +1,12 @@
-package __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.Usuarios;
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Coleccion.*;
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.SolicitudDeEliminacion.*;
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Usuario.Administrador;
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Usuario.Contribuyente;
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Usuario.Usuario;
+package __tpa_mi_no_grupo_07.test.Usuarios;
+
+import __tpa_mi_no_grupo_07.models.entities.Coleccion.*;
+import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
+import __tpa_mi_no_grupo_07.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
+import __tpa_mi_no_grupo_07.models.entities.SolicitudDeEliminacion.TipoEstado;
+import __tpa_mi_no_grupo_07.models.entities.Usuario.Administrador;
+import __tpa_mi_no_grupo_07.models.entities.Usuario.Contribuyente;
+import __tpa_mi_no_grupo_07.models.entities.Usuario.Usuario;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 

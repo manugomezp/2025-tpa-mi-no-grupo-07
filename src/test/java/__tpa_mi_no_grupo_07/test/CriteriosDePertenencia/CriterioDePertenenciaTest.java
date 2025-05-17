@@ -1,8 +1,11 @@
-package __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.CriteriosDePertenencia;
+package __tpa_mi_no_grupo_07.test.CriteriosDePertenencia;
 
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Coleccion.*;
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.CriteriosPertenencia.*;
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
+
+import __tpa_mi_no_grupo_07.models.entities.Coleccion.*;
+import __tpa_mi_no_grupo_07.models.entities.CriteriosPertenencia.CriterioCategoria;
+import __tpa_mi_no_grupo_07.models.entities.CriteriosPertenencia.CriterioCompuesto;
+import __tpa_mi_no_grupo_07.models.entities.CriteriosPertenencia.CriterioFecha;
+import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

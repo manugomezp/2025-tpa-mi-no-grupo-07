@@ -29,7 +29,7 @@ public class Fuente {
     }
 
     public Fuente(String nombre, TipoFuente tipo) {
-        this.nombre = nombre;.
+        this.nombre = nombre;
         this.tipo = tipo;
         this.hechos = new ArrayList<>();
     }

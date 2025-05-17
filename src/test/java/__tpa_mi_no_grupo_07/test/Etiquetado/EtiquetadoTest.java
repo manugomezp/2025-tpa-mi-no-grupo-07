@@ -1,6 +1,6 @@
-package __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.Etiquetado;
+package __tpa_mi_no_grupo_07.test.Etiquetado;
 
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Coleccion.*;
+import __tpa_mi_no_grupo_07.models.entities.Coleccion.*;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 

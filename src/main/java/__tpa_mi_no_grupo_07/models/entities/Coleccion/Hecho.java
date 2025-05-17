@@ -37,5 +37,16 @@ public class Hecho {
         this.origen = origen; //No va en el constructor... no puedo
         this.etiqueta = new ArrayList<>();
     }
+    public Hecho(String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDate fechaDelHecho) {
+        this.titulo = titulo;
+        this.descripcion = descripcion;
+        this.categoria = categoria;
+        this.ubicacion = ubicacion;
+        this.fechaDelHecho = fechaDelHecho;
+       // this.fuente = fuente;
+        this.fechaDeCarga = LocalDateTime.now();
+        this.origen = origen; //No va en el constructor... no puedo
+        this.etiqueta = new ArrayList<>();
+    }
 
 }

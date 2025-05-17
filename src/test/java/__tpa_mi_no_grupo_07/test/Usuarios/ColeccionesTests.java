@@ -1,26 +1,20 @@
-package __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.Filtrado;
+package __tpa_mi_no_grupo_07.test.Usuarios;
 
+import __tpa_mi_no_grupo_07.models.entities.Coleccion.*;
 
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Coleccion.*;
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.CriteriosPertenencia.*;
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Usuario.Administrador;
+import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
 
-public class FiltradoTest {
+public class ColeccionesTests {
 
     Categoria caidaAeronave = new Categoria("Caída de Aeronave");
     Categoria accidenteMaquinariaIndustrial = new Categoria("");
     Categoria accidenteEnPasoANivel = new Categoria("");
     Categoria derrumbeObraEnConstruccion = new Categoria("");
-
+    Categoria accidenteAutomovilistico = new Categoria("");
     Hecho caidaAvionOlavarria = new Hecho("Caída de aeronave impacta en Olavarría",
             "Descripción caída de Aeronave en Olavarria.",
             caidaAeronave,
@@ -56,37 +50,27 @@ public class FiltradoTest {
             TipoOrigen.CARGA_MANUAL,
             LocalDate.of(2016, 6, 4)
     );
-    List<Hecho> listaDeHechos = new ArrayList<>();
-    Fuente unaFuente = new Fuente("Dummy", TipoFuente.ESTATICA, "dummy/dummy.csv");
-
-    Coleccion laColeccion;
-
-    CriterioTitulo criterioTitulo = new CriterioTitulo("Un titulo");
-    CriterioCategoria criterioCategoria = new CriterioCategoria(caidaAeronave);
-    CriterioCompuesto criterioCompuesto = new CriterioCompuesto();
-
-    @BeforeEach
-    void setUp() {
-
-        this.listaDeHechos.add(caidaAvionStaFe);
-        this.listaDeHechos.add(derrumbeEnRoqueSPenia);
-        this.listaDeHechos.add(accPasoNivelPehuajo);
-        this.listaDeHechos.add(caidaAvionOlavarria);
-        this.listaDeHechos.add(accidenteMaqIndustrial);
-        this.unaFuente.setHechos(listaDeHechos);
-        //Un admin crea la colección
-        this.laColeccion = new Coleccion("Hechos 2000/10",
-                "Aquí se encuentran los hechos de la decada 2000/10",
-                unaFuente);
-
-    }
 
     @Test
-    public void testFiltrado(){
-        criterioCompuesto.addCriterio(criterioCategoria);
-        criterioCompuesto.addCriterio(criterioTitulo);
+    public void testAdminCreaColeccion() {
 
-        Assertions.assertEquals(0,  laColeccion.filtrado(criterioCompuesto).size());
+        
+        Ubicacion gralPazAlturaMadero = new Ubicacion(-34.682621, -58.491059);
+        Hecho hecho = new Hecho("Choque en Gral Paz","Choque de un camion con un utilitario a la altura de Madero",
+                accidenteAutomovilistico,gralPazAlturaMadero, TipoOrigen.CARGA_DATASET, LocalDate.now());
+        Fuente unaFuente = new Fuente("Dummy", TipoFuente.ESTATICA, "dummy/dummy.csv");
 
+
+        Coleccion coleccionPrueba = new Coleccion("Coleccion Prueba", "", unaFuente);
+        //Agregamos los hechos por defecto, además del dummy creado por nosotros
+        coleccionPrueba.getHechos().add(hecho);
+        coleccionPrueba.getHechos().add(caidaAvionOlavarria);
+        coleccionPrueba.getHechos().add(accidenteMaqIndustrial);
+        coleccionPrueba.getHechos().add(caidaAvionStaFe);
+        coleccionPrueba.getHechos().add(accPasoNivelPehuajo);
+        coleccionPrueba.getHechos().add(derrumbeEnRoqueSPenia);
+        //En total son 6
+        Assertions.assertNotNull(coleccionPrueba);
+        Assertions.assertEquals(6, coleccionPrueba.getHechos().size());
     }
 }

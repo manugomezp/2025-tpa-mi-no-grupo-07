@@ -1,4 +1,4 @@
-package __tpa_mi_no_grupo_07.controllers.ImportadorProxyController;
+package __tpa_mi_no_grupo_07.controllers;
 
 import __tpa_mi_no_grupo_07.models.dtos.input.HechoInputDTO;
 import __tpa_mi_no_grupo_07.services.IHechoService;
