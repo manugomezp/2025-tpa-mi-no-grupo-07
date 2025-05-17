@@ -1,4 +1,4 @@
-package __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.Fuentes;
+package __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Fuentes;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;

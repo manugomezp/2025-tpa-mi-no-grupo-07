@@ -1,4 +1,4 @@
-package __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.Coleccion;
+package __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Coleccion;
 
 public class Ubicacion {
 

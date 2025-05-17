@@ -1,9 +1,9 @@
-package __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.Coleccion;
+package __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Coleccion;
 
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.Coleccion.Categoria;
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.Coleccion.Etiqueta;
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.Coleccion.TipoOrigen;
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.Coleccion.Ubicacion;
+import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Coleccion.Categoria;
+import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Coleccion.Etiqueta;
+import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Coleccion.TipoOrigen;
+import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Coleccion.Ubicacion;
 import lombok.Getter;
 import lombok.Setter;
 

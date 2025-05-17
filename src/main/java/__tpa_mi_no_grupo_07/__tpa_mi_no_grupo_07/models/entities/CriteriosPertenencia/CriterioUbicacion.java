@@ -1,7 +1,7 @@
-package __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.CriteriosPertenencia;
+package __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.CriteriosPertenencia;
 
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.Coleccion.Hecho;
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.Coleccion.Ubicacion;
+import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
+import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Coleccion.Ubicacion;
 import java.util.List;
 
 public class CriterioUbicacion implements CriterioDePertenencia {

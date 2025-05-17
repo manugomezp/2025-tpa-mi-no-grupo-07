@@ -1,7 +1,7 @@
-package __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.Fuentes;
+package __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Fuentes;
 
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.Coleccion.Hecho;
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.Coleccion.TipoFuente;
+import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
+import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Coleccion.TipoFuente;
 import lombok.Getter;
 import lombok.Setter;
 

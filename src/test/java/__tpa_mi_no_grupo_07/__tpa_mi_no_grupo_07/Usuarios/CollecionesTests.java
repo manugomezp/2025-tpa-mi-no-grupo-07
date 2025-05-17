@@ -1,8 +1,8 @@
 package __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.Usuarios;
 
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.Coleccion.*;
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.Fuentes.Fuente;
-import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.Coleccion.Hecho;
+import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Coleccion.*;
+import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
+import __tpa_mi_no_grupo_07.__tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
