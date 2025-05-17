@@ -5,8 +5,7 @@ import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoFuente;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoOrigen;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Ubicacion;
-import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
-import __tpa_mi_no_grupo_07.models.repository.impl.IHechoRepository;
+import __tpa_mi_no_grupo_07.models.repository.IHechoRepository;
 import __tpa_mi_no_grupo_07.services.IHechoService;
 
 import java.time.LocalDate;
