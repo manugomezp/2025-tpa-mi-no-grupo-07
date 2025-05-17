@@ -3,7 +3,10 @@ package __tpa_mi_no_grupo_07.models.entities.Fuentes;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.boot.autoconfigure.web.reactive.function.client.WebClientSsl;
 import org.springframework.stereotype.Component;
+import org.springframework.web.reactive.function.client.WebClient;
+import reactor.core.publisher.Mono;
 
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
@@ -19,10 +22,14 @@ public class ImportadorProxyCatedra {
     private String email = "ddsi@gmail.com";
     private String password = "ddsi2025*";
     private String token;
+    private WebClient webClient;
 
     public ImportadorProxyCatedra(String base_url, String api_key) {
         this.base_url = base_url;
         this.token = null;
+        this.webClient = WebClient.builder()
+            .baseUrl(base_url)
+            .build();
     }
 
     private void login() {
@@ -30,12 +37,17 @@ public class ImportadorProxyCatedra {
         // Guardar token recibido
     }
 
-    public HechoDTO obtenerHecho(){
+    public List<HechoDTO> obtenerHechos() {
         if (this.token == null) {
             login();
         }
 
-        return null;
+        return webClient.get()
+            .uri("/api/desastres")
+            .header("Authorization", "Bearer " + this.token)
+            .retrieve()
+            .bodyToMono(List.class)
+            .block();
     }
     
     public HechoDTO obtenerHechoPorId(String id) {
@@ -43,8 +55,11 @@ public class ImportadorProxyCatedra {
             login();
         }
         
-        // Implementar llamada GET a /api/desastres/{id}
-        // Transformar respuesta a Hecho
-        return null;
+        return webClient.get()
+            .uri("/api/desastres/{id}", id)
+            .header("Authorization", "Bearer " + this.token)
+            .retrieve()
+            .bodyToMono(HechoDTO.class)
+            .block();
     }
 }
