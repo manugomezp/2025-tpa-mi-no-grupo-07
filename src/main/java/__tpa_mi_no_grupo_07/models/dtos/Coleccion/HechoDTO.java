@@ -10,16 +10,14 @@ import lombok.Setter;
 @Setter
 public class HechoDTO {
 
+    private String id;
     private String titulo;
     private String descripcion;
     private String categoria;
-    private String contenidoMultimedia; //mm como queda esta variable;
+    private Double latitud;
+    private Double longitud;
     private String fechaDelHecho;
     private String fechaDeCarga;
-    private String ubicacion;
-    private String origen;
-    private Boolean eliminado = false;
-    private List<String> etiqueta;
-
+    private String fechaDeActualizacion;
 
 }
