@@ -6,5 +6,5 @@ import lombok.Data;
 public class SolicitudEliminacionIntputDTO {
   private Long hecho_id;
   private String descripcion;
-  private String solicitante;
+  private Long id_solicitante;
 }

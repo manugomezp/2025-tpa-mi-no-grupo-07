@@ -8,11 +8,15 @@ import __tpa_mi_no_grupo_07.models.entities.SolicitudDeEliminacion.SolicitudDeEl
 import __tpa_mi_no_grupo_07.models.entities.SolicitudDeEliminacion.TipoEstado;
 import __tpa_mi_no_grupo_07.models.entities.Usuario.Usuario;
 import __tpa_mi_no_grupo_07.models.repository.IHechoRepository;
+import __tpa_mi_no_grupo_07.models.repository.ISolicitudEliminacionRepository;
+import __tpa_mi_no_grupo_07.models.repository.IUsuarioRepository;
 import __tpa_mi_no_grupo_07.services.IAgregadorService;
 import java.util.List;
 
 public class AgregadorService implements IAgregadorService {
   private IHechoRepository hechoRepository;
+  private IUsuarioRepository usuarioRepository;
+  private ISolicitudEliminacionRepository solicitudEliminacionRepository;
 
   @Override
   public List<HechoOutputDTO> buscarHechos() {
@@ -46,26 +50,53 @@ public class AgregadorService implements IAgregadorService {
   }
 
   @Override
-  public Boolean solicitarEliminarHecho(SolicitudEliminacionIntputDTO solicitud) {
-    Hecho hecho = hechoRepository.buscarID(hecho_id);
-    new SolicitudDeEliminacion(hecho)
-    return;
+  public Boolean solicitarEliminarHecho(SolicitudEliminacionIntputDTO solicitudDTO) {
+    if(detectorSpam.esSpam(solicitudDTO.getDescripcion())) {
+      // no hago nada
+      return true;
+    } else {
+      SolicitudDeEliminacion solicitud = dtoToSolicitudEliminacion(solicitudDTO);
+      solicitudEliminacionRepository.guardar(solicitud);
+      return true;
+    }
   }
 
-  private SolicitudDeEliminacion DTOToSolicitudEliminacion(SolicitudEliminacionIntputDTO solicitud) {
+  private SolicitudDeEliminacion dtoToSolicitudEliminacion(SolicitudEliminacionIntputDTO solicitud) {
     Long hecho_id = solicitud.getHecho_id();
     String descripcion = solicitud.getDescripcion();
-    String nombreUsuario = solicitud.getSolicitante();
-    return Solicitud = new SolicitudDeEliminacion(hecho_id, descripcion, nombreUsuario, TipoEstado.PENDIENTE);
+    String nombreUsuario;
+    if (solicitud.getId_solicitante() == null) {
+      nombreUsuario = "incognito";
+    }else {
+      nombreUsuario = usuarioRepository.buscarID(solicitud.getId_solicitante()).getNombreUsuario();
+    }
+    SolicitudDeEliminacion Solicitud;
+    return Solicitud = new SolicitudDeEliminacion(hecho_id, descripcion, nombreUsuario);
   }
 
   @Override
   public List<SolicitudEliminacionOutputDTO> VerSolicitudEliminarHechos() {
-    return List.of();
+    var solicitudes = this.solicitudEliminacionRepository.buscarATodos();
+    return solicitudes.stream().map(this::solicitudToDTO).toList();
+  }
+
+  private SolicitudEliminacionOutputDTO solicitudToDTO(SolicitudDeEliminacion solicitud) {
+    var solicitudDTO = new SolicitudEliminacionOutputDTO();
+    solicitudDTO.setDescripcion(solicitud.getDescripcion());
+    solicitudDTO.setEstado(solicitud.getEstado().toString());
+    solicitudDTO.setSolicitante(solicitud.getSolicitante());
+    solicitudDTO.setHecho_titulo(hechoRepository.buscarID(solicitud.getHecho_id()).getTitulo());
+    solicitudDTO.setHecho_id(solicitud.getHecho_id());
+    return solicitudDTO;
   }
 
   @Override
-  public Boolean verificarSolicitudEliminarHecho(Long hecho_id) {
-    return null;
+  public Boolean verificarSolicitudEliminarHecho(SolicitudEliminacionIntputDTO solicitudDTO) {
+    // TODO verificar que el que acceda a esto sea un administrador
+      SolicitudDeEliminacion solicitud = dtoToSolicitudEliminacion(solicitudDTO);
+
+
+      return true;
+    }
   }
 }
