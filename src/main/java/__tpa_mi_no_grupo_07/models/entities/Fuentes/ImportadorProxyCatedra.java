@@ -1,18 +1,14 @@
 package __tpa_mi_no_grupo_07.models.entities.Fuentes;
 
-import java.util.ArrayList;
 import java.util.List;
 
-import org.springframework.boot.autoconfigure.web.reactive.function.client.WebClientSsl;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
-import reactor.core.publisher.Mono;
 
-import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
+import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoOutputDTO;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.Value;
 
 @Component
 public class ImportadorProxyCatedra {
@@ -37,7 +33,7 @@ public class ImportadorProxyCatedra {
         // Guardar token recibido
     }
 
-    public List<HechoDTO> obtenerHechos() {
+    public List<HechoOutputDTO> obtenerHechos() {
         if (this.token == null) {
             login();
         }
@@ -50,7 +46,7 @@ public class ImportadorProxyCatedra {
             .block();
     }
     
-    public HechoDTO obtenerHechoPorId(String id) {
+    public HechoOutputDTO obtenerHechoPorId(String id) {
         if (this.token == null) {
             login();
         }
@@ -59,7 +55,7 @@ public class ImportadorProxyCatedra {
             .uri("/api/desastres/{id}", id)
             .header("Authorization", "Bearer " + this.token)
             .retrieve()
-            .bodyToMono(HechoDTO.class)
+            .bodyToMono(HechoOutputDTO.class)
             .block();
     }
 }

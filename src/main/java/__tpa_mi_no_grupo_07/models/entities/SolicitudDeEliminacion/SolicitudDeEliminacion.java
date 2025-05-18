@@ -1,15 +1,6 @@
-<<<<<<<< HEAD:src/main/java/ar/edu/utn/frba/dds/models/entities/SolicitudDeEliminacion/SolicitudDeEliminacion.java
-package ar.edu.utn.frba.dds.models.entities.SolicitudDeEliminacion;
-
-import ar.edu.utn.frba.dds.models.entities.Coleccion.Hecho;
-import ar.edu.utn.frba.dds.models.entities.Usuario.Administrador;
-import ar.edu.utn.frba.dds.models.entities.Usuario.Contribuyente;
-========
 package __tpa_mi_no_grupo_07.models.entities.SolicitudDeEliminacion;
 
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
-import __tpa_mi_no_grupo_07.models.entities.Usuario.Contribuyente;
->>>>>>>> 0157e129e480118860777828e7409c5d3b983804:src/main/java/__tpa_mi_no_grupo_07/models/entities/SolicitudDeEliminacion/SolicitudDeEliminacion.java
 import lombok.Getter;
 import lombok.Setter;
 

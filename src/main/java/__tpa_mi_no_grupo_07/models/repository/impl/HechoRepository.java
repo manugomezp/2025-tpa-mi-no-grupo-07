@@ -5,6 +5,7 @@ import __tpa_mi_no_grupo_07.models.repository.IHechoRepository;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class HechoRepository implements IHechoRepository {
     private List<Hecho> hechos;
@@ -36,8 +37,15 @@ public class HechoRepository implements IHechoRepository {
         this.hechos.remove(hecho);
     }
 
-//    @Override
-//    public List<Hecho> buscarATodos() {
-//        return this.hechos;
-//    }
+    @Override
+    public List<Hecho> buscarATodos() {
+        return this.hechos;
+    }
+
+    @Override
+    public Hecho buscarID(Long id) {
+        return hechos.stream().filter(hecho -> Objects.equals(hecho.getId(), id))
+            .findFirst()
+            .orElse(null);
+    }
 }
