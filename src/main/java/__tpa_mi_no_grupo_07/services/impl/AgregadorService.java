@@ -1,8 +1,12 @@
 package __tpa_mi_no_grupo_07.services.impl;
 
+import __tpa_mi_no_grupo_07.models.dtos.input.SolicitudEliminacionIntputDTO;
 import __tpa_mi_no_grupo_07.models.dtos.output.HechoOutputDTO;
 import __tpa_mi_no_grupo_07.models.dtos.output.SolicitudEliminacionOutputDTO;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
+import __tpa_mi_no_grupo_07.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
+import __tpa_mi_no_grupo_07.models.entities.SolicitudDeEliminacion.TipoEstado;
+import __tpa_mi_no_grupo_07.models.entities.Usuario.Usuario;
 import __tpa_mi_no_grupo_07.models.repository.IHechoRepository;
 import __tpa_mi_no_grupo_07.services.IAgregadorService;
 import java.util.List;
@@ -42,8 +46,17 @@ public class AgregadorService implements IAgregadorService {
   }
 
   @Override
-  public Boolean solicitarEliminarHecho(Long hecho_id) {
-    return null;
+  public Boolean solicitarEliminarHecho(SolicitudEliminacionIntputDTO solicitud) {
+    Hecho hecho = hechoRepository.buscarID(hecho_id);
+    new SolicitudDeEliminacion(hecho)
+    return;
+  }
+
+  private SolicitudDeEliminacion DTOToSolicitudEliminacion(SolicitudEliminacionIntputDTO solicitud) {
+    Long hecho_id = solicitud.getHecho_id();
+    String descripcion = solicitud.getDescripcion();
+    String nombreUsuario = solicitud.getSolicitante();
+    return Solicitud = new SolicitudDeEliminacion(hecho_id, descripcion, nombreUsuario, TipoEstado.PENDIENTE);
   }
 
   @Override

@@ -1,0 +1,10 @@
+package __tpa_mi_no_grupo_07.models.dtos.input;
+
+import lombok.Data;
+
+@Data
+public class SolicitudEliminacionIntputDTO {
+  private Long hecho_id;
+  private String descripcion;
+  private String solicitante;
+}

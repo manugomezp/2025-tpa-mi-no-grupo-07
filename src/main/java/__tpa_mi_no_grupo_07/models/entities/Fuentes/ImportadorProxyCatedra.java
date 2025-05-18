@@ -2,10 +2,10 @@ package __tpa_mi_no_grupo_07.models.entities.Fuentes;
 
 import java.util.List;
 
+import __tpa_mi_no_grupo_07.models.dtos.output.HechoOutputDTO;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
 
-import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoOutputDTO;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
 import lombok.Getter;
 import lombok.Setter;

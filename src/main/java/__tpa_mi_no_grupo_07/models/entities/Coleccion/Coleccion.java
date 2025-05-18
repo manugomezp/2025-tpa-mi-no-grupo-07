@@ -1,14 +1,7 @@
-<<<<<<<< HEAD:src/main/java/ar/edu/utn/frba/dds/models/entities/Coleccion/Coleccion.java
-package ar.edu.utn.frba.dds.models.entities.Coleccion;
-
-import ar.edu.utn.frba.dds.models.entities.CriteriosPertenencia.CriterioDePertenencia;
-import ar.edu.utn.frba.dds.models.entities.Fuentes.Fuente;
-========
 package __tpa_mi_no_grupo_07.models.entities.Coleccion;
 
 import __tpa_mi_no_grupo_07.models.entities.CriteriosPertenencia.CriterioDePertenencia;
 import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
->>>>>>>> 0157e129e480118860777828e7409c5d3b983804:src/main/java/__tpa_mi_no_grupo_07/models/entities/Coleccion/Coleccion.java
 import lombok.Getter;
 import lombok.Setter;
 import java.util.ArrayList;
