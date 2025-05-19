@@ -3,6 +3,7 @@ package __tpa_mi_no_grupo_07.models.entities.Fuentes;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Categoria;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoOrigen;
+import __tpa_mi_no_grupo_07.models.entities.Coleccion.Ubicacion;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -18,7 +19,7 @@ public class AdapterImportadorCSV implements ImportadorFuente {
     }
 
     @Override
-    public List<Hecho> importarCSV(Fuente fuente){
+    public List<Hecho> importarFuente(Fuente fuente){
         //Traigo los datos crudos del CSV
     List<String[]> dataCSV =  this.importadorCSV.ImportarArchivoCSV(fuente.getRuta());
 

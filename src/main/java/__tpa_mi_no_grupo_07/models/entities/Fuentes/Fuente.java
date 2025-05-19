@@ -9,6 +9,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Fuente {
+    @Getter
+    @Setter
+    private Long id;
     private String nombre;
     private TipoFuente tipo;
     @Getter
@@ -36,8 +39,8 @@ public class Fuente {
 //    public String getRuta() {
 //        return ruta;
 //    }
-    public void importarFuenteCSV(){
-        this.setHechos(this.importadorAdapter.importarCSV(this));
+    public void importarFuente(){
+        this.setHechos(this.importadorAdapter.importarFuente(this));
     }
 
 //    public List<Hecho> getHechos(){
