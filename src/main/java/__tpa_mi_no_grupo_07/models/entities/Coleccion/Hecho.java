@@ -27,19 +27,21 @@ public class Hecho {
     private LocalDateTime fechaActualizacion;
 
 
-    public Hecho(String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDate fechaDelHecho,Fuente fuente) {
+    public Hecho(Long id, String titulo, String descripcion, String categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDate fechaDelHecho, LocalDateTime fechaDeCarga,Fuente fuente) {
+        this.id = id;
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.categoria = categoria;
         this.ubicacion = ubicacion;
         this.fechaDelHecho = fechaDelHecho;
         this.fuente = fuente;
-        this.fechaDeCarga = LocalDateTime.now();
-        this.origen = origen; //No va en el constructor... no puedo
+        this.fechaDeCarga = fechaDeCarga;
+        this.origen = origen; 
         this.etiqueta = new ArrayList<>();
         this.fechaActualizacion = fechaDeCarga;
     }
-    public Hecho(String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDate fechaDelHecho) {
+    public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDate fechaDelHecho) {
+        this.id = id;
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.categoria = categoria;
@@ -47,7 +49,7 @@ public class Hecho {
         this.fechaDelHecho = fechaDelHecho;
        // this.fuente = fuente;
         this.fechaDeCarga = LocalDateTime.now();
-        this.origen = origen; //No va en el constructor... no puedo
+        this.origen = origen; 
         this.etiqueta = new ArrayList<>();
         this.fuente = fuente;
         this.fechaActualizacion = fechaDeCarga;

@@ -1,19 +1,10 @@
-<<<<<<<< HEAD:src/main/java/ar/edu/utn/frba/dds/models/entities/Fuentes/AdapterImportadorCSV.java
-package ar.edu.utn.frba.dds.models.entities.Fuentes;
-
-import ar.edu.utn.frba.dds.models.entities.Coleccion.Categoria;
-import ar.edu.utn.frba.dds.models.entities.Coleccion.Hecho;
-import ar.edu.utn.frba.dds.models.entities.Coleccion.Ubicacion;
-import ar.edu.utn.frba.dds.models.entities.Coleccion.TipoOrigen;
-
-========
 package __tpa_mi_no_grupo_07.models.entities.Fuentes;
 
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Categoria;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Ubicacion;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoOrigen;
->>>>>>>> 0157e129e480118860777828e7409c5d3b983804:src/main/java/__tpa_mi_no_grupo_07/models/entities/Fuentes/AdapterImportadorCSV.java
+
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -38,14 +29,14 @@ public class AdapterImportadorCSV implements ImportadorFuente {
     for (int i = 1; i < dataCSV.size(); i++) {
         String[] fila = dataCSV.get(i);
         Hecho hecho = new Hecho(
+            null,
             fila[0],
             fila[1],
             //fila[2],
             new Categoria(""),
             new Ubicacion(Double.parseDouble(fila[3]) , Double.parseDouble(fila[4])),
             TipoOrigen.CARGA_DATASET,
-            LocalDate.parse(fila[5], DateTimeFormatter.ofPattern("dd/MM/yyyy")),
-            fuente
+            LocalDate.parse(fila[5], DateTimeFormatter.ofPattern("dd/MM/yyyy"))
         );
         
         hechos.add(hecho);

@@ -2,19 +2,22 @@ package __tpa_mi_no_grupo_07.models.entities.Fuentes;
 
 import java.util.List;
 
+
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
 
-import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoOutputDTO;
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
+
+import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.Value;
 
 @Component
 public class ImportadorProxyCatedra {
     @Getter
     @Setter
     private String base_url;
+    // Poner esto en un config
     private String email = "ddsi@gmail.com";
     private String password = "ddsi2025*";
     private String token;
@@ -33,7 +36,7 @@ public class ImportadorProxyCatedra {
         // Guardar token recibido
     }
 
-    public List<HechoOutputDTO> obtenerHechos() {
+    public List<HechoDTO> obtenerHechos() {
         if (this.token == null) {
             login();
         }
@@ -46,7 +49,7 @@ public class ImportadorProxyCatedra {
             .block();
     }
     
-    public HechoOutputDTO obtenerHechoPorId(String id) {
+    public HechoDTO obtenerHechoPorId(String id) {
         if (this.token == null) {
             login();
         }
@@ -55,7 +58,7 @@ public class ImportadorProxyCatedra {
             .uri("/api/desastres/{id}", id)
             .header("Authorization", "Bearer " + this.token)
             .retrieve()
-            .bodyToMono(HechoOutputDTO.class)
+            .bodyToMono(HechoDTO.class)
             .block();
     }
 }

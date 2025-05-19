@@ -10,7 +10,7 @@ import lombok.Setter;
 @Data
 public class HechoDTO {
 
-    private String id;
+    private Long id;
     private String titulo;
     private String descripcion;
     private String categoria;
