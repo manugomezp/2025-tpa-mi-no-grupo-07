@@ -2,7 +2,6 @@ package __tpa_mi_no_grupo_07.models.entities.Fuentes;
 
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Categoria;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.Ubicacion;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoOrigen;
 
 import java.time.LocalDate;

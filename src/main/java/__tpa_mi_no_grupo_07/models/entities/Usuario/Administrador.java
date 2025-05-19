@@ -11,7 +11,7 @@ public class Administrador {
         this.usuario = usuario;
     }
 
-    public void aceptarSolicitud(SolicitudDeEliminacion solicitudDeEliminacion) {
+    /*public void aceptarSolicitud(SolicitudDeEliminacion solicitudDeEliminacion) {
         solicitudDeEliminacion.aceptarEliminacion();
 
     }
@@ -21,5 +21,5 @@ public class Administrador {
         // Borrar solicitud de eliminacion
         //ESTO NO NULLEA EL OBJETO!!!!!!!!!!!
         solicitudDeElminacion = null;
-    }
+    }*/
 }

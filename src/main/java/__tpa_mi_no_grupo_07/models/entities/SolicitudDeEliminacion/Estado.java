@@ -7,5 +7,7 @@ import lombok.Setter;
 @Setter
 
 public class Estado {
+
+
     TipoEstado estadoActual;
 }
