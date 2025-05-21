@@ -1,6 +1,5 @@
 package __tpa_mi_no_grupo_07.models.dtos.input;
 
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.Ubicacion;
 import lombok.Getter;
 import lombok.Setter;
 

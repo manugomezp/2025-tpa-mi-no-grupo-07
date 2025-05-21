@@ -1,7 +1,5 @@
 package __tpa_mi_no_grupo_07.models.entities.Usuario;
 
-import __tpa_mi_no_grupo_07.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
-
 public class Administrador {
     private String nombreCompleto;
     private Usuario usuario;

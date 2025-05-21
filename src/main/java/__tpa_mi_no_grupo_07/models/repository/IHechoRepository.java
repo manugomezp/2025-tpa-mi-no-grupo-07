@@ -8,5 +8,5 @@ public interface IHechoRepository {
     public void guardar(Hecho hecho);
     public void borrar(Hecho hecho);
     public List<Hecho> buscarATodos();
-    public Hecho buscarID(Long id);
+    public Hecho buscarID(Integer id);
 }

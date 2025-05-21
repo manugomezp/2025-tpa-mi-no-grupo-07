@@ -16,9 +16,9 @@ public class Fuente {
     private TipoFuente tipo;
     @Getter
     private String ruta;
-    @Getter
-    @Setter
-    private List<Hecho> hechos;
+    //@Getter
+    //@Setter
+    //private List<Hecho> hechos;
     @Setter
     private ImportadorFuente importadorAdapter;
 
@@ -28,20 +28,20 @@ public class Fuente {
         this.nombre = nombre;
         this.tipo = tipo;
         this.ruta = ruta;
-        this.hechos = new ArrayList<>();
+   //     this.hechos = new ArrayList<>();
     }
 
     public Fuente(String nombre, TipoFuente tipo) {
         this.nombre = nombre;
         this.tipo = tipo;
-        this.hechos = new ArrayList<>();
+     //   this.hechos = new ArrayList<>();
     }
 //    public String getRuta() {
 //        return ruta;
 //    }
-    public void importarFuente(){
-        this.setHechos(this.importadorAdapter.importarFuente(this));
-    }
+    //public void importarFuente(){
+       // this.setHechos(this.importadorAdapter.importarFuente(this));
+    //}
 
 //    public List<Hecho> getHechos(){
 //        return this.hechos;

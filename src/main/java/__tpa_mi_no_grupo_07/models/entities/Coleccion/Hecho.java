@@ -12,7 +12,7 @@ import java.util.List;
 @Getter
 @Setter
 public class Hecho {
-    private Long id;
+    private Integer id;
     private String titulo;
     private String descripcion;
     private Categoria categoria;
@@ -22,12 +22,12 @@ public class Hecho {
     private Fuente fuente;
     private Ubicacion ubicacion;
     private TipoOrigen origen;
-    private Boolean eliminado = false;
+    private Boolean eliminado ;
     private List<Etiqueta> etiqueta;
     private LocalDateTime fechaActualizacion;
 
 
-    public Hecho(Long id, String titulo, String descripcion, String categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDate fechaDelHecho, LocalDateTime fechaDeCarga,Fuente fuente) {
+    public Hecho(Integer id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDate fechaDelHecho, LocalDateTime fechaDeCarga,Fuente fuente) {
         this.id = id;
         this.titulo = titulo;
         this.descripcion = descripcion;
@@ -39,21 +39,23 @@ public class Hecho {
         this.origen = origen; 
         this.etiqueta = new ArrayList<>();
         this.fechaActualizacion = fechaDeCarga;
+        this.eliminado = false;
     }
-    public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDate fechaDelHecho) {
+    public Hecho(Integer id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDate fechaDelHecho) {
         this.id = id;
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.categoria = categoria;
         this.ubicacion = ubicacion;
         this.fechaDelHecho = fechaDelHecho;
-       // this.fuente = fuente;
         this.fechaDeCarga = LocalDateTime.now();
         this.origen = origen; 
         this.etiqueta = new ArrayList<>();
-        this.fuente = fuente;
+       // this.fuente = fuente;
         this.fechaActualizacion = fechaDeCarga;
+        this.eliminado = false;
     }
+    public Boolean getEliminado(){return eliminado;}
 
     //CONSTRUCTOR PARA TESTS
     /*public Hecho(String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen tipoOrigen, LocalDate fechaDelHecho) {

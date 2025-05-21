@@ -3,20 +3,26 @@ package __tpa_mi_no_grupo_07.services.impl;
 import __tpa_mi_no_grupo_07.models.dtos.input.SolicitudEliminacionIntputDTO;
 import __tpa_mi_no_grupo_07.models.dtos.output.HechoOutputDTO;
 import __tpa_mi_no_grupo_07.models.dtos.output.SolicitudEliminacionOutputDTO;
+import __tpa_mi_no_grupo_07.models.entities.Coleccion.Coleccion;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
 import __tpa_mi_no_grupo_07.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
-import __tpa_mi_no_grupo_07.models.entities.SolicitudDeEliminacion.TipoEstado;
-import __tpa_mi_no_grupo_07.models.entities.Usuario.Usuario;
+import __tpa_mi_no_grupo_07.models.repository.IColeccionesRepository;
 import __tpa_mi_no_grupo_07.models.repository.IHechoRepository;
 import __tpa_mi_no_grupo_07.models.repository.ISolicitudEliminacionRepository;
 import __tpa_mi_no_grupo_07.models.repository.IUsuarioRepository;
 import __tpa_mi_no_grupo_07.services.IAgregadorService;
+import lombok.Getter;
+
+import java.util.ArrayList;
 import java.util.List;
 
 public class AgregadorService implements IAgregadorService {
+
   private IHechoRepository hechoRepository;
   private IUsuarioRepository usuarioRepository;
   private ISolicitudEliminacionRepository solicitudEliminacionRepository;
+
+  private IColeccionesRepository coleccionesRepository;
 
   @Override
   public List<HechoOutputDTO> buscarHechos() {
@@ -25,7 +31,7 @@ public class AgregadorService implements IAgregadorService {
   }
 
   @Override
-  public HechoOutputDTO buscarHechoPorID(Long hecho_id) {
+  public HechoOutputDTO buscarHechoPorID(Integer hecho_id) {
     var hecho = this.hechoRepository.buscarID(hecho_id);
     return hechoToDTO(hecho);
   }
@@ -45,9 +51,18 @@ public class AgregadorService implements IAgregadorService {
   }
 
   @Override
+
   public Boolean consultarFuentes() {
-    return null;
+    //TODO cron task: la consulta debe ser cada una hora.
+    //TODO ir a la fuente y consultar si se cargaron nuevos hechos.
+    return true;
   }
+
+//  public void actualizarColecciones(){
+//  }
+
+
+
 
   @Override
   public Boolean solicitarEliminarHecho(SolicitudEliminacionIntputDTO solicitudDTO) {
@@ -62,7 +77,7 @@ public class AgregadorService implements IAgregadorService {
   }
 
   private SolicitudDeEliminacion dtoToSolicitudEliminacion(SolicitudEliminacionIntputDTO solicitud) {
-    Long hecho_id = solicitud.getHecho_id();
+    Integer hecho_id = solicitud.getHecho_id();
     String descripcion = solicitud.getDescripcion();
     String nombreUsuario;
     if (solicitud.getId_solicitante() == null) {
@@ -99,4 +114,4 @@ public class AgregadorService implements IAgregadorService {
       return true;
     }
   }
-}
+

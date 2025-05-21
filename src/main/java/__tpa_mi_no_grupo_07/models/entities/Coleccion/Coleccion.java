@@ -1,7 +1,6 @@
 package __tpa_mi_no_grupo_07.models.entities.Coleccion;
 
 import __tpa_mi_no_grupo_07.models.entities.CriteriosPertenencia.CriterioDePertenencia;
-import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
 import lombok.Getter;
 import lombok.Setter;
 import java.util.ArrayList;
@@ -9,26 +8,32 @@ import java.util.List;
 
 @Setter
 @Getter
-
 public class Coleccion {
+    private Integer id;
+    private String handle;
     private List<Hecho> hechos;
+    private List<Integer> hechosId;
     private String titulo;
     private String descripcion;
-    private Fuente fuente;
+   // private Fuente fuente;
     private CriterioDePertenencia criterioDePertenencia;
 
 // TODO. El administrador podria crear la coleccion sin haberle asignado hechos?
-    public Coleccion(String titulo, String descripcion, Fuente fuente) {
+    public Coleccion(String titulo, String descripcion) {
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.hechos = new ArrayList<>();
-        this.fuente = fuente;
+      //  this.fuente = fuente;
     }
-    //BORRAR, NO SE XQ NO ME ANDAN LOS GETTERS
-    public List<Hecho> getHechos() { return hechos; }///////////
-    public void setFuente(Fuente fuente){this.fuente = fuente; }
-    public void agregarHechos(){
-        List<Hecho> cumplenCriterio = criterioDePertenencia.cumpleCriterio(this.fuente.importarHechos());
+    public Coleccion(String titulo, String descripcion, List<Integer> hechosId, CriterioDePertenencia criterio) {
+        this.titulo = titulo;
+        this.descripcion = descripcion;
+        this.hechosId = new ArrayList<>();
+        //  this.fuente = fuente;
+    }
+
+    public void agregarHechos(List<Hecho> hechos){
+        List<Hecho> cumplenCriterio = criterioDePertenencia.cumpleCriterio(hechos);
         hechos.addAll(cumplenCriterio);
     }
     public void agregarHecho(Hecho hecho){

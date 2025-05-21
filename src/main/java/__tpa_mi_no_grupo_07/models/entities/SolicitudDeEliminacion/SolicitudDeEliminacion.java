@@ -11,14 +11,14 @@ import lombok.Setter;
 public class SolicitudDeEliminacion {
 
     private Long id;
-    private Long hecho_id;
+    private Integer hecho_id;
     private String descripcion;
     private String solicitante;
     private Administrador adminEncargado;
     //private Estado estado;
     private TipoEstado estado;
 
-    public SolicitudDeEliminacion(Long id, String descripcion, String solicitante) {
+    public SolicitudDeEliminacion(Integer id, String descripcion, String solicitante) {
         this.hecho_id = id;
         if (descripcion.length() >= 500 ){
             this.descripcion = descripcion;

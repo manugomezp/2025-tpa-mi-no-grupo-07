@@ -6,7 +6,7 @@ import lombok.Data;
 @Data
 public class HechoOutputDTO {
 
-    private Long id;
+    private Integer id;
     private String titulo;
     private String descripcion;
     private String categoria;

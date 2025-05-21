@@ -28,7 +28,7 @@ public class HechoRepository implements IHechoRepository {
     //V
     @Override
     public void guardar(Hecho hecho) {
-        hecho.setId((long) this.hechos.size());
+        hecho.setId((Integer) this.hechos.size());
         this.hechos.add(hecho);
     }
 
@@ -43,7 +43,7 @@ public class HechoRepository implements IHechoRepository {
     }
 
     @Override
-    public Hecho buscarID(Long id) {
+    public Hecho buscarID(Integer id) {
         return hechos.stream().filter(hecho -> Objects.equals(hecho.getId(), id))
             .findFirst()
             .orElse(null);

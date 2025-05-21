@@ -14,8 +14,9 @@ public class CriterioCategoria implements CriterioDePertenencia {
 
   @Override
   public List<Hecho> cumpleCriterio(List<Hecho> hechos) {
-    return hechos.stream().filter(hecho -> hecho.getCategoria().equals(this.categoria))
-        .toList();
+    return hechos.stream()
+            .filter(hecho -> hecho.getCategoria().equals(this.categoria))
+            .toList();
   }
 
 }
