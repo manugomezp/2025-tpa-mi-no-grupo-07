@@ -9,6 +9,11 @@ import __tpa_mi_no_grupo_07.services.IColeccionService;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.stereotype.Component;
+
+
+
+@Component
 public class ColeccionService implements IColeccionService {
     private IColeccionesRepository coleccionesRepository;
 

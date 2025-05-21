@@ -10,6 +10,11 @@ import __tpa_mi_no_grupo_07.services.IHechoService;
 
 import java.time.LocalDate;
 
+import org.springframework.stereotype.Component;
+
+
+
+@Component
 public class HechoService implements IHechoService {
     //@Autowired
     private IHechoRepository hechosRepository;

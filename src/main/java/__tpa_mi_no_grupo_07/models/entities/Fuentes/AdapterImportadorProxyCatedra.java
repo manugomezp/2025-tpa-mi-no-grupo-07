@@ -6,6 +6,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
+import __tpa_mi_no_grupo_07.models.entities.Coleccion.Categoria;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoFuente;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoOrigen;
@@ -32,7 +33,7 @@ public class AdapterImportadorProxyCatedra implements ImportadorFuente {
                 hechoDTO.getId(),
                 hechoDTO.getTitulo(),
                 hechoDTO.getDescripcion(),
-                hechoDTO.getCategoria(),
+                new Categoria(hechoDTO.getCategoria()),
                 new Ubicacion(hechoDTO.getLatitud(),hechoDTO.getLongitud()),
                 TipoOrigen.CARGA_CONTRIBUYENTE,
                 LocalDate.parse(hechoDTO.getFechaDelHecho(), DateTimeFormatter.ofPattern("dd/MM/yyyy")),

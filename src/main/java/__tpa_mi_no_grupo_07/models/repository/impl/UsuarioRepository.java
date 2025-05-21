@@ -6,6 +6,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import org.springframework.stereotype.Repository;
+
+
+
+@Repository
 public class UsuarioRepository implements IUsuarioRepository {
   private List<Usuario> usuarios;
 

@@ -6,6 +6,10 @@ import __tpa_mi_no_grupo_07.models.repository.IFuenteRepository;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.stereotype.Repository;
+
+
+@Repository
 public class FuenteRepository implements IFuenteRepository{
     private List<Fuente> fuentes;
 
@@ -15,7 +19,7 @@ public class FuenteRepository implements IFuenteRepository{
 
     @Override
     public void guardar(Fuente fuente) {
-        fuente.setId((long) this.fuentes.size());
+        fuente.setId((Integer) this.fuentes.size());
         this.fuentes.add(fuente);
     }
 

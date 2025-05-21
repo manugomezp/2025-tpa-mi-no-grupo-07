@@ -1,8 +1,9 @@
 package __tpa_mi_no_grupo_07.models.entities.Fuentes;
 
 import java.util.List;
+import java.util.Map;
 
-
+import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
 
@@ -23,7 +24,7 @@ public class ImportadorProxyCatedra {
     private String token;
     private WebClient webClient;
 
-    public ImportadorProxyCatedra(String base_url, String api_key) {
+    public ImportadorProxyCatedra(String base_url) {
         this.base_url = base_url;
         this.token = null;
         this.webClient = WebClient.builder()
@@ -32,10 +33,22 @@ public class ImportadorProxyCatedra {
     }
 
     private void login() {
-        // Implementar llamada POST a /api/login con api_key
-        // Guardar token recibido
+        Map<String, String> loginBody = Map.of(
+            "email", this.email,
+            "password", this.password
+        );
+        
+        this.token = webClient.post()
+            .uri("/api/login")
+            .bodyValue(loginBody)
+            .retrieve()
+            .bodyToMono(Map.class)
+            .block()
+            .get("token")
+            .toString();
     }
 
+ 
     public List<HechoDTO> obtenerHechos() {
         if (this.token == null) {
             login();
@@ -45,7 +58,7 @@ public class ImportadorProxyCatedra {
             .uri("/api/desastres")
             .header("Authorization", "Bearer " + this.token)
             .retrieve()
-            .bodyToMono(List.class)
+            .bodyToMono(new ParameterizedTypeReference<List<HechoDTO>>() {})
             .block();
     }
     

@@ -11,7 +11,7 @@ import java.util.List;
 public class Fuente {
     @Getter
     @Setter
-    private Long id;
+    private Integer id;
     private String nombre;
     private TipoFuente tipo;
     @Getter
@@ -20,6 +20,7 @@ public class Fuente {
     //@Setter
     //private List<Hecho> hechos;
     @Setter
+    @Getter
     private ImportadorFuente importadorAdapter;
 
 

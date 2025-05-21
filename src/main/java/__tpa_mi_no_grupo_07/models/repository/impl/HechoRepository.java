@@ -7,6 +7,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import org.springframework.stereotype.Repository;
+
+
+@Repository
 public class HechoRepository implements IHechoRepository {
     private List<Hecho> hechos;
     //      Esta lista de hechos determina que la persistencia se va a hacer en memoria
