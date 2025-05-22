@@ -12,6 +12,7 @@ import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoFuente;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoOrigen;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Ubicacion;
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
+import __tpa_mi_no_grupo_07.models.dtos.external.proxy.ProxyResponse;
 import lombok.Setter;
 
 public class AdapterImportadorProxyCatedra implements ImportadorFuente {
@@ -25,10 +26,10 @@ public class AdapterImportadorProxyCatedra implements ImportadorFuente {
     
     @Override
     public List<Hecho> importarFuente(Fuente fuente) {
-        List<HechoDTO> hechosInput = importador.obtenerHechos();
+        ProxyResponse hechosInput = importador.obtenerHechos();
         List<Hecho> hechos = new ArrayList<>();
         
-        for (HechoDTO hechoDTO : hechosInput) {
+        for (HechoDTO hechoDTO : hechosInput.getHechos()) {
             Hecho hecho = new Hecho(
                 hechoDTO.getId(),
                 hechoDTO.getTitulo(),

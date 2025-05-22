@@ -7,8 +7,8 @@ import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
 
-
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
+import __tpa_mi_no_grupo_07.models.dtos.external.proxy.ProxyResponse;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.Value;
@@ -38,31 +38,37 @@ public class ImportadorProxyCatedra {
             "password", this.password
         );
         
-        this.token = webClient.post()
+        Map<String, Object> response = webClient.post()
             .uri("/api/login")
             .bodyValue(loginBody)
             .retrieve()
             .bodyToMono(Map.class)
-            .block()
-            .get("token")
-            .toString();
+            .block();
+            
+        Map<String, Object> data = (Map<String, Object>) response.get("data");
+        this.token = data.get("access_token").toString();
     }
 
  
-    public List<HechoDTO> obtenerHechos() {
+    public ProxyResponse obtenerHechos() {
         if (this.token == null) {
             login();
         }
 
-        return webClient.get()
+        Map<String, Object> response = webClient.get()
             .uri("/api/desastres")
             .header("Authorization", "Bearer " + this.token)
             .retrieve()
-            .bodyToMono(new ParameterizedTypeReference<List<HechoDTO>>() {})
+            .bodyToMono(Map.class)
             .block();
+
+        ProxyResponse data = new ProxyResponse();
+        data.setHechos((List<HechoDTO>) response.get("data")) ;
+
+        return data;
     }
     
-    public HechoDTO obtenerHechoPorId(String id) {
+    public ProxyResponse obtenerHechoPorId(String id) {
         if (this.token == null) {
             login();
         }
@@ -71,7 +77,7 @@ public class ImportadorProxyCatedra {
             .uri("/api/desastres/{id}", id)
             .header("Authorization", "Bearer " + this.token)
             .retrieve()
-            .bodyToMono(HechoDTO.class)
+            .bodyToMono(ProxyResponse.class)
             .block();
     }
 }
