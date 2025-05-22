@@ -17,7 +17,7 @@ public class Hecho {
     private String descripcion;
     private Categoria categoria;
     private String contenidoMultimedia; //mm como queda esta variable;
-    private LocalDate fechaDelHecho;
+    private LocalDateTime fechaDelHecho;
     private LocalDateTime fechaDeCarga;
     private Fuente fuente;
     private Ubicacion ubicacion;
@@ -27,7 +27,7 @@ public class Hecho {
     private LocalDateTime fechaActualizacion;
 
 
-    public Hecho(Integer id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDate fechaDelHecho, LocalDateTime fechaDeCarga,Fuente fuente) {
+    public Hecho(Integer id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga,Fuente fuente) {
         this.id = id;
         this.titulo = titulo;
         this.descripcion = descripcion;
@@ -41,7 +41,7 @@ public class Hecho {
         this.fechaActualizacion = fechaDeCarga;
         this.eliminado = false;
     }
-    public Hecho(Integer id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDate fechaDelHecho) {
+    public Hecho(Integer id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho) {
         this.id = id;
         this.titulo = titulo;
         this.descripcion = descripcion;

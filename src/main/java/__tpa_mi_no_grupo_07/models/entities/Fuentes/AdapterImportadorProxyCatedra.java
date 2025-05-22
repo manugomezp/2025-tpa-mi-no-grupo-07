@@ -29,7 +29,7 @@ public class AdapterImportadorProxyCatedra implements ImportadorFuente {
         ProxyResponse hechosInput = importador.obtenerHechos();
         List<Hecho> hechos = new ArrayList<>();
         
-        for (HechoDTO hechoDTO : hechosInput.getHechos()) {
+        for (HechoDTO hechoDTO : hechosInput.getData()) {
             Hecho hecho = new Hecho(
                 hechoDTO.getId(),
                 hechoDTO.getTitulo(),
@@ -37,8 +37,8 @@ public class AdapterImportadorProxyCatedra implements ImportadorFuente {
                 new Categoria(hechoDTO.getCategoria()),
                 new Ubicacion(hechoDTO.getLatitud(),hechoDTO.getLongitud()),
                 TipoOrigen.CARGA_CONTRIBUYENTE,
-                LocalDate.parse(hechoDTO.getFechaDelHecho(), DateTimeFormatter.ofPattern("dd/MM/yyyy")),
-                LocalDateTime.parse(hechoDTO.getFechaDeCarga(),DateTimeFormatter.ofPattern("dd/MM/yyyy hh:mm:ss")),
+                LocalDateTime.parse(hechoDTO.getFecha_hecho(), DateTimeFormatter.ISO_DATE_TIME),
+                LocalDateTime.parse(hechoDTO.getCreated_at(), DateTimeFormatter.ISO_DATE_TIME),
                 fuente
                 );
             hechos.add(hecho);

@@ -46,6 +46,8 @@ public class ImportadorProxyCatedra {
             .block();
             
         Map<String, Object> data = (Map<String, Object>) response.get("data");
+
+
         this.token = data.get("access_token").toString();
     }
 
@@ -54,18 +56,12 @@ public class ImportadorProxyCatedra {
         if (this.token == null) {
             login();
         }
-
-        Map<String, Object> response = webClient.get()
+        return webClient.get()
             .uri("/api/desastres")
             .header("Authorization", "Bearer " + this.token)
             .retrieve()
-            .bodyToMono(Map.class)
+            .bodyToMono(ProxyResponse.class)
             .block();
-
-        ProxyResponse data = new ProxyResponse();
-        data.setHechos((List<HechoDTO>) response.get("data")) ;
-
-        return data;
     }
     
     public ProxyResponse obtenerHechoPorId(String id) {

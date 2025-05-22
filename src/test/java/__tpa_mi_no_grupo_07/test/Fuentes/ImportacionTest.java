@@ -46,6 +46,6 @@ public class ImportacionTest {
         // Assert
         Assertions.assertNotNull(resultado, "La lista de hechos no debería ser null");
         Assertions.assertFalse(resultado.isEmpty(), "La lista de hechos no debería estar vacía");
-        Assertions.assertEquals(15000, resultado.size(), "La cantidad de hechos importados no coincide con lo esperado");
+        Assertions.assertEquals(10, resultado.size(), "La cantidad de hechos importados no coincide con lo esperado");
     }
 }

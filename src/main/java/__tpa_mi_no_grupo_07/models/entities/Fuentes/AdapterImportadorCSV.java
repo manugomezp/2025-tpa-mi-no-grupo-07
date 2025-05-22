@@ -5,7 +5,7 @@ import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoOrigen;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Ubicacion;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,7 +36,7 @@ public class AdapterImportadorCSV implements ImportadorFuente {
             new Categoria(""),
             new Ubicacion(Double.parseDouble(fila[3]) , Double.parseDouble(fila[4])),
             TipoOrigen.CARGA_DATASET,
-            LocalDate.parse(fila[5], DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+            LocalDateTime.parse(fila[5] + " 00:00:00", DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"))
         );
         
         hechos.add(hecho);

@@ -16,8 +16,8 @@ public class HechoDTO {
     private String categoria;
     private Double latitud;
     private Double longitud;
-    private String fechaDelHecho;
-    private String fechaDeCarga;
-    private String fechaDeActualizacion;
+    private String fecha_hecho;
+    private String created_at;
+    private String updated_at;
 
 }
