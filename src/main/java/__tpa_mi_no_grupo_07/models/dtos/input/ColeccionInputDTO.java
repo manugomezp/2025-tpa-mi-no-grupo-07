@@ -11,7 +11,7 @@ public class ColeccionInputDTO {
     //Long coleccionId;
     String titulo;
     String descripcion;
-    List<Integer> hechosId;
+    List<Long> hechosId;
     Long criterioDePertenenciaId;
 
 }

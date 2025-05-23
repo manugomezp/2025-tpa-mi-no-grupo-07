@@ -25,12 +25,11 @@ public class ColeccionService implements IColeccionService {
     private Coleccion dtoToColeccion(ColeccionInputDTO coleccionInputDTO) {
         String titulo = coleccionInputDTO.getTitulo();
         String descrip = coleccionInputDTO.getDescripcion();
-        List<Integer> hechosId = coleccionInputDTO.getHechosId();
-        Integer criterioId = coleccionInputDTO.getCriterioDePertenenciaId();
+        List<Long> hechosId = coleccionInputDTO.getHechosId();
+        Long criterioId = coleccionInputDTO.getCriterioDePertenenciaId();
         CriterioDePertenencia criterio = criterioDePertenenciaRepository.buscarID(criterioId);
-        // TODO implementación criterioDePertenenciaRepository
 
-        Coleccion coleccion = new Coleccion(titulo, descrip, hechosId, null/*criterioDePertenencia*/);
+        Coleccion coleccion = new Coleccion(titulo, descrip, hechosId, criterio);
         return coleccion;
     }
 }
