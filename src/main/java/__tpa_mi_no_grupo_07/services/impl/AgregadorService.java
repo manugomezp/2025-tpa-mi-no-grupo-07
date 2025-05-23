@@ -16,15 +16,21 @@ import lombok.Getter;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 
-@Component
+@Service
 public class AgregadorService implements IAgregadorService {
 
+  @Autowired
   private IHechoRepository hechoRepository;
+  @Autowired
   private IUsuarioRepository usuarioRepository;
+  @Autowired
   private ISolicitudEliminacionRepository solicitudEliminacionRepository;
+  @Autowired
   private IColeccionesRepository coleccionesRepository;
 
   @Override

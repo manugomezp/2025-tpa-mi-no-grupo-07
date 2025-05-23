@@ -13,7 +13,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.Value;
 
-@Component
+//@Component
 public class ImportadorProxyCatedra {
     @Getter
     @Setter

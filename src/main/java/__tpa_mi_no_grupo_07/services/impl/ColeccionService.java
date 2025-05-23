@@ -11,14 +11,18 @@ import __tpa_mi_no_grupo_07.services.IColeccionService;
 
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 
-
-@Component
+@Service
 public class ColeccionService implements IColeccionService {
+    @Autowired
     private IColeccionesRepository coleccionesRepository;
+    @Autowired
     private ICriterioDePertenenciaRepository criterioDePertenenciaRepository;
+    @Autowired
     private IHechoRepository hechoRepository;
     @Override
     public void crearColeccion(ColeccionInputDTO coleccionInputDTO){
