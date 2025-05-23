@@ -52,4 +52,11 @@ public class HechoRepository implements IHechoRepository {
             .findFirst()
             .orElse(null);
     }
+
+    @Override
+    public List<Hecho> buscarNoProcesados(){
+        return this.hechos.stream().filter(hecho -> Objects.equals(hecho.getProcesado(),false)).toList();
+    }
+
 }
+

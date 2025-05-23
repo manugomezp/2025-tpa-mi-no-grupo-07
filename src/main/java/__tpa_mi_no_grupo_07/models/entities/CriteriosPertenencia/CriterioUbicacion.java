@@ -2,10 +2,13 @@ package __tpa_mi_no_grupo_07.models.entities.CriteriosPertenencia;
 
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Ubicacion;
-import java.util.List;
+import lombok.Getter;
 
+import java.util.List;
+@Getter
 public class CriterioUbicacion implements CriterioDePertenencia {
 
+  private Long id;
   private Ubicacion ubicacion;
 
   private double distanciaMaximaKm;

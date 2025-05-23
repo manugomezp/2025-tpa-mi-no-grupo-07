@@ -9,4 +9,5 @@ public interface IHechoRepository {
     public void borrar(Hecho hecho);
     public List<Hecho> buscarATodos();
     public Hecho buscarID(Long id);
+    public List<Hecho> buscarNoProcesados();
 }

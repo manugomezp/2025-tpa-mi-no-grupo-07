@@ -18,5 +18,5 @@ public class RefrescoColeccionesScheduler {
     public void refrescarColecciones() {
         agregadorService.refrescarColecciones();
         Logger.getAnonymousLogger().info("77");
-    }
+    }//TODO REVISAR/RE HACER ESTE CRON
 }

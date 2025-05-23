@@ -25,6 +25,7 @@ public class Hecho {
     private Boolean eliminado ;
     private List<Etiqueta> etiqueta;
     private LocalDateTime fechaActualizacion;
+    private Boolean procesado;
 
 
     public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, Fuente fuente) {
@@ -40,6 +41,7 @@ public class Hecho {
         this.etiqueta = new ArrayList<>();
         this.fechaActualizacion = fechaDeCarga;
         this.eliminado = false;
+        this.procesado = false;
     }
     public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho) {
         this.id = id;
@@ -54,6 +56,7 @@ public class Hecho {
        // this.fuente = fuente;
         this.fechaActualizacion = fechaDeCarga;
         this.eliminado = false;
+        this.procesado = false;
     }
     public Hecho(String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, Fuente fuente) {
         this.id = null;
@@ -68,6 +71,7 @@ public class Hecho {
         this.fuente = fuente;
         this.fechaActualizacion = fechaDeCarga;
         this.eliminado = false;
+        this.procesado = false;
     }
 
 

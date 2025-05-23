@@ -9,5 +9,7 @@ public interface IColeccionesRepository{
     public void guardar(Coleccion coleccion);
     public void borrar(Coleccion coleccion);
     public List<Coleccion> buscarATodos();
-    public Coleccion buscarID(Integer id);
+    public Coleccion buscarID(Long id);
+    public void actualizarColeccion(Coleccion coleccion);
+    public Coleccion buscarPorHandle(String handle);
 }

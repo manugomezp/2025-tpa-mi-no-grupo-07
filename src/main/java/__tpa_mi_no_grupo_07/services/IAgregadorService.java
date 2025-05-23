@@ -18,16 +18,12 @@ public interface IAgregadorService {
 
   public HechoOutputDTO buscarHechoPorID(Long hecho_id);
 
-  public Boolean consultarFuentes();
-//  public void actualizarColeccion();
-//  public void actualizarColecciones();
-
   public Boolean solicitarEliminarHecho(SolicitudEliminacionIntputDTO solicitudDTO);
 
   public List<SolicitudEliminacionOutputDTO> VerSolicitudEliminarHechos();
 
   public Boolean verificarSolicitudEliminarHecho(SolicitudEliminacionIntputDTO solicitudDTO);
 
-  public Integer refrescarColecciones();
+  public void refrescarColecciones();
 
 }

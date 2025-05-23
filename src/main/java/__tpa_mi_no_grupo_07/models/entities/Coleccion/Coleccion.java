@@ -9,13 +9,12 @@ import java.util.List;
 @Setter
 @Getter
 public class Coleccion {
-    private Integer id;
+    private Long id;
     private String handle;
     private List<Hecho> hechos;
-    private List<Integer> hechosId;
+    private List<Long> hechosId;
     private String titulo;
     private String descripcion;
-   // private Fuente fuente;
     private CriterioDePertenencia criterioDePertenencia;
 
 // TODO. El administrador podria crear la coleccion sin haberle asignado hechos?
@@ -25,7 +24,7 @@ public class Coleccion {
         this.hechos = new ArrayList<>();
       //  this.fuente = fuente;
     }
-    public Coleccion(String titulo, String descripcion, List<Integer> hechosId, CriterioDePertenencia criterio) {
+    public Coleccion(String titulo, String descripcion, List<Long> hechosId, CriterioDePertenencia criterio) {
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.hechosId = new ArrayList<>();
@@ -44,6 +43,9 @@ public class Coleccion {
     public List<Hecho> filtrado(CriterioDePertenencia criterioDePertenencia){
         List<Hecho> hechosAFiltrar = hechos;
         return criterioDePertenencia.cumpleCriterio(hechosAFiltrar);
+    }
+    public String generarHandle(Long id) {
+        return String.format("COL%05d", id);  // Ej: COL00001
     }
 
 }

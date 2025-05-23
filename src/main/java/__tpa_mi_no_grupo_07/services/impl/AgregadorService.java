@@ -53,17 +53,13 @@ public class AgregadorService implements IAgregadorService {
     return hechoDTO;
   }
 
-  @Override
 
-  public Boolean consultarFuentes() {
-    //TODO cron task: la consulta debe ser cada una hora.
-    //TODO ir a la fuente y consultar si se cargaron nuevos hechos.
-
-    return true;
-  }
-
-  public Integer refrescarColecciones(){
-    return 77;
+  public void refrescarColecciones(){
+      List<Hecho> hechos_no_procesados = this.hechoRepository.buscarNoProcesados();
+      List<Coleccion> colecciones = this.coleccionesRepository.buscarATodos();
+      colecciones.forEach(coleccion -> {coleccion.agregarHechos(hechos_no_procesados);});
+      colecciones.forEach(coleccion -> coleccionesRepository.actualizarColeccion(coleccion));
+      //TODO si es necesario revisar las colecciones nuevas, se hace desde ACA
   }
 
 
