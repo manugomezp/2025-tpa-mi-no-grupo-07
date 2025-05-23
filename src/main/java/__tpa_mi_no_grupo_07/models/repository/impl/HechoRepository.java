@@ -5,6 +5,7 @@ import __tpa_mi_no_grupo_07.models.repository.IHechoRepository;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -37,13 +38,14 @@ public class HechoRepository implements IHechoRepository {
     }
 
     @Override
-    public void borrar(Hecho hecho) {
-        this.hechos.remove(hecho);
+    public void borrar_por_ID(Long hecho_id) {
+        this.hechos.stream().filter( hecho -> Objects.equals(hecho.getId(), hecho_id)).findFirst()
+                .ifPresent( hecho -> {hecho.setEliminado(true);});
     }
 
     @Override
     public List<Hecho> buscarATodos() {
-        return this.hechos;
+        return this.hechos.stream().filter(hecho -> !hecho.getEliminado()).toList();
     }
 
     @Override
@@ -56,6 +58,18 @@ public class HechoRepository implements IHechoRepository {
     @Override
     public List<Hecho> buscarNoProcesados(){
         return this.hechos.stream().filter(hecho -> Objects.equals(hecho.getProcesado(),false)).toList();
+    }
+
+    @Override
+    public void actualizar(Hecho hechoActualizado) {
+        for (int i = 0; i < hechos.size(); i++) {
+            Hecho hechoExistente = hechos.get(i);
+            if (Objects.equals(hechoExistente.getId(), hechoActualizado.getId())) {
+                hechos.set(i, hechoActualizado);
+                return;
+            }
+        }
+        throw new NoSuchElementException("No se encontró un hecho con ID: " + hechoActualizado.getId());
     }
 
 }

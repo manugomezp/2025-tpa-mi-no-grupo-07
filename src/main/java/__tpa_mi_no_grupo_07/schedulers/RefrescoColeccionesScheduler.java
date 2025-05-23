@@ -14,7 +14,7 @@ public class RefrescoColeccionesScheduler {
     private final IAgregadorService agregadorService;
     public RefrescoColeccionesScheduler(IAgregadorService agregadorService) {this.agregadorService = agregadorService;}
 
-    @Scheduled(fixedRate = 1000) //UNA HORA
+    @Scheduled(fixedRate = 1000*60*60) //UNA HORA
     public void refrescarColecciones() {
         agregadorService.refrescarColecciones();
         Logger.getAnonymousLogger().info("77");

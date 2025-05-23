@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Setter
 @Getter
@@ -46,6 +47,9 @@ public class Coleccion {
     }
     public String generarHandle(Long id) {
         return String.format("COL%05d", id);  // Ej: COL00001
+    }
+    public List<Hecho> getHechos() {
+        return hechos.stream().filter(hecho -> !hecho.getEliminado()).collect(Collectors.toList());
     }
 
 }

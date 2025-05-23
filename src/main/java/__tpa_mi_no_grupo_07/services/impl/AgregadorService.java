@@ -55,11 +55,15 @@ public class AgregadorService implements IAgregadorService {
 
 
   public void refrescarColecciones(){
+      // Traemos los hechos no procesados, y las colecciones
       List<Hecho> hechos_no_procesados = this.hechoRepository.buscarNoProcesados();
       List<Coleccion> colecciones = this.coleccionesRepository.buscarATodos();
+      //Agregamos los hechos que correspondan a cada coleccion y las guardamos(actualizamos)
       colecciones.forEach(coleccion -> {coleccion.agregarHechos(hechos_no_procesados);});
       colecciones.forEach(coleccion -> coleccionesRepository.actualizarColeccion(coleccion));
-      //TODO si es necesario revisar las colecciones nuevas, se hace desde ACA
+      // Seteamos los hechos como procesados, y los actualizamos
+      hechos_no_procesados.forEach(hecho -> hecho.setProcesado(true));
+      hechos_no_procesados.forEach(hecho -> hechoRepository.actualizar(hecho));
   }
 
 
@@ -71,12 +75,11 @@ public class AgregadorService implements IAgregadorService {
     if(detectorSpam.esSpam(solicitudDTO.getDescripcion())) {
       // no hago nada
       return true;
-    } else {
+    } else {*/
       SolicitudDeEliminacion solicitud = dtoToSolicitudEliminacion(solicitudDTO);
       solicitudEliminacionRepository.guardar(solicitud);
       return true;
-    }*/
-    return true; //BORRAR
+    //}
   }
 
   private SolicitudDeEliminacion dtoToSolicitudEliminacion(SolicitudEliminacionIntputDTO solicitud) {
@@ -112,8 +115,8 @@ public class AgregadorService implements IAgregadorService {
   public Boolean verificarSolicitudEliminarHecho(SolicitudEliminacionIntputDTO solicitudDTO) {
     // TODO verificar que el que acceda a esto sea un administrador
       SolicitudDeEliminacion solicitud = dtoToSolicitudEliminacion(solicitudDTO);
-
-
+      Long id_hecho = solicitud.getHecho_id();
+      hechoRepository.borrar_por_ID(id_hecho);
       return true;
     }
   }
