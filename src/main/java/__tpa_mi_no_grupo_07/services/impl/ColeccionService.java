@@ -27,10 +27,10 @@ public class ColeccionService implements IColeccionService {
         String descrip = coleccionInputDTO.getDescripcion();
         List<Integer> hechosId = coleccionInputDTO.getHechosId();
         Integer criterioId = coleccionInputDTO.getCriterioDePertenenciaId();
-        CriterioDePertenencia criterio = criterioDePertenenciaRepository.buscarPorId(criterioId);
+        //CriterioDePertenencia criterio = criterioDePertenenciaRepository.buscarPorId(criterioId);
         // TODO implementación criterioDePertenenciaRepository
 
-        Coleccion coleccion = new Coleccion(titulo, descrip, hechosId, criterioDePertenencia);
+        Coleccion coleccion = new Coleccion(titulo, descrip, hechosId, null/*criterioDePertenencia*/);
         return coleccion;
     }
 }

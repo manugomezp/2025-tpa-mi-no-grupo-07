@@ -16,7 +16,7 @@ public interface IAgregadorService {
 
   public List<HechoOutputDTO> buscarHechos();
 
-  public HechoOutputDTO buscarHechoPorID(Integer hecho_id);
+  public HechoOutputDTO buscarHechoPorID(Long hecho_id);
 
   public Boolean consultarFuentes();
 //  public void actualizarColeccion();
@@ -27,5 +27,7 @@ public interface IAgregadorService {
   public List<SolicitudEliminacionOutputDTO> VerSolicitudEliminarHechos();
 
   public Boolean verificarSolicitudEliminarHecho(SolicitudEliminacionIntputDTO solicitudDTO);
+
+  public Integer refrescarColecciones();
 
 }

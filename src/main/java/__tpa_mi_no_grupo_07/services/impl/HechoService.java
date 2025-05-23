@@ -1,24 +1,25 @@
 package __tpa_mi_no_grupo_07.services.impl;
 
 import __tpa_mi_no_grupo_07.models.dtos.input.HechoInputDTO;
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoFuente;
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoOrigen;
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.Ubicacion;
+import __tpa_mi_no_grupo_07.models.entities.Coleccion.*;
+import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
+import __tpa_mi_no_grupo_07.models.repository.ICategoriaRepository;
 import __tpa_mi_no_grupo_07.models.repository.IHechoRepository;
 import __tpa_mi_no_grupo_07.services.IHechoService;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 
 
 @Component
 public class HechoService implements IHechoService {
-    //@Autowired
+    @Autowired
     private IHechoRepository hechosRepository;
-    //private ICategoriaRepository categoriaRepository
+    private ICategoriaRepository categoriaRepository;
 
     public  void subirHecho(HechoInputDTO hechoInputDTO){
         //var categoria = new Categoria("Categoria de Prueba");
@@ -30,11 +31,14 @@ public class HechoService implements IHechoService {
         String titulo = hechoInputDTO.getTitulo();
         String descrp = hechoInputDTO.getDescripcion();
         Ubicacion ubicacion = new Ubicacion (hechoInputDTO.getLatitud(),hechoInputDTO.getLongitud());
-        LocalDate fecha = hechoInputDTO.getFecha();
+        // TODO El imput DTO sabe/conoce el tipo Date?
+        LocalDateTime fecha = hechoInputDTO.getFecha();
+        Categoria categoria = categoriaRepository.buscarID(hechoInputDTO.getCategoriaId());
 
-      //  Fuente unaFuente = new Fuente("Fuente de Prueba", TipoFuente.DINAMICA);
+       Fuente fuenteDinamica = new Fuente("SOY SINGLETON!!!!!", TipoFuente.DINAMICA);//TODO GET SINGLETON
         // Nos faltaria un singleton o Service Locator??
-      //  var hecho = new Hecho(titulo, descrp, 2, ubicacion, TipoOrigen.CARGA_CONTRIBUYENTE, fecha, TipoFuente.DINAMICA);
-       // hechosRepository.guardar(hecho);
+       var hecho = new Hecho(titulo, descrp, categoria, ubicacion, TipoOrigen.CARGA_CONTRIBUYENTE, fecha, fuenteDinamica);
+       hechosRepository.guardar(hecho);
     }
+
 }

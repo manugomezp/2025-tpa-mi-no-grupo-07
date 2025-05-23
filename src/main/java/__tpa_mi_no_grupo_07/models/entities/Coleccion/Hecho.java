@@ -12,7 +12,7 @@ import java.util.List;
 @Getter
 @Setter
 public class Hecho {
-    private Integer id;
+    private Long id;
     private String titulo;
     private String descripcion;
     private Categoria categoria;
@@ -27,7 +27,7 @@ public class Hecho {
     private LocalDateTime fechaActualizacion;
 
 
-    public Hecho(Integer id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga,Fuente fuente) {
+    public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, Fuente fuente) {
         this.id = id;
         this.titulo = titulo;
         this.descripcion = descripcion;
@@ -41,7 +41,7 @@ public class Hecho {
         this.fechaActualizacion = fechaDeCarga;
         this.eliminado = false;
     }
-    public Hecho(Integer id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho) {
+    public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho) {
         this.id = id;
         this.titulo = titulo;
         this.descripcion = descripcion;
@@ -55,18 +55,23 @@ public class Hecho {
         this.fechaActualizacion = fechaDeCarga;
         this.eliminado = false;
     }
-    public Boolean getEliminado(){return eliminado;}
-
-    //CONSTRUCTOR PARA TESTS
-    /*public Hecho(String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen tipoOrigen, LocalDate fechaDelHecho) {
+    public Hecho(String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, Fuente fuente) {
+        this.id = null;
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.categoria = categoria;
         this.ubicacion = ubicacion;
         this.fechaDelHecho = fechaDelHecho;
         this.fechaDeCarga = LocalDateTime.now();
-        this.origen = TipoOrigen.CARGA_DATASET; //No va en el constructor... no puedo
+        this.origen = origen;
         this.etiqueta = new ArrayList<>();
-        this.fuente = null;
-    }*/
+        this.fuente = fuente;
+        this.fechaActualizacion = fechaDeCarga;
+        this.eliminado = false;
+    }
+
+
+    public Boolean getEliminado(){return eliminado;}
+
+
 }

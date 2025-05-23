@@ -6,6 +6,7 @@ import __tpa_mi_no_grupo_07.models.repository.IHechoRepository;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.atomic.AtomicLong;
 
 import org.springframework.stereotype.Repository;
 
@@ -16,7 +17,7 @@ public class HechoRepository implements IHechoRepository {
     //      Esta lista de hechos determina que la persistencia se va a hacer en memoria
     //      Si se tratara de una base de datos habría que tener un atributo que refiera
     //    a la base en que se quiere persistir, con las entidades relacionadas correspondientes.
-
+    private final AtomicLong idGenerator = new AtomicLong(1);
     public HechoRepository(){
         this.hechos = new ArrayList<>();
     }
@@ -28,11 +29,10 @@ public class HechoRepository implements IHechoRepository {
 //                findFirst().
 //                orElse(null);
 //    }
-    //TODO ver el setId
-    //V
+
     @Override
     public void guardar(Hecho hecho) {
-        hecho.setId((Integer) this.hechos.size());
+        hecho.setId(idGenerator.getAndIncrement());
         this.hechos.add(hecho);
     }
 
@@ -47,7 +47,7 @@ public class HechoRepository implements IHechoRepository {
     }
 
     @Override
-    public Hecho buscarID(Integer id) {
+    public Hecho buscarID(Long id) {
         return hechos.stream().filter(hecho -> Objects.equals(hecho.getId(), id))
             .findFirst()
             .orElse(null);

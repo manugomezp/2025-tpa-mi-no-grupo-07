@@ -25,7 +25,6 @@ public class AgregadorService implements IAgregadorService {
   private IHechoRepository hechoRepository;
   private IUsuarioRepository usuarioRepository;
   private ISolicitudEliminacionRepository solicitudEliminacionRepository;
-
   private IColeccionesRepository coleccionesRepository;
 
   @Override
@@ -35,7 +34,7 @@ public class AgregadorService implements IAgregadorService {
   }
 
   @Override
-  public HechoOutputDTO buscarHechoPorID(Integer hecho_id) {
+  public HechoOutputDTO buscarHechoPorID(Long hecho_id) {
     var hecho = this.hechoRepository.buscarID(hecho_id);
     return hechoToDTO(hecho);
   }
@@ -59,17 +58,20 @@ public class AgregadorService implements IAgregadorService {
   public Boolean consultarFuentes() {
     //TODO cron task: la consulta debe ser cada una hora.
     //TODO ir a la fuente y consultar si se cargaron nuevos hechos.
+
     return true;
   }
 
-//  public void actualizarColecciones(){
-//  }
+  public Integer refrescarColecciones(){
+    return 77;
+  }
 
 
 
 
   @Override
   public Boolean solicitarEliminarHecho(SolicitudEliminacionIntputDTO solicitudDTO) {
+    /*
     if(detectorSpam.esSpam(solicitudDTO.getDescripcion())) {
       // no hago nada
       return true;
@@ -77,11 +79,12 @@ public class AgregadorService implements IAgregadorService {
       SolicitudDeEliminacion solicitud = dtoToSolicitudEliminacion(solicitudDTO);
       solicitudEliminacionRepository.guardar(solicitud);
       return true;
-    }
+    }*/
+    return true; //BORRAR
   }
 
   private SolicitudDeEliminacion dtoToSolicitudEliminacion(SolicitudEliminacionIntputDTO solicitud) {
-    Integer hecho_id = solicitud.getHecho_id();
+    Long hecho_id = solicitud.getHecho_id();
     String descripcion = solicitud.getDescripcion();
     String nombreUsuario;
     if (solicitud.getId_solicitante() == null) {

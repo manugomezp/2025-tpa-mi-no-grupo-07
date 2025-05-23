@@ -2,14 +2,15 @@ package __tpa_mi_no_grupo_07.models.entities.CriteriosPertenencia;
 
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 public class CriterioFecha implements CriterioDePertenencia {
 
-  private LocalDate fecha_inicial;
-  private LocalDate fecha_final;
+  private LocalDateTime fecha_inicial;
+  private LocalDateTime fecha_final;
 
-  public CriterioFecha(LocalDate fecha_inicial, LocalDate fecha_final) {
+  public CriterioFecha(LocalDateTime fecha_inicial, LocalDateTime fecha_final) {
     this.fecha_final = fecha_final;
     this.fecha_inicial = fecha_inicial;
   }

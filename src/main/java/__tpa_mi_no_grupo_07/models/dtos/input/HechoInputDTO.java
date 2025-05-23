@@ -4,6 +4,8 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 @Setter
 @Getter
 public class HechoInputDTO {
@@ -12,6 +14,6 @@ public class HechoInputDTO {
     Long categoriaId;
     double latitud;
     double longitud;
-    LocalDate fecha;
+    LocalDateTime fecha;
 }
 

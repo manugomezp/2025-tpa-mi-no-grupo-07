@@ -5,7 +5,7 @@ import lombok.Getter;
 @Getter
 public class Categoria {
     private Long id;
-    String tipo;
+    private String tipo;
 
     public Categoria(String tipo){
         this.tipo = tipo;
