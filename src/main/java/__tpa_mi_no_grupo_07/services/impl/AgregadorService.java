@@ -1,5 +1,6 @@
 package __tpa_mi_no_grupo_07.services.impl;
 
+import __tpa_mi_no_grupo_07.DetectorSpam.DetectorSpam;
 import __tpa_mi_no_grupo_07.models.dtos.input.SolicitudEliminacionIntputDTO;
 import __tpa_mi_no_grupo_07.models.dtos.output.HechoOutputDTO;
 import __tpa_mi_no_grupo_07.models.dtos.output.SolicitudEliminacionOutputDTO;
@@ -32,6 +33,9 @@ public class AgregadorService implements IAgregadorService {
   private ISolicitudEliminacionRepository solicitudEliminacionRepository;
   @Autowired
   private IColeccionesRepository coleccionesRepository;
+
+  @Autowired
+  private DetectorSpam detectorSpam;
 
   @Override
   public List<HechoOutputDTO> buscarHechos() {
@@ -77,15 +81,21 @@ public class AgregadorService implements IAgregadorService {
 
   @Override
   public Boolean solicitarEliminarHecho(SolicitudEliminacionIntputDTO solicitudDTO) {
-    /*
+
     if(detectorSpam.esSpam(solicitudDTO.getDescripcion())) {
       // no hago nada
-      return true;
-    } else {*/
+    } else {
       SolicitudDeEliminacion solicitud = dtoToSolicitudEliminacion(solicitudDTO);
       solicitudEliminacionRepository.guardar(solicitud);
-      return true;
-    //}
+      Hecho hecho = hechoRepository.buscarID(solicitudDTO.getHecho_id());
+        if (hecho != null) {
+          hecho.setEliminado(true);
+          hechoRepository.actualizar(hecho);
+        } else {
+          System.out.println("Hecho no encontrado para eliminación. ID: " + solicitud.getHecho_id());
+        }
+    }
+    return true;
   }
 
   private SolicitudDeEliminacion dtoToSolicitudEliminacion(SolicitudEliminacionIntputDTO solicitud) {
