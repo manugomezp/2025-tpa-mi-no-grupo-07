@@ -10,8 +10,8 @@ import java.util.List;
 public class CriterioFecha implements CriterioDePertenencia {
 
   private Long id;
-  private LocalDateTime fecha_inicial;
-  private LocalDateTime fecha_final;
+  private final LocalDateTime fecha_inicial;
+  private final LocalDateTime fecha_final;
 
   public CriterioFecha(LocalDateTime fecha_inicial, LocalDateTime fecha_final) {
     this.fecha_final = fecha_final;

@@ -35,8 +35,9 @@ public class Coleccion {
     }
 
     public void agregarHechos(List<Hecho> hechos){
-        List<Hecho> cumplenCriterio = criterioDePertenencia.cumpleCriterio(hechos).stream().filter(hecho -> !hecho.getEliminado()).toList();
-        hechos.addAll(cumplenCriterio);
+        List<Hecho> cumplenCriterio = criterioDePertenencia.cumpleCriterio(hechos)
+                .stream().filter(hecho -> !hecho.getEliminado()).toList();
+        this.hechos.addAll(cumplenCriterio);
     }
     public void agregarHecho(Hecho hecho){
         if(!hecho.getEliminado()){
