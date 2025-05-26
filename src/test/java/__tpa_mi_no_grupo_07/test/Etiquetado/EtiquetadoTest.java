@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
 import java.util.List;
-/* TODO ARREGLAR TEST
+
 public class EtiquetadoTest {
 
     Categoria caidaAeronave = new Categoria("");
@@ -17,7 +17,8 @@ public class EtiquetadoTest {
             caidaAeronave,
             new Ubicacion(-36.868375, -60.343297),
             TipoOrigen.CARGA_MANUAL,
-            LocalDate.of(2001, 11, 29)
+            LocalDate.of(2001, 11, 29).atStartOfDay(),
+            null
     );
 
     @Test
@@ -28,4 +29,3 @@ public class EtiquetadoTest {
 
     }
 }
-*/
