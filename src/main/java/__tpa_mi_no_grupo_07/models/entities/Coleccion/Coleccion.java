@@ -23,17 +23,19 @@ public class Coleccion {
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.hechos = new ArrayList<>();
+        this.hechosId = new ArrayList<>();
       //  this.fuente = fuente;
     }
     public Coleccion(String titulo, String descripcion, List<Long> hechosId, CriterioDePertenencia criterio) {
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.hechosId = new ArrayList<>();
+        this.hechos = new ArrayList<>();
         //  this.fuente = fuente;
     }
 
     public void agregarHechos(List<Hecho> hechos){
-        List<Hecho> cumplenCriterio = criterioDePertenencia.cumpleCriterio(hechos);
+        List<Hecho> cumplenCriterio = criterioDePertenencia.cumpleCriterio(hechos).stream().filter(hecho -> !hecho.getEliminado()).toList();
         hechos.addAll(cumplenCriterio);
     }
     public void agregarHecho(Hecho hecho){
