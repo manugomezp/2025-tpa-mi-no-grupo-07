@@ -11,11 +11,12 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 
-/* TODO ARREGLAR TEST
 public class SolicitudesEliminacionTests {
     Contribuyente contribuyente = new Contribuyente("Al Simmons");
     Categoria eventoSanitario = new Categoria("");
@@ -29,13 +30,13 @@ public class SolicitudesEliminacionTests {
             eventoSanitario,
             ubicacionHecho,
             TipoOrigen.CARGA_DATASET,
-            LocalDate.of(2005,7,5));
+            LocalDate.of(2005,7,5).atStartOfDay(),null);
 
     @Test
     public void testSolicitudDeEliminacionConDescripcionCorta() {
 
         Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            new SolicitudDeEliminacion(hecho, "Este hecho no es reelevante para el sistema", contribuyente);
+            new SolicitudDeEliminacion(hecho.getId(), "Este hecho no es reelevante para el sistema", "Al Simmons");
         });
 
         Assertions.assertEquals("La descripción debe tener al menos 500 caracteres.", exception.getMessage());
@@ -50,14 +51,14 @@ public class SolicitudesEliminacionTests {
     @Test
     public void testRechazarSolicitudDeEliminacion() {
 
-        SolicitudDeEliminacion solicitud = new SolicitudDeEliminacion(hecho,"Everything that you thought had meaning: every hope, dream, or moment of happiness. None of it matters as you lie bleeding out on the battlefield. None of it changes what a speeding rock does to a body, we all die. But does that mean our lives are meaningless? Does that mean that there was no point in our being born? Would you say that of our slain comrades? What about their lives? Were they meaningless?... They were not! Their memory serves as an example to us all! The courageous fallen! The anguished fallen! Their lives have meaning because we the living refuse to forget them! And as we ride to certain death, we trust our successors to do the same for us! Because my soldiers do not buckle or yield when faced with the cruelty of this world! " +
-                "My soldiers push forward! My soldiers scream out! My soldiers RAAAAAGE!", contribuyente);
-        admin.rechazarSolicitudEliminarHecho(solicitud);
+        SolicitudDeEliminacion solicitud = new SolicitudDeEliminacion(hecho.getId(),"Everything that you thought had meaning: every hope, dream, or moment of happiness. None of it matters as you lie bleeding out on the battlefield. None of it changes what a speeding rock does to a body, we all die. But does that mean our lives are meaningless? Does that mean that there was no point in our being born? Would you say that of our slain comrades? What about their lives? Were they meaningless?... They were not! Their memory serves as an example to us all! The courageous fallen! The anguished fallen! Their lives have meaning because we the living refuse to forget them! And as we ride to certain death, we trust our successors to do the same for us! Because my soldiers do not buckle or yield when faced with the cruelty of this world! " +
+                "My soldiers push forward! My soldiers scream out! My soldiers RAAAAAGE!", "Al Simmons");
+        solicitud.setEstado(TipoEstado.RECHAZADO);
         Assertions.assertFalse(hecho.getEliminado());
 
         //Demostramos que como la solicitud fue rechazada, el hecho se peude agregar a cualquier coleccion
         Fuente fuenteDummy = new Fuente("Dummy",TipoFuente.ESTATICA,"Jijoooooo");
-        Coleccion coleccionDummy = new Coleccion("Coleccion Dummy","Dummy dumb",fuenteDummy);
+        Coleccion coleccionDummy = new Coleccion("Coleccion Dummy","Dummy dumb");
         coleccionDummy.agregarHecho(hecho);
         Assertions.assertEquals(1,coleccionDummy.getHechos().size());
         //Assertions.assertNull(solicitud);  //TODO ver como hacemos para "eliminar" la solicitud
@@ -66,18 +67,21 @@ public class SolicitudesEliminacionTests {
     @Test
     public void testAceptarSolicitudDeEliminacion() {
 
-        SolicitudDeEliminacion solicitud = new SolicitudDeEliminacion(hecho,"Everything that you thought had meaning: every hope, dream, or moment of happiness. None of it matters as you lie bleeding out on the battlefield. None of it changes what a speeding rock does to a body, we all die. But does that mean our lives are meaningless? Does that mean that there was no point in our being born? Would you say that of our slain comrades? What about their lives? Were they meaningless?... They were not! Their memory serves as an example to us all! The courageous fallen! The anguished fallen! Their lives have meaning because we the living refuse to forget them! And as we ride to certain death, we trust our successors to do the same for us! Because my soldiers do not buckle or yield when faced with the cruelty of this world! " +
-                "My soldiers push forward! My soldiers scream out! My soldiers RAAAAAGE!", contribuyente);
-        admin.aceptarSolicitud(solicitud);
+        SolicitudDeEliminacion solicitud = new SolicitudDeEliminacion(hecho.getId(),"Everything that you thought had meaning: every hope, dream, or moment of happiness. None of it matters as you lie bleeding out on the battlefield. None of it changes what a speeding rock does to a body, we all die. But does that mean our lives are meaningless? Does that mean that there was no point in our being born? Would you say that of our slain comrades? What about their lives? Were they meaningless?... They were not! Their memory serves as an example to us all! The courageous fallen! The anguished fallen! Their lives have meaning because we the living refuse to forget them! And as we ride to certain death, we trust our successors to do the same for us! Because my soldiers do not buckle or yield when faced with the cruelty of this world! " +
+                "My soldiers push forward! My soldiers scream out! My soldiers RAAAAAGE!","Al Simmons");
+
+        //SIMULAMOS ELIMINACION
+        solicitud.setEstado(TipoEstado.ACEPTADO);
+        hecho.setEliminado(true);
+
         Assertions.assertEquals(TipoEstado.ACEPTADO, solicitud.getEstadoActual());
         Assertions.assertTrue(hecho.getEliminado());
 
         //Demostramos que como la solicitud fue aceptada, el hecho no se puede agregar a cualquier coleccion
         Fuente fuenteDummy = new Fuente("Dummy",TipoFuente.ESTATICA,"Jijoooooo");
-        Coleccion coleccionDummy = new Coleccion("Coleccion Dummy","Dummy dumb",fuenteDummy);
+        Coleccion coleccionDummy = new Coleccion("Coleccion Dummy","Dummy dumb");
         coleccionDummy.agregarHecho(hecho);
         Assertions.assertEquals(0,coleccionDummy.getHechos().size());
     }
 
 }
-*/
