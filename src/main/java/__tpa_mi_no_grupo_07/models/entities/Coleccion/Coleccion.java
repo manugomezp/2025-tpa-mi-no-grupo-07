@@ -24,14 +24,20 @@ public class Coleccion {
         this.descripcion = descripcion;
         this.hechos = new ArrayList<>();
         this.hechosId = new ArrayList<>();
-      //  this.fuente = fuente;
     }
     public Coleccion(String titulo, String descripcion, List<Long> hechosId, CriterioDePertenencia criterio) {
         this.titulo = titulo;
         this.descripcion = descripcion;
+        this.criterioDePertenencia = criterio;
         this.hechosId = new ArrayList<>();
         this.hechos = new ArrayList<>();
-        //  this.fuente = fuente;
+    }
+    public Coleccion( String titulo, String descripcion, CriterioDePertenencia criterio) {
+        this.titulo = titulo;
+        this.descripcion = descripcion;
+        this.criterioDePertenencia = criterio;
+        this.hechosId = new ArrayList<>();
+        this.hechos = new ArrayList<>();
     }
 
     public void agregarHechos(List<Hecho> hechos){
