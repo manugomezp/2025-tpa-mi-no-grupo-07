@@ -1,6 +1,7 @@
 package __tpa_mi_no_grupo_07.models.repository.impl;
 
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
+import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoFuente;
 import __tpa_mi_no_grupo_07.models.repository.IHechoRepository;
 
 import java.util.ArrayList;
@@ -31,10 +32,16 @@ public class HechoRepository implements IHechoRepository {
 //                orElse(null);
 //    }
 
+
     @Override
     public void guardar(Hecho hecho) {
         hecho.setId(idGenerator.getAndIncrement());
         this.hechos.add(hecho);
+    }
+
+    @Override
+    public void guardar(List<Hecho> listaHechos) {
+        hechos.addAll(listaHechos);
     }
 
     @Override
@@ -70,6 +77,11 @@ public class HechoRepository implements IHechoRepository {
             }
         }
         throw new NoSuchElementException("No se encontró un hecho con ID: " + hechoActualizado.getId());
+    }
+
+    @Override
+    public Boolean buscarPorTipo( TipoFuente tipoFuente){
+        return hechos.stream().anyMatch(hecho -> Objects.equals(hecho.getTipoFuente(), tipoFuente));
     }
 
 }

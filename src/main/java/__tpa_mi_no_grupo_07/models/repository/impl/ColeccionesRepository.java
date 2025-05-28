@@ -2,6 +2,7 @@ package __tpa_mi_no_grupo_07.models.repository.impl;
 
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Coleccion;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
+import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoFuente;
 import __tpa_mi_no_grupo_07.models.repository.IColeccionesRepository;
 
 import java.util.ArrayList;
@@ -67,5 +68,9 @@ public class ColeccionesRepository implements IColeccionesRepository {
                 .filter(c -> c.getHandle().equalsIgnoreCase(handle))
                 .findFirst()
                 .orElse(null);
+    }
+
+    public Boolean buscarPorTipo( Coleccion coleccion, TipoFuente tipoFuente){
+        return coleccion.getHechos().stream().anyMatch(hecho -> Objects.equals(hecho.getTipoFuente(), tipoFuente));
     }
 }
