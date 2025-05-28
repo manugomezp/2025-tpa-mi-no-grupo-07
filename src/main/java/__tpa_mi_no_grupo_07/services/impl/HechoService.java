@@ -5,6 +5,7 @@ import __tpa_mi_no_grupo_07.models.entities.Coleccion.*;
 import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
 import __tpa_mi_no_grupo_07.models.repository.ICategoriaRepository;
 import __tpa_mi_no_grupo_07.models.repository.IHechoRepository;
+import __tpa_mi_no_grupo_07.models.repository.impl.CategoriaRepository;
 import __tpa_mi_no_grupo_07.services.IHechoService;
 
 import java.time.LocalDate;
@@ -41,5 +42,6 @@ public class HechoService implements IHechoService {
        var hecho = new Hecho(titulo, descrp, categoria, ubicacion, TipoOrigen.CARGA_CONTRIBUYENTE, fecha, fuenteDinamica);
        hechosRepository.guardar(hecho);
     }
+
 
 }

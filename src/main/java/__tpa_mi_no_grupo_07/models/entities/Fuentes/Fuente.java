@@ -13,6 +13,7 @@ public class Fuente {
     @Setter
     private Integer id;
     private String nombre;
+    @Getter
     private TipoFuente tipo;
     @Getter
     private String ruta;
