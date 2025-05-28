@@ -33,8 +33,10 @@ public class HechoRepository implements IHechoRepository {
 
     @Override
     public void guardar(Hecho hecho) {
+        if(hecho.getId()!=null){
         hecho.setId(idGenerator.getAndIncrement());
         this.hechos.add(hecho);
+        }
     }
 
     @Override

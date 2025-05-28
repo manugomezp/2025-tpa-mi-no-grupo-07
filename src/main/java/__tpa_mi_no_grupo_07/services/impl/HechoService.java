@@ -43,5 +43,21 @@ public class HechoService implements IHechoService {
        hechosRepository.guardar(hecho);
     }
 
+    public void editarhecho(Long hecho_id,HechoInputDTO hechoInputDTO){
+        // TODO mas adeante. Validar permisos del usuario. Y validad si quien pide editar el hecho es quien lo creó
+        Integer limite_dias_para_editar = 7;
+        var hecho = hechosRepository.buscarID(hecho_id);
 
+        if(hecho.getfechaDeCarga().plusDays(limite_dias_para_editar) > LocalDateTime.now(){
+            if(hechoInputDTO.getDescripcion()!=null and hechoInputDTO.getDescripcion()!=hecho.getDescripcion()){
+                hecho.setDescripcion(hechoInputDTO.getDescripcion());
+            };
+
+
+
+        }
+
+
+
+    }
 }
