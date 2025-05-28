@@ -20,7 +20,14 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 class ApplicationTests {
+	@Autowired
+	private HechoService hechoService;
 
+	@Autowired
+	private ICategoriaRepository categoriaRepository;
+
+	@Autowired
+	private IHechoRepository hechoRepository;
 	@Test
 	void contextLoads() {
 	}
@@ -58,14 +65,7 @@ class ApplicationTests {
 		assertEquals(TipoOrigen.CARGA_CONTRIBUYENTE, hechos.get(0).getOrigen());
 	}
 
-	@Autowired
-	private HechoService hechoService;
 
-	@Autowired
-	private ICategoriaRepository categoriaRepository;
-
-	@Autowired
-	private IHechoRepository hechoRepository;
 
 	@Test
 	void testCrearHechoAPartirDeFuenteDinamica() {
