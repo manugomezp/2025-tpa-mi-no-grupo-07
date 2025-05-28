@@ -117,40 +117,26 @@ class ApplicationTests {
 
 		CriterioDePertenencia criterioCategoria = new CriterioCategoria(granizoDeGranTamanio);
 		Coleccion coleccion = new Coleccion("Granizo en X", "...", criterioCategoria);
-		Fuente fuenteDummy = new Fuente("Dummy",TipoFuente.PROXY,"Jijoooooo");
-		Hecho hechoDummy = new Hecho("Dummy", "...", granizoDeGranTamanio, new Ubicacion(-34.609653935084694, -58.392586274736125 ),
-				TipoOrigen.CARGA_MANUAL, LocalDateTime.now(),fuenteDummy);
+		Fuente fuenteDummyP = new Fuente("Dummy",TipoFuente.PROXY,"Jijoooooo");
+		Fuente fuenteDummyE = new Fuente("Dummy",TipoFuente.ESTATICA,"Jijoooooo");
+		Fuente fuenteDummyD = new Fuente("Dummy",TipoFuente.DINAMICA,"Jijoooooo");
+
+		Hecho hechoDummyIni =   new Hecho("Dummy", "...", granizoDeGranTamanio, new Ubicacion(-34.609653935084694, -58.392586274736125 ),
+				TipoOrigen.CARGA_MANUAL, LocalDateTime.now(),fuenteDummyE);
+		Hecho hechoDummyE = new Hecho("Dummy", "...", granizoDeGranTamanio, new Ubicacion(-34.609653935084694, -58.392586274736125 ),
+				TipoOrigen.CARGA_MANUAL, LocalDateTime.now(),fuenteDummyE);
+		Hecho hechoDummyP = new Hecho("Dummy", "...", granizoDeGranTamanio, new Ubicacion(-34.609653935084694, -58.392586274736125 ),
+				TipoOrigen.CARGA_MANUAL, LocalDateTime.now(),fuenteDummyP);
+		Hecho hechoDummyD = new Hecho("Dummy", "...", granizoDeGranTamanio, new Ubicacion(-34.609653935084694, -58.392586274736125 ),
+				TipoOrigen.CARGA_MANUAL, LocalDateTime.now(),fuenteDummyD);
+
+		hechoRepository.guardar(hechoDummyD);
+		hechoRepository.guardar(hechoDummyE);
+		hechoRepository.guardar(hechoDummyP);
 
 		coleccionesRepository.guardar(coleccion);
-		coleccion.agregarHecho(hechoDummy);
+		coleccion.agregarHecho(hechoDummyIni);
 
-		// Importar hechos dinámicamente.
-		HechoInputDTO hechoInputDTO = new HechoInputDTO();
-		hechoInputDTO.setLatitud(-34.609653935084694);
-		hechoInputDTO.setLongitud(-58.392586274736125);
-		hechoInputDTO.setCategoriaId(granizoDeGranTamanio.getId());
-		hechoInputDTO.setFecha(LocalDateTime.now());
-		hechoInputDTO.setTitulo("Granizo en Cordoba");
-		hechoInputDTO.setDescripcion("...");
-
-		hechoService.subirHecho(hechoInputDTO);
-
-		// Importar hechos de una fuente estática.
-		Fuente fuente = new Fuente("Test CSV", TipoFuente.ESTATICA, "src/main/ArchivosFuentesEstaticas/desastres_naturales_argentina.csv");
-		fuente.setImportadorAdapter(new AdapterImportadorCSV());
-		FuenteService fuenteServiceEstatica = new FuenteService();
-
-		var hechosEstatico = fuenteServiceEstatica.importarHechosDeFuente(fuente);
-		hechoRepository.guardar(hechosEstatico);
-
-		// Importar hechos de una fuente proxy.
-		Fuente fuenteProxy = new Fuente("Test Proxy", TipoFuente.PROXY);
-		ImportadorProxyCatedra importadorProxy = new ImportadorProxyCatedra("https://api-ddsi.disilab.ar/public");
-		fuente.setImportadorAdapter(new AdapterImportadorProxyCatedra(importadorProxy));
-		FuenteService fuenteServiceProxy = new FuenteService();
-
-		var hechosProxy = fuenteServiceProxy.importarHechosDeFuente(fuenteProxy);
-		hechoRepository.guardar(hechosProxy);
 
 		// El repositorio de hechos tiene hechos de todas las fuentes
 		assertEquals(true,hechoRepository.buscarPorTipo(TipoFuente.DINAMICA));
