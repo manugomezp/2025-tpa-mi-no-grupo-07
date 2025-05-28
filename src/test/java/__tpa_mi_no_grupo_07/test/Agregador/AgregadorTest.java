@@ -1,4 +1,4 @@
-package __tpa_mi_no_grupo_07.Agregador;
+package __tpa_mi_no_grupo_07.test.Agregador;
 import __tpa_mi_no_grupo_07.models.dtos.input.HechoInputDTO;
 import __tpa_mi_no_grupo_07.models.entities.CriteriosPertenencia.CriterioCategoria;
 import __tpa_mi_no_grupo_07.models.entities.CriteriosPertenencia.CriterioDePertenencia;
@@ -10,6 +10,9 @@ import __tpa_mi_no_grupo_07.services.impl.HechoService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.stereotype.Component;
+import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
+
 import __tpa_mi_no_grupo_07.models.entities.Fuentes.*;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.*;
 import __tpa_mi_no_grupo_07.services.impl.FuenteService;
@@ -20,12 +23,14 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@SpringBootTest
 public class AgregadorTest {
 
     @Autowired
 	private HechoService hechoService;
 
-	@Autowired
+	
+    @Autowired
 	private ICategoriaRepository categoriaRepository;
 
 	@Autowired
@@ -43,7 +48,7 @@ public class AgregadorTest {
     @Test
 	void testColeccionConHechosDeCualquierFuente(){
 		Categoria granizoDeGranTamanio = new Categoria("Granizo de gran tamanio");
-		categoriaRepository.guardar(granizoDeGranTamanio);
+		this.categoriaRepository.guardar(granizoDeGranTamanio);
 
 		CriterioDePertenencia criterioCategoria = new CriterioCategoria(granizoDeGranTamanio);
 		Coleccion coleccion = new Coleccion("Granizo en X", "...", criterioCategoria);
