@@ -43,16 +43,30 @@ public class HechoService implements IHechoService {
        hechosRepository.guardar(hecho);
     }
 
-    public void editarhecho(Long hecho_id,HechoInputDTO hechoInputDTO){
+}
+
+
+
+    /*
+    public void editarhecho(HechoInputDTO hechoInputDTO){
         // TODO mas adeante. Validar permisos del usuario. Y validad si quien pide editar el hecho es quien lo creó
         Integer limite_dias_para_editar = 7;
-        var hecho = hechosRepository.buscarID(hecho_id);
+        var hecho = hechosRepository.buscarID(hechoInputDTO.getId());
 
         if(hecho.getfechaDeCarga().plusDays(limite_dias_para_editar) > LocalDateTime.now(){
-            if(hechoInputDTO.getDescripcion()!=null and hechoInputDTO.getDescripcion()!=hecho.getDescripcion()){
+            if(hechoInputDTO.getDescripcion()!=null && hechoInputDTO.getDescripcion()!=hecho.getDescripcion()){
                 hecho.setDescripcion(hechoInputDTO.getDescripcion());
             };
 
+            if(hechoInputDTO.getTitle()!=hecho.getTitle()){
+                hecho.setTitle(hechoInputDTO.setTitle());
+            };
+            if(hechoInputDTO.getCategoria()!=hecho.getCategoria()){
+                hecho.getCategoria(hechoInputDTO.getCategoria());
+            };
+            if(hechoInputDTO.getCategoria()!=hecho.getCategoria()){
+                hecho.getCategoria(hechoInputDTO.getCategoria());
+            };
 
 
         }
@@ -60,4 +74,4 @@ public class HechoService implements IHechoService {
 
 
     }
-}
+
