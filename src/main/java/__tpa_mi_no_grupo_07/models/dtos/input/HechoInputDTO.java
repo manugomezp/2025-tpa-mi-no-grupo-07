@@ -9,6 +9,7 @@ import java.time.LocalDateTime;
 @Setter
 @Getter
 public class HechoInputDTO {
+    Long Id;
     String titulo;
     String descripcion;
     Long categoriaId;
