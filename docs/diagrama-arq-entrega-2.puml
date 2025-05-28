@@ -1,0 +1,48 @@
+@startuml
+skinparam componentStyle rectangle
+skinparam defaultTextAlignment center
+skinparam linetype ortho
+
+actor Usuario
+
+node "Servidor Web" {
+    component "Servicio Web/API\nREST (WebAPI)" as WebAPI
+}
+
+node "Nodo de Agregación" {
+    component "Servicio de Agregación" as Agregador
+    component "Repositorio de Colecciones" as Colecciones
+}
+
+node "Nodo de Moderación" {
+    component "Moderación de\nSolicitudes" as Moderacion
+    component "Detector de Spam\n(interface DetectorDeSpam)" as SpamDetector
+}
+
+node "Nodo de Fuente Estática" {
+    component "Fuente Estática\n(CSV Dataset)" as Estatica
+}
+
+node "Nodo de Fuente Dinámica" {
+    component "Fuente Dinámica\n(Subida de Hechos)" as Dinamica
+}
+
+node "Nodo de Fuente Proxy" {
+    component "Fuente Proxy\n(Integración externa)" as Proxy
+}
+
+cloud "API REST de otra\ninstancia MetaMapa" as MetaMapaAPI
+
+Usuario --> WebAPI : Navega / Contribuye
+WebAPI --> Agregador : Consulta hechos y colecciones
+Agregador --> Estatica : Consulta hechos CSV
+Agregador --> Dinamica : Consulta hechos de usuarios
+Agregador --> Proxy : Consulta hechos externos
+Proxy --> MetaMapaAPI : API REST (GET /hechos)
+
+Agregador --> Colecciones : Actualiza cada 1h
+WebAPI --> Moderacion : Envía solicitud de eliminación
+Moderacion --> SpamDetector : Verifica spam
+Moderacion --> Agregador : Marca hechos para exclusión
+
+@enduml

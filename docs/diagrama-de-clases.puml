@@ -1,0 +1,190 @@
+@startuml
+class ImportadorCSV {
++ List<String> importarArchivoCSV(String ruta)
+}
+
+class AdapterImportadorCSV{
+- ImportadorCSV importadorCSV
++ List<Hecho> importarCSV(Fuente fuente)
+}
+
+interface ImportadorFuente {
++ List<Hecho> imortarCSV(Fuente fuente)
+}
+
+class Fuente {
+- String nombre
+- TipoFuente tipo
+- String ruta
+- ImportadorFuente importadorAdapter
++ Void importarFuenteCSV()
+}
+
+enum TipoFuente {
+ESTATICA
+DINAMICA
+PROXY
+}
+
+class Coleccion {
+- List<Hecho> hechos
+- String titulo
+- String descripcion
+- Fuente fuente
+- criterioPertenencia criterioPertenencia
++ List<Hecho> filtrado(criterioPertenencia criterioPertenencia)
++ void agregarHecho(Hecho hecho)
++ void agregarHechos()
+}
+
+interface criterioPertenencia {
++ List<Hecho> cumpleCriterio(List<Hecho> hechos)
+}
+
+
+class CriterioTitulo {
+- String titulo
++ List<Hecho> cumpleCriterio(List<Hecho> hechos)
+}
+
+class CriterioCategoria {
+- Categoria categoria
++ List<Hecho> cumpleCriterio(List<Hecho> hechos)
+}
+
+class CriterioUbicacion {
+- Ubicacion ubicacion
+- double distanciaMaximaKm
++ List<Hecho> cumpleCriterio(List<Hecho> hechos)
+}
+
+class CriterioFecha {
+- Date fecha_inicial
+- Date fecha_final
++ List<Hecho> cumpleCriterio(List<Hecho> hechos)
+}
+
+class CriterioCompuesto {
+- List<criterioPertenencia> criterios
++ List<Hecho> cumpleCriterio(List<Hecho> hechos)
++ void addCriterio(criterioPertenencia criterio)
+}
+
+class Hecho {
+- String titulo
+- String descripcion
+- Categoria categoria
+- ContenidoMultimedia contenidoMultimedia
+- LocalDate fechaDelHecho
+- LocalDateTime fechaDeCarga
+- Ubicacion ubicacion
+- TipoOrigen origen
+- Boolean eliminado
+- List<Etiqueta> etiquetas
+- Fuente fuente
++ Integer edad()
+}
+
+class ContenidoMultimedia {
+- String ruta
+- TipoMultimedia tipo
+}
+
+enum TipoMultimedia {
+FOTO
+VIDEO
+}
+
+class Ubicacion {
+- String referencia
+- Double latitud
+- Double longitud
++ Boolean estaCerca(Double latitud, Double longitud, Double distanciaMaximaKm)
+}
+
+enum TipoOrigen {
+CARGA_DATASET
+CARGA_MANUAL
+CARGA_CONTRIBUYENTE
+}
+
+class SolicitudDeEliminacion {
+- Hecho hecho
+- String descripcion
+- Contribuyente solicitante
+- Administrador adminEncargado
+- Estado estado
++ void aceptarEliminacion()
++ void rechazarEliminacion()
+}
+
+class Administrador {
+- String nombreCompleto
+- Usuario usuario
+}
+
+class Contribuyente {
+- String nombre
+- String apellido
+- Date fechaNacimiento
+- Usuario usuario
+}
+
+class Usuario {
+- String nombreUsuario
+- String contrasenia
+- Date fechaDelIngreso
+}
+
+class Categoria {
+- String tipo
+}
+
+class Etiqueta {
+- String nombre
+}
+
+class Estado {
+- TipoDeEstado estadoActual
+- Administrador responsable
+- LocalDate fechaSeteo
+- String observaciones
+}
+
+enum TipoDeEstado {
+PENDIENTE
+ACEPTADO
+RECHAZADO
+}
+
+ImportadorCSV <-- AdapterImportadorCSV
+AdapterImportadorCSV ..> ImportadorFuente
+ImportadorFuente <-- Fuente
+TipoFuente <- Fuente
+Fuente <- Coleccion
+Coleccion -> criterioPertenencia
+criterioPertenencia <|.. CriterioUbicacion
+criterioPertenencia <|.. CriterioTitulo
+criterioPertenencia <|.. CriterioCategoria
+criterioPertenencia <|.. CriterioFecha
+criterioPertenencia <|.. CriterioCompuesto
+criterioPertenencia "*"<-- CriterioCompuesto
+Coleccion -->"*" Hecho
+Hecho --> Fuente
+Hecho --> Ubicacion
+Hecho --> ContenidoMultimedia
+ContenidoMultimedia --> TipoMultimedia
+TipoOrigen <- Hecho
+Etiqueta <- Hecho
+Ubicacion <- CriterioUbicacion
+Hecho <--- SolicitudDeEliminacion
+Contribuyente <- SolicitudDeEliminacion
+Administrador <- SolicitudDeEliminacion
+Contribuyente --> Usuario
+Administrador --> Usuario
+Hecho -> Categoria
+Categoria <- CriterioCategoria
+SolicitudDeEliminacion -> Estado
+Estado -> TipoDeEstado
+
+@enduml
