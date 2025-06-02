@@ -1,7 +1,8 @@
 package org.Agregador.schedulers;
 
 
-import __tpa_mi_no_grupo_07.services.IAgregadorService;
+
+import org.Agregador.services.IAgregadorService;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 

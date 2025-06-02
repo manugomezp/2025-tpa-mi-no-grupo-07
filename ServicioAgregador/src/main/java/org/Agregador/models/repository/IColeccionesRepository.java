@@ -2,6 +2,9 @@ package org.Agregador.models.repository;
 
 
 
+import org.Agregador.models.entities.Coleccion.Coleccion;
+import org.Agregador.models.entities.Coleccion.TipoFuente;
+
 import java.util.List;
 
 public interface IColeccionesRepository{

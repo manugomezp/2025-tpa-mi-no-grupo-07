@@ -1,6 +1,8 @@
 package org.Agregador.models.entities.CriteriosPertenencia;
 
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
+
+
+import org.Agregador.models.entities.Coleccion.Hecho;
 
 import java.util.List;
 

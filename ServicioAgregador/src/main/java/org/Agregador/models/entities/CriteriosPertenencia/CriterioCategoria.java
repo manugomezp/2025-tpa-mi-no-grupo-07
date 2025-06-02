@@ -2,6 +2,8 @@ package org.Agregador.models.entities.CriteriosPertenencia;
 
 
 import lombok.Getter;
+import org.Agregador.models.entities.Coleccion.Categoria;
+import org.Agregador.models.entities.Coleccion.Hecho;
 
 import java.util.List;
 @Getter

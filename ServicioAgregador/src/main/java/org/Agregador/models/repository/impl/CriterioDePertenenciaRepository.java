@@ -1,7 +1,8 @@
 package org.Agregador.models.repository.impl;
 
-import __tpa_mi_no_grupo_07.models.entities.CriteriosPertenencia.CriterioDePertenencia;
-import __tpa_mi_no_grupo_07.models.repository.ICriterioDePertenenciaRepository;
+
+import org.Agregador.models.entities.CriteriosPertenencia.CriterioDePertenencia;
+import org.Agregador.models.repository.ICriterioDePertenenciaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;

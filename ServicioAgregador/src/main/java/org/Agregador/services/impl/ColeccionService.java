@@ -1,13 +1,9 @@
 package org.Agregador.services.impl;
 
-import __tpa_mi_no_grupo_07.models.dtos.input.ColeccionInputDTO;
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.Coleccion;
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
-import __tpa_mi_no_grupo_07.models.entities.CriteriosPertenencia.CriterioDePertenencia;
-import __tpa_mi_no_grupo_07.models.repository.IColeccionesRepository;
-import __tpa_mi_no_grupo_07.models.repository.ICriterioDePertenenciaRepository;
-import __tpa_mi_no_grupo_07.models.repository.IHechoRepository;
-import __tpa_mi_no_grupo_07.services.IColeccionService;
+
+import org.Agregador.services.IColeccionService;
+import org.Agregador.models.repository.IColeccionesRepository;
+import org.Agregador.models.repository.ICriterioDePertenenciaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

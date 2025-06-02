@@ -1,8 +1,9 @@
 package org.Agregador.models.repository.impl;
 
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.Coleccion;
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoFuente;
-import __tpa_mi_no_grupo_07.models.repository.IColeccionesRepository;
+
+import org.Agregador.models.entities.Coleccion.Coleccion;
+import org.Agregador.models.entities.Coleccion.TipoFuente;
+import org.Agregador.models.repository.IColeccionesRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;

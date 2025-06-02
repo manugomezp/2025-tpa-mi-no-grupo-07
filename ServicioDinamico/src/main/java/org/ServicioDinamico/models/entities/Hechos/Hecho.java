@@ -27,7 +27,7 @@ public class Hecho {
     private Boolean procesado;
 
 
-    public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, TipoFuente tipoFuente) {
+    public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga) {
         this.id = id;
         this.titulo = titulo;
         this.descripcion = descripcion;
