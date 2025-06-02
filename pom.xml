@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	<parent>
 		<groupId>org.springframework.boot</groupId>
@@ -11,8 +11,7 @@
 	<groupId>2025-tpa-mi-no-grupo-07</groupId>
 	<artifactId>2025-tpa-mi-no-grupo-07</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-    <packaging>pom</packaging>
-    <name>2025-tpa-mi-no-grupo-07</name>
+	<name>2025-tpa-mi-no-grupo-07</name>
 	<description>Metamapa</description>
 	<url/>
 	<licenses>
@@ -21,13 +20,7 @@
 	<developers>
 		<developer/>
 	</developers>
-    <modules>
-        <module>AGREGADOR</module>
-		<module>ESTATICO</module>
-		<module>DINAMICO</module>
-		<module>PROXY</module>
-	</modules>
-    <scm>
+	<scm>
 		<connection/>
 		<developerConnection/>
 		<tag/>
@@ -38,22 +31,22 @@
 	</properties>
 	<dependencies>
 		<dependency>
-		<groupId>io.sourceforge.github.components</groupId>
-		<artifactId>opencsv</artifactId>
-		<version>1.2.2</version>
+			<groupId>io.sourceforge.github.components</groupId>
+			<artifactId>opencsv</artifactId>
+			<version>1.2.2</version>
 		</dependency>
 
 		<dependency>
-		<groupId>org.junit.jupiter</groupId>
-		<artifactId>junit-jupiter-engine</artifactId>
-		
-		<scope>test</scope>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter-engine</artifactId>
+
+			<scope>test</scope>
 		</dependency>
 		<dependency>
-		<groupId>org.mockito</groupId>
-		<artifactId>mockito-core</artifactId>
-		
-		<scope>test</scope>
+			<groupId>org.mockito</groupId>
+			<artifactId>mockito-core</artifactId>
+
+			<scope>test</scope>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -109,7 +102,7 @@
 
 
 	<dependencyManagement>
-	
+
 
 		<dependencies>
 
@@ -126,9 +119,9 @@
 				<version>5.14.2</version>
 			</dependency>
 
-		
 
-			
+
+
 
 		</dependencies>
 

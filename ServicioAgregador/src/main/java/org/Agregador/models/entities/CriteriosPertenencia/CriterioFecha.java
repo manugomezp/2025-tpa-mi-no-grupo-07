@@ -1,9 +1,8 @@
-package __tpa_mi_no_grupo_07.models.entities.CriteriosPertenencia;
+package org.Agregador.models.entities.CriteriosPertenencia;
 
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
 import lombok.Getter;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 @Getter

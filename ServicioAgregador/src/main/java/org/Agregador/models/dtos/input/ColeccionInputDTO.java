@@ -1,0 +1,17 @@
+package org.Agregador.models.dtos.input;
+
+
+
+import lombok.Getter;
+
+import java.util.List;
+
+@Getter
+public class ColeccionInputDTO {
+    //Long coleccionId;
+    String titulo;
+    String descripcion;
+    List<Long> hechosId;
+    Long criterioDePertenenciaId;
+
+}
