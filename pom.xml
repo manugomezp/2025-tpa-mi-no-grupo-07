@@ -11,7 +11,8 @@
 	<groupId>2025-tpa-mi-no-grupo-07</groupId>
 	<artifactId>2025-tpa-mi-no-grupo-07</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>2025-tpa-mi-no-grupo-07</name>
+    <packaging>pom</packaging>
+    <name>2025-tpa-mi-no-grupo-07</name>
 	<description>Metamapa</description>
 	<url/>
 	<licenses>
@@ -20,7 +21,13 @@
 	<developers>
 		<developer/>
 	</developers>
-	<scm>
+    <modules>
+        <module>AGREGADOR</module>
+		<module>ESTATICO</module>
+		<module>DINAMICO</module>
+		<module>PROXY</module>
+	</modules>
+    <scm>
 		<connection/>
 		<developerConnection/>
 		<tag/>
