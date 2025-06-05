@@ -58,7 +58,7 @@ public class HechoRepository implements IHechoRepository {
 
     @Override
     public Hecho buscarID(Long id) {
-        return hechos.stream().filter(hecho -> Objects.equals(hecho.getId(), id))
+        return hechos.stream().filter(hecho -> Objects.equals(hecho.getId(), id) && !hecho.getEliminado())
             .findFirst()
             .orElse(null);
     }

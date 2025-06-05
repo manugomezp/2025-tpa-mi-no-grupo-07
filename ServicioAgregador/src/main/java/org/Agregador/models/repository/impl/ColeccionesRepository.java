@@ -2,6 +2,7 @@ package org.Agregador.models.repository.impl;
 
 
 import org.Agregador.models.entities.Coleccion.Coleccion;
+import org.Agregador.models.entities.Coleccion.Hecho;
 import org.Agregador.models.entities.Coleccion.TipoFuente;
 import org.Agregador.models.repository.IColeccionesRepository;
 import org.springframework.stereotype.Repository;
@@ -72,4 +73,21 @@ public class ColeccionesRepository implements IColeccionesRepository {
     public Boolean buscarPorTipo( Coleccion coleccion, TipoFuente tipoFuente){
         return coleccion.getHechos().stream().anyMatch(hecho -> Objects.equals(hecho.getTipoFuente(), tipoFuente));
     }
+
+    // Hay dos casos posibles cuando un hecho es 'eliminado'
+    // 1) el Hecho no fue agregado a una colección, entonces jamás será agregado debido al uso del método agregarHechos(..) en clase Colección.
+    // 2) el Hecho ya está en una colección, por lo que hay que sacarlo de ahí.
+
+    public void eliminarHechoDeColecciones(Long hechoId){
+        // forEach para modificar Colecciones es MALA PRÁCTICA
+        // puede producir errores en tiempo de ejecución
+       //  colecciones.forEach(coleccion -> eliminarHechoDeColeccion(coleccion, hechoId));
+
+        colecciones.removeIf(coleccion -> eliminarHechoDeColeccion(coleccion, hechoId));
+    }
+
+    public Boolean eliminarHechoDeColeccion(Coleccion coleccion, Long hechoId){
+        return coleccion.eliminarHecho(hechoId);
+    }
+
 }

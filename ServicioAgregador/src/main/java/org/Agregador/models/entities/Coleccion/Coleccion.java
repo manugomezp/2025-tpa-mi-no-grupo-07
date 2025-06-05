@@ -22,7 +22,7 @@ public class Coleccion {
     public Coleccion(String titulo, String descripcion) {
         this.titulo = titulo;
         this.descripcion = descripcion;
-        this.hechos = new ArrayList<>();
+       // this.hechos = new ArrayList<>();
         this.hechosId = new ArrayList<>();
     }
     public Coleccion(String titulo, String descripcion, List<Long> hechosId, CriterioDePertenencia criterio) {
@@ -30,20 +30,20 @@ public class Coleccion {
         this.descripcion = descripcion;
         this.criterioDePertenencia = criterio;
         this.hechosId = new ArrayList<>();
-        this.hechos = new ArrayList<>();
+      //  this.hechos = new ArrayList<>();
     }
     public Coleccion( String titulo, String descripcion, CriterioDePertenencia criterio) {
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.criterioDePertenencia = criterio;
         this.hechosId = new ArrayList<>();
-        this.hechos = new ArrayList<>();
+      //  this.hechos = new ArrayList<>();
     }
 
     public void agregarHechos(List<Hecho> hechos){
         List<Hecho> cumplenCriterio = criterioDePertenencia.cumpleCriterio(hechos)
                 .stream().filter(hecho -> !hecho.getEliminado()).toList();
-        this.hechos.addAll(cumplenCriterio);
+        hechosId.addAll(cumplenCriterio.stream().map(Hecho::getId).toList());
     }
     public void agregarHecho(Hecho hecho){
         if(!hecho.getEliminado()){
@@ -53,6 +53,10 @@ public class Coleccion {
     public List<Hecho> filtrado(CriterioDePertenencia criterioDePertenencia){
         List<Hecho> hechosAFiltrar = hechos;
         return criterioDePertenencia.cumpleCriterio(hechosAFiltrar);
+    }
+
+    public Boolean eliminarHecho(Long hechoId){
+        return this.hechosId.remove(hechoId);
     }
     public String generarHandle(Long id) {
         return String.format("COL%05d", id);  // Ej: COL00001

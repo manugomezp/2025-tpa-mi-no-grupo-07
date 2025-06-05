@@ -56,7 +56,7 @@ public class Hecho {
         this.eliminado = false;
         this.procesado = false;
     }
-    public Hecho(String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, Fuente fuente) {
+    public Hecho(String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, TipoFuente tipoFuente) {
         this.id = null;
         this.titulo = titulo;
         this.descripcion = descripcion;
@@ -67,6 +67,7 @@ public class Hecho {
         this.origen = origen;
         this.etiqueta = new ArrayList<>();
         this.fechaActualizacion = fechaDeCarga;
+        this.tipoFuente = tipoFuente;
         this.eliminado = false;
         this.procesado = false;
     }
@@ -76,7 +77,7 @@ public class Hecho {
     public double getLatitud(){return ubicacion.getLatitud();}
     public double getLongitud(){return ubicacion.getLongitud();}
     public Long getCategoriaId(){return categoria.getId();}
-    public TipoFuente getTipoFuente(){return fuente.getTipo();}
+   // public TipoFuente getTipoFuente(){return fuente.getTipo();}
 
 
 }

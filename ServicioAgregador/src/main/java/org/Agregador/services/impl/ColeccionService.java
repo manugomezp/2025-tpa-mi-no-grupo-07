@@ -1,6 +1,11 @@
 package org.Agregador.services.impl;
 
 
+import org.Agregador.models.dtos.input.ColeccionInputDTO;
+import org.Agregador.models.entities.Coleccion.Coleccion;
+import org.Agregador.models.entities.Coleccion.Hecho;
+import org.Agregador.models.entities.CriteriosPertenencia.CriterioDePertenencia;
+import org.Agregador.models.repository.IHechoRepository;
 import org.Agregador.services.IColeccionService;
 import org.Agregador.models.repository.IColeccionesRepository;
 import org.Agregador.models.repository.ICriterioDePertenenciaRepository;

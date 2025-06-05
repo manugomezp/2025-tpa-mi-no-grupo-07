@@ -17,8 +17,6 @@ public class AgregadorService implements IAgregadorService {
 
   @Autowired
   private IHechoRepository hechoRepository;
-
-
   @Autowired
   private IColeccionesRepository coleccionesRepository;
 
@@ -61,6 +59,20 @@ public class AgregadorService implements IAgregadorService {
       // Seteamos los hechos como procesados, y los actualizamos
       hechos_no_procesados.forEach(hecho -> hecho.setProcesado(true));
       hechos_no_procesados.forEach(hecho -> hechoRepository.actualizar(hecho));
+  }
+
+
+  // El admin acepta la solicitudDeEliminacion que involucra al hecho.
+  // Entonces, el FRONTEND envía el json con la info del hecho a eliminar
+  // Acá nos interesa el id del hecho, que nos va a llegar por el controller del Agregador.
+  @Override
+  public void eliminarHecho(Long hechoId) {
+    this.hechoRepository.buscarID(hechoId).setEliminado(true);
+    // El hecho se 'oculta' para que no sea agregado a nuevas colecciones,
+    // pero qué hacemos con aquellos hechos que ya están en alguna/s coleccion/es?
+    // Se debe buscar en cada colección si está el hecho y en caso de que estuviera
+    // se debe eliminar de la colección.
+    this.coleccionesRepository.eliminarHechoDeColecciones(hechoId);
   }
 
 }

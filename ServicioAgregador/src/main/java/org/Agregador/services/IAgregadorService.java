@@ -15,4 +15,5 @@ public interface IAgregadorService {
 
   public void refrescarColecciones();
 
+  void eliminarHecho(Long hechoId);
 }
