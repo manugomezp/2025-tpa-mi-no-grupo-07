@@ -56,7 +56,7 @@ public class Hecho {
         this.eliminado = false;
         this.procesado = false;
     }
-    public Hecho(String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, TipoFuente tipoFuente) {
+    public Hecho( String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, TipoFuente tipoFuente) {
         this.id = null;
         this.titulo = titulo;
         this.descripcion = descripcion;
@@ -69,7 +69,7 @@ public class Hecho {
         this.fechaActualizacion = fechaDeCarga;
         this.tipoFuente = tipoFuente;
         this.eliminado = false;
-        this.procesado = false;
+
     }
 
 

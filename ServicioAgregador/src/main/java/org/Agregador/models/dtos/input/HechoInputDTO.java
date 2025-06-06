@@ -3,17 +3,23 @@ package org.Agregador.models.dtos.input;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Setter
 @Getter
 public class HechoInputDTO {
-    Long Id;
+    //Long Id;
+    // Si cada fuente va a 'instanciar' sus propios hechos, los IDs se pueden repetir.
+    // Por ende, sería conveniente que los hechos 'lleguen' al Agregador sin ID y que aquí
+    // se le asigne uno de manera tal que no haya IDs repetidos.
     String titulo;
     String descripcion;
     Long categoriaId;
     double latitud;
     double longitud;
-    LocalDateTime fecha;
+    LocalDateTime fechaDelHecho;
+    LocalDate fechaDeCarga;
+    Boolean procesado;
 }
 
