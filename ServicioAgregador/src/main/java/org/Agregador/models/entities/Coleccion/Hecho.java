@@ -73,10 +73,10 @@ public class Hecho {
     }
 
 
-    public Boolean getEliminado(){return eliminado;}
-    public double getLatitud(){return ubicacion.getLatitud();}
-    public double getLongitud(){return ubicacion.getLongitud();}
-    public Long getCategoriaId(){return categoria.getId();}
+//    public Boolean getEliminado(){return eliminado;}
+//    public double getLatitud(){return ubicacion.getLatitud();}
+//    public double getLongitud(){return ubicacion.getLongitud();}
+//    public Long getCategoriaId(){return categoria.getId();}
 
 
 

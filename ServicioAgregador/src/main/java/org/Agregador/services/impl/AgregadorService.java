@@ -76,41 +76,25 @@ public class AgregadorService implements IAgregadorService {
 
   // Se hace un GET para cada API que exponen los Servicios de las Fuentes
   // Debo buscar los hechos de cada fuente excepto la PROXY, que se obtienen en tiempo real
-  public void refrescarColecciones(){
+  public void refrescarColecciones() {
 
     // No me convence el .block(). Lo uso para salir del tipo Mono, pero estaría rompiendo el asincronismo.
     // Entonces me pregunto, ¿Qué pasa si el cron y getHechosDinamica/Estatica se ejecutan concurrentemente?
     //
     List<Hecho> hechosDinamicos = ListaInputsToHechos(Objects.requireNonNull(getHechosDinamica().block()), TipoOrigen.CARGA_CONTRIBUYENTE, TipoFuente.DINAMICA);
     List<Hecho> hechosEstaticos = ListaInputsToHechos(Objects.requireNonNull(getHechosEstatica().block()), TipoOrigen.CARGA_DATASET, TipoFuente.ESTATICA);
-    List<Hecho> hechos = new ArrayList<>();
-    hechos.addAll(hechosDinamicos);
-    hechos.addAll(hechosEstaticos);
-    hechoRepository.guardar(hechos);
+    List<Hecho> noProcesados = new ArrayList<>();
+    noProcesados.addAll(hechosDinamicos);
+    noProcesados.addAll(hechosEstaticos);
+    hechoRepository.guardar(noProcesados);
 
-    /// En lugar de verificar que el hecho haya sido procesado antes de ponerlo en una colección, podemos pedirle a las
-    // fuentes que NO envíen hechos procesados.
+  //  List<Hecho> hechos_no_procesados = this.hechoRepository.buscarNoProcesados();
     List<Coleccion> colecciones = coleccionesRepository.buscarATodos();
-    colecciones.forEach(coleccion -> coleccion.agregarHechos(hechos));
+    colecciones.forEach(coleccion -> coleccion.agregarHechos(noProcesados));
     colecciones.forEach(coleccion -> coleccionesRepository.actualizarColeccion(coleccion));
-    // No tocamos el atributo PROCESADO porque esperamos que eso sea responsabilidad de la fuente
+    noProcesados.forEach(hecho -> hecho.setProcesado(true));
+    noProcesados.forEach(hecho -> hechoRepository.actualizar(hecho));
   }
-  //  public void refrescarColecciones(){
-//      // Traemos los hechos no procesados, y las colecciones
-//      List<Hecho> hechos_no_procesados = this.hechoRepository.buscarNoProcesados();
-//      List<Coleccion> colecciones = this.coleccionesRepository.buscarATodos();
-//      //Agregamos los hechos que correspondan a cada coleccion y las guardamos(actualizamos)
-//      colecciones.forEach(coleccion -> {coleccion.agregarHechos(hechos_no_procesados);});
-//      colecciones.forEach(coleccion -> coleccionesRepository.actualizarColeccion(coleccion));
-//      // Seteamos los hechos como procesados, y los actualizamos
-//      hechos_no_procesados.forEach(hecho -> hecho.setProcesado(true));
-//      hechos_no_procesados.forEach(hecho -> hechoRepository.actualizar(hecho));
-//  }
-
-
-
-
-
   @Override
   public List<HechoOutputDTO> buscarHechos() {
     var hechos = this.hechoRepository.buscarATodos();
@@ -143,13 +127,9 @@ public class AgregadorService implements IAgregadorService {
   // Acá nos interesa el id del hecho, que nos va a llegar por el controller del Agregador.
   @Override
   public void eliminarHecho(Long hechoId) {
-    this.hechoRepository.buscarID(hechoId).setEliminado(true);
-    // El hecho se 'oculta' para que no sea agregado a nuevas colecciones,
-    // pero qué hacemos con aquellos hechos que ya están en alguna/s coleccion/es?
-    // Se debe buscar en cada colección si está el hecho y en caso de que estuviera
-    // se debe eliminar de la colección.
-    //this.coleccionesRepository.eliminarHechoDeColecciones(hechoId);
-    // Se verifica al momento de traer los hechos para cada colección
+    var hecho = this.hechoRepository.buscarID(hechoId);
+    hecho.setEliminado(true);
+    this.hechoRepository.actualizar(hecho);
   }
 
 }
