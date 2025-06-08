@@ -18,26 +18,22 @@ public class Coleccion {
     private String descripcion;
     private CriterioDePertenencia criterioDePertenencia;
 
-// TODO. El administrador podria crear la coleccion sin haberle asignado hechos?
     public Coleccion(String titulo, String descripcion) {
         this.titulo = titulo;
         this.descripcion = descripcion;
-       // this.hechos = new ArrayList<>();
         this.hechosId = new ArrayList<>();
     }
     public Coleccion(String titulo, String descripcion, List<Long> hechosId, CriterioDePertenencia criterio) {
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.criterioDePertenencia = criterio;
-        this.hechosId = new ArrayList<>();
-      //  this.hechos = new ArrayList<>();
+        this.hechosId = new ArrayList<>(hechosId);
     }
     public Coleccion( String titulo, String descripcion, CriterioDePertenencia criterio) {
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.criterioDePertenencia = criterio;
         this.hechosId = new ArrayList<>();
-      //  this.hechos = new ArrayList<>();
     }
 
     public void agregarHechos(List<Hecho> hechos){
@@ -55,9 +51,6 @@ public class Coleccion {
         return criterioDePertenencia.cumpleCriterio(hechosAFiltrar);
     }
 
-    public Boolean eliminarHecho(Long hechoId){
-        return this.hechosId.remove(hechoId);
-    }
     public String generarHandle(Long id) {
         return String.format("COL%05d", id);  // Ej: COL00001
     }

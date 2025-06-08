@@ -15,9 +15,6 @@ import java.util.concurrent.atomic.AtomicLong;
 @Repository
 public class HechoRepository implements IHechoRepository {
     private List<Hecho> hechos;
-    //      Esta lista de hechos determina que la persistencia se va a hacer en memoria
-    //      Si se tratara de una base de datos habría que tener un atributo que refiera
-    //    a la base en que se quiere persistir, con las entidades relacionadas correspondientes.
     private final AtomicLong idGenerator = new AtomicLong(1);
     public HechoRepository(){
         this.hechos = new ArrayList<>();

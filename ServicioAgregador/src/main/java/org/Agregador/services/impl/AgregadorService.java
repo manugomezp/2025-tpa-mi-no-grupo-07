@@ -90,7 +90,6 @@ public class AgregadorService implements IAgregadorService {
 
     /// En lugar de verificar que el hecho haya sido procesado antes de ponerlo en una colección, podemos pedirle a las
     // fuentes que NO envíen hechos procesados.
-    // TODO métodos para que cada hecho termine en la colección que corresponde
     List<Coleccion> colecciones = coleccionesRepository.buscarATodos();
     colecciones.forEach(coleccion -> coleccion.agregarHechos(hechos));
     colecciones.forEach(coleccion -> coleccionesRepository.actualizarColeccion(coleccion));
@@ -149,7 +148,8 @@ public class AgregadorService implements IAgregadorService {
     // pero qué hacemos con aquellos hechos que ya están en alguna/s coleccion/es?
     // Se debe buscar en cada colección si está el hecho y en caso de que estuviera
     // se debe eliminar de la colección.
-    this.coleccionesRepository.eliminarHechoDeColecciones(hechoId);
+    //this.coleccionesRepository.eliminarHechoDeColecciones(hechoId);
+    // Se verifica al momento de traer los hechos para cada colección
   }
 
 }

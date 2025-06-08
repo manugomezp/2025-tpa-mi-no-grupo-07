@@ -77,7 +77,7 @@ public class Hecho {
     public double getLatitud(){return ubicacion.getLatitud();}
     public double getLongitud(){return ubicacion.getLongitud();}
     public Long getCategoriaId(){return categoria.getId();}
-   // public TipoFuente getTipoFuente(){return fuente.getTipo();}
+
 
 
 }
