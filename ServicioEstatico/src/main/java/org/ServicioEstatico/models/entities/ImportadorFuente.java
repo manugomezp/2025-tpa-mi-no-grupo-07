@@ -1,6 +1,6 @@
-package __tpa_mi_no_grupo_07.models.entities.Fuentes;
+package org.ServicioEstatico.models.entities;
 
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
+import org.ServicioEstatico.models.entities.Coleccion.Hecho;
 import java.util.List;
 
 

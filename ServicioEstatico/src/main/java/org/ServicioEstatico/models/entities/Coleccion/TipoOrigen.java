@@ -1,4 +1,4 @@
-package __tpa_mi_no_grupo_07.models.entities.Coleccion;
+package org.ServicioEstatico.models.entities.Coleccion;
 
 public enum TipoOrigen {
 

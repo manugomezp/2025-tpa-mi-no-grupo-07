@@ -1,6 +1,6 @@
-package __tpa_mi_no_grupo_07.models.repository;
+package org.ServicioEstatico.models.repository;
 
-import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
+import org.ServicioEstatico.models.entities.Fuente;
 
 public interface IFuenteRepository {
     public void guardar(Fuente fuente);

@@ -1,7 +1,7 @@
-package __tpa_mi_no_grupo_07.models.repository;
+package org.ServicioEstatico.models.repository;
 
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoFuente;
+import org.ServicioEstatico.models.entities.Coleccion.Hecho;
+import org.ServicioEstatico.models.entities.Coleccion.TipoFuente;
 
 import java.util.List;
 

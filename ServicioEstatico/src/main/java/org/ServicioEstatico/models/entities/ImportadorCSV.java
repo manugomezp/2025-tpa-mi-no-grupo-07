@@ -1,5 +1,5 @@
 
-package __tpa_mi_no_grupo_07.models.entities.Fuentes;
+package org.ServicioEstatico.models.entities;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;

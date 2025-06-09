@@ -1,7 +1,7 @@
-package __tpa_mi_no_grupo_07.models.repository.impl;
+package org.ServicioEstatico.models.repository.impl;
 
-import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
-import __tpa_mi_no_grupo_07.models.repository.IFuenteRepository;
+import org.ServicioEstatico.models.entities.Fuente;
+import org.ServicioEstatico.models.repository.IFuenteRepository;
 
 import java.util.ArrayList;
 import java.util.List;

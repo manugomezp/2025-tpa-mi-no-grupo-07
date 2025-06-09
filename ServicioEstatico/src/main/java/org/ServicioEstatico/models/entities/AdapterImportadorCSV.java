@@ -1,9 +1,9 @@
-package __tpa_mi_no_grupo_07.models.entities.Fuentes;
+package org.ServicioEstatico.models.entities.Fuentes;
 
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.Categoria;
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoOrigen;
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.Ubicacion;
+import org.ServicioEstatico.models.entities.Coleccion.Categoria;
+import org.ServicioEstatico.models.entities.Coleccion.Hecho;
+import org.ServicioEstatico.models.entities.Coleccion.TipoOrigen;
+import org.ServicioEstatico.models.entities.Coleccion.Ubicacion;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;

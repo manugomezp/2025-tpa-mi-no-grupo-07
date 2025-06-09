@@ -1,4 +1,4 @@
-package __tpa_mi_no_grupo_07.models.dtos.input;
+package org.ServicioEstatico.models.dtos.input;
 
 import lombok.Getter;
 import lombok.Setter;

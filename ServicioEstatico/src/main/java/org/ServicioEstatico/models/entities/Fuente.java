@@ -1,7 +1,7 @@
-package __tpa_mi_no_grupo_07.models.entities.Fuentes;
+package org.ServicioEstatico.models.entities;
 
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoFuente;
+import org.ServicioEstatico.models.entities.Coleccion.Hecho;
+import org.ServicioEstatico.models.entities.Coleccion.TipoFuente;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -11,7 +11,7 @@ public class Fuente {
     private Integer id;
     private String nombre;
     @Getter
-    private TipoFuente tipo;
+    private TipoFuente tipo = TipoFuente.ESTATICA;
     @Getter
     private String ruta;
     //@Getter
@@ -23,16 +23,14 @@ public class Fuente {
 
 
 
-    public Fuente(String nombre, TipoFuente tipo, String ruta) {
+    public Fuente(String nombre, String ruta) {
         this.nombre = nombre;
-        this.tipo = tipo;
         this.ruta = ruta;
    //     this.hechos = new ArrayList<>();
     }
 
-    public Fuente(String nombre, TipoFuente tipo) {
+    public Fuente(String nombre) {
         this.nombre = nombre;
-        this.tipo = tipo;
      //   this.hechos = new ArrayList<>();
     }
 //    public String getRuta() {

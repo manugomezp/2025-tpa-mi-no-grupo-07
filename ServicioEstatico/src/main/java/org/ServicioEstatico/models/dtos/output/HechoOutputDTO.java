@@ -1,4 +1,4 @@
-package __tpa_mi_no_grupo_07.models.dtos.output;
+package org.ServicioEstatico.models.dtos.output;
 
 import lombok.Data;
 

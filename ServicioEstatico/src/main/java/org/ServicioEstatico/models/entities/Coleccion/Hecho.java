@@ -1,9 +1,10 @@
-package __tpa_mi_no_grupo_07.models.entities.Coleccion;
+package org.ServicioEstatico.models.entities.Coleccion;
 
 
 import lombok.Getter;
 import lombok.Setter;
-import org.Agregador.models.entities.Coleccion.Ubicacion;
+import org.ServicioEstatico.models.entities.Coleccion.Ubicacion;
+import org.ServicioEstatico.models.entities.Fuente;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -26,6 +27,7 @@ public class Hecho {
     private List<Etiqueta> etiqueta;
     private LocalDateTime fechaActualizacion;
     private Boolean procesado;
+    private Fuente fuente;
 
 
     public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, TipoFuente tipoFuente) {
