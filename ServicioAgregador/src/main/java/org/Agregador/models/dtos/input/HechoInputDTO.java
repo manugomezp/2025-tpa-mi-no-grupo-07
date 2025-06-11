@@ -21,5 +21,23 @@ public class HechoInputDTO {
     LocalDateTime fechaDelHecho;
     LocalDate fechaDeCarga;
     Boolean procesado;
+
+
+    public HechoInputDTO(String descripcion, String titulo, Long categoriaId, double latitud, double longitud, LocalDateTime fechaDelHecho, Boolean procesado) {
+        this.descripcion = descripcion;
+        this.titulo = titulo;
+        this.categoriaId = categoriaId;
+        this.latitud = latitud;
+        this.longitud = longitud;
+        this.fechaDelHecho = fechaDelHecho;
+        this.procesado = false;
+    }
+
+    public HechoInputDTO(String título, String desc, Long categoriaId, double latitud, double longitud, LocalDateTime fechaDelHecho) {
+    }
+
+    public HechoInputDTO() {
+
+    }
 }
 

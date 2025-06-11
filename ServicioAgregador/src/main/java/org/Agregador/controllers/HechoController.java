@@ -1,10 +1,12 @@
 package org.Agregador.controllers;
 
-import __tpa_mi_no_grupo_07.models.dtos.input.HechoInputDTO;
-import __tpa_mi_no_grupo_07.services.IHechoService;
+
+import org.Agregador.models.dtos.input.HechoInputDTO;
+import org.Agregador.services.IHechoService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
 
-
+@Controller
 public class HechoController {
     @Autowired
     private IHechoService hechoService;

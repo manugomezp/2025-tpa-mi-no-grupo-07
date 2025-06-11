@@ -24,11 +24,11 @@ import java.util.Objects;
 public class AgregadorService implements IAgregadorService {
 
   @Autowired
-  private IHechoRepository hechoRepository;
+  public IHechoRepository hechoRepository;
   @Autowired
-  private IColeccionesRepository coleccionesRepository;
+  public IColeccionesRepository coleccionesRepository;
   @Autowired
-  private ICategoriaRepository categoriaRepository;
+  public ICategoriaRepository categoriaRepository;
 
   // Principio de immplementación webClient para Fuente estática y dinámica
   private WebClient estaticaWebClient;
