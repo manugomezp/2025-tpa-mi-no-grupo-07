@@ -1,9 +1,10 @@
-package org.ServicioEstatico.models.entities.Fuentes;
+package org.ServicioEstatico.models.entities;
 
 import org.ServicioEstatico.models.entities.Coleccion.Categoria;
 import org.ServicioEstatico.models.entities.Coleccion.Hecho;
 import org.ServicioEstatico.models.entities.Coleccion.TipoOrigen;
 import org.ServicioEstatico.models.entities.Coleccion.Ubicacion;
+import org.ServicioEstatico.models.entities.ImportadorFuente;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -19,9 +20,9 @@ public class AdapterImportadorCSV implements ImportadorFuente {
     }
 
     @Override
-    public List<Hecho> importarFuente(Fuente fuente){
+    public List<Hecho> importarFuente(String path){
         //Traigo los datos crudos del CSV
-    List<String[]> dataCSV =  this.importadorCSV.ImportarArchivoCSV(fuente.getRuta());
+    List<String[]> dataCSV =  this.importadorCSV.ImportarArchivoCSV(path);
 
     List<Hecho> hechos = new ArrayList<>();
     
