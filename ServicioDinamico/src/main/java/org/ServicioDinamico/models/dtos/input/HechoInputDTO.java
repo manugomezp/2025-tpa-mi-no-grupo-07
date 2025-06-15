@@ -8,6 +8,8 @@ import java.time.LocalDateTime;
 @Setter
 @Getter
 public class HechoInputDTO {
+    
+    // ToDo completar cuando este el controller
     Long Id;
     String titulo;
     String descripcion;
