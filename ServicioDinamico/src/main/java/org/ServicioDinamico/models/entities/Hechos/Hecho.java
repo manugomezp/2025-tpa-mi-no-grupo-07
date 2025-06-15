@@ -16,7 +16,7 @@ public class Hecho {
     private String titulo;
     private String descripcion;
     private Categoria categoria;
-    private String contenidoMultimedia; //mm como queda esta variable;
+    private List<ContenidoMultimedia> contenidosMultimedia;
     private LocalDateTime fechaDelHecho;
     private LocalDateTime fechaDeCarga;
     private Ubicacion ubicacion;
