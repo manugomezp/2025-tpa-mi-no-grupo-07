@@ -16,6 +16,7 @@ public class Contribuyente {
     private Usuario usuario;
 
 
+
     public Contribuyente(String nombre) {
         this.nombre = nombre; //Unicamente el nombre es el campo obligatorio
     }

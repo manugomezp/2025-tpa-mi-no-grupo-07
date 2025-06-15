@@ -12,4 +12,5 @@ public class Usuario {
     String nombreUsuario;
     String contrasenia;
     Date fechaDeIngreso;
+
 }

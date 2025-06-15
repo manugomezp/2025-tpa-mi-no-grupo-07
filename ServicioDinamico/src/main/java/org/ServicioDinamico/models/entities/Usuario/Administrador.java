@@ -15,6 +15,8 @@ public class Administrador {
     }
 
 
+
+
     public void rechazarSolicitudEliminarHecho(SolicitudDeEliminacion solicitudDeElminacion) {
         // Borrar solicitud de eliminacion
         //ESTO NO NULLEA EL OBJETO!!!!!!!!!!!
