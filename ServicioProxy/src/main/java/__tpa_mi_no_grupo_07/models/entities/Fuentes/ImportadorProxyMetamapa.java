@@ -51,18 +51,17 @@ public class ImportadorProxyMetamapa {
         this.token = data.get("access_token").toString();
     }
 
-    public List<HechoDTO> obtenerHechos(Map<String, String> params) {
+    public ProxyResponse obtenerHechos() {
         if (this.token == null) {
             login();
         }
         
         return webClient.get()
             .uri(uriBuilder -> uriBuilder.path("/hechos")
-                .queryParams(new org.springframework.util.LinkedMultiValueMap<>(params))
                 .build())
             .header("Authorization", "Bearer " + this.token)
             .retrieve()
-            .bodyToMono(new ParameterizedTypeReference<List<HechoDTO>>() {})
+            .bodyToMono(new ParameterizedTypeReference<ProxyResponse>() {})
             .block();
     }
 
@@ -87,7 +86,6 @@ public class ImportadorProxyMetamapa {
         return webClient.get()
             .uri(uriBuilder -> uriBuilder.path("/colecciones/{identificador}/hechos")
                 .build(identificador))
-            .queryParams(new org.springframework.util.LinkedMultiValueMap<>(params))
             .header("Authorization", "Bearer " + this.token)
             .retrieve()
             .bodyToMono(new ParameterizedTypeReference<List<HechoDTO>>() {})
