@@ -5,11 +5,9 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.Categoria;
+
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoFuente;
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoOrigen;
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.Ubicacion;
+
 import __tpa_mi_no_grupo_07.models.dtos.external.proxy.ProxyResponse;
 import lombok.Setter;
 

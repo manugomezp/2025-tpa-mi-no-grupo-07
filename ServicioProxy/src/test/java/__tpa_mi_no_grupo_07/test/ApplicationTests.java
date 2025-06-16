@@ -7,7 +7,7 @@ import org.springframework.test.context.ContextConfiguration;
 
 import __tpa_mi_no_grupo_07.Application;
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoFuente;
+
 import __tpa_mi_no_grupo_07.models.entities.Fuentes.*;
 import __tpa_mi_no_grupo_07.services.impl.FuenteService;
 

@@ -1,0 +1,46 @@
+package __tpa_mi_no_grupo_07.test;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+
+
+import __tpa_mi_no_grupo_07.Application;
+import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
+
+import __tpa_mi_no_grupo_07.models.entities.Fuentes.*;
+import __tpa_mi_no_grupo_07.services.impl.FuenteService;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+@SpringBootTest(classes = Application.class)
+class ApplicationTests {
+
+    @Autowired
+    private FuenteService fuenteService;
+
+    @Test
+    void contextLoads() {
+        assertNotNull(fuenteService);
+    }
+
+    @Test
+    void testImportarHechosDeFuente() {
+        // Crear una fuente de prueba
+        Fuente fuente = new Fuente("test", TipoFuente.ESTATICA, "ArchivosFuentesEstaticas/desastres_naturales_argentina.csv");
+
+        // Configurar el adaptador de importación
+        ImportadorCSV importador = new ImportadorCSV();
+        ImportadorFuente importadorAdapter = new AdapterImportadorCSV();
+        fuente.setImportadorAdapter(importadorAdapter);
+
+        // Importar hechos
+        List<HechoDTO> hechos = fuenteService.importarHechosDeFuente(fuente);
+
+        // Verificar resultados
+        assertNotNull(hechos);
+        assertFalse(hechos.isEmpty());
+    }
+}
