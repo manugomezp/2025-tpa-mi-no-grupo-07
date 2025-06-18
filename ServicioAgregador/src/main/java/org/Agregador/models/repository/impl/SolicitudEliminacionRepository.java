@@ -1,8 +1,8 @@
-package org.ServicioDinamico.models.repository.impl;
+package org.Agregador.models.repository.impl;
 
 
-import org.ServicioDinamico.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
-import org.ServicioDinamico.models.repository.ISolicitudEliminacionRepository;
+import org.Agregador.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
+import org.Agregador.models.repository.ISolicitudEliminacionRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;

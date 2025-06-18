@@ -1,8 +1,8 @@
-package org.ServicioDinamico.models.repository;
+package org.Agregador.models.repository;
 
 
 
-import org.ServicioDinamico.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
+import org.Agregador.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
 
 import java.util.List;
 

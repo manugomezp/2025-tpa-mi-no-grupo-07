@@ -1,4 +1,4 @@
-package org.ServicioDinamico.models.entities.SolicitudDeEliminacion;
+package org.Agregador.models.entities.SolicitudDeEliminacion;
 
 public enum TipoEstado {
     PENDIENTE,

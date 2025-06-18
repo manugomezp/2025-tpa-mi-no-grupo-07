@@ -1,4 +1,4 @@
-package org.ServicioDinamico.models.entities.SolicitudDeEliminacion;
+package org.Agregador.models.entities.SolicitudDeEliminacion;
 
 import lombok.Getter;
 import lombok.Setter;

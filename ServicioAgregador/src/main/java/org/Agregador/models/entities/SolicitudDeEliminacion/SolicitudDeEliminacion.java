@@ -1,6 +1,6 @@
-package org.ServicioDinamico.models.entities.SolicitudDeEliminacion;
+package org.Agregador.models.entities.SolicitudDeEliminacion;
 
-import __tpa_mi_no_grupo_07.models.entities.Usuario.Administrador;
+import org.Agregador.models.entities.Usuario.Administrador;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -29,13 +29,6 @@ public class SolicitudDeEliminacion {
         this.estado = TipoEstado.PENDIENTE;
     }
 
-    /*public void aceptarEliminacion(){
-        hecho.setEliminado(true);
-        estado.setEstadoActual(TipoEstado.ACEPTADO);
-    }
-    public void rechazarEliminacion(){
-        estado.setEstadoActual(TipoEstado.RECHAZADO);
-    }*/
 
     public TipoEstado getEstadoActual(){return estado;}
 }
