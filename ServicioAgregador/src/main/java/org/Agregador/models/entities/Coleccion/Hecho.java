@@ -3,7 +3,6 @@ package org.Agregador.models.entities.Coleccion;
 
 import lombok.Getter;
 import lombok.Setter;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -18,23 +17,26 @@ public class Hecho {
     private List<ContenidoMultimedia> contenidosMultimedia;
     private LocalDateTime fechaDelHecho;
     private LocalDateTime fechaDeCarga;
-    private TipoFuente tipoFuente;
+    private Fuente fuente; // En lugar del atributo tipoFuente
+    //private TipoFuente tipoFuente;
     private Ubicacion ubicacion;
     private TipoOrigen origen;
     private Boolean eliminado ;
     private List<Etiqueta> etiqueta;
     private LocalDateTime fechaActualizacion;
     private Boolean procesado;
+    //private Fuente fuente;
 
 
-    public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, TipoFuente tipoFuente) {
+    public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, Fuente fuente) {
         this.id = id;
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.categoria = categoria;
         this.ubicacion = ubicacion;
         this.fechaDelHecho = fechaDelHecho;
-        this.tipoFuente = tipoFuente;
+       // this.tipoFuente = tipoFuente;
+        this.fuente = fuente;
         this.fechaDeCarga = fechaDeCarga;
         this.origen = origen; 
         this.etiqueta = new ArrayList<>();
@@ -56,7 +58,7 @@ public class Hecho {
         this.eliminado = false;
         this.procesado = false;
     }
-    public Hecho( String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, TipoFuente tipoFuente) {
+    public Hecho( String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, Fuente fuente) {
         this.id = null;
         this.titulo = titulo;
         this.descripcion = descripcion;
@@ -67,10 +69,14 @@ public class Hecho {
         this.origen = origen;
         this.etiqueta = new ArrayList<>();
         this.fechaActualizacion = fechaDeCarga;
-        this.tipoFuente = tipoFuente;
+        this.fuente = fuente;
         this.eliminado = false;
 
     }
+
+    public TipoFuente getTipoFuente(){
+       return this.fuente.getTipoFuente();
+    };
 
 
 //    public Boolean getEliminado(){return eliminado;}

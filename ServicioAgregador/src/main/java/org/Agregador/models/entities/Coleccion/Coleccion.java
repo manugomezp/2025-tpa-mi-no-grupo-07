@@ -13,33 +13,30 @@ public class Coleccion {
     private Long id;
     private String handle;
     private List<Hecho> hechos;
-    private List<Long> hechosId;
     private String titulo;
     private String descripcion;
+    private List<TipoFuente> fuentes;
     private CriterioDePertenencia criterioDePertenencia;
 
     public Coleccion(String titulo, String descripcion) {
         this.titulo = titulo;
         this.descripcion = descripcion;
-        this.hechosId = new ArrayList<>();
+        this.hechos= new ArrayList<>();
     }
-    public Coleccion(String titulo, String descripcion, List<Long> hechosId, CriterioDePertenencia criterio) {
+    public Coleccion(String titulo, String descripcion, CriterioDePertenencia criterio) {
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.criterioDePertenencia = criterio;
-        this.hechosId = new ArrayList<>(hechosId);
-    }
-    public Coleccion( String titulo, String descripcion, CriterioDePertenencia criterio) {
-        this.titulo = titulo;
-        this.descripcion = descripcion;
-        this.criterioDePertenencia = criterio;
-        this.hechosId = new ArrayList<>();
+        this.hechos= new ArrayList<>();
     }
 
     public void agregarHechos(List<Hecho> hechos){
         List<Hecho> cumplenCriterio = criterioDePertenencia.cumpleCriterio(hechos)
-                .stream().filter(hecho -> !hecho.getEliminado()).toList();
-        hechosId.addAll(cumplenCriterio.stream().map(Hecho::getId).toList());
+                .stream().filter(hecho -> !hecho.getEliminado() && admiteHecho(hecho.getTipoFuente())).toList();
+        hechos.addAll(cumplenCriterio.stream().toList());
+    }
+    public Boolean admiteHecho(TipoFuente tipoFuente){
+        return fuentes.contains(tipoFuente);
     }
     public void agregarHecho(Hecho hecho){
         if(!hecho.getEliminado()){
