@@ -3,6 +3,7 @@ package __tpa_mi_no_grupo_07.test.Agregador;
 
 import org.Agregador.config.WebClientConfig;
 import org.Agregador.models.dtos.input.HechoInputDTO;
+import org.Agregador.models.entities.Coleccion.Fuente;
 import org.Agregador.models.entities.Coleccion.Hecho;
 import org.Agregador.models.entities.Coleccion.TipoFuente;
 import org.Agregador.models.entities.Coleccion.TipoOrigen;
@@ -52,8 +53,9 @@ public class AgregadorServiceTest {
         hechoInput.setLatitud(-34.61);
         hechoInput.setLongitud(-58.38);
         hechoInput.setFechaDelHecho(java.time.LocalDateTime.now());
+        var fuenteDinamica = new Fuente(TipoFuente.DINAMICA);
 
-        var hecho = agregadorService.InputDTOToHecho(hechoInput, TipoOrigen.CARGA_CONTRIBUYENTE, TipoFuente.DINAMICA);
+        var hecho = agregadorService.InputDTOToHecho(hechoInput, TipoOrigen.CARGA_CONTRIBUYENTE, fuenteDinamica);
 
         assertFalse(hecho.getEliminado());
         Mockito.verifyNoInteractions(hechoRepository);

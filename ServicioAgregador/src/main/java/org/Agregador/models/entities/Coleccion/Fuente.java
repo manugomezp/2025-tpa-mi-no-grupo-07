@@ -13,4 +13,7 @@ public class Fuente {
         this.tipoFuente = tipoFuente;
         this.ruta = ruta;
     }
+    public Fuente(TipoFuente tipoFuente){
+        this.tipoFuente = tipoFuente;
+    }
 }

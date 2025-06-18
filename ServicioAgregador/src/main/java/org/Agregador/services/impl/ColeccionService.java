@@ -34,11 +34,15 @@ public class ColeccionService implements IColeccionService {
     private Coleccion dtoToColeccion(ColeccionInputDTO coleccionInputDTO) {
         String titulo = coleccionInputDTO.getTitulo();
         String descrip = coleccionInputDTO.getDescripcion();
-        List<Long> hechosId = coleccionInputDTO.getHechosId();
         Long criterioId = coleccionInputDTO.getCriterioDePertenenciaId();
         CriterioDePertenencia criterio = criterioDePertenenciaRepository.buscarID(criterioId);
 
-        Coleccion coleccion = new Coleccion(titulo, descrip, hechosId, criterio);
+        Coleccion coleccion = new Coleccion(titulo, descrip, criterio);
+        // La lógica sería que la petición de crear colección con hechos llegue
+        // con los ids de los hechos y luego acá se buscan los hechos completos.
+        // El objetivo es simplificar el DTO.
+        coleccion.agregarHechos(hechoRepository.devuelveHechos(coleccionInputDTO.getHechosId()));
+
         return coleccion;
     }
 }

@@ -10,6 +10,9 @@ import org.Agregador.models.entities.CriteriosPertenencia.CriterioDePertenencia;
 import org.Agregador.models.repository.ICategoriaRepository;
 import org.Agregador.models.repository.IColeccionesRepository;
 import org.Agregador.models.repository.IHechoRepository;
+import org.Agregador.services.IAServiceEstatica;
+import org.Agregador.services.impl.AServiceDinamica;
+import org.Agregador.services.impl.AServiceEstatica;
 import org.Agregador.services.impl.AgregadorService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -44,6 +47,8 @@ public class AgregadorMockitoServiceTest {
     private WebClient dinamicaWebClient;
 
     private AgregadorService agregadorService;
+    private AServiceDinamica aServiceDinamica;
+    private AServiceEstatica aServiceEstatica;
 
     @SuppressWarnings({"unchecked", "rawtypes"})
     @BeforeEach
@@ -53,7 +58,9 @@ public class AgregadorMockitoServiceTest {
         when(webClientBuilder.baseUrl(anyString())).thenReturn(webClientBuilder);
         when(webClientBuilder.build()).thenReturn(estaticaWebClient, dinamicaWebClient);
 
-        agregadorService = new AgregadorService(webClientBuilder);
+        agregadorService = new AgregadorService();
+        aServiceDinamica = new AServiceDinamica(webClientBuilder);
+        aServiceEstatica = new AServiceEstatica(webClientBuilder);
 
         agregadorService.hechoRepository = hechoRepository;
         agregadorService.coleccionesRepository = coleccionesRepository;

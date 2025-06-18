@@ -7,7 +7,6 @@ import org.Agregador.models.repository.ICategoriaRepository;
 import org.Agregador.models.repository.IColeccionesRepository;
 import org.Agregador.models.repository.IHechoRepository;
 import org.Agregador.services.IAgregadorService;
-import org.Agregador.services.impl.HechoService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

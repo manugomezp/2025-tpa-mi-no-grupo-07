@@ -1,18 +1,18 @@
 package org.Agregador.services.impl;
 
-import org.Agregador.models.dtos.input.DinamicoJsonHechosResponseDTO;
-import org.Agregador.models.dtos.input.EstaticoJsonHechosResponseDTO;
+
 import org.Agregador.models.dtos.input.HechoInputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.models.entities.Coleccion.*;
 import org.Agregador.models.repository.ICategoriaRepository;
 import org.Agregador.models.repository.IColeccionesRepository;
 import org.Agregador.models.repository.IHechoRepository;
+import org.Agregador.services.IAServiceDinamica;
+import org.Agregador.services.IAServiceEstatica;
 import org.Agregador.services.IAgregadorService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.reactive.function.client.WebClient;
-import reactor.core.publisher.Mono;
+
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -29,36 +29,15 @@ public class AgregadorService implements IAgregadorService {
   public IColeccionesRepository coleccionesRepository;
   @Autowired
   public ICategoriaRepository categoriaRepository;
+  public IAServiceDinamica serviceDinamica;
+  public IAServiceEstatica serviceEstatica;
 
-  // Principio de immplementación webClient para Fuente estática y dinámica
-  private WebClient estaticaWebClient;
-  private WebClient dinamicaWebClient;
+  // Provisoriamente, instanciamos la clase Fuente acá abajo.
 
-  public AgregadorService(WebClient.Builder webClientBuilder) {
-    // Por supuesto que no vamos a usar el url dummyJson, eso lo vemos más adelante.
-    this.estaticaWebClient = webClientBuilder.baseUrl("https://dummyjson.com").build();
-    this.dinamicaWebClient = webClientBuilder.baseUrl("https://dummyjson.com").build();
-  }
+  public Fuente fuenteDinamica = new Fuente(TipoFuente.DINAMICA);
+  public Fuente fuenteEstatica = new Fuente(TipoFuente.ESTATICA, "dummy/Ruta");
 
-  // Los GET a ESTATICA y DINAMICA serán realizados mediante distintos CONTROLLERS.
-  // Habrá un CONTROLLER para consumir la API de ESTATICA y otro para consumir la API de DINAMICA.
-  public Mono<List<HechoInputDTO>> getHechosEstatica() {
-    return estaticaWebClient
-            .get()
-            .uri("/hechos")
-            .retrieve()
-            .bodyToMono(EstaticoJsonHechosResponseDTO.class)
-            .map(EstaticoJsonHechosResponseDTO::getHechos);
-  }
-  public Mono<List<HechoInputDTO>> getHechosDinamica() {
-    return dinamicaWebClient
-            .get()
-            .uri("/hechos")
-            .retrieve()
-            .bodyToMono(DinamicoJsonHechosResponseDTO.class)
-            .map(DinamicoJsonHechosResponseDTO::getHechos);
-  }
-  public Hecho InputDTOToHecho(HechoInputDTO hechoInputDto, TipoOrigen tipoOrigen, TipoFuente tipoFuente){
+  public Hecho InputDTOToHecho(HechoInputDTO hechoInputDto, TipoOrigen tipoOrigen, Fuente fuente){
     String titulo = hechoInputDto.getTitulo();
     String descr = hechoInputDto.getDescripcion();
     Long catId = hechoInputDto.getCategoriaId();
@@ -66,23 +45,16 @@ public class AgregadorService implements IAgregadorService {
     LocalDateTime fechaDelHecho = hechoInputDto.getFechaDelHecho();
 
 
-    return new Hecho(titulo,descr,  categoriaRepository.buscarID(catId),ubicacion, tipoOrigen, fechaDelHecho, tipoFuente);
+    return new Hecho(titulo,descr,  categoriaRepository.buscarID(catId),ubicacion, tipoOrigen, fechaDelHecho, fuente);
+  }
+  public List<Hecho> ListaInputsToHechos(List<HechoInputDTO> inputHechos, TipoOrigen tipoOrigen, Fuente fuente ){
+    return inputHechos.stream().map(input -> InputDTOToHecho(input, tipoOrigen, fuente ) ).toList();
   }
 
-  public List<Hecho> ListaInputsToHechos(List<HechoInputDTO> inputHechos, TipoOrigen tipoOrigen, TipoFuente tipoFuente ){
-    return inputHechos.stream().map(input -> InputDTOToHecho(input, tipoOrigen, tipoFuente ) ).toList();
-  }
-
-
-  // Se hace un GET para cada API que exponen los Servicios de las Fuentes
-  // Debo buscar los hechos de cada fuente excepto la PROXY, que se obtienen en tiempo real
   public void refrescarColecciones() {
 
-    // No me convence el .block(). Lo uso para salir del tipo Mono, pero estaría rompiendo el asincronismo.
-    // Entonces me pregunto, ¿Qué pasa si el cron y getHechosDinamica/Estatica se ejecutan concurrentemente?
-    //
-    List<Hecho> hechosDinamicos = ListaInputsToHechos(Objects.requireNonNull(getHechosDinamica().block()), TipoOrigen.CARGA_CONTRIBUYENTE, TipoFuente.DINAMICA);
-    List<Hecho> hechosEstaticos = ListaInputsToHechos(Objects.requireNonNull(getHechosEstatica().block()), TipoOrigen.CARGA_DATASET, TipoFuente.ESTATICA);
+    List<Hecho> hechosDinamicos = ListaInputsToHechos(Objects.requireNonNull(serviceDinamica.getHechosDinamica().block()), TipoOrigen.CARGA_CONTRIBUYENTE, fuenteDinamica);
+    List<Hecho> hechosEstaticos = ListaInputsToHechos(Objects.requireNonNull(serviceEstatica.getHechosEstatica().block()), TipoOrigen.CARGA_DATASET, fuenteEstatica);
     List<Hecho> noProcesados = new ArrayList<>();
     noProcesados.addAll(hechosDinamicos);
     noProcesados.addAll(hechosEstaticos);

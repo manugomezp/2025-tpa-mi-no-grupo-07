@@ -15,5 +15,6 @@ public interface IHechoRepository {
     public List<Hecho> buscarNoProcesados();
     public void actualizar(Hecho hechoActualizado);
     public Boolean buscarPorTipo( TipoFuente tipoFuente);
+    public List<Hecho> devuelveHechos(List<Long> id);
 
 }

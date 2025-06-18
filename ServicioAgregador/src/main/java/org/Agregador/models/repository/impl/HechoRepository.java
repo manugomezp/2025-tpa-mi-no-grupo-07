@@ -82,5 +82,9 @@ public class HechoRepository implements IHechoRepository {
         return hechos.stream().anyMatch(hecho -> Objects.equals(hecho.getTipoFuente(), tipoFuente));
     }
 
+    public List<Hecho> devuelveHechos(List<Long> hechosId){
+        return hechosId.stream().map(this::buscarID).toList();
+    }
+
 }
 

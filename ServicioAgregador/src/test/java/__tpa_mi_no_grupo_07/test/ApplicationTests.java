@@ -1,25 +1,15 @@
 package __tpa_mi_no_grupo_07.test;
 
 
-import org.Agregador.models.dtos.input.HechoInputDTO;
-import org.Agregador.models.entities.Coleccion.*;
-import org.Agregador.models.entities.CriteriosPertenencia.CriterioCategoria;
-import org.Agregador.models.entities.CriteriosPertenencia.CriterioDePertenencia;
 import org.Agregador.models.repository.ICategoriaRepository;
 import org.Agregador.models.repository.IColeccionesRepository;
 import org.Agregador.models.repository.IHechoRepository;
 import org.Agregador.services.IAgregadorService;
-import org.Agregador.services.impl.HechoService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import java.util.concurrent.atomic.AtomicLong;
-
-import java.time.LocalDateTime;
-import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 
 //No logramos hacerlo funcionar
