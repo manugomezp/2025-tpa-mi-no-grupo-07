@@ -2,8 +2,13 @@ package __tpa_mi_no_grupo_07.models.entities.Fuentes;
 
 
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
+import __tpa_mi_no_grupo_07.models.entities.Coleccion.Categoria;
+import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
+import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoOrigen;
+import __tpa_mi_no_grupo_07.models.entities.Coleccion.Ubicacion;
 
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -18,22 +23,23 @@ public class AdapterImportadorCSV implements ImportadorFuente {
     }
 
     @Override
-    public List<HechoDTO> importarFuente(Fuente fuente){
+    public List<Hecho> importarFuente(Fuente fuente){
         //Traigo los datos crudos del CSV
     List<String[]> dataCSV =  this.importadorCSV.ImportarArchivoCSV(fuente.getRuta());
 
-    List<HechoDTO> hechos = new ArrayList<>();
+    List<Hecho> hechos = new ArrayList<>();
     
     // Salto la primera línea (headers) y proceso el resto
     for (int i = 1; i < dataCSV.size(); i++) {
         String[] fila = dataCSV.get(i);
-        HechoDTO hecho = new HechoDTO();
-        hecho.setTitulo(fila[0]);
-        hecho.setDescripcion(fila[1]);
-        hecho.setCategoria(fila[2]);
-        hecho.setLatitud(Double.parseDouble(fila[3]));
-        hecho.setLongitud(Double.parseDouble(fila[4]));
-        hecho.setFecha_hecho(fila[5]);
+        Hecho hecho = new Hecho(fila[0],
+            fila[1],
+            new Categoria(fila[2]),
+            new Ubicacion(Double.parseDouble(fila[3]), Double.parseDouble(fila[4])),
+            TipoOrigen.CARGA_DATASET,
+            LocalDateTime.parse(fila[5], DateTimeFormatter.ofPattern("dd/MM/yyyy")),
+            fuente
+        );
         
         hechos.add(hecho);
     }

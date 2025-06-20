@@ -39,7 +39,7 @@ public class HechoRepository implements IHechoRepository {
 
     @Override
     public void guardar(List<Hecho> listaHechos) {
-        hechos.addAll(listaHechos);
+        hechos.forEach(hecho -> guardar(hecho));
     }
 
     @Override
@@ -79,7 +79,7 @@ public class HechoRepository implements IHechoRepository {
 
     @Override
     public Boolean buscarPorTipo( TipoFuente tipoFuente){
-        return hechos.stream().anyMatch(hecho -> Objects.equals(hecho.getTipoFuente(), tipoFuente));
+        return hechos.stream().anyMatch(hecho -> Objects.equals(hecho.getFuente().getTipo(), tipoFuente));
     }
 
     public List<Hecho> devuelveHechos(List<Long> hechosId){

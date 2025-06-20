@@ -1,6 +1,7 @@
 package __tpa_mi_no_grupo_07.models.entities.Coleccion;
 
 
+import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
 import lombok.Getter;
 import lombok.Setter;
 import java.time.LocalDateTime;
@@ -74,9 +75,9 @@ public class Hecho {
 
     }
 
-    public TipoFuente getTipoFuente(){
-       return this.fuente.getTipoFuente();
-    };
+   // public TipoFuente getTipoFuente(){
+   //    return this.fuente.getTipo();
+   // };
 
 
 //    public Boolean getEliminado(){return eliminado;}
