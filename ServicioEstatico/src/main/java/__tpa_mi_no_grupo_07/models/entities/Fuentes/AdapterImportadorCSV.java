@@ -37,7 +37,7 @@ public class AdapterImportadorCSV implements ImportadorFuente {
             new Categoria(fila[2]),
             new Ubicacion(Double.parseDouble(fila[3]), Double.parseDouble(fila[4])),
             TipoOrigen.CARGA_DATASET,
-            LocalDateTime.parse(fila[5], DateTimeFormatter.ofPattern("dd/MM/yyyy")),
+            LocalDateTime.parse(fila[5], DateTimeFormatter.ofPattern("dd/MM/yyyy hh:mm:ss")),
             fuente
         );
         

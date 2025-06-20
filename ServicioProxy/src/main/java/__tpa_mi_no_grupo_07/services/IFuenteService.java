@@ -7,6 +7,8 @@ import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
 
 public interface IFuenteService {
 
-    List<HechoDTO> importarHechosDeFuente(Fuente fuente);
+    public void importarHechosDeFuente(Fuente fuente);
+
+    public List<HechoDTO> buscarHechos();
     
 }

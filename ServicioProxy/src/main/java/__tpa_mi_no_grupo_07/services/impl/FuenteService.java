@@ -1,5 +1,7 @@
 package __tpa_mi_no_grupo_07.services.impl;
 
+import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
+import __tpa_mi_no_grupo_07.models.repository.impl.HechoRepository;
 import __tpa_mi_no_grupo_07.services.IFuenteService;
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
 import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
@@ -12,9 +14,31 @@ import org.springframework.stereotype.Service;
 @Service
 public class FuenteService implements IFuenteService{
 
+    HechoRepository hechoRepository;
+
     @Override
-    public List<HechoDTO> importarHechosDeFuente(Fuente fuente){
-        return fuente.getImportadorAdapter().importarFuente(fuente);
+    public void importarHechosDeFuente(Fuente fuente){
+        hechoRepository.guardar(fuente.getImportadorAdapter().importarFuente(fuente));
+    }
+
+    @Override
+    public List<HechoDTO> buscarHechos() {
+        var hechos = this.hechoRepository.buscarATodos();
+        return hechos.stream().map(this::hechoToDTO).toList();
+    }
+
+    private HechoDTO hechoToDTO(Hecho hecho) {
+        var hechoDTO = new HechoDTO();
+        hechoDTO.setId(hecho.getId());
+        hechoDTO.setCategoria(hecho.getCategoria().getTipo());
+        hechoDTO.setFecha_hecho(hecho.getFechaDelHecho().toString());
+        hechoDTO.setDescripcion(hecho.getDescripcion());
+        hechoDTO.setLatitud(hecho.getUbicacion().getLatitud());
+        hechoDTO.setLongitud(hecho.getUbicacion().getLongitud());
+        hechoDTO.setTitulo(hecho.getTitulo());
+        hechoDTO.setCreated_at(hecho.getFechaDeCarga().toString());
+        hechoDTO.setUpdated_at(hecho.getFechaActualizacion().toString());
+        return hechoDTO;
     }
 
 }
