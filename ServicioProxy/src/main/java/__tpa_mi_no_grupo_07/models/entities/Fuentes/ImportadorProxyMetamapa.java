@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
 
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
-import __tpa_mi_no_grupo_07.models.dtos.external.proxy.ProxyResponse;
+import __tpa_mi_no_grupo_07.models.dtos.external.proxy.ProxyMetamapaResponse;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.Value;
@@ -51,7 +51,7 @@ public class ImportadorProxyMetamapa {
         this.token = data.get("access_token").toString();
     }
 
-    public ProxyResponse obtenerHechos() {
+    public ProxyMetamapaResponse obtenerHechos() {
         if (this.token == null) {
             login();
         }
@@ -61,7 +61,7 @@ public class ImportadorProxyMetamapa {
                 .build())
             .header("Authorization", "Bearer " + this.token)
             .retrieve()
-            .bodyToMono(new ParameterizedTypeReference<ProxyResponse>() {})
+            .bodyToMono(new ParameterizedTypeReference<ProxyMetamapaResponse>() {})
             .block();
     }
 

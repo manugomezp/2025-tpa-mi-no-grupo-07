@@ -8,7 +8,7 @@ import java.util.List;
 
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
 
-import __tpa_mi_no_grupo_07.models.dtos.external.proxy.ProxyResponse;
+import __tpa_mi_no_grupo_07.models.dtos.external.proxy.ProxyCatedraResponse;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Categoria;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoOrigen;
@@ -26,7 +26,7 @@ public class AdapterImportadorProxyCatedra implements ImportadorFuente {
     
     @Override
     public List<Hecho> importarFuente(Fuente fuente) {
-        ProxyResponse hechosInput = importador.obtenerHechos();
+        ProxyCatedraResponse hechosInput = importador.obtenerHechos();
         List<Hecho> hechos = new ArrayList<>();
         
         for (HechoDTO hechoDTO : hechosInput.getData()) {
@@ -37,9 +37,9 @@ public class AdapterImportadorProxyCatedra implements ImportadorFuente {
                 new Categoria(hechoDTO.getCategoria()),
                 new Ubicacion(hechoDTO.getLatitud(), hechoDTO.getLongitud()),
                 TipoOrigen.CARGA_DATASET,
-                LocalDateTime.parse(hechoDTO.getFecha_hecho(), DateTimeFormatter.ofPattern("dd/MM/yyyy hh:mm:ss")),
-                LocalDateTime.parse(hechoDTO.getCreated_at(), DateTimeFormatter.ofPattern("dd/MM/yyyy hh:mm:ss")),
-                LocalDateTime.parse(hechoDTO.getUpdated_at(), DateTimeFormatter.ofPattern("dd/MM/yyyy hh:mm:ss")),
+                LocalDateTime.parse(hechoDTO.getFecha_hecho(), DateTimeFormatter.ISO_OFFSET_DATE_TIME),
+                LocalDateTime.parse(hechoDTO.getCreated_at(), DateTimeFormatter.ISO_OFFSET_DATE_TIME),
+                LocalDateTime.parse(hechoDTO.getUpdated_at(), DateTimeFormatter.ISO_OFFSET_DATE_TIME),
                 fuente
                 );
             hechos.add(hecho);

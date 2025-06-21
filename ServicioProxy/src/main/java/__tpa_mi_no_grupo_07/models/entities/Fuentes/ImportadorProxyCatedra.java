@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
 
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
-import __tpa_mi_no_grupo_07.models.dtos.external.proxy.ProxyResponse;
+import __tpa_mi_no_grupo_07.models.dtos.external.proxy.ProxyCatedraResponse;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.Value;
@@ -52,7 +52,7 @@ public class ImportadorProxyCatedra {
     }
 
  
-    public ProxyResponse obtenerHechos() {
+    public ProxyCatedraResponse obtenerHechos() {
         if (this.token == null) {
             login();
         }
@@ -60,11 +60,11 @@ public class ImportadorProxyCatedra {
             .uri("/api/desastres")
             .header("Authorization", "Bearer " + this.token)
             .retrieve()
-            .bodyToMono(ProxyResponse.class)
+            .bodyToMono(ProxyCatedraResponse.class)
             .block();
     }
     
-    public ProxyResponse obtenerHechoPorId(String id) {
+    public ProxyCatedraResponse obtenerHechoPorId(String id) {
         if (this.token == null) {
             login();
         }
@@ -73,7 +73,7 @@ public class ImportadorProxyCatedra {
             .uri("/api/desastres/{id}", id)
             .header("Authorization", "Bearer " + this.token)
             .retrieve()
-            .bodyToMono(ProxyResponse.class)
+            .bodyToMono(ProxyCatedraResponse.class)
             .block();
     }
 }

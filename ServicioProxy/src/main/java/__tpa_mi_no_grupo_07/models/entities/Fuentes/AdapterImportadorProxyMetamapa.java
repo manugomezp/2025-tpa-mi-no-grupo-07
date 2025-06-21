@@ -8,7 +8,7 @@ import java.util.List;
 
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
 
-import __tpa_mi_no_grupo_07.models.dtos.external.proxy.ProxyResponse;
+import __tpa_mi_no_grupo_07.models.dtos.external.proxy.ProxyMetamapaResponse;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Categoria;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoOrigen;
@@ -27,7 +27,7 @@ public class AdapterImportadorProxyMetamapa implements ImportadorFuente {
 
     @Override
     public List<Hecho> importarFuente(Fuente fuente) {
-        ProxyResponse hechosInput = importador.obtenerHechos();
+        ProxyMetamapaResponse hechosInput = importador.obtenerHechos();
         List<Hecho> hechos = new ArrayList<>();
 
         for (HechoDTO hechoDTO : hechosInput.getData()) {

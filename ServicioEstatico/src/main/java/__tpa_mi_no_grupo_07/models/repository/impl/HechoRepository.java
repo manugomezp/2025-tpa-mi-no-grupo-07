@@ -14,6 +14,7 @@ import java.util.concurrent.atomic.AtomicLong;
 
 @Repository
 public class HechoRepository implements IHechoRepository {
+    
     private List<Hecho> hechos;
     private final AtomicLong idGenerator = new AtomicLong(1);
     public HechoRepository(){

@@ -9,6 +9,7 @@ import __tpa_mi_no_grupo_07.Application;
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
 
 import __tpa_mi_no_grupo_07.models.entities.Fuentes.*;
+import __tpa_mi_no_grupo_07.models.repository.impl.HechoRepository;
 import __tpa_mi_no_grupo_07.services.impl.FuenteService;
 
 import java.util.List;
@@ -20,10 +21,14 @@ class ApplicationTests {
 
     @Autowired
     private FuenteService fuenteService;
+
+    @Autowired
+    private HechoRepository hechoRepository;
     
     @Test
     void contextLoads() {
         assertNotNull(fuenteService);
+        assertNotNull(hechoRepository);
     }
     
     @Test
@@ -37,10 +42,10 @@ class ApplicationTests {
         fuente.setImportadorAdapter(importadorAdapter);
         
         // Importar hechos
-        List<HechoDTO> hechos = fuenteService.importarHechosDeFuente(fuente);
+        fuenteService.importarHechosDeFuente(fuente);
         
         // Verificar resultados
-        assertNotNull(hechos);
-        assertFalse(hechos.isEmpty());
+        assertNotNull(hechoRepository.buscarATodos());
+        assertFalse(hechoRepository.buscarATodos().isEmpty());
     }
 }

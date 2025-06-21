@@ -6,7 +6,7 @@ import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
 import lombok.Getter;
 import lombok.Setter;
 
-public class ProxyResponse {
+public class ProxyMetamapaResponse {
     
     @Getter
     @Setter
