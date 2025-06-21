@@ -34,10 +34,9 @@ class ApplicationTests {
     @Test
     void testImportarHechosDeFuente() {
         // Crear una fuente de prueba
-        Fuente fuente = new Fuente("test", TipoFuente.ESTATICA, "ArchivosFuentesEstaticas/desastres_naturales_argentina.csv");
+        Fuente fuente = new Fuente("test", TipoFuente.ESTATICA, "F:/DdS/2025-tpa-mi-no-grupo-07/ServicioEstatico/ArchivosFuentesEstaticas/desastres_naturales_argentina.csv");
 
         // Configurar el adaptador de importación
-        ImportadorCSV importador = new ImportadorCSV();
         ImportadorFuente importadorAdapter = new AdapterImportadorCSV();
         fuente.setImportadorAdapter(importadorAdapter);
 

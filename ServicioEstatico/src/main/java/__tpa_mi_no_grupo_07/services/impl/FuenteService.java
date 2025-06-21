@@ -8,17 +8,20 @@ import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
 
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 
 @Service
 public class FuenteService implements IFuenteService{
 
+    @Autowired
     HechoRepository hechoRepository;
 
     @Override
     public void importarHechosDeFuente(Fuente fuente){
-        hechoRepository.guardar(fuente.getImportadorAdapter().importarFuente(fuente));
+        List<Hecho> hechos = fuente.getImportadorAdapter().importarFuente(fuente);
+        hechoRepository.guardar(hechos);
     }
 
     @Override
