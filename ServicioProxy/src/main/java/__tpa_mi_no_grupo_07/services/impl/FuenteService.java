@@ -1,9 +1,12 @@
 package __tpa_mi_no_grupo_07.services.impl;
 
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
+import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoFuente;
+import __tpa_mi_no_grupo_07.models.repository.impl.FuenteRepository;
 import __tpa_mi_no_grupo_07.models.repository.impl.HechoRepository;
 import __tpa_mi_no_grupo_07.services.IFuenteService;
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
+import __tpa_mi_no_grupo_07.models.dtos.Fuente.FuenteDTO;
 import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
 
 import java.util.List;
@@ -18,15 +21,29 @@ public class FuenteService implements IFuenteService{
     @Autowired
     HechoRepository hechoRepository;
 
+    @Autowired
+    FuenteRepository fuenteRepository;
+
     @Override
     public void importarHechosDeFuente(Fuente fuente){
         hechoRepository.guardar(fuente.getImportadorAdapter().importarFuente(fuente));
     }
 
     @Override
+    public void cargarFuente(FuenteDTO fuenteDTO){
+
+        fuenteRepository.guardar(this.DTOToFuente(fuenteDTO));
+    }
+
+    @Override
     public List<HechoDTO> buscarHechos() {
         var hechos = this.hechoRepository.buscarATodos();
         return hechos.stream().map(this::hechoToDTO).toList();
+    }
+
+    @Override
+    public void borrarHechos(List<HechoDTO> hechos){
+        hechos.forEach(hecho -> hechoRepository.borrar_por_ID(hecho.getId()));
     }
 
     private HechoDTO hechoToDTO(Hecho hecho) {
@@ -41,6 +58,13 @@ public class FuenteService implements IFuenteService{
         hechoDTO.setCreated_at(hecho.getFechaDeCarga().toString());
         hechoDTO.setUpdated_at(hecho.getFechaActualizacion().toString());
         return hechoDTO;
+    }
+
+    private Fuente DTOToFuente(FuenteDTO fuenteDTO) {
+        Fuente fuente = new Fuente(
+            fuenteDTO.getNombre(),
+               fuenteDTO.getRuta());
+        return fuente;
     }
 
 }
