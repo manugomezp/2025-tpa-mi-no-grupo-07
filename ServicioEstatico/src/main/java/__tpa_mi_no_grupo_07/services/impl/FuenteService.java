@@ -30,6 +30,12 @@ public class FuenteService implements IFuenteService{
         return hechos.stream().map(this::hechoToDTO).toList();
     }
 
+    @Override
+    public void borrarHechos(List<HechoDTO> hechos){
+        hechos.forEach(hecho -> hechoRepository.borrar_por_ID(hecho.getId()));
+    }
+
+
     private HechoDTO hechoToDTO(Hecho hecho) {
         var hechoDTO = new HechoDTO();
         hechoDTO.setId(hecho.getId());
