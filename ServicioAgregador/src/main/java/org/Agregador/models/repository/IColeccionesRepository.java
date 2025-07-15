@@ -14,5 +14,4 @@ public interface IColeccionesRepository{
     public Coleccion buscarID(Long id);
     public void actualizarColeccion(Coleccion coleccion);
     public Coleccion buscarPorHandle(String handle);
-    public Boolean buscarPorTipo(Coleccion coleccion,  TipoFuente tipoFuente);
 }

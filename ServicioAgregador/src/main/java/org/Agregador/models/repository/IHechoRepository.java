@@ -1,7 +1,6 @@
 package org.Agregador.models.repository;
 
 import org.Agregador.models.entities.Coleccion.Hecho;
-import org.Agregador.models.entities.Coleccion.TipoFuente;
 
 import java.util.List;
 
@@ -14,7 +13,6 @@ public interface IHechoRepository {
     public Hecho buscarID(Long id);
     public List<Hecho> buscarNoProcesados();
     public void actualizar(Hecho hechoActualizado);
-    public Boolean buscarPorTipo( TipoFuente tipoFuente);
     public List<Hecho> devuelveHechos(List<Long> id);
 
 }

@@ -21,6 +21,8 @@ public class HechoInputDTO {
     LocalDateTime fechaDelHecho;
     LocalDate fechaDeCarga;
     Boolean procesado;
+    String ruta;
+    Integer fuenteId;
 
 
     public HechoInputDTO(String descripcion, String titulo, Long categoriaId, double latitud, double longitud, LocalDateTime fechaDelHecho, Boolean procesado) {

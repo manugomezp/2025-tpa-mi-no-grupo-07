@@ -1,6 +1,7 @@
 package org.Agregador.models.repository.impl;
 
 
+import org.Agregador.models.entities.Coleccion.Categoria;
 import org.Agregador.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
 import org.Agregador.models.repository.ISolicitudEliminacionRepository;
 import org.springframework.stereotype.Repository;
@@ -8,11 +9,15 @@ import org.springframework.stereotype.Repository;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.atomic.AtomicLong;
 
 
 @Repository
 public class SolicitudEliminacionRepository implements ISolicitudEliminacionRepository {
   private List<SolicitudDeEliminacion> solicitudes;
+
+  private  final AtomicLong idGenerator = new AtomicLong(1);
+
 
   public SolicitudEliminacionRepository(){
     this.solicitudes = new ArrayList<>();
@@ -20,7 +25,7 @@ public class SolicitudEliminacionRepository implements ISolicitudEliminacionRepo
 
   @Override
   public void guardar(SolicitudDeEliminacion solicitud) {
-    solicitud.setId((long) this.solicitudes.size());
+    solicitud.setId(idGenerator.getAndIncrement());
     this.solicitudes.add(solicitud);
   }
 

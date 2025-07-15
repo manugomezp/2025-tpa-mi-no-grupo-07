@@ -18,6 +18,8 @@ public class Hecho {
     private LocalDateTime fechaDelHecho;
     private LocalDateTime fechaDeCarga;
     private Fuente fuente; // En lugar del atributo tipoFuente
+    // El hecho tiene que saber de qué fuente viene. En caso de ser eliminado (soft-delete)
+    // La instancia de fuente tiene que saber que ese Hecho no debe volver a ser enviado al Agregador.
     //private TipoFuente tipoFuente;
     private Ubicacion ubicacion;
     private TipoOrigen origen;
@@ -25,7 +27,6 @@ public class Hecho {
     private List<Etiqueta> etiqueta;
     private LocalDateTime fechaActualizacion;
     private Boolean procesado;
-    //private Fuente fuente;
 
 
     public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, Fuente fuente) {
@@ -35,10 +36,10 @@ public class Hecho {
         this.categoria = categoria;
         this.ubicacion = ubicacion;
         this.fechaDelHecho = fechaDelHecho;
-       // this.tipoFuente = tipoFuente;
+        // this.tipoFuente = tipoFuente;
         this.fuente = fuente;
         this.fechaDeCarga = fechaDeCarga;
-        this.origen = origen; 
+        this.origen = origen;
         this.etiqueta = new ArrayList<>();
         this.fechaActualizacion = fechaDeCarga;
         this.eliminado = false;
@@ -52,7 +53,7 @@ public class Hecho {
         this.ubicacion = ubicacion;
         this.fechaDelHecho = fechaDelHecho;
         this.fechaDeCarga = LocalDateTime.now();
-        this.origen = origen; 
+        this.origen = origen;
         this.etiqueta = new ArrayList<>();
         this.fechaActualizacion = fechaDeCarga;
         this.eliminado = false;
@@ -74,15 +75,6 @@ public class Hecho {
 
     }
 
-    public TipoFuente getTipoFuente(){
-       return this.fuente.getTipoFuente();
-    };
-
-
-//    public Boolean getEliminado(){return eliminado;}
-//    public double getLatitud(){return ubicacion.getLatitud();}
-//    public double getLongitud(){return ubicacion.getLongitud();}
-//    public Long getCategoriaId(){return categoria.getId();}
 
 
 

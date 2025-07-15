@@ -70,10 +70,6 @@ public class ColeccionesRepository implements IColeccionesRepository {
                 .orElse(null);
     }
 
-    public Boolean buscarPorTipo( Coleccion coleccion, TipoFuente tipoFuente){
-        return coleccion.getHechos().stream().anyMatch(hecho -> Objects.equals(hecho.getTipoFuente(), tipoFuente));
-    }
-
 
 
 }

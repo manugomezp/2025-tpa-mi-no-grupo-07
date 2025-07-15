@@ -1,4 +1,4 @@
-package org.Agregador.utils;
+package org.Agregador.helpers;
 
 import org.springframework.stereotype.Component;
 

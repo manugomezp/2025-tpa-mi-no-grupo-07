@@ -77,10 +77,6 @@ public class HechoRepository implements IHechoRepository {
         throw new NoSuchElementException("No se encontró un hecho con ID: " + hechoActualizado.getId());
     }
 
-    @Override
-    public Boolean buscarPorTipo( TipoFuente tipoFuente){
-        return hechos.stream().anyMatch(hecho -> Objects.equals(hecho.getTipoFuente(), tipoFuente));
-    }
 
     public List<Hecho> devuelveHechos(List<Long> hechosId){
         return hechosId.stream().map(this::buscarID).toList();
