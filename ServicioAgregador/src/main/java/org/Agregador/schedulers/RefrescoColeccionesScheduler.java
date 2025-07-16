@@ -16,7 +16,10 @@ public class RefrescoColeccionesScheduler {
 
     @Scheduled(fixedRate = 1000*60*60) //1000 ms = 1 s
     public void refrescarColecciones() {
-        agregadorService.refrescarColecciones();
+        agregadorService.refrescarColecciones().subscribe();
+                //.doOnSuccess() --> Un logger para estos casos.
+                //.doOnError()
+
         Logger.getAnonymousLogger().info("77");
     }//TODO REVISAR/RE HACER ESTE CRON
 }

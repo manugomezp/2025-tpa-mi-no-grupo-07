@@ -3,6 +3,7 @@ package org.Agregador.services;
 
 import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Mono;
 
 import java.util.List;
 
@@ -13,7 +14,7 @@ public interface IAgregadorService {
 
   public HechoOutputDTO buscarHechoPorID(Long hecho_id);
 
-  public void refrescarColecciones();
+  public Mono<Void> refrescarColecciones();
 
   void eliminarHecho(Long hechoId);
 }

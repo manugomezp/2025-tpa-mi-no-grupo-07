@@ -13,11 +13,11 @@ import org.Agregador.services.IAgregadorService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.Agregador.helpers.NormalizadorStrings;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 
 @Service
@@ -52,27 +52,46 @@ public class AgregadorService implements IAgregadorService {
 
     return new Hecho(titulo,descr,  categoriaRepository.buscarID(catId),ubicacion, tipoOrigen, fechaDelHecho, fuente);
   }
-  // Si no existe una instancia de fuente que tenga ese url se crea.
 
-  public List<Hecho> ListaInputsToHechos(List<HechoInputDTO> inputHechos, TipoOrigen tipoOrigen){
-    return inputHechos.stream().map(input -> InputDTOToHecho(input, tipoOrigen)).toList();
+  public Mono<List<Hecho>> ListaInputsToHechos(Mono<List<HechoInputDTO>> inputHechos, TipoOrigen tipoOrigen) {
+    return inputHechos
+            .flatMapMany(Flux::fromIterable)
+            .map(input -> InputDTOToHecho(input, tipoOrigen))
+            .collectList();
   }
+  public Mono<List<Hecho>> GuardarHechos(List<Hecho> hechos) {
+    return Flux.fromIterable(hechos)
+            .doOnNext(hechoRepository::guardar)
+            .then(Mono.just(hechos));
+  }
+
   @Override
-  public void refrescarColecciones() {
-    List<Hecho> hechosDinamicos = ListaInputsToHechos(Objects.requireNonNull(serviceDinamica.getHechosDinamica().block()), TipoOrigen.CARGA_CONTRIBUYENTE);
-    List<Hecho> hechosEstaticos = ListaInputsToHechos(Objects.requireNonNull(serviceEstatica.getHechosEstatica().block()), TipoOrigen.CARGA_DATASET);
-    List<Hecho> noProcesados = new ArrayList<>();
-    noProcesados.addAll(hechosDinamicos);
-    noProcesados.addAll(hechosEstaticos);
-    hechoRepository.guardar(noProcesados);
-
-    //  List<Hecho> hechos_no_procesados = this.hechoRepository.buscarNoProcesados();
-    List<Coleccion> colecciones = coleccionesRepository.buscarATodos();
-    colecciones.forEach(coleccion -> coleccion.agregarHechos(noProcesados));
-    colecciones.forEach(coleccion -> coleccionesRepository.actualizarColeccion(coleccion));
-    noProcesados.forEach(hecho -> hecho.setProcesado(true));
-    noProcesados.forEach(hecho -> hechoRepository.actualizar(hecho));
+  public Mono<Void> refrescarColecciones() {
+    return Flux.concat(
+                    serviceEstatica.obtenerHechosEstatica()
+                            .flatMapMany(inputs -> ListaInputsToHechos(Mono.just(inputs), TipoOrigen.CARGA_DATASET)
+                                    .flatMapMany(Flux::fromIterable)),
+                    serviceDinamica.obtenerHechosDinamica()
+                            .flatMapMany(inputs -> ListaInputsToHechos(Mono.just(inputs), TipoOrigen.CARGA_CONTRIBUYENTE)
+                                    .flatMapMany(Flux::fromIterable))
+            )
+            .collectList()
+            .flatMap(this::GuardarHechos)
+            .doOnNext(hechos -> {
+              List<Coleccion> colecciones = coleccionesRepository.buscarATodos();
+              colecciones.forEach(coleccion -> coleccion.agregarHechos(hechos));
+              colecciones.forEach(coleccion -> coleccionesRepository.actualizarColeccion(coleccion));
+              hechos.forEach(hecho -> hecho.setProcesado(true));
+              hechos.forEach(hechoRepository::actualizar);
+            })
+            .onErrorResume(e -> {
+              // Logger del error
+              return Mono.empty();
+            })
+            .then();
   }
+
+
   @Override
   public List<HechoOutputDTO> buscarHechos() {
     var hechos = this.hechoRepository.buscarATodos();
@@ -113,4 +132,3 @@ public class AgregadorService implements IAgregadorService {
 }
 
 
-}

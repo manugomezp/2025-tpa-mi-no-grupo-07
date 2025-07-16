@@ -10,5 +10,5 @@ public interface IAServiceDinamica {
     public List<HechoOutputDTO> buscarHechos();
 
     public HechoOutputDTO buscarHechoPorID(Long hecho_id);
-    public Mono<List<HechoInputDTO>> getHechosDinamica();
+    public Mono<List<HechoInputDTO>> obtenerHechosDinamica();
 }

@@ -23,12 +23,11 @@ public class AServiceDinamica {
 
 
     public AServiceDinamica(WebClient.Builder webClientBuilder) {
-        // Por supuesto que no vamos a usar el url dummyJson, eso lo vemos más adelante.
-        //this.estaticaWebClient = webClientBuilder.baseUrl("https://dummyjson.com").build();
+        // TODO
         this.dinamicaWebClient = webClientBuilder.baseUrl("https://dummyjson.com").build();
     }
 
-    public Mono<List<HechoInputDTO>> getHechosDinamica() {
+    public Mono<List<HechoInputDTO>> obtenerHechosDinamica() {
         return dinamicaWebClient
                 .get()
                 .uri("/hechos")
@@ -36,6 +35,8 @@ public class AServiceDinamica {
                 .bodyToMono(DinamicoJsonHechosResponseDTO.class)
                 .map(DinamicoJsonHechosResponseDTO::getHechos);
     }
+
+
 
 
 
