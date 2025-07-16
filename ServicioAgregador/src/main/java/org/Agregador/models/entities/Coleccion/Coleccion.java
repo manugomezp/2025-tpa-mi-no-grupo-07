@@ -18,7 +18,6 @@ public class Coleccion {
     private String titulo;
     private String descripcion;
     private List<Fuente> fuentes;
-    /// list de fuentes de las que admite hechos
     private CriterioDePertenencia criterioDePertenencia;
     // tipo consenso TODO
 
@@ -36,14 +35,11 @@ public class Coleccion {
 
     public void agregarHechos(List<Hecho> hechos){
         List<Hecho> cumplenCriterio = criterioDePertenencia.cumpleCriterio(hechos)
-                .stream().filter(hecho -> !hecho.getEliminado() && admiteHecho(this.getTipoFuente(hecho))).toList();
+                .stream().filter(hecho -> !hecho.getEliminado() && admiteFuente(hecho.getFuente())).toList();
         hechos.addAll(cumplenCriterio.stream().toList());
     }
-    public Boolean admiteHecho(TipoFuente tipoFuente){
-        return fuentes.contains(tipoFuente);
-    }
-    public TipoFuente getTipoFuente(Hecho hecho){
-        return hecho.getFuente().getTipoFuente();
+    public Boolean admiteFuente(Fuente fuente){
+        return fuentes.contains(fuente);
     }
 
     public void agregarHecho(Hecho hecho){

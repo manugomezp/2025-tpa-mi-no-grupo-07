@@ -12,11 +12,17 @@ public class AServiceSolicitudEliminacion implements IAServiceSolicitudEliminaci
     //TODO Hacer repositorios de usuarios e inyectarlos aca
 
 
-    
+
     @Override
-    void recibirSolicitud(SolicitudInputDTO solicitudInputDTO);
+    public void recibirSolicitud(SolicitudInputDTO solicitudInputDTO){
+
+    }
     @Override
-    void aceptarSolicitud(SolicitudInputDTO solicitudInputDTO);
+    public void aceptarSolicitud(SolicitudInputDTO solicitudInputDTO){
+
+    }
     @Override
-    void rechazarSolicitud(SolicitudInputDTO solicitudInputDTO);
+    public void rechazarSolicitud(SolicitudInputDTO solicitudInputDTO){
+
+    }
 }
