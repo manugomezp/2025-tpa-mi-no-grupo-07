@@ -51,6 +51,9 @@ public class AServiceSolicitudEliminacion implements IAServiceSolicitudEliminaci
     @Override
     public void aceptarSolicitud(SolicitudDeEliminacion solicitudDeEliminacion){
         //TODO ENVIAR MENSAJE A USUARIO QUE EFECTUO LA SOLICITUD???
+
+
+        //TODO REVISAR ORIGEN DEL HECHO Y ACTUALIZARLO
         solicitudDeEliminacion.cambiarEstado(TipoEstado.ACEPTADO);
         Hecho hecho = hechoRepository.buscarID(solicitudDeEliminacion.getHecho_id());
         hecho.setEliminado(true);
@@ -62,6 +65,8 @@ public class AServiceSolicitudEliminacion implements IAServiceSolicitudEliminaci
         //TODO ENVIAR MENSAJE A USUARIO QUE EFECTUO LA SOLICITUD???
         solicitudDeEliminacion.cambiarEstado(TipoEstado.RECHAZADO);
         //LA ELIMINAMOS (CONSIGNA TP.E2)
+        // "Naturalmente muchas solicitudes serán spam, por lo que las mismas quedarán pendientes
+        // hasta que una persona administradora las acepte o rechace (eliminándose por completo)."
         solicitudEliminacionRepository.eliminarPorId(solicitudDeEliminacion.getId());
     }
 }
