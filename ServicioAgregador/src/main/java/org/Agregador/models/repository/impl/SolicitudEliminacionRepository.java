@@ -2,12 +2,14 @@ package org.Agregador.models.repository.impl;
 
 
 import org.Agregador.models.entities.Coleccion.Categoria;
+import org.Agregador.models.entities.Coleccion.Hecho;
 import org.Agregador.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
 import org.Agregador.models.repository.ISolicitudEliminacionRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -44,5 +46,21 @@ public class SolicitudEliminacionRepository implements ISolicitudEliminacionRepo
     return solicitudes.stream().filter(s -> Objects.equals(s.getId(), id))
         .findFirst()
         .orElse(null);
+  }
+
+  @Override
+  public void actualizar(SolicitudDeEliminacion solicitudActualzada) {
+    for (int i = 0; i < solicitudes.size(); i++) {
+      SolicitudDeEliminacion solicitudExistente = solicitudes.get(i);
+      if (Objects.equals(solicitudExistente.getId(), solicitudActualzada.getId())) {
+        solicitudes.set(i, solicitudActualzada);
+        return;
+      }
+    }
+    throw new NoSuchElementException("No se encontró un hecho con ID: " + solicitudActualzada.getId());
+  }
+
+  public void eliminarPorId(Long id) {
+    solicitudes.removeIf(solicitud -> Objects.equals(solicitud.getId(), id));
   }
 }

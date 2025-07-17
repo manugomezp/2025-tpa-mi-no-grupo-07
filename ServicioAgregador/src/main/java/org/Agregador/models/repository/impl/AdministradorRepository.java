@@ -3,10 +3,7 @@ package org.Agregador.models.repository.impl;
 import org.Agregador.models.entities.Usuario.Administrador;
 import org.Agregador.models.repository.IAdministradorRepository;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.NoSuchElementException;
-import java.util.Objects;
+import java.util.*;
 import java.util.concurrent.atomic.AtomicLong;
 
 public class AdministradorRepository implements IAdministradorRepository {
@@ -61,5 +58,15 @@ public class AdministradorRepository implements IAdministradorRepository {
                 .filter(administrador -> Objects.equals(administrador.getUsuario().getId(), idUsuario))
                 .findFirst()
                 .orElse(null);
+    }
+
+    @Override
+    public Administrador buscarAlAzar() {
+        if (administradores.isEmpty()) {
+            return null;
+        }
+        Random random = new Random();
+        int index = random.nextInt(administradores.size());
+        return administradores.get(index);
     }
 }

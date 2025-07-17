@@ -12,4 +12,6 @@ public interface ISolicitudEliminacionRepository {
   public void borrar(SolicitudDeEliminacion solicitud);
   public List<SolicitudDeEliminacion> buscarATodos();
   public SolicitudDeEliminacion buscarID(Long id);
+  public void actualizar(SolicitudDeEliminacion solicitudActualzada);
+  public void eliminarPorId(Long id);
 }

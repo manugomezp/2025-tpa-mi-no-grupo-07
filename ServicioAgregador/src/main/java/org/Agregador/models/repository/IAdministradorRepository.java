@@ -11,4 +11,5 @@ public interface IAdministradorRepository {
     Administrador buscarID(Long id);
     void actualizar(Administrador administradorActualizado);
     Administrador buscarPorUsuario(Long idUsuario);
+    Administrador buscarAlAzar();
 }

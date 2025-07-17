@@ -1,13 +1,21 @@
 package org.Agregador.services.impl;
 
+import org.Agregador.DetectorSpam.IDetectorDeSpam;
 import org.Agregador.models.dtos.input.SolicitudInputDTO;
+import org.Agregador.models.entities.Coleccion.Hecho;
 import org.Agregador.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
+import org.Agregador.models.entities.SolicitudDeEliminacion.TipoEstado;
+import org.Agregador.models.entities.Usuario.Administrador;
+import org.Agregador.models.repository.IAdministradorRepository;
 import org.Agregador.models.repository.IHechoRepository;
 import org.Agregador.models.repository.ISolicitudEliminacionRepository;
 import org.Agregador.models.repository.IUsuarioRepository;
 import org.Agregador.services.IAServiceSolicitudEliminacion;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.logging.Logger;
 
 @Service
 public class AServiceSolicitudEliminacion implements IAServiceSolicitudEliminacion {
@@ -16,24 +24,44 @@ public class AServiceSolicitudEliminacion implements IAServiceSolicitudEliminaci
     public ISolicitudEliminacionRepository solicitudEliminacionRepository;
     @Autowired
     public IUsuarioRepository usuarioRepository;
-    //TODO Hacer repositorios de usuarios e inyectarlos aca
+    @Autowired
+    public IAdministradorRepository administradorRepository;
+    @Autowired
+    public IHechoRepository hechoRepository;
+    @Autowired
+    private IDetectorDeSpam detectorDeSpam;
 
 
+    private static final Logger logger = Logger.getLogger(AServiceSolicitudEliminacion.class.getName());
 
     @Override
     public void recibirSolicitud(SolicitudInputDTO solicitudInputDTO){
+        //VERIFICO SPAM. SI ES SPAM SE RECHAZA LA SOLICITUD (NO SE GUARDA)
+        if (detectorDeSpam.esSpam(solicitudInputDTO.getDescripcion())) {
+            logger.warning("Solicitud detectada como SPAM: '" + solicitudInputDTO.getDescripcion() + "'");
+            return;
+        }
         SolicitudDeEliminacion solicitud = new SolicitudDeEliminacion(solicitudInputDTO.getIdHecho(),
                 solicitudInputDTO.getDescripcion(),solicitudInputDTO.getNombreUsuario());
-        //A Q ADMIN SE LA ASIGNO???
-        //solicitud.setAdminEncargado();
+
+        Administrador administrador = administradorRepository.buscarAlAzar();
+        solicitud.setAdminEncargado(administrador);
         solicitudEliminacionRepository.guardar(solicitud);
     }
     @Override
     public void aceptarSolicitud(SolicitudDeEliminacion solicitudDeEliminacion){
-        //ACEPTAR????????
+        //TODO ENVIAR MENSAJE A USUARIO QUE EFECTUO LA SOLICITUD???
+        solicitudDeEliminacion.cambiarEstado(TipoEstado.ACEPTADO);
+        Hecho hecho = hechoRepository.buscarID(solicitudDeEliminacion.getHecho_id());
+        hecho.setEliminado(true);
+        hechoRepository.actualizar(hecho);
+        solicitudEliminacionRepository.actualizar(solicitudDeEliminacion);
     }
     @Override
     public void rechazarSolicitud(SolicitudDeEliminacion solicitudDeEliminacion){
-        //RECHAZAR????????
+        //TODO ENVIAR MENSAJE A USUARIO QUE EFECTUO LA SOLICITUD???
+        solicitudDeEliminacion.cambiarEstado(TipoEstado.RECHAZADO);
+        //LA ELIMINAMOS (CONSIGNA TP.E2)
+        solicitudEliminacionRepository.eliminarPorId(solicitudDeEliminacion.getId());
     }
 }
