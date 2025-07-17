@@ -13,23 +13,22 @@ public class SolicitudDeEliminacion {
     private Long id;
     private Long hecho_id;
     private String descripcion;
-    private String solicitante;
+    private String nombreUsuario;
     private Administrador adminEncargado;
     private TipoEstado estado;
     //Historial cambios de estado
     private TrazabilidadSolicitud trazabilidadSolicitud;
 
-    public SolicitudDeEliminacion(Long id, String descripcion, String solicitante) {
-        this.hecho_id = id;
+    public SolicitudDeEliminacion(Long id_hecho, String descripcion, String nombreUsuario) {
+        this.hecho_id = id_hecho;
         if (descripcion.length() >= 500 ){
             this.descripcion = descripcion;
         }else {
             throw new IllegalArgumentException("La descripción debe tener al menos 500 caracteres.");
         }
-        this.solicitante = solicitante;
-        //estado.setEstadoActual(estado.getEstadoActual());
-        this.cambiarEstado(TipoEstado.PENDIENTE);
+        this.nombreUsuario = nombreUsuario;
         this.trazabilidadSolicitud = new TrazabilidadSolicitud();
+        this.cambiarEstado(TipoEstado.PENDIENTE);
     }
 
 
