@@ -13,7 +13,7 @@ public class EstaticaController{
     AServiceEstatica aServiceEstatica;
     @GetMapping("/hechos")
     public Boolean pedirHechos() {
-        aServiceEstatica.obtenerHechosEstatica();
+        aServiceEstatica.obtenerHechosEstatica().subscribe();
         return true;
     }
 

@@ -1,6 +1,12 @@
 package org.Agregador.models.entities.Usuario;
 
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
 public class Administrador {
+    private Long id;
     private String nombreCompleto;
     private Usuario usuario;
 
@@ -9,17 +15,4 @@ public class Administrador {
         this.usuario = usuario;
     }
 
-    /*public void aceptarSolicitud(SolicitudDeEliminacion solicitudDeEliminacion) {
-        solicitudDeEliminacion.aceptarEliminacion();
-
-    }
-
-
-
-
-    public void rechazarSolicitudEliminarHecho(SolicitudDeEliminacion solicitudDeElminacion) {
-        // Borrar solicitud de eliminacion
-        //ESTO NO NULLEA EL OBJETO!!!!!!!!!!!
-        solicitudDeElminacion = null;
-    }*/
 }

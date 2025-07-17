@@ -12,18 +12,12 @@ import java.util.List;
 public class SolicitudInputDTO {
     Long idHecho;
     String descripcion;
-    String solicitante;
-    String adminNombreCompleto;
-    Long idUsuarioAdmin;
-    TipoEstado estado;
+    String nombreUsuario;
 
-    public SolicitudInputDTO(Long idHecho, String descripcion, String solicitante, String adminNombreCompleto, Long idUsuarioAdmin) {
+
+    public SolicitudInputDTO(Long idHecho, String descripcion, String nombreUsuario) {
         this.idHecho = idHecho;
         this.descripcion = descripcion;
-        this.solicitante = solicitante;
-        this.adminNombreCompleto = adminNombreCompleto;
-        this.estado = TipoEstado.PENDIENTE;
-        this.idUsuarioAdmin = idUsuarioAdmin;
+        this.nombreUsuario = nombreUsuario;
     }
-
 }
