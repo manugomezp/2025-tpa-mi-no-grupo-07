@@ -7,6 +7,7 @@ import org.Agregador.models.dtos.input.ColeccionInputDTO;
 import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
 import org.Agregador.models.dtos.output.ColeccionOutputDTO;
 import org.Agregador.models.dtos.output.ColeccionesResponseDTO;
+import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.models.entities.Coleccion.Coleccion;
 import org.Agregador.models.entities.Coleccion.Hecho;
 import org.Agregador.models.entities.CriteriosPertenencia.CriterioDePertenencia;
@@ -19,6 +20,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 
@@ -69,7 +71,7 @@ public class ColeccionService implements IColeccionService {
     }
 
     @Override
-    public List<Hecho> filtrarHechosDeColeccion(Long idColeccion, QueryParamsHechoInputDTO paramsHechoInputDTO){
+    public List<HechoOutputDTO> filtrarHechosDeColeccion(Long idColeccion, QueryParamsHechoInputDTO paramsHechoInputDTO){
         Coleccion coleccion = coleccionesRepository.buscarID(idColeccion);
         List<Hecho> hechos = coleccion.getHechos();
 
@@ -102,9 +104,16 @@ public class ColeccionService implements IColeccionService {
             hechos = hechos.stream().filter(hecho -> this.haversine.estaDentroDelRadio
                     (lat, lon, hecho.getUbicacion().getLatitud(), hecho.getUbicacion().getLongitud())).toList();
         }
-        return hechos;
+        return hechos.stream().map(this::hechoToDTO).toList();
     }
 
+    public HechoOutputDTO hechoToDTO(Hecho hecho){
+        return new HechoOutputDTO(
+                hecho.getId().toString(), hecho.getTitulo(), hecho.getDescripcion(), hecho.getCategoria().getTipo(),
+                String.valueOf(hecho.getUbicacion().getLatitud()), String.valueOf(hecho.getUbicacion().getLongitud()),
+                hecho.getFechaDelHecho().format(DateTimeFormatter.ISO_DATE_TIME), hecho.getFechaDeCarga().format(DateTimeFormatter.ISO_DATE_TIME));
+
+    }
 
 
 }

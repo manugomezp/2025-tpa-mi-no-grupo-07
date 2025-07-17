@@ -15,6 +15,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.logging.Logger;
 
 @Service
@@ -57,6 +58,7 @@ public class AServiceSolicitudEliminacion implements IAServiceSolicitudEliminaci
         solicitudDeEliminacion.cambiarEstado(TipoEstado.ACEPTADO);
         Hecho hecho = hechoRepository.buscarID(solicitudDeEliminacion.getHecho_id());
         hecho.setEliminado(true);
+        hecho.setFechaActualizacion(LocalDateTime.now());
         //TODO REVISAR ORIGEN DEL HECHO Y ACTUALIZARLO
         /*
         EJEMPLO DE COMO SERIA

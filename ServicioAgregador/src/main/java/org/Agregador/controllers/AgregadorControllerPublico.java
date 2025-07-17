@@ -3,7 +3,7 @@ package org.Agregador.controllers;
 import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
 import org.Agregador.models.dtos.input.SolicitudInputDTO;
 import org.Agregador.models.dtos.output.ColeccionOutputDTO;
-import org.Agregador.models.entities.Coleccion.Hecho;
+import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.services.IAServiceSolicitudEliminacion;
 import org.Agregador.services.IColeccionService;
 import org.Agregador.services.IHechoService;
@@ -27,7 +27,7 @@ public class AgregadorControllerPublico {
 
 
     @GetMapping("/hechos")
-    public Boolean obtenerHechosConParam(
+    public List<HechoOutputDTO> obtenerHechosConParam(
             @RequestParam(required = false) String categoria,
             @RequestParam(required = false) String fecha_reporte_desde,
             @RequestParam(required = false) String fecha_reporte_hasta,
@@ -38,19 +38,17 @@ public class AgregadorControllerPublico {
     )
     {
         QueryParamsHechoInputDTO params = new QueryParamsHechoInputDTO(categoria, fecha_reporte_desde, fecha_reporte_hasta, fecha_acontecimiento_desde, fecha_acontecimiento_hasta, latitud, longitud);
-        List<Hecho> hechos = hechoService.FiltrarPorParametros(params);
-        //TODO DEVOLVER HECHOS
-        return true;
+        return hechoService.FiltrarPorParametros(params);
     }
 
     @GetMapping("/colecciones")
-    public Boolean obtenerColecciones() {
-        coleccionService.devuelveColeccionesDisponibles();
-        return true;
+    public List<ColeccionOutputDTO> obtenerColecciones() {
+        return coleccionService.devuelveColeccionesDisponibles();
+
     }
 
     @GetMapping("/colecciones/{identificador}/hechos")
-    public Boolean obtenerHechosDeColeccion(
+    public List<HechoOutputDTO> obtenerHechosDeColeccion(
             @PathVariable("identificador") String idColeccion,
             @RequestParam(required = false) String categoria,
             @RequestParam(required = false) String fecha_reporte_desde,
@@ -62,14 +60,12 @@ public class AgregadorControllerPublico {
     ) {
         QueryParamsHechoInputDTO params = new QueryParamsHechoInputDTO(categoria, fecha_reporte_desde, fecha_reporte_hasta, fecha_acontecimiento_desde, fecha_acontecimiento_hasta, latitud, longitud);
         long id = Long.parseLong(idColeccion);
-        List<Hecho> hechos = coleccionService.filtrarHechosDeColeccion(id, params);
-        return true;
+        return coleccionService.filtrarHechosDeColeccion(id, params);
     }
 
     @PostMapping("/solicitudes")
-    public Boolean crearSolicitudes(SolicitudInputDTO solicitudInputDTO){
+    public void crearSolicitudes(SolicitudInputDTO solicitudInputDTO){
         iaServiceSolicitudEliminacion.recibirSolicitud(solicitudInputDTO);
-        return true;
     }
 
 

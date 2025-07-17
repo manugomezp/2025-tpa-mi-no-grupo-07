@@ -3,6 +3,7 @@ package org.Agregador.services.impl;
 import org.Agregador.helpers.HaversineUtil;
 import org.Agregador.helpers.NormalizadorStrings;
 import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
+import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.models.entities.Coleccion.Hecho;
 import org.Agregador.models.repository.IHechoRepository;
 import org.Agregador.services.IHechoService;
@@ -10,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 
@@ -23,7 +25,7 @@ public class HechoService implements IHechoService {
     public HaversineUtil  haversine;
 
     @Override
-    public List<Hecho> FiltrarPorParametros(QueryParamsHechoInputDTO paramsHechoInputDTO){
+    public List<HechoOutputDTO> FiltrarPorParametros(QueryParamsHechoInputDTO paramsHechoInputDTO){
         List<Hecho> hechos = hechoRepository.buscarATodos();
 
         if(paramsHechoInputDTO.getCategoria() != null){
@@ -55,6 +57,14 @@ public class HechoService implements IHechoService {
             hechos = hechos.stream().filter(hecho -> this.haversine.estaDentroDelRadio
                     (lat, lon, hecho.getUbicacion().getLatitud(), hecho.getUbicacion().getLongitud())).toList();
         }
-        return hechos;
+        return hechos.stream().map(this::hechoToDTO).toList();
+    }
+
+    public HechoOutputDTO hechoToDTO(Hecho hecho){
+        return new HechoOutputDTO(
+                hecho.getId().toString(), hecho.getTitulo(), hecho.getDescripcion(), hecho.getCategoria().getTipo(),
+                String.valueOf(hecho.getUbicacion().getLatitud()), String.valueOf(hecho.getUbicacion().getLongitud()),
+                hecho.getFechaDelHecho().format(DateTimeFormatter.ISO_DATE_TIME), hecho.getFechaDeCarga().format(DateTimeFormatter.ISO_DATE_TIME));
+
     }
 }

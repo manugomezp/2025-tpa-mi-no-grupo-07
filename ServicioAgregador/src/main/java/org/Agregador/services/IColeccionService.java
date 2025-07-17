@@ -13,5 +13,5 @@ import java.util.List;
 public interface IColeccionService {
      void crearColeccion(ColeccionInputDTO coleccionInputDTO);
      List<ColeccionOutputDTO> devuelveColeccionesDisponibles();
-     List<Hecho> filtrarHechosDeColeccion(Long idColeccion, QueryParamsHechoInputDTO params);
+     List<HechoOutputDTO> filtrarHechosDeColeccion(Long idColeccion, QueryParamsHechoInputDTO paramsHechoInputDTO);
 }
