@@ -2,10 +2,12 @@ package org.Agregador.models.repository.impl;
 
 import org.Agregador.models.entities.Usuario.Administrador;
 import org.Agregador.models.repository.IAdministradorRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicLong;
 
+@Repository
 public class AdministradorRepository implements IAdministradorRepository {
     private List<Administrador> administradores;
     private final AtomicLong idGenerator = new AtomicLong(1);

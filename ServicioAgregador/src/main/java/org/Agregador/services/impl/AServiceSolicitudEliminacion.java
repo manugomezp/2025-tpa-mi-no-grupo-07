@@ -48,25 +48,30 @@ public class AServiceSolicitudEliminacion implements IAServiceSolicitudEliminaci
         solicitud.setAdminEncargado(administrador);
         solicitudEliminacionRepository.guardar(solicitud);
     }
+
+
     @Override
     public void aceptarSolicitud(SolicitudDeEliminacion solicitudDeEliminacion){
         //TODO ENVIAR MENSAJE A USUARIO QUE EFECTUO LA SOLICITUD???
 
-
-        //TODO REVISAR ORIGEN DEL HECHO Y ACTUALIZARLO
         solicitudDeEliminacion.cambiarEstado(TipoEstado.ACEPTADO);
         Hecho hecho = hechoRepository.buscarID(solicitudDeEliminacion.getHecho_id());
         hecho.setEliminado(true);
+        //TODO REVISAR ORIGEN DEL HECHO Y ACTUALIZARLO
+        /*
+        EJEMPLO DE COMO SERIA
+        Fuente fuente = hecho.getFuente();
+        ENVIAR POST A ESTA FUENTE CON EL ID HEHCO Y QUE FUE ELIMINADO
+         */
         hechoRepository.actualizar(hecho);
         solicitudEliminacionRepository.actualizar(solicitudDeEliminacion);
     }
     @Override
     public void rechazarSolicitud(SolicitudDeEliminacion solicitudDeEliminacion){
         //TODO ENVIAR MENSAJE A USUARIO QUE EFECTUO LA SOLICITUD???
-        solicitudDeEliminacion.cambiarEstado(TipoEstado.RECHAZADO);
-        //LA ELIMINAMOS (CONSIGNA TP.E2)
-        // "Naturalmente muchas solicitudes serán spam, por lo que las mismas quedarán pendientes
-        // hasta que una persona administradora las acepte o rechace (eliminándose por completo)."
+        //solicitudDeEliminacion.cambiarEstado(TipoEstado.RECHAZADO);
+
+        // LA CONSIGNA DICE QUE UNA VEZ RECHAZADA, SE ELIMINA POR COMPLETO.
         solicitudEliminacionRepository.eliminarPorId(solicitudDeEliminacion.getId());
     }
 }

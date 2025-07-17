@@ -1,14 +1,14 @@
 package org.Agregador.services;
 
 
-import org.Agregador.models.dtos.input.HechoInputDTO;
+
+import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
+import org.Agregador.models.entities.Coleccion.Hecho;
+
+import java.util.List;
 
 public interface IHechoService {
 
-    //private IHechoRepository hechoRepository;
-
-    //HechoOutputDTO subirHecho(HechoInputDTO hechoInputDTO);
-
-    void subirHecho(HechoInputDTO hechoInputDTO);
+    List<Hecho> FiltrarPorParametros(QueryParamsHechoInputDTO paramsHechoInputDTO);
 
 }

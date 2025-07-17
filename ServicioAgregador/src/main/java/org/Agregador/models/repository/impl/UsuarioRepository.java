@@ -3,6 +3,7 @@ package org.Agregador.models.repository.impl;
 import org.Agregador.models.entities.Coleccion.Hecho;
 import org.Agregador.models.entities.Usuario.Usuario;
 import org.Agregador.models.repository.IUsuarioRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -10,6 +11,7 @@ import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicLong;
 
+@Repository
 public class UsuarioRepository implements IUsuarioRepository {
     private List<Usuario> usuarios;
     private final AtomicLong idGenerator = new AtomicLong(1);

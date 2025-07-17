@@ -4,6 +4,7 @@ package org.Agregador.models.repository.impl;
 import org.Agregador.models.entities.Coleccion.Categoria;
 import org.Agregador.models.entities.Coleccion.Hecho;
 import org.Agregador.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
+import org.Agregador.models.entities.SolicitudDeEliminacion.TipoEstado;
 import org.Agregador.models.repository.ISolicitudEliminacionRepository;
 import org.springframework.stereotype.Repository;
 
@@ -12,6 +13,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.stream.Collectors;
 
 
 @Repository
@@ -62,5 +64,11 @@ public class SolicitudEliminacionRepository implements ISolicitudEliminacionRepo
 
   public void eliminarPorId(Long id) {
     solicitudes.removeIf(solicitud -> Objects.equals(solicitud.getId(), id));
+  }
+
+  public List<SolicitudDeEliminacion> buscarPorEstado(TipoEstado tipoEstado) {
+    return solicitudes.stream()
+            .filter(solicitud -> tipoEstado.equals(solicitud.getEstado()))
+            .collect(Collectors.toList());
   }
 }

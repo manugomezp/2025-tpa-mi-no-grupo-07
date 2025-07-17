@@ -17,10 +17,9 @@ public class Hecho {
     private List<ContenidoMultimedia> contenidosMultimedia;
     private LocalDateTime fechaDelHecho;
     private LocalDateTime fechaDeCarga;
-    private Fuente fuente; // En lugar del atributo tipoFuente
+    private Fuente fuente;
     // El hecho tiene que saber de qué fuente viene. En caso de ser eliminado (soft-delete)
     // La instancia de fuente tiene que saber que ese Hecho no debe volver a ser enviado al Agregador.
-    //private TipoFuente tipoFuente;
     private Ubicacion ubicacion;
     private TipoOrigen origen;
     private Boolean eliminado ;
