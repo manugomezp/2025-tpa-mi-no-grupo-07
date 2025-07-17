@@ -1,7 +1,8 @@
-package org.Agregador.models.dtos.input;
+package org.Agregador.models.dtos.output;
 
 
 import lombok.Data;
+import org.Agregador.models.dtos.input.HechoInputDTO;
 
 import java.util.List;
 

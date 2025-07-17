@@ -1,16 +1,14 @@
 package __tpa_mi_no_grupo_07.test.Agregador;
 
-import org.Agregador.models.dtos.input.DinamicoJsonHechosResponseDTO;
-import org.Agregador.models.dtos.input.EstaticoJsonHechosResponseDTO;
+import org.Agregador.models.dtos.output.DinamicoJsonHechosResponseDTO;
+import org.Agregador.models.dtos.output.EstaticoJsonHechosResponseDTO;
 import org.Agregador.models.dtos.input.HechoInputDTO;
 import org.Agregador.models.entities.Coleccion.Categoria;
 import org.Agregador.models.entities.Coleccion.Coleccion;
-import org.Agregador.models.entities.Coleccion.Hecho;
 import org.Agregador.models.entities.CriteriosPertenencia.CriterioDePertenencia;
 import org.Agregador.models.repository.ICategoriaRepository;
 import org.Agregador.models.repository.IColeccionesRepository;
 import org.Agregador.models.repository.IHechoRepository;
-import org.Agregador.services.IAServiceEstatica;
 import org.Agregador.services.impl.AServiceDinamica;
 import org.Agregador.services.impl.AServiceEstatica;
 import org.Agregador.services.impl.AgregadorService;

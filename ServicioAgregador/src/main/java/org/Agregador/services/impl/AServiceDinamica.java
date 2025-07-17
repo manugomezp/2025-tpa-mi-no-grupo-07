@@ -1,6 +1,6 @@
 package org.Agregador.services.impl;
 
-import org.Agregador.models.dtos.input.DinamicoJsonHechosResponseDTO;
+import org.Agregador.models.dtos.output.DinamicoJsonHechosResponseDTO;
 import org.Agregador.models.dtos.input.HechoInputDTO;
 import org.Agregador.models.repository.ICategoriaRepository;
 import org.Agregador.models.repository.IHechoRepository;
@@ -9,7 +9,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
