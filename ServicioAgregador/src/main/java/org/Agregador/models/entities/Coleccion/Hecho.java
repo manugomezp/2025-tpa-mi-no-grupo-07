@@ -74,6 +74,9 @@ public class Hecho {
 
     }
 
+    public String getTexto() {
+        return (titulo + " " + descripcion).trim();
+    }
 
 
 
