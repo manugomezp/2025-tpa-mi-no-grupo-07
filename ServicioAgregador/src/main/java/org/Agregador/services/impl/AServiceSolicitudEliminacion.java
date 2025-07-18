@@ -52,9 +52,9 @@ public class AServiceSolicitudEliminacion implements IAServiceSolicitudEliminaci
 
 
     @Override
-    public void aceptarSolicitud(SolicitudDeEliminacion solicitudDeEliminacion){
+    public void aceptarSolicitud(Long id){
         //TODO ENVIAR MENSAJE A USUARIO QUE EFECTUO LA SOLICITUD???
-
+        SolicitudDeEliminacion solicitudDeEliminacion = solicitudEliminacionRepository.buscarID(id);
         solicitudDeEliminacion.cambiarEstado(TipoEstado.ACEPTADO);
         Hecho hecho = hechoRepository.buscarID(solicitudDeEliminacion.getHecho_id());
         hecho.setEliminado(true);
@@ -69,8 +69,9 @@ public class AServiceSolicitudEliminacion implements IAServiceSolicitudEliminaci
         solicitudEliminacionRepository.actualizar(solicitudDeEliminacion);
     }
     @Override
-    public void rechazarSolicitud(SolicitudDeEliminacion solicitudDeEliminacion){
+    public void rechazarSolicitud(Long id){
         //TODO ENVIAR MENSAJE A USUARIO QUE EFECTUO LA SOLICITUD???
+        SolicitudDeEliminacion solicitudDeEliminacion = solicitudEliminacionRepository.buscarID(id);
         //solicitudDeEliminacion.cambiarEstado(TipoEstado.RECHAZADO);
 
         // LA CONSIGNA DICE QUE UNA VEZ RECHAZADA, SE ELIMINA POR COMPLETO.

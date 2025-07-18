@@ -67,4 +67,6 @@ public class AgregadorControllerPublico {
     public void crearSolicitudes(SolicitudInputDTO solicitudInputDTO){
         iaServiceSolicitudEliminacion.recibirSolicitud(solicitudInputDTO);
     }
+
+    //TODO CREARHECHO
 }

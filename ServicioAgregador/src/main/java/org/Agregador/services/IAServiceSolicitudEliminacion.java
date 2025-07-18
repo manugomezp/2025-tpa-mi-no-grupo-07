@@ -6,6 +6,6 @@ import org.Agregador.models.entities.SolicitudDeEliminacion.SolicitudDeEliminaci
 
 public interface IAServiceSolicitudEliminacion {
     public void recibirSolicitud(SolicitudInputDTO solicitudInputDTO);
-    public void aceptarSolicitud(SolicitudDeEliminacion solicitudDeEliminacion);
-    public void rechazarSolicitud(SolicitudDeEliminacion solicitudDeEliminacion);
+    public void aceptarSolicitud(Long id);
+    public void rechazarSolicitud(Long id);
 }

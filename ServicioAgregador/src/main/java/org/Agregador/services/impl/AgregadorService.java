@@ -17,6 +17,7 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 
@@ -29,7 +30,9 @@ public class AgregadorService implements IAgregadorService {
   public IColeccionesRepository coleccionesRepository;
   @Autowired
   public ICategoriaRepository categoriaRepository;
+
   public IAServiceDinamica serviceDinamica;
+
   public IAServiceEstatica serviceEstatica;
   @Autowired
   public NormalizadorStrings normalizador;
@@ -104,18 +107,12 @@ public class AgregadorService implements IAgregadorService {
     return hechoToDTO(hecho);
   }
 
-  private HechoOutputDTO hechoToDTO(Hecho hecho) {
-    var hechoDTO = new HechoOutputDTO();
-    hechoDTO.setId(hecho.getId());
-    hechoDTO.setCategoria(hecho.getCategoria().getTipo());
-    hechoDTO.setFechaDelHecho(hecho.getFechaDelHecho().toString());
-    hechoDTO.setDescripcion(hecho.getDescripcion());
-    hechoDTO.setLatitud(hecho.getUbicacion().getLatitud());
-    hechoDTO.setLongitud(hecho.getUbicacion().getLongitud());
-    hechoDTO.setTitulo(hecho.getTitulo());
-    hechoDTO.setFechaDeCarga(hecho.getFechaDeCarga().toString());
-    hechoDTO.setFechaDeActualizacion(hecho.getFechaActualizacion().toString());
-    return hechoDTO;
+  public HechoOutputDTO hechoToDTO(Hecho hecho){
+    return new HechoOutputDTO(
+            hecho.getId().toString(), hecho.getTitulo(), hecho.getDescripcion(), hecho.getCategoria().getTipo(),
+            hecho.getUbicacion().getLatitudDTO(),hecho.getUbicacion().getLongitudDTO(),
+            hecho.getFechaDelHecho().format(DateTimeFormatter.ISO_DATE_TIME), hecho.getFechaDeCarga().format(DateTimeFormatter.ISO_DATE_TIME));
+
   }
 
 

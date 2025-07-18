@@ -1,5 +1,7 @@
 package org.Agregador.models.entities.Coleccion;
 
+import com.sun.jna.WString;
+
 public class Ubicacion {
 
   private String referencia;
@@ -30,8 +32,14 @@ public class Ubicacion {
   public double getLatitud() {
     return latitud;
   }
+  public String getLatitudDTO() {
+    return String.valueOf(latitud);
+  }
 
   public double getLongitud() {
     return longitud;
+  }
+  public String getLongitudDTO() {
+    return String.valueOf(longitud);
   }
 }

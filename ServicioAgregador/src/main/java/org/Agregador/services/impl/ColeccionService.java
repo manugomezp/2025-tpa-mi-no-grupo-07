@@ -10,6 +10,7 @@ import org.Agregador.models.dtos.output.ColeccionesResponseDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.models.entities.Coleccion.Coleccion;
 import org.Agregador.models.entities.Coleccion.Hecho;
+import org.Agregador.models.entities.Coleccion.TipoConsenso;
 import org.Agregador.models.entities.CriteriosPertenencia.CriterioDePertenencia;
 import org.Agregador.models.repository.IHechoRepository;
 import org.Agregador.services.IColeccionService;
@@ -45,10 +46,34 @@ public class ColeccionService implements IColeccionService {
         coleccionesRepository.guardar(coleccion);
     }
 
+    @Override
+    public void eliminarColeccion(Long id){
+        Coleccion coleccion = coleccionesRepository.buscarID(id);
+        coleccionesRepository.borrar(coleccion);
+    }
+
+    @Override
+    public void actualizarColeccion(ColeccionInputDTO coleccionInputDTO){
+        Coleccion coleccion = coleccionesRepository.buscarID(coleccionInputDTO.getColeccionId());
+        if(coleccionInputDTO.getTitulo() != null){
+            coleccion.setTitulo(coleccionInputDTO.getTitulo());
+        }
+        if(coleccionInputDTO.getDescripcion() != null){
+            coleccion.setDescripcion(coleccionInputDTO.getDescripcion());
+        }
+        if(coleccionInputDTO.getCriterioDePertenenciaId() != null){
+            Long id = Long.parseLong(coleccionInputDTO.getCriterioDePertenenciaId());
+            CriterioDePertenencia criterio = criterioDePertenenciaRepository.buscarID(id);
+            coleccion.setCriterioDePertenencia(criterio);
+        }
+
+        coleccionesRepository.actualizarColeccion(coleccion);
+    }
+
     private Coleccion dtoToColeccion(ColeccionInputDTO coleccionInputDTO) {
         String titulo = coleccionInputDTO.getTitulo();
         String descrip = coleccionInputDTO.getDescripcion();
-        Long criterioId = coleccionInputDTO.getCriterioDePertenenciaId();
+        Long criterioId = Long.valueOf(coleccionInputDTO.getCriterioDePertenenciaId());
         CriterioDePertenencia criterio = criterioDePertenenciaRepository.buscarID(criterioId);
 
         Coleccion coleccion = new Coleccion(titulo, descrip, criterio);
@@ -66,8 +91,8 @@ public class ColeccionService implements IColeccionService {
     }
 
     public ColeccionOutputDTO coleccionToDTO(Coleccion coleccion){
-        // TODO
-        return new ColeccionOutputDTO();
+
+        return new ColeccionOutputDTO(coleccion.getHechos().stream().map(Hecho::getTitulo).toList(), coleccion.getTitulo(), coleccion.getDescripcion(), String.valueOf(coleccion.getCriterioDePertenencia().getId()));
     }
 
     @Override
@@ -114,6 +139,24 @@ public class ColeccionService implements IColeccionService {
                 hecho.getFechaDelHecho().format(DateTimeFormatter.ISO_DATE_TIME), hecho.getFechaDeCarga().format(DateTimeFormatter.ISO_DATE_TIME));
 
     }
+    public Boolean cambiarConsenso(String idColeccion, String nuevoConsenso) {
+        try {
+            TipoConsenso consenso = TipoConsenso.valueOf(nuevoConsenso.toUpperCase());
+            Coleccion coleccion = coleccionesRepository.buscarID(Long.valueOf(idColeccion));
+            if (coleccion == null) {
+                return false; // No existe la colección con ese ID
+            }
+            coleccion.setTipoConsenso(consenso);
+            coleccionesRepository.actualizarColeccion(coleccion);
+            return true; // éxito
+        } catch (IllegalArgumentException e) {
+            // El string no coincide con ningún valor del enum
+            return false;
+        }
+    }
+
+
+
 
 
 }

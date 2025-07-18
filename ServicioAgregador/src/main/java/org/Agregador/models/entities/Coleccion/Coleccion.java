@@ -19,18 +19,21 @@ public class Coleccion {
     private String descripcion;
     private List<Fuente> fuentes;
     private CriterioDePertenencia criterioDePertenencia;
-    // tipo consenso TODO
+    private TipoConsenso tipoConsenso;
 
-    public Coleccion(String titulo, String descripcion) {
-        this.titulo = titulo;
-        this.descripcion = descripcion;
-        this.hechos= new ArrayList<>();
-    }
     public Coleccion(String titulo, String descripcion, CriterioDePertenencia criterio) {
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.criterioDePertenencia = criterio;
         this.hechos= new ArrayList<>();
+        this.tipoConsenso = null;
+    }
+    public Coleccion(String titulo, String descripcion, CriterioDePertenencia criterio, TipoConsenso tipoConsenso) {
+        this.titulo = titulo;
+        this.descripcion = descripcion;
+        this.criterioDePertenencia = criterio;
+        this.hechos= new ArrayList<>();
+        this.tipoConsenso = tipoConsenso;
     }
 
     public void agregarHechos(List<Hecho> hechos){
