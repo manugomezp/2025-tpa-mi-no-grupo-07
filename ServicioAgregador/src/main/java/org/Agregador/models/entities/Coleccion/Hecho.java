@@ -5,7 +5,9 @@ import lombok.Getter;
 import lombok.Setter;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -27,7 +29,7 @@ public class Hecho {
     private LocalDateTime fechaActualizacion;
     private Boolean procesado;
     // Agrego lista de criterios que cumple
-    private List<TipoConsenso>  tipoConsensos;
+    private Set<TipoConsenso> tipoConsensos; //SET DADO QUE UN MISMO CONSENSO NO PUEDE APARECER DOS VECES
 
     public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, Fuente fuente) {
         this.id = id;
@@ -44,7 +46,7 @@ public class Hecho {
         this.fechaActualizacion = fechaDeCarga;
         this.eliminado = false;
         this.procesado = false;
-        this.tipoConsensos = new ArrayList<>();
+        this.tipoConsensos = new HashSet<>();
     }
     public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho) {
         this.id = id;
@@ -59,7 +61,7 @@ public class Hecho {
         this.fechaActualizacion = fechaDeCarga;
         this.eliminado = false;
         this.procesado = false;
-        this.tipoConsensos = new ArrayList<>();
+        this.tipoConsensos = new HashSet<>();
     }
     public Hecho( String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, Fuente fuente) {
         this.id = null;
@@ -74,7 +76,7 @@ public class Hecho {
         this.fechaActualizacion = fechaDeCarga;
         this.fuente = fuente;
         this.eliminado = false;
-        this.tipoConsensos = new ArrayList<>();
+        this.tipoConsensos = new HashSet<>();
     }
 
 
