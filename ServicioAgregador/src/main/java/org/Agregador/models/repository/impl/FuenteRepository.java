@@ -1,5 +1,6 @@
 package org.Agregador.models.repository.impl;
 
+import org.Agregador.models.entities.Coleccion.Coleccion;
 import org.Agregador.models.entities.Coleccion.Fuente;
 import org.Agregador.models.repository.IFuenteRepository;
 
@@ -16,7 +17,12 @@ public class FuenteRepository implements IFuenteRepository {
     public Fuente obtenerFuentePorRuta(String ruta) {
         return fuentes.stream().filter(fuente -> fuente.getRuta().equals(ruta)).findFirst().orElse(null);
     }
+    @Override
+    public List<Fuente> buscarATodos() {
+        return this.fuentes;
+    }
 
+    @Override
     public Boolean existeFuente(Integer id){
         return fuentes.stream().anyMatch(fuente -> fuente.getId().equals(id));
     }

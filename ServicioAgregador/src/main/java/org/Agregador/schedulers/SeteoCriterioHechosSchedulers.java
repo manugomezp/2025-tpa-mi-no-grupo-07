@@ -1,38 +1,88 @@
 package org.Agregador.schedulers;
 
 import org.Agregador.helpers.IgualdadDeHechos.ComparadorSemanticoDeHechos;
+import org.Agregador.models.entities.Coleccion.Fuente;
 import org.Agregador.models.entities.Coleccion.Hecho;
+import org.Agregador.models.repository.IFuenteRepository;
+import org.Agregador.models.repository.IHechoRepository;
 import org.Agregador.services.IAgregadorService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.logging.Logger;
 
 
 @Component
 public class SeteoCriterioHechosSchedulers {
 
-    private final ComparadorSemanticoDeHechos comparador;
+    @Autowired
+    private ComparadorSemanticoDeHechos comparador;
 
-    public SeteoCriterioHechosSchedulers(ComparadorSemanticoDeHechos comparador) {
-        this.comparador = comparador;
-    }
+    @Autowired
+    private IHechoRepository hechoRepository;
+
+    @Autowired
+    private IFuenteRepository fuenteRepository;
 
     @Scheduled(cron = "0 30 3 * * *") // todos los dias a las 3:30 AM
-    public void refrescarComparacionHechos() { //Es un ejemplo de un test, hay q HACERLO DEPENDIENDO RESPUESTA DE JUANMA //TODO
-        try {
-            // Ejemplo: obtengo dos hechos (pueden venir de DB o donde sea)
-            Hecho h1 = new Hecho("Incendio en puerto", "Un incendio destruyó depósitos");
-            Hecho h2 = new Hecho("Fuego en zona portuaria", "Varias construcciones alcanzadas por el fuego");
+    public void refrescarComparacionHechos() {
+        List<Hecho> hechos = hechoRepository.buscarATodos();
+        List<Fuente> fuentes = fuenteRepository.
+        //Proceso que hecho a hecho, aplica algoritmo para ver en que consenso aplica, se añade/elimina si aplica o no aplica
+        //Caso Múltiples menciones:
 
-            boolean iguales = comparador.sonEquivalentes(h1, h2);
+        //Caso Mayoria simple:
 
-            Logger.getLogger(SeteoCriterioHechosSchedulers.class.getName())
-                    .info("¿Hechos equivalentes? " + iguales);
+        //Caso Absoluta:
 
-        } catch (Exception e) {
-            Logger.getLogger(SeteoCriterioHechosSchedulers.class.getName())
-                    .severe("Error en comparación de hechos: " + e.getMessage());
+        //Actualizamos todos los hechos
+        for (Hecho hecho : hechos) {
+            hechoRepository.actualizar(hecho);
         }
     }
 }
+/*
+- Múltiples menciones:dos hechos iguales de fuentes distintas, y que no tengan el mismo título que otro hecho de diferentes atributos
+
+- Mayoria simple: al menos la mitad de fuentes tienen el mismo hecho
+- Absoluta: todos las fuentes tienen el mismo hecho
+
+Mismo hecho: dos fuentes distintas tienen un hecho comparable bajo algún criterio q consideremos
+Mismo hecho que propongo:
+- Opcion A: el algoritmo q hicimos más rango de fecha, categoría y/o ubicación
+- Opcion B: misma categoría, misma fecha, ubicación cercana
+
+se podrian usar estos filtros parecidos a los de coleccionService
+if(paramsHechoInputDTO.getCategoria() != null){
+            //NORMALIZO LA CATEGORIA DE FILTRO
+            String categoriaFiltro = this.normalizador.normalizar(paramsHechoInputDTO.getCategoria());
+            //FILTRO
+            hechos = hechos.stream().filter(hecho ->  hecho.getCategoria().getTipo().equals(categoriaFiltro)).toList();
+        }
+        if (paramsHechoInputDTO.getFecha_reporte_desde() != null) {
+            //CONVERTIR STRING A FECHA
+            LocalDateTime fechaReporteDesde = LocalDateTime.parse(paramsHechoInputDTO.getFecha_reporte_desde());
+            hechos = hechos.stream().filter(hecho -> hecho.getFechaDeCarga().isAfter(fechaReporteDesde)).toList();
+        }
+        if (paramsHechoInputDTO.getFecha_reporte_hasta() != null){
+            LocalDateTime fechaReporteHasta = LocalDateTime.parse(paramsHechoInputDTO.getFecha_reporte_hasta());
+            hechos = hechos.stream().filter(hecho -> hecho.getFechaDeCarga().isBefore(fechaReporteHasta)).toList();
+        }
+        if (paramsHechoInputDTO.getFecha_acontecimiento_desde()!= null){
+            LocalDateTime fechaAcontecimientoDesde = LocalDateTime.parse(paramsHechoInputDTO.getFecha_acontecimiento_desde());
+            hechos = hechos.stream().filter(hecho -> hecho.getFechaDelHecho().isAfter(fechaAcontecimientoDesde)).toList();
+        }
+        if (paramsHechoInputDTO.getFecha_acontecimiento_hasta()!= null){
+            LocalDateTime fechaAcontecimientoHasta = LocalDateTime.parse(paramsHechoInputDTO.getFecha_acontecimiento_hasta());
+            hechos = hechos.stream().filter(hecho -> hecho.getFechaDelHecho().isBefore(fechaAcontecimientoHasta)).toList();
+        }
+        if (paramsHechoInputDTO.getLon() != null && paramsHechoInputDTO.getLat() != null) {
+            double lat = Double.parseDouble(paramsHechoInputDTO.getLat());
+            double lon = Double.parseDouble(paramsHechoInputDTO.getLon());
+            hechos = hechos.stream().filter(hecho -> this.haversine.estaDentroDelRadio
+                    (lat, lon, hecho.getUbicacion().getLatitud(), hecho.getUbicacion().getLongitud())).toList();
+        }
+
+ */

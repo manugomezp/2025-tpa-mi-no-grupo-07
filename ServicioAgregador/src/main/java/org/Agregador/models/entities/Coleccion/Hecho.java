@@ -26,7 +26,8 @@ public class Hecho {
     private List<Etiqueta> etiqueta;
     private LocalDateTime fechaActualizacion;
     private Boolean procesado;
-
+    // Agrego lista de criterios que cumple
+    private List<TipoConsenso>  tipoConsensos;
 
     public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, Fuente fuente) {
         this.id = id;
@@ -43,6 +44,7 @@ public class Hecho {
         this.fechaActualizacion = fechaDeCarga;
         this.eliminado = false;
         this.procesado = false;
+        this.tipoConsensos = new ArrayList<>();
     }
     public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho) {
         this.id = id;
@@ -57,6 +59,7 @@ public class Hecho {
         this.fechaActualizacion = fechaDeCarga;
         this.eliminado = false;
         this.procesado = false;
+        this.tipoConsensos = new ArrayList<>();
     }
     public Hecho( String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, Fuente fuente) {
         this.id = null;
@@ -71,12 +74,9 @@ public class Hecho {
         this.fechaActualizacion = fechaDeCarga;
         this.fuente = fuente;
         this.eliminado = false;
-
+        this.tipoConsensos = new ArrayList<>();
     }
 
-    public String getTexto() {
-        return (titulo + " " + descripcion).trim();
-    }
 
 
 

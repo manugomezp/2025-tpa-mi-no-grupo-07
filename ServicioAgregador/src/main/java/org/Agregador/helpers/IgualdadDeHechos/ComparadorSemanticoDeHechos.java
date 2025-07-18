@@ -16,8 +16,8 @@ public class ComparadorSemanticoDeHechos {
     }
 
     public boolean sonEquivalentes(Hecho h1, Hecho h2) throws Exception {
-        String texto1 = h1.getTitulo() + " " + h1.getDescripcion();
-        String texto2 = h2.getTitulo() + " " + h2.getDescripcion();
+        String texto1 = h1.getTitulo();
+        String texto2 = h2.getTitulo();
 
         float[] emb1 = embedder.embed(texto1);
         float[] emb2 = embedder.embed(texto2);
