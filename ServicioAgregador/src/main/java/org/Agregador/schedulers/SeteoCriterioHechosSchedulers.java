@@ -44,45 +44,34 @@ public class SeteoCriterioHechosSchedulers {
         int cantFuentes = fuentes.size();
 
 
-        // BORRO TODOS LOS CONSENSOS DE LOS HECHOS, PARA QUE APLIQUE SOLO A LOS ACTUALES
-        hechos.forEach(hecho -> {hecho.setTipoConsensos(null);});
+        // VACIO TODOS LOS CONSENSOS DE LOS HECHOS, PARA QUE APLIQUE SOLO A LOS ACTUALES
+        hechos.forEach(hecho -> {hecho.getTipoConsensos().clear();});
 
 
         //Proceso que hecho a hecho, aplica algoritmo para ver en que consenso aplica, se añade/elimina si aplica o no aplica
+
         //AGRUPO POR HECHOS IGUALES
         List<GrupoHechos> hechosIgualesAgrupados = new ArrayList<>();
 
 
         //Caso Múltiples menciones:
-        /*
-        if cantFuentesDistintas > 2
-                do nothing
-        else .....
-        */
         for (GrupoHechos grupo : hechosIgualesAgrupados) {
             int cantFuentesDistintas = grupo.getCantFuentesDistintas();
-
             if (cantFuentesDistintas > 2) {// No aplica multiples menciones
                 continue;
             }
-
             List<Hecho> hechosDelGrupo = grupo.getHechos();
-            // Obtener títulos del grupo
+            //Copio titulos del grupo
             Set<String> titulosGrupo = hechosDelGrupo.stream()
                     .map(Hecho::getTitulo)
                     .collect(Collectors.toSet());
-
-            // Buscar si hay algún hecho fuera del grupo con el mismo título
+            //Busco si hay algun hehco fuera del grupo con el mismo título
             boolean existeOtroConMismoTitulo = hechos.stream()
-                    .filter(h -> !hechosDelGrupo.contains(h)) // excluir los del grupo actual
+                    .filter(h -> !hechosDelGrupo.contains(h)) //excluyo el grupo actual
                     .anyMatch(h -> titulosGrupo.contains(h.getTitulo()));
-
-            // Solo si NO existe ningún otro hecho con mismo título fuera del grupo
+            //Si NO existe ningún otro hecho con mismo titulo fuera del grupo
             if (!existeOtroConMismoTitulo) {
                 for (Hecho hecho : hechosDelGrupo) {
-                    if (hecho.getTipoConsensos() == null) {
-                        hecho.setTipoConsensos(new HashSet<>()); // evitar null pointer
-                    }
                     hecho.getTipoConsensos().add(TipoConsenso.MULTIPLES_MENCIONES);
                 }
             }
@@ -101,6 +90,7 @@ public class SeteoCriterioHechosSchedulers {
                 hecho.getTipoConsensos().add(TipoConsenso.MAYORIA_SIMPLE);
             }
         }
+
 
         //Caso Absoluta:
         for (GrupoHechos grupo : hechosIgualesAgrupados) {
