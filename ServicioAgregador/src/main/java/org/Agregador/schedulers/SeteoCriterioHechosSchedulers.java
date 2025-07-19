@@ -1,5 +1,6 @@
 package org.Agregador.schedulers;
 
+import org.Agregador.helpers.AgrupadoDeHechos;
 import org.Agregador.helpers.IgualdadDeHechos.ComparadorSemanticoDeHechos;
 import org.Agregador.models.entities.Coleccion.Fuente;
 import org.Agregador.models.entities.Coleccion.GrupoHechos;
@@ -51,7 +52,8 @@ public class SeteoCriterioHechosSchedulers {
         //Proceso que hecho a hecho, aplica algoritmo para ver en que consenso aplica, se añade/elimina si aplica o no aplica
 
         //AGRUPO POR HECHOS IGUALES
-        List<GrupoHechos> hechosIgualesAgrupados = new ArrayList<>();
+
+        List<GrupoHechos>  hechosIgualesAgrupados = new AgrupadoDeHechos().agrupar(hechos);
 
 
         //Caso Múltiples menciones:
