@@ -6,9 +6,9 @@ import org.springframework.stereotype.Component;
 public class HaversineUtil {
 
     private static final int RADIO_TIERRA_KM = 6371;
-    private static final double RADIO_BUSQUEDA_KM = 10.0; // Radio fijo
+    //private static final double RADIO_BUSQUEDA_KM = 10.0; // Radio fijo
 
-    public boolean estaDentroDelRadio(double latOrigen, double lonOrigen, double lat, double lon) {
+    public boolean estaDentroDelRadio(double latOrigen, double lonOrigen, double lat, double lon, double radio) {
         double latDist = Math.toRadians(lat - latOrigen);
         double lonDist = Math.toRadians(lon - lonOrigen);
 
@@ -20,6 +20,7 @@ public class HaversineUtil {
 
         double distancia = RADIO_TIERRA_KM * c;
 
-        return distancia <= RADIO_BUSQUEDA_KM;
+        return distancia <= radio;
     }
+
 }

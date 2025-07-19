@@ -2,6 +2,7 @@ package org.Agregador.schedulers;
 
 import org.Agregador.helpers.IgualdadDeHechos.ComparadorSemanticoDeHechos;
 import org.Agregador.models.entities.Coleccion.Fuente;
+import org.Agregador.models.entities.Coleccion.GrupoHechos;
 import org.Agregador.models.entities.Coleccion.Hecho;
 import org.Agregador.models.repository.IFuenteRepository;
 import org.Agregador.models.repository.IHechoRepository;
@@ -10,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
 
@@ -20,34 +22,70 @@ public class SeteoCriterioHechosSchedulers {
     @Autowired
     private ComparadorSemanticoDeHechos comparador;
 
+
     @Autowired
     private IHechoRepository hechoRepository;
 
     @Autowired
     private IFuenteRepository fuenteRepository;
 
-    @Scheduled(cron = "0 30 3 * * *") // todos los dias a las 3:30 AM
+    @Autowired
+    private IAgregadorService agregadorService;
+
+
+    @Scheduled(cron = "0 10 3 * * *") // todos los dias a las 3:10 AM
     public void refrescarComparacionHechos() {
         List<Hecho> hechos = hechoRepository.buscarATodos();
-        List<Fuente> fuentes = fuenteRepository.
+        List<Fuente> fuentes = fuenteRepository.buscarATodos();
+        int cantFuentes = fuentes.size();
+
+
+        // BORRO TODOS LOS CONSENSOS DE LOS HECHOS, PARA QUE APLIQUE SOLO A LOS ACTUALES
+        hechos.forEach(hecho -> {hecho.setTipoConsensos(null);});
+
+
         //Proceso que hecho a hecho, aplica algoritmo para ver en que consenso aplica, se añade/elimina si aplica o no aplica
+        //AGRUPO POR HECHOS IGUALES
+        List<GrupoHechos> hechosIgualesAgrupados = new ArrayList<>();
+
+
         //Caso Múltiples menciones:
+        /*
+        if cantFuentesDistintas > 2
+                do nothing
+        else .....
+        */
 
         //Caso Mayoria simple:
+        /*
+        if cantFuentesDistintas  < (cantFuentes/2)
+                do nothing
+        else .....
+        */
 
         //Caso Absoluta:
+        /*
+        if cantFuentesDistintas  < cantFuentes
+                do nothing
+        else .....
+        */
+
 
         //Actualizamos todos los hechos
+        hechos = hechosIgualesAgrupados.stream()
+                .flatMap(grupo -> grupo.getHechos().stream())
+                .toList();
         for (Hecho hecho : hechos) {
             hechoRepository.actualizar(hecho);
         }
     }
 }
-/*
-- Múltiples menciones:dos hechos iguales de fuentes distintas, y que no tengan el mismo título que otro hecho de diferentes atributos
 
+/*
+- Múltiples menciones: dos hechos iguales de fuentes distintas, y que no tengan el mismo título que otro hecho de diferentes atributos
 - Mayoria simple: al menos la mitad de fuentes tienen el mismo hecho
 - Absoluta: todos las fuentes tienen el mismo hecho
+
 
 Mismo hecho: dos fuentes distintas tienen un hecho comparable bajo algún criterio q consideremos
 Mismo hecho que propongo:

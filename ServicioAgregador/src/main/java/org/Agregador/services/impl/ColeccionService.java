@@ -127,7 +127,7 @@ public class ColeccionService implements IColeccionService {
             double lat = Double.parseDouble(paramsHechoInputDTO.getLat());
             double lon = Double.parseDouble(paramsHechoInputDTO.getLon());
             hechos = hechos.stream().filter(hecho -> this.haversine.estaDentroDelRadio
-                    (lat, lon, hecho.getUbicacion().getLatitud(), hecho.getUbicacion().getLongitud())).toList();
+                    (lat, lon, hecho.getUbicacion().getLatitud(), hecho.getUbicacion().getLongitud(),10)).toList();
         }
         return hechos.stream().map(this::hechoToDTO).toList();
     }

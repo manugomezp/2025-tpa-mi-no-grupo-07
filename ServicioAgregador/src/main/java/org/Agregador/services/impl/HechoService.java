@@ -27,6 +27,7 @@ public class HechoService implements IHechoService {
     @Override
     public List<HechoOutputDTO> FiltrarPorParametros(QueryParamsHechoInputDTO paramsHechoInputDTO){
         List<Hecho> hechos = hechoRepository.buscarATodos();
+        // TODO AGREGAR HEHCOS PROXY EN TIEMPO REAL
 
         if(paramsHechoInputDTO.getCategoria() != null){
             //NORMALIZO LA CATEGORIA DE FILTRO

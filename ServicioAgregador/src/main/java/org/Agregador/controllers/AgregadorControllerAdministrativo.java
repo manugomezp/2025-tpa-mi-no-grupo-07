@@ -75,7 +75,7 @@ public class AgregadorControllerAdministrativo {
         return coleccionService.cambiarConsenso(idColeccion,nuevoConsenso);
     }
 
-    //FUENTES DE UNA COLECCION
+    //FUENTES DE UNA COLECCION TODO
     @PostMapping("/colecciones/{identificador}/agregarFuente")
     public void agregarFuente(
             @PathVariable("identificador") String idSolicitud){
