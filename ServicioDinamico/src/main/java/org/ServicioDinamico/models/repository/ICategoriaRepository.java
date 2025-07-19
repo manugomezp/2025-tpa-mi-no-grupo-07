@@ -7,7 +7,7 @@ public interface ICategoriaRepository {
     public void guardar(Categoria categoria);
     public void borrar(Categoria categoria);
     public List<Categoria> buscarATodos();
-    public Categoria buscarID(Long id);
+    public Categoria buscar_por_ID(Long id);
     public Categoria buscarTipo(String tipo);
 }
 

@@ -2,20 +2,24 @@ package org.ServicioDinamico.models.dtos.input;
 
 import lombok.Getter;
 import lombok.Setter;
+import org.ServicioDinamico.models.entities.Hechos.*;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Setter
 @Getter
 public class HechoInputDTO {
     
     // ToDo completar cuando este el controller
-    Long Id;
-    String titulo;
-    String descripcion;
-    Long categoriaId;
-    double latitud;
-    double longitud;
-    LocalDateTime fecha;
-}
+    public Long Id;
+    public String titulo;
+    public String descripcion;
+    public Long categoriaId;
+    public double latitud;
+    public double longitud;
+    public List<ContenidoMultimediaDTO> contenidosMultimedia;
+    public String fechaDelHecho;
+    public List<String> etiquetas;
 
+}

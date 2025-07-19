@@ -1,15 +1,15 @@
 package org.ServicioDinamico.services.impl;
 
+import org.ServicioDinamico.models.dtos.input.ContenidoMultimediaDTO;
 import org.ServicioDinamico.models.dtos.input.HechoInputDTO;
+import org.ServicioDinamico.models.entities.Hechos.*;
 import org.ServicioDinamico.models.repository.ICategoriaRepository;
 import org.ServicioDinamico.models.repository.IHechoRepository;
 import org.ServicioDinamico.services.IHechoService;
-import org.ServicioDinamico.models.entities.Hechos.Categoria;
-import org.ServicioDinamico.models.entities.Hechos.Hecho;
-import org.ServicioDinamico.models.entities.Hechos.Ubicacion;
-import org.ServicioDinamico.models.entities.Hechos.TipoOrigen;
 
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -22,55 +22,56 @@ public class HechoService implements IHechoService {
     @Autowired
     private ICategoriaRepository categoriaRepository;
 
-    public  void subirHecho(HechoInputDTO hechoInputDTO){
-        //var categoria = new Categoria("Categoria de Prueba");
-
-//        hecho.setTitulo(hechoInputDTO.getTitulo());
-//        hecho.setDescripcion(hechoInputDTO.getDescripcion());
-//        hecho.setCategoria(categoria);
-        // categoria.setId(1);
+    public void subirHecho(HechoInputDTO hechoInputDTO) {
         String titulo = hechoInputDTO.getTitulo();
         String descrp = hechoInputDTO.getDescripcion();
-        Ubicacion ubicacion = new Ubicacion (hechoInputDTO.getLatitud(),hechoInputDTO.getLongitud());
-        // TODO El imput DTO sabe/conoce el tipo Date?
-        LocalDateTime fecha = hechoInputDTO.getFecha();
-        Categoria categoria = categoriaRepository.buscarID(hechoInputDTO.getCategoriaId());
+        Ubicacion ubicacion = new Ubicacion(hechoInputDTO.getLatitud(), hechoInputDTO.getLongitud());
+        LocalDateTime fecha_del_hecho = LocalDateTime.parse(hechoInputDTO.getFechaDelHecho());
+        Categoria categoria = categoriaRepository.buscar_por_ID(hechoInputDTO.getCategoriaId());
+        List<ContenidoMultimedia> contenidosMultimedia = hechoInputDTO.getContenidosMultimedia()
+                .stream()
+                .map(this::mapperContenidoMultimedia)
+                .toList();
 
-
-        // Nos faltaria un singleton o Service Locator??
-        var hecho = new Hecho(titulo, descrp, categoria, ubicacion, TipoOrigen.CARGA_CONTRIBUYENTE, fecha);
+        Hecho hecho = new Hecho(titulo, descrp, categoria,contenidosMultimedia , ubicacion, TipoOrigen.CARGA_CONTRIBUYENTE, fecha_del_hecho);
         hechosRepository.guardar(hecho);
     }
 
+
+    public void editarhecho(HechoInputDTO hechoInputDTO) {
+        // TODO mas adeante. Validar permisos del usuario. Y validad si quien pide editar el hecho es quien lo creó
+        Integer limite_dias_para_editar = 7;
+        var hecho = hechosRepository.buscarID(hechoInputDTO.getId());
+
+        if (hecho.getFechaDeCarga().plusDays(limite_dias_para_editar).isAfter(LocalDateTime.now())) {
+
+            hecho.setTitulo(hechoInputDTO.getTitulo());
+            hecho.setDescripcion(hechoInputDTO.getDescripcion());
+            Categoria categoria = categoriaRepository.buscar_por_ID(hechoInputDTO.getCategoriaId());
+            hecho.setCategoria(categoria);
+            Ubicacion ubicacion = new Ubicacion(hechoInputDTO.getLatitud(), hechoInputDTO.getLongitud());
+            hecho.setUbicacion(ubicacion);
+
+            List<ContenidoMultimedia> contenidosMultimedia = hechoInputDTO.getContenidosMultimedia()
+                    .stream()
+                    .map(this::mapperContenidoMultimedia)
+                    .toList();
+
+            hecho.setContenidosMultimedia(contenidosMultimedia);
+
+
+        }
+    }
+
+        public ContenidoMultimedia mapperContenidoMultimedia (ContenidoMultimediaDTO dto){
+            ContenidoMultimedia contenidoMultimedia= new ContenidoMultimedia();
+
+            contenidoMultimedia.setRuta(dto.getRuta());
+            TipoMultimedia tipo = TipoMultimedia.valueOf(dto.getTipo().toUpperCase());
+            contenidoMultimedia.setTipo(tipo);
+
+            return contenidoMultimedia;
+        }
+
+
 }
-
-
-//
-//
-//    public void editarhecho(HechoInputDTO hechoInputDTO){
-//        // TODO mas adeante. Validar permisos del usuario. Y validad si quien pide editar el hecho es quien lo creó
-//        Integer limite_dias_para_editar = 7;
-//        var hecho = hechosRepository.buscarID(hechoInputDTO.getId());
-//
-//        if(hecho.getfechaDeCarga().plusDays(limite_dias_para_editar) > LocalDateTime.now(){
-//            if(hechoInputDTO.getDescripcion()!=null && hechoInputDTO.getDescripcion()!=hecho.getDescripcion()){
-//                hecho.setDescripcion(hechoInputDTO.getDescripcion());
-//            };
-//
-//            if(hechoInputDTO.getTitle()!=hecho.getTitle()){
-//                hecho.setTitle(hechoInputDTO.setTitle());
-//            };
-//            if(hechoInputDTO.getCategoria()!=hecho.getCategoria()){
-//                hecho.getCategoria(hechoInputDTO.getCategoria());
-//            };
-//            if(hechoInputDTO.getCategoria()!=hecho.getCategoria()){
-//                hecho.getCategoria(hechoInputDTO.getCategoria());
-//            };
-//
-//
-//        }
-//
-//
-//
-//    }
-

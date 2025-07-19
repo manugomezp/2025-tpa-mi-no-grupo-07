@@ -8,6 +8,7 @@ import org.ServicioDinamico.models.entities.Hechos.Ubicacion;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 @Getter
 @Setter
@@ -27,11 +28,12 @@ public class Hecho {
     private Boolean procesado;
 
 
-    public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga) {
+    public Hecho(Long id, String titulo, String descripcion, Categoria categoria,List<ContenidoMultimedia> contenidosMultimedia, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga) {
         this.id = id;
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.categoria = categoria;
+        this.contenidosMultimedia = Objects.requireNonNullElseGet(contenidosMultimedia, ArrayList::new);
         this.ubicacion = ubicacion;
         this.fechaDelHecho = fechaDelHecho;
         this.fechaDeCarga = fechaDeCarga;
@@ -41,11 +43,12 @@ public class Hecho {
         this.eliminado = false;
         this.procesado = false;
     }
-    public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho) {
+    public Hecho(Long id, String titulo, String descripcion, Categoria categoria, List<ContenidoMultimedia> contenidosMultimedia, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho) {
         this.id = id;
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.categoria = categoria;
+        this.contenidosMultimedia = Objects.requireNonNullElseGet(contenidosMultimedia, ArrayList::new);
         this.ubicacion = ubicacion;
         this.fechaDelHecho = fechaDelHecho;
         this.fechaDeCarga = LocalDateTime.now();
@@ -55,11 +58,12 @@ public class Hecho {
         this.eliminado = false;
         this.procesado = false;
     }
-    public Hecho(String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho) {
+    public Hecho(String titulo, String descripcion, Categoria categoria,List<ContenidoMultimedia> contenidosMultimedia,  Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho) {
         this.id = null;
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.categoria = categoria;
+        this.contenidosMultimedia = Objects.requireNonNullElseGet(contenidosMultimedia, ArrayList::new);
         this.ubicacion = ubicacion;
         this.fechaDelHecho = fechaDelHecho;
         this.fechaDeCarga = LocalDateTime.now();

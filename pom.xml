@@ -22,10 +22,10 @@
 		<developer/>
 	</developers>
     <modules>
-        <module>ServicioAgregador</module>
-		<module>ServicioEstatico</module>
-		<module>ServicioDinamico</module>
-		<module>ServicioProxy</module>
+        <module>AGREGADOR</module>
+		<module>ESTATICO</module>
+		<module>DINAMICO</module>
+		<module>PROXY</module>
 	</modules>
     <scm>
 		<connection/>

@@ -36,7 +36,7 @@ public class CategoriaRepository implements ICategoriaRepository {
     }
 
     @Override
-    public Categoria buscarID(Long id) {
+    public Categoria buscar_por_ID(Long id) {
         return categorias.stream().filter(c -> Objects.equals(c.getId(), id))
                 .findFirst()
                 .orElse(null);
