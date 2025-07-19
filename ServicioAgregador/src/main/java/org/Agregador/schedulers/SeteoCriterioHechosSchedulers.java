@@ -13,8 +13,11 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
 
 
 @Component
@@ -56,12 +59,40 @@ public class SeteoCriterioHechosSchedulers {
                 do nothing
         else .....
         */
+        for (GrupoHechos grupo : hechosIgualesAgrupados) {
+            int cantFuentesDistintas = grupo.getCantFuentesDistintas();
+
+            if (cantFuentesDistintas > 2) {// No aplica multiples menciones
+                continue;
+            }
+
+            List<Hecho> hechosDelGrupo = grupo.getHechos();
+            // Obtener títulos del grupo
+            Set<String> titulosGrupo = hechosDelGrupo.stream()
+                    .map(Hecho::getTitulo)
+                    .collect(Collectors.toSet());
+
+            // Buscar si hay algún hecho fuera del grupo con el mismo título
+            boolean existeOtroConMismoTitulo = hechos.stream()
+                    .filter(h -> !hechosDelGrupo.contains(h)) // excluir los del grupo actual
+                    .anyMatch(h -> titulosGrupo.contains(h.getTitulo()));
+
+            // Solo si NO existe ningún otro hecho con mismo título fuera del grupo
+            if (!existeOtroConMismoTitulo) {
+                for (Hecho hecho : hechosDelGrupo) {
+                    if (hecho.getTipoConsensos() == null) {
+                        hecho.setTipoConsensos(new HashSet<>()); // evitar null pointer
+                    }
+                    hecho.getTipoConsensos().add(TipoConsenso.MULTIPLES_MENCIONES);
+                }
+            }
+        }
+
+
 
         //Caso Mayoria simple:
         for (GrupoHechos grupo : hechosIgualesAgrupados) {
-            int cantHechos = grupo.getHechos().size();
             int cantFuentesDistintas = grupo.getCantFuentesDistintas();
-
             if (cantFuentesDistintas < (cantFuentes / 2.0)) { // No aplica mayoría simple
                 continue;
             }
@@ -73,13 +104,10 @@ public class SeteoCriterioHechosSchedulers {
 
         //Caso Absoluta:
         for (GrupoHechos grupo : hechosIgualesAgrupados) {
-            int cantHechos = grupo.getHechos().size();
             int cantFuentesDistintas = grupo.getCantFuentesDistintas();
-
             if (cantFuentesDistintas < cantFuentes) { // No aplica mayoría absoluta
                 continue;
             }
-
             // Aplica mayoría simple → se procesa el grupo
             for (Hecho hecho : grupo.getHechos()) {
                 hecho.getTipoConsensos().add(TipoConsenso.MAYORIA_ABSOLUTA);
@@ -87,10 +115,11 @@ public class SeteoCriterioHechosSchedulers {
         }
 
 
-        //Actualizamos todos los hechos
+        //Desagrego de grupos a lista de hechos de nuevo
         hechos = hechosIgualesAgrupados.stream()
                 .flatMap(grupo -> grupo.getHechos().stream())
                 .toList();
+        //Actualizamos todos los hechos
         for (Hecho hecho : hechos) {
             hechoRepository.actualizar(hecho);
         }
