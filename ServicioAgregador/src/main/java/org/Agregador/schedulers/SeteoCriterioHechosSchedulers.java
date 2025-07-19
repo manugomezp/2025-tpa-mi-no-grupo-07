@@ -4,6 +4,7 @@ import org.Agregador.helpers.IgualdadDeHechos.ComparadorSemanticoDeHechos;
 import org.Agregador.models.entities.Coleccion.Fuente;
 import org.Agregador.models.entities.Coleccion.GrupoHechos;
 import org.Agregador.models.entities.Coleccion.Hecho;
+import org.Agregador.models.entities.Coleccion.TipoConsenso;
 import org.Agregador.models.repository.IFuenteRepository;
 import org.Agregador.models.repository.IHechoRepository;
 import org.Agregador.services.IAgregadorService;
@@ -57,18 +58,33 @@ public class SeteoCriterioHechosSchedulers {
         */
 
         //Caso Mayoria simple:
-        /*
-        if cantFuentesDistintas  < (cantFuentes/2)
-                do nothing
-        else .....
-        */
+        for (GrupoHechos grupo : hechosIgualesAgrupados) {
+            int cantHechos = grupo.getHechos().size();
+            int cantFuentesDistintas = grupo.getCantFuentesDistintas();
+
+            if (cantFuentesDistintas < (cantFuentes / 2.0)) { // No aplica mayoría simple
+                continue;
+            }
+            // Aplica mayoría simple → se procesa el grupo
+            for (Hecho hecho : grupo.getHechos()) {
+                hecho.getTipoConsensos().add(TipoConsenso.MAYORIA_SIMPLE);
+            }
+        }
 
         //Caso Absoluta:
-        /*
-        if cantFuentesDistintas  < cantFuentes
-                do nothing
-        else .....
-        */
+        for (GrupoHechos grupo : hechosIgualesAgrupados) {
+            int cantHechos = grupo.getHechos().size();
+            int cantFuentesDistintas = grupo.getCantFuentesDistintas();
+
+            if (cantFuentesDistintas < cantFuentes) { // No aplica mayoría absoluta
+                continue;
+            }
+
+            // Aplica mayoría simple → se procesa el grupo
+            for (Hecho hecho : grupo.getHechos()) {
+                hecho.getTipoConsensos().add(TipoConsenso.MAYORIA_ABSOLUTA);
+            }
+        }
 
 
         //Actualizamos todos los hechos
