@@ -1,5 +1,6 @@
 package org.Agregador.services.impl;
 
+import org.Agregador.models.dtos.ContenidoMultimediaDTO;
 import org.Agregador.models.dtos.input.HechoInputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.models.entities.Coleccion.*;
@@ -7,6 +8,7 @@ import org.Agregador.models.repository.ICategoriaRepository;
 import org.Agregador.models.repository.IColeccionesRepository;
 import org.Agregador.models.repository.IFuenteRepository;
 import org.Agregador.models.repository.IHechoRepository;
+import org.Agregador.models.repository.impl.FuenteRepository;
 import org.Agregador.services.IAServiceDinamica;
 import org.Agregador.services.IAServiceEstatica;
 import org.Agregador.services.IAgregadorService;
@@ -36,8 +38,8 @@ public class AgregadorService implements IAgregadorService {
   public IAServiceEstatica serviceEstatica;
   @Autowired
   public NormalizadorStrings normalizador;
-  // Provisoriamente, instanciamos la clase Fuente acá abajo.
   public IFuenteRepository fuenteRepository;
+
 
   public Hecho InputDTOToHecho(HechoInputDTO hechoInputDto, TipoOrigen tipoOrigen){
     // Normalizamos título y descripción
@@ -47,13 +49,23 @@ public class AgregadorService implements IAgregadorService {
     Long catId = hechoInputDto.getCategoriaId();
     Ubicacion ubicacion = new Ubicacion(hechoInputDto.getLatitud(), hechoInputDto.getLongitud());
     LocalDateTime fechaDelHecho = hechoInputDto.getFechaDelHecho();
+    Integer id = (int) Long.parseLong(hechoInputDto.getFuenteId());
 
-    if(!fuenteRepository.existeFuente(hechoInputDto.getFuenteId()))
-      fuente = new Fuente(TipoFuente.ESTATICA, hechoInputDto.getRuta());
-    else
-      fuente = fuenteRepository.obtenerFuentePorId(hechoInputDto.getFuenteId());
+    if(!fuenteRepository.existeFuente(id)) {
+      fuente = new Fuente(TipoFuente.ESTATICA, hechoInputDto.getRutaFuente());
+    }
+    else {
+      fuente = fuenteRepository.obtenerFuentePorId(id);
+      if(fuente.getTipoFuente() == TipoFuente.DINAMICA){
+        List<ContenidoMultimedia> cmDTO = hechoInputDto.getContenidoMultimedia()
+                .stream()
+                .map(this::mapperContenidoMultimedia)
+                .toList();
+        return new Hecho(titulo, descr, categoriaRepository.buscarID(catId), ubicacion, tipoOrigen, fechaDelHecho, fuente,cmDTO);
+      }
+    }
+    return new Hecho(titulo, descr, categoriaRepository.buscarID(catId), ubicacion, tipoOrigen, fechaDelHecho, fuente);
 
-    return new Hecho(titulo,descr,  categoriaRepository.buscarID(catId),ubicacion, tipoOrigen, fechaDelHecho, fuente);
   }
 
   public Mono<List<Hecho>> ListaInputsToHechos(Mono<List<HechoInputDTO>> inputHechos, TipoOrigen tipoOrigen) {
@@ -62,6 +74,8 @@ public class AgregadorService implements IAgregadorService {
             .map(input -> InputDTOToHecho(input, tipoOrigen))
             .collectList();
   }
+
+
   public Mono<List<Hecho>> GuardarHechos(List<Hecho> hechos) {
     return Flux.fromIterable(hechos)
             .doOnNext(hechoRepository::guardar)
@@ -124,6 +138,16 @@ public class AgregadorService implements IAgregadorService {
     var hecho = this.hechoRepository.buscarID(hechoId);
     hecho.setEliminado(true);
     this.hechoRepository.actualizar(hecho);
+  }
+
+  public ContenidoMultimedia mapperContenidoMultimedia (ContenidoMultimediaDTO dto){
+    ContenidoMultimedia contenidoMultimedia= new ContenidoMultimedia();
+
+    contenidoMultimedia.setRuta(dto.getRuta());
+    TipoMultimedia tipo = TipoMultimedia.valueOf(dto.getTipo().toUpperCase());
+    contenidoMultimedia.setTipo(tipo);
+
+    return contenidoMultimedia;
   }
 
 }

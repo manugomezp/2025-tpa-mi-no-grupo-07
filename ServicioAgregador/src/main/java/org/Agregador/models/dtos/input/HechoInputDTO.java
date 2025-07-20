@@ -2,9 +2,11 @@ package org.Agregador.models.dtos.input;
 
 import lombok.Getter;
 import lombok.Setter;
+import org.Agregador.models.dtos.ContenidoMultimediaDTO;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Setter
 @Getter
@@ -21,8 +23,9 @@ public class HechoInputDTO {
     LocalDateTime fechaDelHecho;
     LocalDate fechaDeCarga;
     Boolean procesado;
-    String ruta;
-    Integer fuenteId;
+    String rutaFuente;
+    String fuenteId;
+    List<ContenidoMultimediaDTO> contenidoMultimedia;
 
 
     public HechoInputDTO(String descripcion, String titulo, Long categoriaId, double latitud, double longitud, LocalDateTime fechaDelHecho, Boolean procesado) {
@@ -34,12 +37,25 @@ public class HechoInputDTO {
         this.fechaDelHecho = fechaDelHecho;
         this.procesado = false;
     }
-
-    public HechoInputDTO(String título, String desc, Long categoriaId, double latitud, double longitud, LocalDateTime fechaDelHecho) {
+    public HechoInputDTO(String descripcion, String titulo, Long categoriaId, double latitud, double longitud, LocalDateTime fechaDelHecho, Boolean procesado, List<ContenidoMultimediaDTO> contenidoMultimedia ) {
+        this.descripcion = descripcion;
+        this.titulo = titulo;
+        this.categoriaId = categoriaId;
+        this.latitud = latitud;
+        this.longitud = longitud;
+        this.fechaDelHecho = fechaDelHecho;
+        this.procesado = false;
+        this.contenidoMultimedia = contenidoMultimedia;
     }
 
-    public HechoInputDTO() {
-
+    public HechoInputDTO(String descripcion, String titulo, Long categoriaId, double latitud, double longitud, LocalDateTime fechaDelHecho) {
+        this.descripcion = descripcion;
+        this.titulo = titulo;
+        this.categoriaId = categoriaId;
+        this.latitud = latitud;
+        this.longitud = longitud;
+        this.fechaDelHecho = fechaDelHecho;
+        this.procesado = false;
     }
 }
 

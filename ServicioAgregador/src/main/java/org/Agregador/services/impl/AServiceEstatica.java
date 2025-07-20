@@ -1,6 +1,6 @@
 package org.Agregador.services.impl;
 
-import org.Agregador.models.dtos.output.EstaticoJsonHechosResponseDTO;
+import org.Agregador.models.dtos.input.EstaticoJsonHechosResponseDTO;
 import org.Agregador.models.dtos.input.HechoInputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.models.repository.ICategoriaRepository;

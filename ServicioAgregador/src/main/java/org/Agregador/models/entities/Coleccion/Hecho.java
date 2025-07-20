@@ -24,7 +24,7 @@ public class Hecho {
     // La instancia de fuente tiene que saber que ese Hecho no debe volver a ser enviado al Agregador.
     private Ubicacion ubicacion;
     private TipoOrigen origen;
-    private Boolean eliminado ;
+    private Boolean eliminado;
     private List<Etiqueta> etiqueta;
     private LocalDateTime fechaActualizacion;
     private Boolean procesado;
@@ -48,6 +48,7 @@ public class Hecho {
         this.procesado = false;
         this.tipoConsensos = new HashSet<>();
     }
+
     public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho) {
         this.id = id;
         this.titulo = titulo;
@@ -63,7 +64,8 @@ public class Hecho {
         this.procesado = false;
         this.tipoConsensos = new HashSet<>();
     }
-    public Hecho( String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, Fuente fuente) {
+
+    public Hecho(String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, Fuente fuente) {
         this.id = null;
         this.titulo = titulo;
         this.descripcion = descripcion;
@@ -78,6 +80,24 @@ public class Hecho {
         this.eliminado = false;
         this.tipoConsensos = new HashSet<>();
     }
+
+    public Hecho(String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, Fuente fuente, List<ContenidoMultimedia> contenidosMultimedia) {
+        this.id = null;
+        this.titulo = titulo;
+        this.descripcion = descripcion;
+        this.categoria = categoria;
+        this.ubicacion = ubicacion;
+        this.fechaDelHecho = fechaDelHecho;
+        this.fechaDeCarga = LocalDateTime.now();
+        this.origen = origen;
+        this.etiqueta = new ArrayList<>();
+        this.fechaActualizacion = fechaDeCarga;
+        this.fuente = fuente;
+        this.eliminado = false;
+        this.tipoConsensos = new HashSet<>();
+        this.contenidosMultimedia = contenidosMultimedia;
+    }
+
 
 
 

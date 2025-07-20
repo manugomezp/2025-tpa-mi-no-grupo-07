@@ -1,7 +1,7 @@
 package __tpa_mi_no_grupo_07.test.Agregador;
 
-import org.Agregador.models.dtos.output.DinamicoJsonHechosResponseDTO;
-import org.Agregador.models.dtos.output.EstaticoJsonHechosResponseDTO;
+import org.Agregador.models.dtos.input.DinamicoJsonHechosResponseDTO;
+import org.Agregador.models.dtos.input.EstaticoJsonHechosResponseDTO;
 import org.Agregador.models.dtos.input.HechoInputDTO;
 import org.Agregador.models.entities.Coleccion.Categoria;
 import org.Agregador.models.entities.Coleccion.Coleccion;
