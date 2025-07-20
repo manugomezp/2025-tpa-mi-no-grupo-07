@@ -12,7 +12,7 @@ import java.util.*;
 public class AgrupadoDeHechos {
 
     private final HaversineUtil haversineUtil = new HaversineUtil();
-    private static final double RADIO_KM = 10.0;
+    private static final double RADIO_KM = 5.0;
 
     public List<GrupoHechos> agrupar(List<Hecho> hechos)  {
         List<GrupoHechos> grupos = new ArrayList<>();
@@ -70,6 +70,8 @@ public class AgrupadoDeHechos {
     }
 
     private Ubicacion recalcularUbicacionMedia(List<Hecho> hechos) {
+        // Distancias relativamente cercanas (MENOS DE 5KM)
+        // No es necesaria la formula de Haversine para este calculo
         double sumaLat = 0;
         double sumaLon = 0;
         for (Hecho h : hechos) {
