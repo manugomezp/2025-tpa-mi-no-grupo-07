@@ -10,7 +10,7 @@ import java.util.List;
 public class Fuente {
     private TipoFuente tipoFuente;
     private String ruta;
-    private Integer id;
+    private Long id;
 
     public Fuente(TipoFuente tipoFuente, String ruta){
         this.tipoFuente = tipoFuente;

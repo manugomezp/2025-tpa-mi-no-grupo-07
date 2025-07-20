@@ -4,8 +4,10 @@ import org.Agregador.models.dtos.input.ColeccionInputDTO;
 import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
 import org.Agregador.models.dtos.output.ColeccionOutputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
+import org.Agregador.models.entities.Coleccion.Coleccion;
 import org.Agregador.services.IAServiceSolicitudEliminacion;
 import org.Agregador.services.IColeccionService;
+import org.Agregador.services.impl.ColeccionService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -75,17 +77,23 @@ public class AgregadorControllerAdministrativo {
         return coleccionService.cambiarConsenso(idColeccion,nuevoConsenso);
     }
 
-    //FUENTES DE UNA COLECCION TODO
-    @PostMapping("/colecciones/{identificador}/agregarFuente")
+    // El FRONT debería guardar los ids de las fuentes y colecciones existentes para que el admin
+    // elija entre esos al momento de hacer la solicitud.
+    @PostMapping("/colecciones/{identificador}/agregarFuente?IdFuente={idFuente}")
     public void agregarFuente(
-            @PathVariable("identificador") String idSolicitud){
-        //serviceSolicitudEliminacion.aceptarSolicitud(Long.valueOf(idSolicitud));
+            @PathVariable("identificador") String idColeccion,
+            @RequestParam(required = true) String idFuente){
+        Long idCole = Long.parseLong(idColeccion);
+        Long idFte = Long.parseLong(idFuente);
+        coleccionService.agregarFuente(idCole, idFte);
     }
-    //FUENTES DE UNA COLECCION
-    @PostMapping("/colecciones/{identificador}/eliminarFuente")
+    @PostMapping("/colecciones/{identificador}/eliminarFuente?IdFuente={idFuente}")
     public void eliminarFuente(
-            @PathVariable("identificador") String idSolicitud){
-        //serviceSolicitudEliminacion.aceptarSolicitud(Long.valueOf(idSolicitud));
+            @PathVariable("identificador") String idColeccion,
+            @RequestParam(required = true) String idFuente){
+        Long idCole = Long.parseLong(idColeccion);
+        Long idFte = Long.parseLong(idFuente);
+        coleccionService.eliminarFuente(idCole, idFte);
     }
 
 

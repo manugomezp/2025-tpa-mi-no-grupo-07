@@ -6,9 +6,9 @@ import org.Agregador.models.entities.Coleccion.Fuente;
 import java.util.List;
 
 public interface IFuenteRepository {
-    public Fuente obtenerFuentePorId(Integer id);
+    public Fuente obtenerFuentePorId(Long id);
     public Fuente obtenerFuentePorRuta(String ruta);
-    public Boolean existeFuente(Integer id);
+    public Boolean existeFuente(Long id);
     public List<Fuente> buscarATodos();
 
 }

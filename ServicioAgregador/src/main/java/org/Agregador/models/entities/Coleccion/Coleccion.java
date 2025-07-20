@@ -62,4 +62,11 @@ public class Coleccion {
         return hechos.stream().filter(hecho -> !hecho.getEliminado()).collect(Collectors.toList());
     }
 
+    public void agregarFuente(Fuente fuente){
+        fuentes.add(fuente);
+    }
+    public void eliminarFuente(Fuente fuente){
+        fuentes.remove(fuente);
+    }
+
 }

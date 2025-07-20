@@ -10,7 +10,7 @@ import java.util.List;
 public class FuenteRepository implements IFuenteRepository {
     private List<Fuente> fuentes;
     @Override
-    public Fuente obtenerFuentePorId(Integer id){
+    public Fuente obtenerFuentePorId(Long id){
         return fuentes.stream().filter(fuente -> fuente.getId().equals(id)).findFirst().orElse(null);
     }
 
@@ -24,7 +24,7 @@ public class FuenteRepository implements IFuenteRepository {
     }
 
     @Override
-    public Boolean existeFuente(Integer id){
+    public Boolean existeFuente(Long id){
         return fuentes.stream().anyMatch(fuente -> fuente.getId().equals(id));
     }
 }

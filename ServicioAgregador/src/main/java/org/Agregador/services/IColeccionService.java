@@ -5,8 +5,6 @@ import org.Agregador.models.dtos.input.ColeccionInputDTO;
 import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
 import org.Agregador.models.dtos.output.ColeccionOutputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
-import org.Agregador.models.entities.Coleccion.Coleccion;
-import org.Agregador.models.entities.Coleccion.Hecho;
 
 import java.util.List;
 
@@ -17,4 +15,6 @@ public interface IColeccionService {
      Boolean cambiarConsenso(String idColeccion,String nuevoConsenso);
      void eliminarColeccion(Long id);
      void actualizarColeccion(ColeccionInputDTO coleccionInputDTO);
+    void agregarFuente(Long idCole, Long idFte);
+     void eliminarFuente(Long idCole, Long idFte);
 }

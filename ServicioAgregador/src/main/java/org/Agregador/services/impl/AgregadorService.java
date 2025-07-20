@@ -49,7 +49,7 @@ public class AgregadorService implements IAgregadorService {
     Long catId = hechoInputDto.getCategoriaId();
     Ubicacion ubicacion = new Ubicacion(hechoInputDto.getLatitud(), hechoInputDto.getLongitud());
     LocalDateTime fechaDelHecho = hechoInputDto.getFechaDelHecho();
-    Integer id = (int) Long.parseLong(hechoInputDto.getFuenteId());
+    Long id = Long.parseLong(hechoInputDto.getFuenteId());
 
     if(!fuenteRepository.existeFuente(id)) {
       fuente = new Fuente(TipoFuente.ESTATICA, hechoInputDto.getRutaFuente());

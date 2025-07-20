@@ -12,7 +12,9 @@ import org.Agregador.models.entities.Coleccion.Coleccion;
 import org.Agregador.models.entities.Coleccion.Hecho;
 import org.Agregador.models.entities.Coleccion.TipoConsenso;
 import org.Agregador.models.entities.CriteriosPertenencia.CriterioDePertenencia;
+import org.Agregador.models.repository.IFuenteRepository;
 import org.Agregador.models.repository.IHechoRepository;
+import org.Agregador.models.repository.impl.FuenteRepository;
 import org.Agregador.services.IColeccionService;
 import org.Agregador.models.repository.IColeccionesRepository;
 import org.Agregador.models.repository.ICriterioDePertenenciaRepository;
@@ -31,12 +33,14 @@ public class ColeccionService implements IColeccionService {
     private IColeccionesRepository coleccionesRepository;
     @Autowired
     private ICriterioDePertenenciaRepository criterioDePertenenciaRepository;
+    private IFuenteRepository fuenteRepository;
     @Autowired
     private IHechoRepository hechoRepository;
     @Autowired
     public NormalizadorStrings normalizador;
     @Autowired
     public HaversineUtil haversine;
+
 
     @Override
     public void crearColeccion(ColeccionInputDTO coleccionInputDTO){
@@ -70,6 +74,30 @@ public class ColeccionService implements IColeccionService {
         coleccionesRepository.actualizarColeccion(coleccion);
     }
 
+    @Override
+    public void agregarFuente(Long idCole, Long idFte) {
+        try {
+            Coleccion coleccion = coleccionesRepository.buscarID(idCole);
+            coleccion.agregarFuente(fuenteRepository.obtenerFuentePorId(idFte));
+            coleccionesRepository.actualizarColeccion(coleccion);
+        }
+        catch (Exception e){
+            System.out.println("El id proporcionado no está asociado a ninguna fuente o coleccion." + e.getMessage());
+        }
+    }
+
+    @Override
+    public void eliminarFuente(Long idCole, Long idFte) {
+        try {
+            Coleccion coleccion = coleccionesRepository.buscarID(idCole);
+            coleccion.eliminarFuente(fuenteRepository.obtenerFuentePorId(idFte));
+            coleccionesRepository.actualizarColeccion(coleccion);
+        }
+        catch(Exception e){
+            System.out.println("El id proporcionado no está asociado a ninguna fuente o coleccion." + e.getMessage());
+        }
+    }
+
     private Coleccion dtoToColeccion(ColeccionInputDTO coleccionInputDTO) {
         String titulo = coleccionInputDTO.getTitulo();
         String descrip = coleccionInputDTO.getDescripcion();
@@ -91,7 +119,6 @@ public class ColeccionService implements IColeccionService {
     }
 
     public ColeccionOutputDTO coleccionToDTO(Coleccion coleccion){
-
         return new ColeccionOutputDTO(coleccion.getHechos().stream().map(Hecho::getTitulo).toList(), coleccion.getTitulo(), coleccion.getDescripcion(), String.valueOf(coleccion.getCriterioDePertenencia().getId()));
     }
 
