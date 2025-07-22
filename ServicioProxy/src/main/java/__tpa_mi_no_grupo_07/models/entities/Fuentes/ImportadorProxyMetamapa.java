@@ -22,12 +22,12 @@ public class ImportadorProxyMetamapa {
     private String email = "ddsi@gmail.com";
     private String password = "ddsi2025*";
     private String token;
-    private WebClient webClient;
+    
 
-    public ImportadorProxyMetamapa(String base_url) {
+    public ImportadorProxyMetamapa(String base_url, WebClient webClient) {
         this.base_url = base_url;
         this.token = null;
-        this.webClient = WebClient.builder()
+        webClient = WebClient.builder()
             .baseUrl(base_url)
             .build();
     }

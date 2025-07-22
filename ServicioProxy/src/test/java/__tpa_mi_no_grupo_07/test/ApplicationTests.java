@@ -34,7 +34,7 @@ class ApplicationTests {
     @Test
     void testImportarHechosDeFuente() {
         // Crear una fuente de prueba
-        Fuente fuente = new Fuente("test", TipoFuente.PROXY, "https://api-ddsi.disilab.ar/public");
+        Fuente fuente = new Fuente("test", "https://api-ddsi.disilab.ar/public");
         
         // Configurar el adaptador de importación
         ImportadorProxyCatedra importadorProxy = new ImportadorProxyCatedra(fuente.getRuta());

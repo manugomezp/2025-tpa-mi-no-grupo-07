@@ -66,5 +66,11 @@ public class AgregadorControllerPublico {
     @PostMapping("/solicitudes")
     public void crearSolicitudes(SolicitudInputDTO solicitudInputDTO){
         iaServiceSolicitudEliminacion.recibirSolicitud(solicitudInputDTO);
+
     }
+
+    //TODO: Generar una solicitud de eliminacion a un hecho.
+    
+    //TODO: Navegación curada o irrestricta sobre una colección.
+    
 }

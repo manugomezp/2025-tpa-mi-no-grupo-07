@@ -22,11 +22,18 @@ public class Fuente {
 
 
 
-    public Fuente(String nombre, TipoFuente tipo, String ruta) {
+    public Fuente(String nombre, TipoFuente proxy, String ruta) {
         this.nombre = nombre;
-        this.tipo = tipo;
+        this.tipo = proxy;
         this.ruta = ruta;
    //     this.hechos = new ArrayList<>();
+    }
+
+    public Fuente(String nombre, String ruta) {
+        this.nombre = nombre;
+        this.tipo = TipoFuente.ESTATICA;
+        this.ruta = ruta;
+     //   this.hechos = new ArrayList<>();
     }
 
     public Fuente(String nombre, TipoFuente tipo) {

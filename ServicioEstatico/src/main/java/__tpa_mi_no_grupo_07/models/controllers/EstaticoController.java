@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
+import FuenteDT
 import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
 import __tpa_mi_no_grupo_07.services.IFuenteService;
 
@@ -24,9 +25,15 @@ public class EstaticoController{
       return fuenteService.buscarHechos();
     }
   
-    @PostMapping("/cargarHechos")
-    public boolean cargarHechos(@RequestBody Fuente fuente) {
+    @PostMapping("/cargarFuente")
+    public boolean cargarFuente(@RequestBody FuenteDTO fuente) {
         fuenteService.importarHechosDeFuente(fuente);
+      return true;
+    }
+
+    @PostMapping("/eliminarHechos")
+    public boolean eliminarHechos(@RequestBody List<HechoDTO> hechos) {
+        fuenteService.borrarHechos(hechos);
       return true;
     }
 
