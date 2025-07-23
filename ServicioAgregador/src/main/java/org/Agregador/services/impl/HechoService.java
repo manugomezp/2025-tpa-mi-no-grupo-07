@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 
 @Service
@@ -24,10 +25,21 @@ public class HechoService implements IHechoService {
     @Autowired
     public HaversineUtil  haversine;
 
+    @Autowired
+    public AServiceProxy serviceProxy;
+
     @Override
     public List<HechoOutputDTO> FiltrarPorParametros(QueryParamsHechoInputDTO paramsHechoInputDTO){
         List<Hecho> hechos = hechoRepository.buscarATodos();
         // TODO AGREGAR HEHCOS PROXY EN TIEMPO REAL
+        /*List<Hecho> hechosProxy = new CopyOnWriteArrayList<>(); // thread-safe
+
+        serviceProxy.obtenerHechosProxy()
+            .subscribe(proxyList -> {
+                hechosProxy.addAll(proxyList);
+                hechos.addAll(proxyList); // agregás justo cuando llegan
+                // acá podés disparar cualquier otra acción que necesites
+            });*/
 
         if(paramsHechoInputDTO.getCategoria() != null){
             //NORMALIZO LA CATEGORIA DE FILTRO
