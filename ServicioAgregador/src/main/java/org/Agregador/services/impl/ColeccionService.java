@@ -6,7 +6,6 @@ import org.Agregador.helpers.NormalizadorStrings;
 import org.Agregador.models.dtos.input.ColeccionInputDTO;
 import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
 import org.Agregador.models.dtos.output.ColeccionOutputDTO;
-import org.Agregador.models.dtos.output.ColeccionesResponseDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.models.entities.Coleccion.Coleccion;
 import org.Agregador.models.entities.Coleccion.Hecho;
@@ -14,13 +13,11 @@ import org.Agregador.models.entities.Coleccion.TipoConsenso;
 import org.Agregador.models.entities.CriteriosPertenencia.CriterioDePertenencia;
 import org.Agregador.models.repository.IFuenteRepository;
 import org.Agregador.models.repository.IHechoRepository;
-import org.Agregador.models.repository.impl.FuenteRepository;
 import org.Agregador.services.IColeccionService;
 import org.Agregador.models.repository.IColeccionesRepository;
 import org.Agregador.models.repository.ICriterioDePertenenciaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.reactive.function.client.WebClient;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -33,13 +30,14 @@ public class ColeccionService implements IColeccionService {
     private IColeccionesRepository coleccionesRepository;
     @Autowired
     private ICriterioDePertenenciaRepository criterioDePertenenciaRepository;
-    private IFuenteRepository fuenteRepository;
+
     @Autowired
     private IHechoRepository hechoRepository;
     @Autowired
     public NormalizadorStrings normalizador;
     @Autowired
     public HaversineUtil haversine;
+    public IFuenteRepository fuenteRepository;
 
 
     @Override

@@ -1,21 +1,11 @@
 package org.Agregador.services.impl;
 
-import org.Agregador.models.dtos.input.EstaticoJsonHechosResponseDTO;
-import org.Agregador.models.dtos.input.HechoInputDTO;
+
 import org.Agregador.models.dtos.input.ProxyInputDTO;
 import org.Agregador.models.dtos.input.ProxyJsonHechosResponseDTO;
-import org.Agregador.models.dtos.output.HechoOutputDTO;
-import org.Agregador.models.entities.Coleccion.Categoria;
-import org.Agregador.models.entities.Coleccion.Fuente;
-import org.Agregador.models.entities.Coleccion.Hecho;
-import org.Agregador.models.entities.Coleccion.TipoFuente;
-import org.Agregador.models.entities.Coleccion.TipoOrigen;
-import org.Agregador.models.entities.Coleccion.Ubicacion;
-import org.Agregador.models.repository.ICategoriaRepository;
-import org.Agregador.models.repository.IHechoRepository;
+import org.Agregador.models.entities.Coleccion.*;
 import org.Agregador.models.repository.impl.CategoriaRepository;
 import org.Agregador.models.repository.impl.FuenteRepository;
-import org.Agregador.services.IAServiceEstatica;
 import org.Agregador.services.IAServiceProxy;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -54,7 +44,7 @@ public class AServiceProxy implements IAServiceProxy {
     }
 
     private Hecho DTOtoHecho(ProxyInputDTO hechoDTO) {
-        Hecho hecho = new Hecho(
+        return new Hecho(
             hechoDTO.getTitulo(),
             hechoDTO.getDescripcion(),
             categotriaRepository.buscarTipo(hechoDTO.getCategoria()),
@@ -66,7 +56,7 @@ public class AServiceProxy implements IAServiceProxy {
             // TODO: no se como conseguir la fuente
             new Fuente(TipoFuente.PROXY)
         );
-        return hecho;
+
     }
 }
 

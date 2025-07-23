@@ -26,19 +26,30 @@ import java.util.List;
 @Service
 public class AgregadorService implements IAgregadorService {
 
-  @Autowired
-  public IHechoRepository hechoRepository;
-  @Autowired
-  public IColeccionesRepository coleccionesRepository;
-  @Autowired
+  //@Autowired
+  private IHechoRepository hechoRepository;
+  //@Autowired
+  private IColeccionesRepository coleccionesRepository;
+  //@Autowired
   public ICategoriaRepository categoriaRepository;
 
   public IAServiceDinamica serviceDinamica;
 
   public IAServiceEstatica serviceEstatica;
-  @Autowired
+  //@Autowired
   public NormalizadorStrings normalizador;
   public IFuenteRepository fuenteRepository;
+
+
+  // Dependencias inmutables; Mejor testeabilidad; Trata el warning 'field injection not recommended'
+  @Autowired
+  public AgregadorService(IHechoRepository hechoRepository, IColeccionesRepository coleccionesRepository,
+                          ICategoriaRepository categoriaRepository, NormalizadorStrings normalizador){
+    this.hechoRepository = hechoRepository;
+    this.coleccionesRepository = coleccionesRepository;
+    this.categoriaRepository = categoriaRepository;
+    this.normalizador = normalizador;
+  }
 
 
   public Hecho InputDTOToHecho(HechoInputDTO hechoInputDto, TipoOrigen tipoOrigen){

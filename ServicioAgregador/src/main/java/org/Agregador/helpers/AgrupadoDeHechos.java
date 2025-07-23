@@ -1,4 +1,5 @@
 package org.Agregador.helpers;
+import ai.djl.translate.TranslateException;
 import org.Agregador.helpers.IgualdadDeHechos.ComparadorSemanticoDeHechos;
 import org.Agregador.models.entities.Coleccion.Fuente;
 import org.Agregador.models.entities.Coleccion.GrupoHechos;
@@ -13,8 +14,9 @@ public class AgrupadoDeHechos {
 
     private final HaversineUtil haversineUtil = new HaversineUtil();
     private static final double RADIO_KM = 5.0;
+    private ComparadorSemanticoDeHechos comparador;
 
-    public List<GrupoHechos> agrupar(List<Hecho> hechos)  {
+    public List<GrupoHechos> agrupar(List<Hecho> hechos) throws TranslateException {
         List<GrupoHechos> grupos = new ArrayList<>();
 
         for (Hecho hecho : hechos) {
@@ -60,9 +62,9 @@ public class AgrupadoDeHechos {
         );
     }
 
-    private boolean hayCoincidenciaSemantica(List<Hecho> hechos, Hecho nuevo)  {
+    private boolean hayCoincidenciaSemantica(List<Hecho> hechos, Hecho nuevo) throws TranslateException {
         for (Hecho h : hechos) {
-            if (ComparadorSemanticoDeHechos.sonEquivalentes(h, nuevo)) {
+            if (comparador.sonEquivalentes(h, nuevo)) {
                 return true;
             }
         }

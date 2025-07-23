@@ -4,10 +4,8 @@ import org.Agregador.models.dtos.input.ColeccionInputDTO;
 import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
 import org.Agregador.models.dtos.output.ColeccionOutputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
-import org.Agregador.models.entities.Coleccion.Coleccion;
 import org.Agregador.services.IAServiceSolicitudEliminacion;
 import org.Agregador.services.IColeccionService;
-import org.Agregador.services.impl.ColeccionService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,10 +15,6 @@ import java.util.List;
 @RequestMapping
 @CrossOrigin(origins = "http://localhost:3000")
 public class AgregadorControllerAdministrativo {
-    // ENTREGA 3
-    // OPERACIONES CRUD
-    // MODIFICACIÓN DEL ALGO DE CONSENSO
-    // ETC
 
     @Autowired
     private IColeccionService coleccionService;
@@ -79,7 +73,7 @@ public class AgregadorControllerAdministrativo {
 
     // El FRONT debería guardar los ids de las fuentes y colecciones existentes para que el admin
     // elija entre esos al momento de hacer la solicitud.
-    @PostMapping("/colecciones/{identificador}/agregarFuente?IdFuente={idFuente}")
+    @PostMapping("/colecciones/{identificador}/agregarFuente?IdFuente='idFuente'")
     public void agregarFuente(
             @PathVariable("identificador") String idColeccion,
             @RequestParam(required = true) String idFuente){
@@ -87,7 +81,7 @@ public class AgregadorControllerAdministrativo {
         Long idFte = Long.parseLong(idFuente);
         coleccionService.agregarFuente(idCole, idFte);
     }
-    @PostMapping("/colecciones/{identificador}/eliminarFuente?IdFuente={idFuente}")
+    @PostMapping("/colecciones/{identificador}/eliminarFuente?IdFuente='idFuente'")
     public void eliminarFuente(
             @PathVariable("identificador") String idColeccion,
             @RequestParam(required = true) String idFuente){

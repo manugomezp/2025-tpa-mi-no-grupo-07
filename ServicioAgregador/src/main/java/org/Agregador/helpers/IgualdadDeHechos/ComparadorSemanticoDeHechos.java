@@ -1,6 +1,7 @@
 package org.Agregador.helpers.IgualdadDeHechos;
 
 
+import ai.djl.translate.TranslateException;
 import org.Agregador.models.entities.Coleccion.Hecho;
 
 import org.springframework.stereotype.Component;
@@ -8,14 +9,14 @@ import org.springframework.stereotype.Component;
 @Component
 public class ComparadorSemanticoDeHechos {
 
-    private final BertEmbedder embedder;
+    private final  BertEmbedder embedder;
     private final double umbral = 0.85; //SUJETO A MODIFICACION EL UMBRAL
 
     public ComparadorSemanticoDeHechos(BertEmbedder embedder) {
         this.embedder = embedder;
     }
 
-    public static boolean sonEquivalentes(Hecho h1, Hecho h2)  {
+    public  Boolean sonEquivalentes(Hecho h1, Hecho h2) throws TranslateException {
         String texto1 = h1.getTitulo();
         String texto2 = h2.getTitulo();
 

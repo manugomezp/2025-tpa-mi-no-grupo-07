@@ -4,7 +4,6 @@ import ai.djl.ModelException;
 import ai.djl.inference.Predictor;
 import ai.djl.repository.zoo.Criteria;
 import ai.djl.repository.zoo.ModelZoo;
-import ai.djl.repository.zoo.ZooModel;
 import ai.djl.translate.TranslateException;
 import jakarta.annotation.PostConstruct;
 import org.springframework.stereotype.Component;

@@ -63,14 +63,20 @@ public class AgregadorControllerPublico {
         return coleccionService.filtrarHechosDeColeccion(id, params);
     }
 
+    //TODO: Generar una solicitud de eliminacion a un hecho
     @PostMapping("/solicitudes")
     public void crearSolicitudes(SolicitudInputDTO solicitudInputDTO){
         iaServiceSolicitudEliminacion.recibirSolicitud(solicitudInputDTO);
 
     }
 
-    //TODO: Generar una solicitud de eliminacion a un hecho.
-    
     //TODO: Navegación curada o irrestricta sobre una colección.
+
+    @PostMapping("/colecciones/{identificador}/cambiarConsenso?consenso='unConsenso'")
+    public void configurarNavegacion(@PathVariable("identificador") String id,
+                                     @RequestParam("unConsenso") String consenso){
+        coleccionService.cambiarConsenso(id, consenso);
+    }
+
     
 }
