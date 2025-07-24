@@ -15,7 +15,6 @@ import java.util.List;
 @RequestMapping
 @CrossOrigin(origins = "http://localhost:3000")
 public class AgregadorControllerAdministrativo {
-
     @Autowired
     private IColeccionService coleccionService;
     @Autowired

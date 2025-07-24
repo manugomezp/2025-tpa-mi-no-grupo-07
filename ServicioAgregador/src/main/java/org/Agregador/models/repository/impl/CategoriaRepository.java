@@ -12,7 +12,7 @@ import java.util.concurrent.atomic.AtomicLong;
 
 @Repository
 public class CategoriaRepository implements ICategoriaRepository {
-  private List<Categoria> categorias;
+  private final List<Categoria> categorias;
   private  final AtomicLong idGenerator = new AtomicLong(1);
   public CategoriaRepository(){
     this.categorias = new ArrayList<>();
@@ -47,5 +47,10 @@ public class CategoriaRepository implements ICategoriaRepository {
     return categorias.stream().filter(c -> Objects.equals(c.getTipo(), tipo))
         .findFirst()
         .orElse(null);
+  }
+
+  @Override
+  public Boolean existe(String tipo) {
+    return categorias.stream().anyMatch(categoria -> categoria.getTipo().equals(tipo));
   }
 }

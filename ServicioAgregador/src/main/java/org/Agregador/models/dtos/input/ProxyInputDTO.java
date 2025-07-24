@@ -17,8 +17,8 @@ public class ProxyInputDTO {
     private String titulo;
     private String descripcion;
     private String categoria;
-    private Double latitud;
-    private Double longitud;
+    private double latitud;
+    private double longitud;
     private String fechaDelHecho;
     private String created_at;
     private String updated_at;
@@ -26,7 +26,7 @@ public class ProxyInputDTO {
     List<ContenidoMultimediaDTO> contenidoMultimedia;
 
 
-    public ProxyInputDTO(String descripcion, String titulo, String categoria, double latitud, double longitud, String fechaDelHecho, Boolean procesado) {
+    public ProxyInputDTO(String descripcion, String titulo, String categoria, double latitud, double longitud, String fechaDelHecho) {
         this.descripcion = descripcion;
         this.titulo = titulo;
         this.categoria = categoria;
@@ -35,7 +35,7 @@ public class ProxyInputDTO {
         this.fechaDelHecho = fechaDelHecho;
         this.procesado = false;
     }
-    public ProxyInputDTO(String descripcion, String titulo, String categoria, double latitud, double longitud, String fechaDelHecho, Boolean procesado, List<ContenidoMultimediaDTO> contenidoMultimedia ) {
+    public ProxyInputDTO(String descripcion, String titulo, String categoria, double latitud, double longitud, String fechaDelHecho, List<ContenidoMultimediaDTO> contenidoMultimedia ) {
         this.descripcion = descripcion;
         this.titulo = titulo;
         this.categoria = categoria;

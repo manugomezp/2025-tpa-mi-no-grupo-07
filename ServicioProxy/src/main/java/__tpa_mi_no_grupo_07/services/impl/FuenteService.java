@@ -1,7 +1,6 @@
 package __tpa_mi_no_grupo_07.services.impl;
 
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoFuente;
 import __tpa_mi_no_grupo_07.models.repository.impl.FuenteRepository;
 import __tpa_mi_no_grupo_07.models.repository.impl.HechoRepository;
 import __tpa_mi_no_grupo_07.services.IFuenteService;
@@ -61,10 +60,9 @@ public class FuenteService implements IFuenteService{
     }
 
     private Fuente DTOToFuente(FuenteDTO fuenteDTO) {
-        Fuente fuente = new Fuente(
+        return new Fuente(
             fuenteDTO.getNombre(),
                fuenteDTO.getRuta());
-        return fuente;
     }
 
 }

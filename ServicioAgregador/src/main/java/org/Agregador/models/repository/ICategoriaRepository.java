@@ -10,4 +10,5 @@ public interface ICategoriaRepository {
         public List<Categoria> buscarATodos();
         public Categoria buscarID(Long id);
         public Categoria buscarTipo(String tipo);
+        public Boolean existe(String tipo);
 }

@@ -10,5 +10,6 @@ public interface IFuenteRepository {
     public Fuente obtenerFuentePorRuta(String ruta);
     public Boolean existeFuente(Long id);
     public List<Fuente> buscarATodos();
+    public void guardar(Fuente fuente);
 
 }

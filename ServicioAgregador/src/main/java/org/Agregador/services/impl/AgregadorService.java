@@ -27,9 +27,9 @@ import java.util.List;
 public class AgregadorService implements IAgregadorService {
 
   //@Autowired
-  private IHechoRepository hechoRepository;
+  private final IHechoRepository hechoRepository;
   //@Autowired
-  private IColeccionesRepository coleccionesRepository;
+  private final IColeccionesRepository coleccionesRepository;
   //@Autowired
   public ICategoriaRepository categoriaRepository;
 
@@ -53,17 +53,23 @@ public class AgregadorService implements IAgregadorService {
 
 
   public Hecho InputDTOToHecho(HechoInputDTO hechoInputDto, TipoOrigen tipoOrigen){
-    // Normalizamos título y descripción
+    // Normalizamos título, descripción y categoria
     Fuente fuente;
+    Categoria categoria;
     String titulo = normalizador.normalizar(hechoInputDto.getTitulo());
     String descr = normalizador.normalizar(hechoInputDto.getDescripcion());
-    Long catId = hechoInputDto.getCategoriaId();
+    String tipoCategoria = normalizador.normalizar(hechoInputDto.getCategoria());
+    if(!categoriaRepository.existe(tipoCategoria)) {
+      categoria = new Categoria(tipoCategoria);
+      categoriaRepository.guardar(categoria);
+    }
     Ubicacion ubicacion = new Ubicacion(hechoInputDto.getLatitud(), hechoInputDto.getLongitud());
     LocalDateTime fechaDelHecho = hechoInputDto.getFechaDelHecho();
     Long id = Long.parseLong(hechoInputDto.getFuenteId());
 
     if(!fuenteRepository.existeFuente(id)) {
       fuente = new Fuente(TipoFuente.ESTATICA, hechoInputDto.getRutaFuente());
+      fuenteRepository.guardar(fuente);
     }
     else {
       fuente = fuenteRepository.obtenerFuentePorId(id);
@@ -72,10 +78,10 @@ public class AgregadorService implements IAgregadorService {
                 .stream()
                 .map(this::mapperContenidoMultimedia)
                 .toList();
-        return new Hecho(titulo, descr, categoriaRepository.buscarID(catId), ubicacion, tipoOrigen, fechaDelHecho, fuente,cmDTO);
+        return new Hecho(titulo, descr, categoriaRepository.buscarTipo(tipoCategoria), ubicacion, tipoOrigen, fechaDelHecho, fuente,cmDTO);
       }
     }
-    return new Hecho(titulo, descr, categoriaRepository.buscarID(catId), ubicacion, tipoOrigen, fechaDelHecho, fuente);
+    return new Hecho(titulo, descr, categoriaRepository.buscarTipo(tipoCategoria), ubicacion, tipoOrigen, fechaDelHecho, fuente);
 
   }
 
@@ -108,7 +114,7 @@ public class AgregadorService implements IAgregadorService {
             .doOnNext(hechos -> {
               List<Coleccion> colecciones = coleccionesRepository.buscarATodos();
               colecciones.forEach(coleccion -> coleccion.agregarHechos(hechos));
-              colecciones.forEach(coleccion -> coleccionesRepository.actualizarColeccion(coleccion));
+              colecciones.forEach(coleccionesRepository::actualizarColeccion);
               hechos.forEach(hecho -> hecho.setProcesado(true));
               hechos.forEach(hechoRepository::actualizar);
             })

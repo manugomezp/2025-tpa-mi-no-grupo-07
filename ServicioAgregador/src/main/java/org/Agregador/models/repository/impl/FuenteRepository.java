@@ -1,17 +1,28 @@
 package org.Agregador.models.repository.impl;
 
-import org.Agregador.models.entities.Coleccion.Coleccion;
 import org.Agregador.models.entities.Coleccion.Fuente;
 import org.Agregador.models.repository.IFuenteRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicLong;
+
 @Repository
 public class FuenteRepository implements IFuenteRepository {
-    private List<Fuente> fuentes;
+    private final List<Fuente> fuentes;
+    private  final AtomicLong idGenerator = new AtomicLong(1);
+
+    public FuenteRepository(){this.fuentes = new ArrayList<>();}
     @Override
     public Fuente obtenerFuentePorId(Long id){
         return fuentes.stream().filter(fuente -> fuente.getId().equals(id)).findFirst().orElse(null);
+    }
+
+    @Override
+    public void guardar(Fuente fuente){
+        fuente.setId(idGenerator.getAndIncrement());
+        this.fuentes.add(fuente);
     }
 
     @Override

@@ -1,10 +1,9 @@
 package org.Agregador.models.dtos.input;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
 import org.Agregador.models.dtos.ContenidoMultimediaDTO;
-
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -17,30 +16,31 @@ public class HechoInputDTO {
     // se le asigne uno de manera tal que no haya IDs repetidos.
     String titulo;
     String descripcion;
-    Long categoriaId;
+    String categoria;
     double latitud;
     double longitud;
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm")
     LocalDateTime fechaDelHecho;
-    LocalDate fechaDeCarga;
+  //  String fechaDeCarga;
     Boolean procesado;
     String rutaFuente;
     String fuenteId;
     List<ContenidoMultimediaDTO> contenidoMultimedia;
 
 
-    public HechoInputDTO(String descripcion, String titulo, Long categoriaId, double latitud, double longitud, LocalDateTime fechaDelHecho, Boolean procesado) {
+    public HechoInputDTO(String descripcion, String titulo, String categoria, double latitud, double longitud, LocalDateTime fechaDelHecho) {
         this.descripcion = descripcion;
         this.titulo = titulo;
-        this.categoriaId = categoriaId;
+        this.categoria = categoria;
         this.latitud = latitud;
         this.longitud = longitud;
         this.fechaDelHecho = fechaDelHecho;
         this.procesado = false;
     }
-    public HechoInputDTO(String descripcion, String titulo, Long categoriaId, double latitud, double longitud, LocalDateTime fechaDelHecho, Boolean procesado, List<ContenidoMultimediaDTO> contenidoMultimedia ) {
+    public HechoInputDTO(String descripcion, String titulo, String categoria, double latitud, double longitud, LocalDateTime fechaDelHecho, List<ContenidoMultimediaDTO> contenidoMultimedia ) {
         this.descripcion = descripcion;
         this.titulo = titulo;
-        this.categoriaId = categoriaId;
+        this.categoria = categoria;
         this.latitud = latitud;
         this.longitud = longitud;
         this.fechaDelHecho = fechaDelHecho;
@@ -48,14 +48,14 @@ public class HechoInputDTO {
         this.contenidoMultimedia = contenidoMultimedia;
     }
 
-    public HechoInputDTO(String descripcion, String titulo, Long categoriaId, double latitud, double longitud, LocalDateTime fechaDelHecho) {
-        this.descripcion = descripcion;
-        this.titulo = titulo;
-        this.categoriaId = categoriaId;
-        this.latitud = latitud;
-        this.longitud = longitud;
-        this.fechaDelHecho = fechaDelHecho;
-        this.procesado = false;
-    }
+//    public HechoInputDTO(String descripcion, String titulo, Long categoriaId, double latitud, double longitud, LocalDateTime fechaDelHecho) {
+//        this.descripcion = descripcion;
+//        this.titulo = titulo;
+//        this.categoriaId = categoriaId;
+//        this.latitud = latitud;
+//        this.longitud = longitud;
+//        this.fechaDelHecho = fechaDelHecho;
+//        this.procesado = false;
+//    }
 }
 
