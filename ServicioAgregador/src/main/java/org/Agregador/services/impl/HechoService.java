@@ -41,29 +41,7 @@ public class HechoService implements IHechoService {
                 // acá podés disparar cualquier otra acción que necesites
             });*/
 
-        if(paramsHechoInputDTO.getCategoria() != null){
-            //NORMALIZO LA CATEGORIA DE FILTRO
-            String categoriaFiltro = this.normalizador.normalizar(paramsHechoInputDTO.getCategoria());
-            //FILTRO
-            hechos = hechos.stream().filter(hecho ->  hecho.getCategoria().getTipo().equals(categoriaFiltro)).toList();
-        }
-        if (paramsHechoInputDTO.getFecha_reporte_desde() != null) {
-            //CONVERTIR STRING A FECHA
-            LocalDateTime fechaReporteDesde = LocalDateTime.parse(paramsHechoInputDTO.getFecha_reporte_desde());
-            hechos = hechos.stream().filter(hecho -> hecho.getFechaDeCarga().isAfter(fechaReporteDesde)).toList();
-        }
-        if (paramsHechoInputDTO.getFecha_reporte_hasta() != null){
-            LocalDateTime fechaReporteHasta = LocalDateTime.parse(paramsHechoInputDTO.getFecha_reporte_hasta());
-            hechos = hechos.stream().filter(hecho -> hecho.getFechaDeCarga().isBefore(fechaReporteHasta)).toList();
-        }
-        if (paramsHechoInputDTO.getFecha_acontecimiento_desde()!= null){
-            LocalDateTime fechaAcontecimientoDesde = LocalDateTime.parse(paramsHechoInputDTO.getFecha_acontecimiento_desde());
-            hechos = hechos.stream().filter(hecho -> hecho.getFechaDelHecho().isAfter(fechaAcontecimientoDesde)).toList();
-        }
-        if (paramsHechoInputDTO.getFecha_acontecimiento_hasta()!= null){
-            LocalDateTime fechaAcontecimientoHasta = LocalDateTime.parse(paramsHechoInputDTO.getFecha_acontecimiento_hasta());
-            hechos = hechos.stream().filter(hecho -> hecho.getFechaDelHecho().isBefore(fechaAcontecimientoHasta)).toList();
-        }
+        hechos = ColeccionService.getHechos(paramsHechoInputDTO, hechos, this.normalizador);
         if (paramsHechoInputDTO.getLon() != null && paramsHechoInputDTO.getLat() != null) {
             double lat = Double.parseDouble(paramsHechoInputDTO.getLat());
             double lon = Double.parseDouble(paramsHechoInputDTO.getLon());

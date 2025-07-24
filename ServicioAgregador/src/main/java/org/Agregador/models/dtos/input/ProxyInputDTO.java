@@ -3,8 +3,6 @@ package org.Agregador.models.dtos.input;
 import lombok.Getter;
 import lombok.Setter;
 import org.Agregador.models.dtos.ContenidoMultimediaDTO;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Setter
@@ -19,6 +17,7 @@ public class ProxyInputDTO {
     private String categoria;
     private double latitud;
     private double longitud;
+    private String ruta;
     private String fechaDelHecho;
     private String created_at;
     private String updated_at;

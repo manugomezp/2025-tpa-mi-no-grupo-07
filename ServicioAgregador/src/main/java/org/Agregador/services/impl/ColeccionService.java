@@ -125,9 +125,20 @@ public class ColeccionService implements IColeccionService {
         Coleccion coleccion = coleccionesRepository.buscarID(idColeccion);
         List<Hecho> hechos = coleccion.getHechos();
 
+        hechos = getHechos(paramsHechoInputDTO, hechos, this.normalizador);
+        if (paramsHechoInputDTO.getLon() != null && paramsHechoInputDTO.getLat() != null) {
+            double lat = Double.parseDouble(paramsHechoInputDTO.getLat());
+            double lon = Double.parseDouble(paramsHechoInputDTO.getLon());
+            hechos = hechos.stream().filter(hecho -> this.haversine.estaDentroDelRadio
+                    (lat, lon, hecho.getUbicacion().getLatitud(), hecho.getUbicacion().getLongitud(),10)).toList();
+        }
+        return hechos.stream().map(this::hechoToDTO).toList();
+    }
+
+    static List<Hecho> getHechos(QueryParamsHechoInputDTO paramsHechoInputDTO, List<Hecho> hechos, NormalizadorStrings normalizador) {
         if(paramsHechoInputDTO.getCategoria() != null){
             //NORMALIZO LA CATEGORIA DE FILTRO
-            String categoriaFiltro = this.normalizador.normalizar(paramsHechoInputDTO.getCategoria());
+            String categoriaFiltro = normalizador.normalizar(paramsHechoInputDTO.getCategoria());
             //FILTRO
             hechos = hechos.stream().filter(hecho ->  hecho.getCategoria().getTipo().equals(categoriaFiltro)).toList();
         }
@@ -148,13 +159,7 @@ public class ColeccionService implements IColeccionService {
             LocalDateTime fechaAcontecimientoHasta = LocalDateTime.parse(paramsHechoInputDTO.getFecha_acontecimiento_hasta());
             hechos = hechos.stream().filter(hecho -> hecho.getFechaDelHecho().isBefore(fechaAcontecimientoHasta)).toList();
         }
-        if (paramsHechoInputDTO.getLon() != null && paramsHechoInputDTO.getLat() != null) {
-            double lat = Double.parseDouble(paramsHechoInputDTO.getLat());
-            double lon = Double.parseDouble(paramsHechoInputDTO.getLon());
-            hechos = hechos.stream().filter(hecho -> this.haversine.estaDentroDelRadio
-                    (lat, lon, hecho.getUbicacion().getLatitud(), hecho.getUbicacion().getLongitud(),10)).toList();
-        }
-        return hechos.stream().map(this::hechoToDTO).toList();
+        return hechos;
     }
 
     public HechoOutputDTO hechoToDTO(Hecho hecho){

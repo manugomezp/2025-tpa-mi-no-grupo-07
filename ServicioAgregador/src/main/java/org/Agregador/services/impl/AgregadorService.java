@@ -8,7 +8,6 @@ import org.Agregador.models.repository.ICategoriaRepository;
 import org.Agregador.models.repository.IColeccionesRepository;
 import org.Agregador.models.repository.IFuenteRepository;
 import org.Agregador.models.repository.IHechoRepository;
-import org.Agregador.models.repository.impl.FuenteRepository;
 import org.Agregador.services.IAServiceDinamica;
 import org.Agregador.services.IAServiceEstatica;
 import org.Agregador.services.IAgregadorService;
@@ -65,14 +64,14 @@ public class AgregadorService implements IAgregadorService {
     }
     Ubicacion ubicacion = new Ubicacion(hechoInputDto.getLatitud(), hechoInputDto.getLongitud());
     LocalDateTime fechaDelHecho = hechoInputDto.getFechaDelHecho();
-    Long id = Long.parseLong(hechoInputDto.getFuenteId());
+    //Long id = Long.parseLong(hechoInputDto.getFuenteId());
 
-    if(!fuenteRepository.existeFuente(id)) {
+    if(!fuenteRepository.existe(hechoInputDto.getFuenteId())) {
       fuente = new Fuente(TipoFuente.ESTATICA, hechoInputDto.getRutaFuente());
       fuenteRepository.guardar(fuente);
     }
     else {
-      fuente = fuenteRepository.obtenerFuentePorId(id);
+      fuente = fuenteRepository.obtenerFuentePorRuta(hechoInputDto.getRutaFuente());
       if(fuente.getTipoFuente() == TipoFuente.DINAMICA){
         List<ContenidoMultimedia> cmDTO = hechoInputDto.getContenidoMultimedia()
                 .stream()

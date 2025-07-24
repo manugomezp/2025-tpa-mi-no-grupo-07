@@ -38,4 +38,7 @@ public class FuenteRepository implements IFuenteRepository {
     public Boolean existeFuente(Long id){
         return fuentes.stream().anyMatch(fuente -> fuente.getId().equals(id));
     }
+
+    @Override
+    public Boolean existe(String ruta){return fuentes.stream().anyMatch(fuente -> fuente.getRuta().matches(ruta));}
 }

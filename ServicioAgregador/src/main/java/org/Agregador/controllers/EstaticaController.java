@@ -1,16 +1,12 @@
 package org.Agregador.controllers;
 
-import org.Agregador.services.impl.AServiceEstatica;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.Agregador.services.IAServiceEstatica;
 import org.springframework.web.bind.annotation.*;
-import reactor.core.publisher.Mono;
-
-import java.util.List;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:3000")
 public class EstaticaController{
-    AServiceEstatica aServiceEstatica;
+    IAServiceEstatica aServiceEstatica;
     @GetMapping("/hechos")
     public Boolean pedirHechos() {
         aServiceEstatica.obtenerHechosEstatica().subscribe();

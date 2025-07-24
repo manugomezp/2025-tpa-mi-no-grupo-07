@@ -1,10 +1,12 @@
 package org.Agregador.services.impl;
 
 
+import org.Agregador.models.dtos.ContenidoMultimediaDTO;
 import org.Agregador.models.dtos.input.ProxyInputDTO;
 import org.Agregador.models.dtos.input.ProxyJsonHechosResponseDTO;
 import org.Agregador.models.entities.Coleccion.*;
-import org.Agregador.models.repository.impl.CategoriaRepository;
+import org.Agregador.models.repository.ICategoriaRepository;
+import org.Agregador.models.repository.IFuenteRepository;
 import org.Agregador.services.IAServiceProxy;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -20,7 +22,9 @@ import java.util.List;
 public class AServiceProxy implements IAServiceProxy {
 
     @Autowired
-    private CategoriaRepository categotriaRepository;
+    private ICategoriaRepository categotriaRepository;
+    private IFuenteRepository fuenteRepository;
+
     private WebClient proxyWebClient;
 
     public AServiceProxy(WebClient.Builder webClientBuilder) {
@@ -40,6 +44,15 @@ public class AServiceProxy implements IAServiceProxy {
     }
 
     private Hecho DTOtoHecho(ProxyInputDTO hechoDTO) {
+        Fuente fuente;
+        if(!fuenteRepository.existe(hechoDTO.getRuta())) {
+            fuente = new Fuente(TipoFuente.PROXY, hechoDTO.getRuta());
+            fuenteRepository.guardar(fuente);
+        }
+        else
+            fuente = fuenteRepository.obtenerFuentePorRuta(hechoDTO.getRuta());
+
+
         return new Hecho(
             hechoDTO.getTitulo(),
             hechoDTO.getDescripcion(),
@@ -49,9 +62,21 @@ public class AServiceProxy implements IAServiceProxy {
             LocalDateTime.parse(hechoDTO.getFechaDelHecho(), DateTimeFormatter.ISO_OFFSET_DATE_TIME),
             LocalDateTime.parse(hechoDTO.getCreated_at(), DateTimeFormatter.ISO_OFFSET_DATE_TIME),
             LocalDateTime.parse(hechoDTO.getUpdated_at(), DateTimeFormatter.ISO_OFFSET_DATE_TIME),
-            new Fuente(TipoFuente.PROXY)
+            fuente
+                //hechoDTO.getContenidoMultimedia().stream().map(this::mapperContenidoMultimedia).toList()
+        // TODO Falta terminar.
         );
 
+    }
+
+    public ContenidoMultimedia mapperContenidoMultimedia (ContenidoMultimediaDTO dto){
+        ContenidoMultimedia contenidoMultimedia= new ContenidoMultimedia();
+
+        contenidoMultimedia.setRuta(dto.getRuta());
+        TipoMultimedia tipo = TipoMultimedia.valueOf(dto.getTipo().toUpperCase());
+        contenidoMultimedia.setTipo(tipo);
+
+        return contenidoMultimedia;
     }
 }
 

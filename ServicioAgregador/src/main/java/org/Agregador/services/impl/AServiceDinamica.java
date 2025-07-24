@@ -2,9 +2,6 @@ package org.Agregador.services.impl;
 
 import org.Agregador.models.dtos.input.DinamicoJsonHechosResponseDTO;
 import org.Agregador.models.dtos.input.HechoInputDTO;
-import org.Agregador.models.repository.ICategoriaRepository;
-import org.Agregador.models.repository.IHechoRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
@@ -14,10 +11,10 @@ import java.util.List;
 @Service
 public class AServiceDinamica {
 
-    @Autowired
-    public IHechoRepository hechoRepository;
-    @Autowired
-    public ICategoriaRepository categoriaRepository;
+//    @Autowired
+//    public IHechoRepository hechoRepository;
+//    @Autowired
+//    public ICategoriaRepository categoriaRepository;
     private WebClient dinamicaWebClient;
 
 
@@ -34,9 +31,6 @@ public class AServiceDinamica {
                 .bodyToMono(DinamicoJsonHechosResponseDTO.class)
                 .map(DinamicoJsonHechosResponseDTO::getHechos);
     }
-
-
-
 
 
 }
