@@ -49,7 +49,7 @@ public class Hecho {
 //        this.tipoConsensos = new HashSet<>();
 //    }
 
-    public Hecho(String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, LocalDateTime fechaActualizacion, Fuente fuente) {
+    public Hecho(String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, LocalDateTime fechaActualizacion, Fuente fuente, List<ContenidoMultimedia> contMM) {
         this.id = null;
         this.titulo = titulo;
         this.descripcion = descripcion;
@@ -65,6 +65,7 @@ public class Hecho {
         this.eliminado = false;
         this.procesado = false;
         this.tipoConsensos = new HashSet<>();
+        this.contenidosMultimedia = contMM;
     }
 
 //    public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho) {

@@ -62,9 +62,8 @@ public class AServiceProxy implements IAServiceProxy {
             LocalDateTime.parse(hechoDTO.getFechaDelHecho(), DateTimeFormatter.ISO_OFFSET_DATE_TIME),
             LocalDateTime.parse(hechoDTO.getCreated_at(), DateTimeFormatter.ISO_OFFSET_DATE_TIME),
             LocalDateTime.parse(hechoDTO.getUpdated_at(), DateTimeFormatter.ISO_OFFSET_DATE_TIME),
-            fuente
-                //hechoDTO.getContenidoMultimedia().stream().map(this::mapperContenidoMultimedia).toList()
-        // TODO Falta terminar.
+            fuente,
+                hechoDTO.getContenidoMultimedia().stream().map(this::mapperContenidoMultimedia).toList()
         );
 
     }
