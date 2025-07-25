@@ -31,15 +31,8 @@ public class HechoService implements IHechoService {
     @Override
     public List<HechoOutputDTO> FiltrarPorParametros(QueryParamsHechoInputDTO paramsHechoInputDTO){
         List<Hecho> hechos = hechoRepository.buscarATodos();
-        // TODO AGREGAR HEHCOS PROXY EN TIEMPO REAL
-        /*List<Hecho> hechosProxy = new CopyOnWriteArrayList<>(); // thread-safe
-
-        serviceProxy.obtenerHechosProxy()
-            .subscribe(proxyList -> {
-                hechosProxy.addAll(proxyList);
-                hechos.addAll(proxyList); // agregás justo cuando llegan
-                // acá podés disparar cualquier otra acción que necesites
-            });*/
+        // TODO AGREGAR HEHCOS PROXY EN TIEMPO REAL// thread-safe
+        hechos.addAll(serviceProxy.obtenerHechosProxy().block());
 
         hechos = ColeccionService.getHechos(paramsHechoInputDTO, hechos, this.normalizador);
         if (paramsHechoInputDTO.getLon() != null && paramsHechoInputDTO.getLat() != null) {
