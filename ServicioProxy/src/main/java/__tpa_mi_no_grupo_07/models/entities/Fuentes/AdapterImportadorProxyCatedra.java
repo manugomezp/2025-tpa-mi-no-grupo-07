@@ -6,6 +6,8 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.web.reactive.function.client.WebClient;
+
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
 
 import __tpa_mi_no_grupo_07.models.dtos.external.proxy.ProxyCatedraResponse;
@@ -25,8 +27,13 @@ public class AdapterImportadorProxyCatedra implements ImportadorFuente {
     }
     
     @Override
-    public List<Hecho> importarFuente(Fuente fuente) {
-        ProxyCatedraResponse hechosInput = importador.obtenerHechos();
+    public List<Hecho> importarFuente(Fuente fuente, WebClient webClient) {
+
+        webClient = WebClient.builder()
+            .baseUrl(fuente.getRuta())
+            .build();
+
+        ProxyCatedraResponse hechosInput = importador.obtenerHechos(webClient);
         List<Hecho> hechos = new ArrayList<>();
         
         for (HechoDTO hechoDTO : hechosInput.getData()) {
@@ -47,6 +54,7 @@ public class AdapterImportadorProxyCatedra implements ImportadorFuente {
 
         return hechos;
     }
+
 
 
     

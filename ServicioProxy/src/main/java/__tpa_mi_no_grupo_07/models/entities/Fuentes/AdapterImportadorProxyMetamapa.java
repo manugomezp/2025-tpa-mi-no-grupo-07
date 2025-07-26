@@ -5,6 +5,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.web.reactive.function.client.WebClient;
 
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
 
@@ -26,8 +27,11 @@ public class AdapterImportadorProxyMetamapa implements ImportadorFuente {
     
 
     @Override
-    public List<Hecho> importarFuente(Fuente fuente) {
-        ProxyMetamapaResponse hechosInput = importador.obtenerHechos();
+    public List<Hecho> importarFuente(Fuente fuente, WebClient webClient) {
+        webClient = WebClient.builder()
+            .baseUrl(fuente.getRuta())
+            .build();
+        ProxyMetamapaResponse hechosInput = importador.obtenerHechos(webClient);
         List<Hecho> hechos = new ArrayList<>();
 
         for (HechoDTO hechoDTO : hechosInput.getData()) {

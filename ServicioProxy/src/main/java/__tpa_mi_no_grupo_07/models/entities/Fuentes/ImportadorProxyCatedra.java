@@ -22,17 +22,17 @@ public class ImportadorProxyCatedra {
     private String email = "ddsi@gmail.com";
     private String password = "ddsi2025*";
     private String token;
-    private WebClient webClient;
+    // private WebClient webClient;
 
     public ImportadorProxyCatedra(String base_url) {
         this.base_url = base_url;
         this.token = null;
-        this.webClient = WebClient.builder()
-            .baseUrl(base_url)
-            .build();
+        // this.webClient = WebClient.builder()
+        //     .baseUrl(base_url)
+        //     .build();
     }
 
-    private void login() {
+    private void login(WebClient webClient) {
         Map<String, String> loginBody = Map.of(
             "email", this.email,
             "password", this.password
@@ -52,9 +52,9 @@ public class ImportadorProxyCatedra {
     }
 
  
-    public ProxyCatedraResponse obtenerHechos() {
+    public ProxyCatedraResponse obtenerHechos(WebClient webClient) {
         if (this.token == null) {
-            login();
+            login(webClient);
         }
         return webClient.get()
             .uri("/api/desastres")
@@ -64,9 +64,9 @@ public class ImportadorProxyCatedra {
             .block();
     }
     
-    public ProxyCatedraResponse obtenerHechoPorId(String id) {
+    public ProxyCatedraResponse obtenerHechoPorId(String id, WebClient webClient) {
         if (this.token == null) {
-            login();
+            login(webClient);
         }
         
         return webClient.get()

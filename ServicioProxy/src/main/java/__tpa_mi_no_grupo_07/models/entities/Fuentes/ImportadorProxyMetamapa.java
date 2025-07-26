@@ -32,7 +32,7 @@ public class ImportadorProxyMetamapa {
             .build();
     }
 
-    private void login() {
+    private void login(WebClient webClient) {
         Map<String, String> loginBody = Map.of(
             "email", this.email,
             "password", this.password
@@ -51,10 +51,10 @@ public class ImportadorProxyMetamapa {
         this.token = data.get("access_token").toString();
     }
 
-    public ProxyMetamapaResponse obtenerHechos() {
+    public ProxyMetamapaResponse obtenerHechos(WebClient webClient) {
         if (this.token == null) {
-            login();
-        }
+            login(webClient);
+        }   
         
         return webClient.get()
             .uri(uriBuilder -> uriBuilder.path("/hechos")
@@ -65,9 +65,9 @@ public class ImportadorProxyMetamapa {
             .block();
     }
 
-    public List<Object> obtenerColecciones() {
+    public List<Object> obtenerColecciones(WebClient webClient) {
         if (this.token == null) {
-            login();
+            login(webClient);
         }
 
         return webClient.get()
@@ -78,9 +78,9 @@ public class ImportadorProxyMetamapa {
             .block();
     }
 
-    public List<HechoDTO> obtenerHechosDeColeccion(String identificador, Map<String, String> params) {
+    public List<HechoDTO> obtenerHechosDeColeccion(String identificador, Map<String, String> params, WebClient webClient) {
         if (this.token == null) {
-            login();
+            login(webClient);
         }
 
         return webClient.get()
@@ -92,9 +92,9 @@ public class ImportadorProxyMetamapa {
             .block();
     }
 
-    public Map<String, Object> crearSolicitudEliminacion(Map<String, Object> solicitudBody) {
+    public Map<String, Object> crearSolicitudEliminacion(Map<String, Object> solicitudBody, WebClient webClient) {
         if (this.token == null) {
-            login();
+            login(webClient);
         }
 
         return webClient.post()
