@@ -8,6 +8,5 @@ import java.util.List;
 public interface ImportadorFuente {
 
     public List<Hecho> importarFuente(Fuente fuente);
-    // public List<Hecho> importarHechosProxy();
-    // public List<Hecho> importarColeccionProxy();
+
 }

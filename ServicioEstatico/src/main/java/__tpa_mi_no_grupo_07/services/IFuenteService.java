@@ -17,6 +17,8 @@ public interface IFuenteService {
 
     public void borrarHechos(List<HechoDTO> hechos);
 
+    Fuente DTOToFuente(FuenteDTO fuente);
+
 
 
     

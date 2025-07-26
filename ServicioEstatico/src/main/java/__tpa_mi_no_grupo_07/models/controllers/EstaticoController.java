@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
-import FuenteDT
+import __tpa_mi_no_grupo_07.models.dtos.Fuente.FuenteDTO;
 import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
 import __tpa_mi_no_grupo_07.services.IFuenteService;
 
@@ -27,7 +27,7 @@ public class EstaticoController{
   
     @PostMapping("/cargarFuente")
     public boolean cargarFuente(@RequestBody FuenteDTO fuente) {
-        fuenteService.importarHechosDeFuente(fuente);
+        fuenteService.importarHechosDeFuente(fuenteService.DTOToFuente(fuente));
       return true;
     }
 
