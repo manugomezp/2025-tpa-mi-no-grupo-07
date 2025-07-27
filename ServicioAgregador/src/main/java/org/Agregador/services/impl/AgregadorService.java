@@ -124,6 +124,11 @@ public class AgregadorService implements IAgregadorService {
             .then();
   }
 
+  @Override
+  public List<HechoOutputDTO> obtenerHechosDeColeccion(Coleccion coleccion) {
+    return coleccion.getHechos().stream().map(this::hechoToDTO).toList();
+  }
+
 
   @Override
   public List<HechoOutputDTO> buscarHechos() {

@@ -1,149 +1,108 @@
 package __tpa_mi_no_grupo_07.test;
 
 
+import org.Agregador.Application;
+import org.Agregador.controllers.AgregadorControllerAdministrativo;
+import org.Agregador.controllers.AgregadorControllerPublico;
 import org.Agregador.models.repository.ICategoriaRepository;
 import org.Agregador.models.repository.IColeccionesRepository;
 import org.Agregador.models.repository.IHechoRepository;
+import org.Agregador.models.repository.ISolicitudEliminacionRepository;
 import org.Agregador.services.IAgregadorService;
+import org.Agregador.services.IHechoService;
+import org.Agregador.services.impl.AgregadorService;
 import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import java.util.concurrent.atomic.AtomicLong;
 
-
-//No logramos hacerlo funcionar
-
-@SpringBootTest
+@SpringBootTest(classes = Application.class)
 class ApplicationTests {
-	@Autowired
-	private HechoService hechoService;
-
+	
 	@Autowired
 	private ICategoriaRepository categoriaRepository;
+	@Autowired
+	private ISolicitudEliminacionRepository solicitudEliminacionRepository;
 
+	@Autowired
+	private AgregadorControllerAdministrativo agregadorAdministrativoController;
+	@Autowired
+	private AgregadorControllerPublico agregadorPublicoController;
 	@Autowired
 	private IHechoRepository hechoRepository;
 
 	@Autowired
 	private IAgregadorService agregadorService;
+	@Autowired
+	private IHechoService hechoService;
 
 	@Autowired
 	private IColeccionesRepository coleccionesRepository;
-	private final AtomicLong idGenerator = new AtomicLong(1);
+	// private final AtomicLong idGenerator = new AtomicLong(1);
 
 	@Test
 	void contextLoads() {
+		assertNotNull(hechoService);
+		assertNotNull(categoriaRepository);
+		assertNotNull(hechoRepository);
+		assertNotNull(agregadorService);
+		assertNotNull(coleccionesRepository);
 	}
-	/* TODO Arreglar dependencias
+
 	@Test
-	void testImportarHechosDesdeCSV() {
-		// Arrange
-		Fuente fuente = new Fuente("Test CSV", TipoFuente.ESTATICA, "src/main/ArchivosFuentesEstaticas/desastres_naturales_argentina.csv");
-		fuente.setImportadorAdapter(new AdapterImportadorCSV());
-		FuenteService fuenteService = new FuenteService();
+	void seleccionarModoNavegacion(){
+		//TODO: Crear los Mock necesarios
 
-		// Act
-		var hechos = fuenteService.importarHechosDeFuente(fuente);
+		// Deberíamos también mostrar el cambio a modo irrestricto??
+		agregadorPublicoController.configurarNavegacion("1L", "NAVEGACION_POR_CATEGORIA");
+		assertEquals("NAVEGACION_POR_CATEGORIA", coleccionesRepository.buscarID(1L).getTipoConsenso());
+	}
 
-		// Assert
-		assertNotNull(hechos);
+	@Test
+	void agregarYModificarAlgoritmoDeConsenso(){
+		//TODO: Crear los Mock necesarios
+		agregadorAdministrativoController.modificarConsensoDeColeccion("1L", "NAVEGACION_POR_CATEGORIA");
+		assertEquals("NAVEGACION_POR_CATEGORIA", coleccionesRepository.buscarID(1L).getTipoConsenso());
+	}
+
+
+	@Test
+	void operacionesCRUDSobreColecciones(){
+		//TODO: Crear los Mock necesarios
+		agregadorAdministrativoController.agregarFuente("1L", "rutaFuente");
+		assertEquals(1, coleccionesRepository.buscarID(1L).getFuentes().size());
+		agregadorAdministrativoController.eliminarFuente("1L", "rutaFuente");
+		assertEquals(0, coleccionesRepository.buscarID(1L).getFuentes().size());
+
+	}
+
+	@Test
+	void obtenerHechosDeColeccion(){
+		//TODO: Crear los Mock necesarios
+		var hechos = agregadorAdministrativoController.obtenerHechosDeColeccion("1L", null, null, null, null, null, null, null);	
 		assertFalse(hechos.isEmpty());
-		assertEquals(TipoOrigen.CARGA_DATASET, hechos.get(0).getOrigen());
 	}
 
 	@Test
-	void testImportarHechosDesdeProxy() {
-		// Arrange
-		Fuente fuente = new Fuente("Test Proxy", TipoFuente.PROXY);
-		ImportadorProxyCatedra importadorProxy = new ImportadorProxyCatedra("https://api-ddsi.disilab.ar/public");
-		fuente.setImportadorAdapter(new AdapterImportadorProxyCatedra(importadorProxy));
-		FuenteService fuenteService = new FuenteService();
-
-		// Act
-		var hechos = fuenteService.importarHechosDeFuente(fuente);
-
-		// Assert
-		assertNotNull(hechos);
-		assertFalse(hechos.isEmpty());
-		assertEquals(TipoOrigen.CARGA_CONTRIBUYENTE, hechos.get(0).getOrigen());
-	}
-
-
-
-	@Test
-	void testCrearHechoAPartirDeFuenteDinamica() {
-		// Arrange
-		Categoria categoria = new Categoria("Derrumbes urbanos");
-		categoriaRepository.guardar(categoria);
-
-		HechoInputDTO hechoInputDTO = new HechoInputDTO();
-		hechoInputDTO.setLatitud(-34.609653935084694);
-		hechoInputDTO.setLongitud(-58.392586274736125);
-		hechoInputDTO.setCategoriaId(categoria.getId());
-		hechoInputDTO.setFechaDeCarga(LocalDateTime.now());
-		hechoInputDTO.setTitulo("Derrumbe en Congreso de la Nación");
-		hechoInputDTO.setDescripcion("Derrumbe en Congreso");
-
-		// Act
-		hechoService.subirHecho(hechoInputDTO);
-
-		// Assert
-		List<Hecho> hechosGuardados = hechoRepository.buscarATodos();
-		assertFalse(hechosGuardados.isEmpty());
-
-
-		Hecho hecho = hechosGuardados.get(hechosGuardados.size() - 1); // tomamos el último guardado
-		assertEquals("Derrumbe en Congreso de la Nación", hecho.getTitulo());
-		assertEquals("Derrumbe en Congreso", hecho.getDescripcion());
-		assertEquals(-34.609653935084694, hecho.getUbicacion().getLatitud());
-		assertEquals(-58.392586274736125, hecho.getUbicacion().getLongitud());
-		assertEquals(categoria.getId(), hecho.getCategoria().getId());
-		assertEquals(TipoOrigen.CARGA_CONTRIBUYENTE, hecho.getOrigen());
-		assertEquals(TipoFuente.DINAMICA, hecho.getTipoFuente());
+	void manejoDeFuentesDeAplicacion(){
+		//TODO: Crear los Mock necesarios
+		agregadorAdministrativoController.agregarFuente("1L", "rutaFuente");
+		assertEquals(1, coleccionesRepository.buscarID(1L).getFuentes().size());
+		agregadorAdministrativoController.eliminarFuente("1L", "rutaFuente");
+		assertEquals(0, coleccionesRepository.buscarID(1L).getFuentes().size());
 	}
 
 	@Test
-	void testColeccionConHechosDeCualquierFuente(){
-		Categoria granizoDeGranTamanio = new Categoria("Granizo de gran tamanio");
-		categoriaRepository.guardar(granizoDeGranTamanio);
+	void manejoDeSolicitudes(){
+		//TODO: Crear mock de 2 solicitudes
+		agregadorAdministrativoController.aceptarSolicitud("1L"); 
+		assertEquals(1, solicitudEliminacionRepository.buscarATodos().size());
+		agregadorAdministrativoController.rechazarSolicitud("1L");
+		assertEquals(0, solicitudEliminacionRepository.buscarATodos().size());
+	}
 
-		CriterioDePertenencia criterioCategoria = new CriterioCategoria(granizoDeGranTamanio);
-		Coleccion coleccion = new Coleccion("Granizo en X", "...", criterioCategoria);
-		Fuente fuenteDummyP = new Fuente("Dummy",TipoFuente.PROXY,"Jijoooooo");
-		Fuente fuenteDummyE = new Fuente("Dummy",TipoFuente.ESTATICA,"Jijoooooo");
-		Fuente fuenteDummyD = new Fuente("Dummy",TipoFuente.DINAMICA,"Jijoooooo");
+	//TODO: API de Metamapa
 
-		Hecho hechoDummyIni =   new Hecho("Dummy", "...", granizoDeGranTamanio, new Ubicacion(-34.609653935084694, -58.392586274736125 ),
-				TipoOrigen.CARGA_MANUAL, LocalDateTime.now(),fuenteDummyE);
-		Hecho hechoDummyE = new Hecho("Dummy", "...", granizoDeGranTamanio, new Ubicacion(-34.609653935084694, -58.392586274736125 ),
-				TipoOrigen.CARGA_MANUAL, LocalDateTime.now(),fuenteDummyE);
-		Hecho hechoDummyP = new Hecho("Dummy", "...", granizoDeGranTamanio, new Ubicacion(-34.609653935084694, -58.392586274736125 ),
-				TipoOrigen.CARGA_MANUAL, LocalDateTime.now(),fuenteDummyP);
-		Hecho hechoDummyD = new Hecho("Dummy", "...", granizoDeGranTamanio, new Ubicacion(-34.609653935084694, -58.392586274736125 ),
-				TipoOrigen.CARGA_MANUAL, LocalDateTime.now(),fuenteDummyD);
-
-		hechoRepository.guardar(hechoDummyD);
-		hechoRepository.guardar(hechoDummyE);
-		hechoRepository.guardar(hechoDummyP);
-
-		coleccionesRepository.guardar(coleccion);
-		coleccion.agregarHecho(hechoDummyIni);
-
-
-		// El repositorio de hechos tiene hechos de todas las fuentes
-		assertEquals(true,hechoRepository.buscarPorTipo(TipoFuente.DINAMICA));
-		assertEquals(true,hechoRepository.buscarPorTipo(TipoFuente.ESTATICA));
-		assertEquals(true, hechoRepository.buscarPorTipo(TipoFuente.PROXY));
-
-		/// Interviene el agregador con el refresco de colecciones.
-		agregadorService.refrescarColecciones();
-
-		// La coleccion tiene hechos de todas las fuentes.
-		assertEquals(true,coleccionesRepository.buscarPorTipo(coleccion, TipoFuente.PROXY));
-		assertEquals(true,coleccionesRepository.buscarPorTipo(coleccion, TipoFuente.ESTATICA));
-		assertEquals(true,coleccionesRepository.buscarPorTipo(coleccion, TipoFuente.DINAMICA));
-
-
-	}*/
 }
