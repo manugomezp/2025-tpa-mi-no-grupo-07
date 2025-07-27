@@ -66,7 +66,7 @@ public class AgregadorControllerAdministrativo {
     @PostMapping("/colecciones/{identificador}")
     public Boolean modificarConsensoDeColeccion(
             @PathVariable("identificador") String idColeccion,
-            @RequestParam(required = true) String nuevoConsenso){
+            @RequestParam() String nuevoConsenso){
         return coleccionService.cambiarConsenso(idColeccion,nuevoConsenso);
     }
 
@@ -75,18 +75,16 @@ public class AgregadorControllerAdministrativo {
     @PostMapping("/colecciones/{identificador}/agregarFuente?IdFuente='idFuente'")
     public void agregarFuente(
             @PathVariable("identificador") String idColeccion,
-            @RequestParam(required = true) String idFuente){
+            @RequestParam() String rutaFuente){
         Long idCole = Long.parseLong(idColeccion);
-        Long idFte = Long.parseLong(idFuente);
-        coleccionService.agregarFuente(idCole, idFte);
+        coleccionService.agregarFuente(idCole, rutaFuente);
     }
     @PostMapping("/colecciones/{identificador}/eliminarFuente?IdFuente='idFuente'")
     public void eliminarFuente(
             @PathVariable("identificador") String idColeccion,
-            @RequestParam(required = true) String idFuente){
+            @RequestParam() String rutaFuente){
         Long idCole = Long.parseLong(idColeccion);
-        Long idFte = Long.parseLong(idFuente);
-        coleccionService.eliminarFuente(idCole, idFte);
+        coleccionService.eliminarFuente(idCole, rutaFuente);
     }
 
 

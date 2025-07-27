@@ -15,6 +15,6 @@ public interface IColeccionService {
      Boolean cambiarConsenso(String idColeccion,String nuevoConsenso);
      void eliminarColeccion(Long id);
      void actualizarColeccion(ColeccionInputDTO coleccionInputDTO);
-    void agregarFuente(Long idCole, Long idFte);
-     void eliminarFuente(Long idCole, Long idFte);
+    void agregarFuente(Long idCole, String ruta);
+     void eliminarFuente(Long idCole, String ruta);
 }

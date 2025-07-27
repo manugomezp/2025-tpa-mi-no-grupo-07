@@ -73,11 +73,11 @@ public class ColeccionService implements IColeccionService {
     }
 
     @Override
-    public void agregarFuente(Long idCole, Long idFte) {
+    public void agregarFuente(Long idCole, String ruta) {
         try {
-            Coleccion coleccion = coleccionesRepository.buscarID(idCole);
-            coleccion.agregarFuente(fuenteRepository.obtenerFuentePorId(idFte));
-            coleccionesRepository.actualizarColeccion(coleccion);
+            Coleccion coleccionRepos = coleccionesRepository.buscarID(idCole);
+            coleccionRepos.agregarFuente(fuenteRepository.obtenerFuentePorRuta(ruta));
+            coleccionesRepository.actualizarColeccion(coleccionRepos);
         }
         catch (Exception e){
             System.out.println("El id proporcionado no está asociado a ninguna fuente o coleccion." + e.getMessage());
@@ -85,11 +85,11 @@ public class ColeccionService implements IColeccionService {
     }
 
     @Override
-    public void eliminarFuente(Long idCole, Long idFte) {
+    public void eliminarFuente(Long idCole, String ruta) {
         try {
-            Coleccion coleccion = coleccionesRepository.buscarID(idCole);
-            coleccion.eliminarFuente(fuenteRepository.obtenerFuentePorId(idFte));
-            coleccionesRepository.actualizarColeccion(coleccion);
+            Coleccion coleccionRepos = coleccionesRepository.buscarID(idCole);
+            coleccionRepos.eliminarFuente(fuenteRepository.obtenerFuentePorRuta(ruta));
+            coleccionesRepository.actualizarColeccion(coleccionRepos);
         }
         catch(Exception e){
             System.out.println("El id proporcionado no está asociado a ninguna fuente o coleccion." + e.getMessage());
