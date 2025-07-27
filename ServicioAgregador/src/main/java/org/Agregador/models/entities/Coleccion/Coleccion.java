@@ -68,4 +68,13 @@ public class Coleccion {
         fuentes.remove(fuente);
     }
 
+    public List<Hecho> filtarPorConsenso(){
+        return hechos.stream().filter(hecho -> hecho.consensuado(this.tipoConsenso)).toList();
+    }
+
+    public List<Hecho> filtarPorConsenso(List<Hecho> hechos){
+        return hechos.stream().filter(hecho -> hecho.consensuado(this.tipoConsenso)).toList();
+    }
+
+
 }

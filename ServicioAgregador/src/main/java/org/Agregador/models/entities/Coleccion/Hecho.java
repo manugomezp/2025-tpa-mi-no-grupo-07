@@ -117,6 +117,9 @@ public class Hecho {
         this.contenidosMultimedia = contenidosMultimedia;
     }
 
+    public Boolean consensuado(TipoConsenso consenso){
+        return tipoConsensos.contains(consenso);
+    }
 
 
 

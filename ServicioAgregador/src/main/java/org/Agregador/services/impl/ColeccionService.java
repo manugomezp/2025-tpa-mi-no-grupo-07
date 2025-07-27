@@ -96,6 +96,17 @@ public class ColeccionService implements IColeccionService {
         }
     }
 
+    @Override
+    public List<HechoOutputDTO> navegacionCurada(Long id, QueryParamsHechoInputDTO paramsHechoInputDTO) {
+        List<HechoOutputDTO> hechosFiltradosXparams = filtrarHechosDeColeccion(id, paramsHechoInputDTO);
+        List<Long> iDs = hechosFiltradosXparams.stream().map(hecho -> Long.parseLong(hecho.getId())).toList();
+        List<Hecho> hechos = hechoRepository.devuelveHechos(iDs);
+        Coleccion coleccion = coleccionesRepository.buscarID(id);
+        List<Hecho> hechosFiltradosXConsenso = coleccion.filtarPorConsenso(hechos);
+
+        return hechosFiltradosXConsenso.stream().map(this::hechoToDTO).toList();
+    }
+
     private Coleccion dtoToColeccion(ColeccionInputDTO coleccionInputDTO) {
         String titulo = coleccionInputDTO.getTitulo();
         String descrip = coleccionInputDTO.getDescripcion();
@@ -184,6 +195,7 @@ public class ColeccionService implements IColeccionService {
             return false;
         }
     }
+
 
 
 
