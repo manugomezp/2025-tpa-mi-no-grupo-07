@@ -20,25 +20,25 @@ public class AgregadorControllerAdministrativo {
     @Autowired
     private IAServiceSolicitudEliminacion serviceSolicitudEliminacion;
 
-    @PostMapping("/crearColeccion")
+    @PostMapping("/coleccion")
     public void crearColeccion(ColeccionInputDTO coleccionInputDTO)
     {
          coleccionService.crearColeccion(coleccionInputDTO);
     }
 
-    @PostMapping("/borrarColeccion/:{identificador}")
+    @DeleteMapping("/coleccion/:{identificador}")
     public void eliminarColeccion(@PathVariable("identificador") String id)
     {
         Long idColeccion = Long.parseLong(id);
         coleccionService.eliminarColeccion(idColeccion);
     }
 
-    @PostMapping("/actualizarColeccion/:{identificador}")
+    @PatchMapping("/coleccion/:{identificador}")
     public void actualizarColeccion(ColeccionInputDTO coleccionInputDTO, @PathVariable String identificador) {
         coleccionService.actualizarColeccion(coleccionInputDTO);
     }
 
-    @GetMapping("/obtenerColecciones")
+    @GetMapping("/colecciones")
     public List<ColeccionOutputDTO> obtenerColeccion() {
        return coleccionService.devuelveColeccionesDisponibles();
     }
@@ -61,28 +61,28 @@ public class AgregadorControllerAdministrativo {
     }
 
 
-
-
-    @PostMapping("/colecciones/{identificador}")
+    @PostMapping("/colecciones/{identificador}/cambiarConsenso")
     public Boolean modificarConsensoDeColeccion(
             @PathVariable("identificador") String idColeccion,
-            @RequestParam() String nuevoConsenso){
+            @RequestParam("unConsenso") String nuevoConsenso){
         return coleccionService.cambiarConsenso(idColeccion,nuevoConsenso);
+
+        ///colecciones/1234/cambiarConsenso?consenso=unConsenso
     }
 
     // El FRONT debería guardar los ids de las fuentes y colecciones existentes para que el admin
     // elija entre esos al momento de hacer la solicitud.
-    @PostMapping("/colecciones/{identificador}/agregarFuente?IdFuente='idFuente'")
+    @PostMapping("/colecciones/{identificador}/agregarFuente")
     public void agregarFuente(
             @PathVariable("identificador") String idColeccion,
-            @RequestParam() String rutaFuente){
+            @RequestParam("idFuente") String rutaFuente){
         Long idCole = Long.parseLong(idColeccion);
         coleccionService.agregarFuente(idCole, rutaFuente);
     }
-    @PostMapping("/colecciones/{identificador}/eliminarFuente?IdFuente='idFuente'")
+    @PostMapping("/colecciones/{identificador}/eliminarFuente")
     public void eliminarFuente(
             @PathVariable("identificador") String idColeccion,
-            @RequestParam() String rutaFuente){
+            @RequestParam("IdFuente") String rutaFuente){
         Long idCole = Long.parseLong(idColeccion);
         coleccionService.eliminarFuente(idCole, rutaFuente);
     }
@@ -100,5 +100,7 @@ public class AgregadorControllerAdministrativo {
             @PathVariable("identificador") String idSolicitud){
         serviceSolicitudEliminacion.rechazarSolicitud(Long.valueOf(idSolicitud));
     }
+
+
 
 }

@@ -55,18 +55,6 @@ public class AServiceProxy implements IAServiceProxy {
             .collectList(); // vuelve a Mono<List<Hecho>>
     }
 
-//    @Override
-//    public Mono<List<Hecho>> obtenerHechosProxy(QueryParamsHechoInputDTO queryParamsHechoInputDTO) {
-//        return proxyWebClient
-//                .get()
-//                .uri("/hechos")
-//                .retrieve()
-//                .bodyToMono(ProxyJsonHechosResponseDTO.class)
-//                .flatMapMany(dto -> Flux.fromIterable(dto.getHechos())) // de Mono<List<DTO>> a Flux<DTO>
-//                .map(this::DTOtoHecho) // convierte cada DTO a Hecho
-//                .collectList(); // vuelve a Mono<List<Hecho>>
-//    }
-
 
     private Hecho DTOtoHecho(ProxyInputDTO hechoDTO) {
         Fuente fuente;

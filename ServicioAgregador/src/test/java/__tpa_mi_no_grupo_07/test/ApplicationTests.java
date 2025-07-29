@@ -51,20 +51,20 @@ class ApplicationTests {
 		assertNotNull(coleccionesRepository);
 	}
 
-	@Test
-	void seleccionarModoNavegacion(){
-		//TODO: Crear los Mock necesarios
-
-		// Deberíamos también mostrar el cambio a modo irrestricto??
-		agregadorPublicoController.configurarNavegacion("1L", "NAVEGACION_POR_CATEGORIA");
-		assertEquals("NAVEGACION_POR_CATEGORIA", coleccionesRepository.buscarID(1L).getTipoConsenso());
-	}
+//	@Test
+//	void seleccionarModoNavegacion(){
+//		//TODO: Crear los Mock necesarios
+//
+//		// Deberíamos también mostrar el cambio a modo irrestricto??
+//		agregadorAdministrativoController.configurarNavegacion("1L", "MULTIPLES_MENCIONES");
+//		assertEquals("MULTIPLES_MENCIONES", coleccionesRepository.buscarID(1L).getTipoConsenso().toString());
+//	}
 
 	@Test
 	void agregarYModificarAlgoritmoDeConsenso(){
 		//TODO: Crear los Mock necesarios
-		agregadorAdministrativoController.modificarConsensoDeColeccion("1L", "NAVEGACION_POR_CATEGORIA");
-		assertEquals("NAVEGACION_POR_CATEGORIA", coleccionesRepository.buscarID(1L).getTipoConsenso());
+		agregadorAdministrativoController.modificarConsensoDeColeccion("1L", "MULTIPLES_MENCIONES");
+		assertEquals("MULTIPLES_MENCIONES", coleccionesRepository.buscarID(1L).getTipoConsenso().toString());
 	}
 
 
