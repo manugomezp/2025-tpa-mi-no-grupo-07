@@ -15,7 +15,7 @@ public class AServiceDinamica {
 //    public IHechoRepository hechoRepository;
 //    @Autowired
 //    public ICategoriaRepository categoriaRepository;
-    private WebClient dinamicaWebClient;
+    private final WebClient dinamicaWebClient;
 
 
     public AServiceDinamica(WebClient.Builder webClientBuilder) {

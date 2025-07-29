@@ -17,7 +17,6 @@ import java.util.Objects;
 @RestController
 @RequestMapping
 @CrossOrigin(origins = "http://localhost:3000")
-
 public class AgregadorControllerPublico {
     @Autowired
     private IColeccionService coleccionService;
@@ -48,21 +47,21 @@ public class AgregadorControllerPublico {
 
     }
 
-    @GetMapping("/colecciones/{identificador}/hechos")
-    public List<HechoOutputDTO> obtenerHechosDeColeccion(
-            @PathVariable("identificador") String idColeccion,
-            @RequestParam(required = false) String categoria,
-            @RequestParam(required = false) String fecha_reporte_desde,
-            @RequestParam(required = false) String fecha_reporte_hasta,
-            @RequestParam(required = false) String fecha_acontecimiento_desde,
-            @RequestParam(required = false) String fecha_acontecimiento_hasta,
-            @RequestParam(required = false) String latitud,
-            @RequestParam(required = false) String longitud
-    ) {
-        QueryParamsHechoInputDTO params = new QueryParamsHechoInputDTO(categoria, fecha_reporte_desde, fecha_reporte_hasta, fecha_acontecimiento_desde, fecha_acontecimiento_hasta, latitud, longitud);
-        Long id = Long.parseLong(idColeccion);
-        return coleccionService.filtrarHechosDeColeccion(id, params);
-    }
+//    @GetMapping("/colecciones/{identificador}/hechos")
+//    public List<HechoOutputDTO> obtenerHechosDeColeccion(
+//            @PathVariable("identificador") String idColeccion,
+//            @RequestParam(required = false) String categoria,
+//            @RequestParam(required = false) String fecha_reporte_desde,
+//            @RequestParam(required = false) String fecha_reporte_hasta,
+//            @RequestParam(required = false) String fecha_acontecimiento_desde,
+//            @RequestParam(required = false) String fecha_acontecimiento_hasta,
+//            @RequestParam(required = false) String latitud,
+//            @RequestParam(required = false) String longitud
+//    ) {
+//        QueryParamsHechoInputDTO params = new QueryParamsHechoInputDTO(categoria, fecha_reporte_desde, fecha_reporte_hasta, fecha_acontecimiento_desde, fecha_acontecimiento_hasta, latitud, longitud);
+//        Long id = Long.parseLong(idColeccion);
+//        return coleccionService.filtrarHechosDeColeccion(id, params);
+//    }
 
     @GetMapping("/colecciones/{identificador}/hechos")
     public List<HechoOutputDTO> obtenerHechosDeColeccionConNavegacion(
@@ -84,14 +83,11 @@ public class AgregadorControllerPublico {
             return coleccionService.navegacionCurada(id, params);
     }
 
-    //TODO: Generar una solicitud de eliminacion a un hecho
     @PostMapping("/solicitudes")
     public void crearSolicitudes(SolicitudInputDTO solicitudInputDTO){
         iaServiceSolicitudEliminacion.recibirSolicitud(solicitudInputDTO);
 
     }
-
-    //TODO: Navegación curada o irrestricta sobre una colección.
 
 
     @PostMapping("/colecciones/{identificador}/cambiarConsenso?consenso='unConsenso'")

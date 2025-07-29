@@ -10,10 +10,10 @@ import org.Agregador.services.IHechoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
+
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
+
 
 
 @Service
@@ -31,9 +31,10 @@ public class HechoService implements IHechoService {
     @Override
     public List<HechoOutputDTO> FiltrarPorParametros(QueryParamsHechoInputDTO paramsHechoInputDTO){
         List<Hecho> hechos = hechoRepository.buscarATodos();
-        // TODO AGREGAR HEHCOS PROXY EN TIEMPO REAL// thread-safe
-        hechos.addAll(serviceProxy.obtenerHechosProxy().block());
-
+        // TODO Por ahora rompemos el sincronismo con el .block()
+        List<Hecho> hechosProxy = serviceProxy.obtenerHechosProxy(paramsHechoInputDTO).block();
+        if(hechosProxy != null)
+            hechos.addAll(hechosProxy);
         hechos = ColeccionService.getHechos(paramsHechoInputDTO, hechos, this.normalizador);
         if (paramsHechoInputDTO.getLon() != null && paramsHechoInputDTO.getLat() != null) {
             double lat = Double.parseDouble(paramsHechoInputDTO.getLat());

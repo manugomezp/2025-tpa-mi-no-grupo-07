@@ -4,6 +4,7 @@ package org.Agregador.services.impl;
 import org.Agregador.models.dtos.ContenidoMultimediaDTO;
 import org.Agregador.models.dtos.input.ProxyInputDTO;
 import org.Agregador.models.dtos.input.ProxyJsonHechosResponseDTO;
+import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
 import org.Agregador.models.entities.Coleccion.*;
 import org.Agregador.models.repository.ICategoriaRepository;
 import org.Agregador.models.repository.IFuenteRepository;
@@ -16,6 +17,7 @@ import reactor.core.publisher.Mono;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Optional;
 
 
 @Service
@@ -25,23 +27,46 @@ public class AServiceProxy implements IAServiceProxy {
     private ICategoriaRepository categotriaRepository;
     private IFuenteRepository fuenteRepository;
 
-    private WebClient proxyWebClient;
+    private final WebClient proxyWebClient;
 
     public AServiceProxy(WebClient.Builder webClientBuilder) {
         this.proxyWebClient = webClientBuilder.baseUrl("https://localhost:8082").build();
     }
 
+    // Optional.ofNullable(...) -> Si el atributo es null no lo incluye en la peticion.
     @Override
-    public Mono<List<Hecho>> obtenerHechosProxy() {
+    public Mono<List<Hecho>> obtenerHechosProxy(QueryParamsHechoInputDTO queryParamsHechoInputDTO) {
         return proxyWebClient
             .get()
-            .uri("/hechos")
+            .uri(uriBuilder -> uriBuilder
+                    .path("/hechos")
+                    .queryParamIfPresent("categoria", Optional.ofNullable(queryParamsHechoInputDTO.categoria))
+                    .queryParamIfPresent("fecha_reporte_desde", Optional.ofNullable(queryParamsHechoInputDTO.fecha_reporte_desde))
+                    .queryParamIfPresent("fecha_reporte_hasta", Optional.ofNullable(queryParamsHechoInputDTO.fecha_reporte_hasta))
+                    .queryParamIfPresent("fecha_acontecimiento_desde", Optional.ofNullable(queryParamsHechoInputDTO.fecha_acontecimiento_desde))
+                    .queryParamIfPresent("fecha_acontecimiento_hasta", Optional.ofNullable(queryParamsHechoInputDTO.fecha_acontecimiento_hasta))
+                    .queryParamIfPresent("lat", Optional.ofNullable(queryParamsHechoInputDTO.lat))
+                    .queryParamIfPresent("lon", Optional.ofNullable(queryParamsHechoInputDTO.lon))
+                    .build())
             .retrieve()
             .bodyToMono(ProxyJsonHechosResponseDTO.class)
             .flatMapMany(dto -> Flux.fromIterable(dto.getHechos())) // de Mono<List<DTO>> a Flux<DTO>
             .map(this::DTOtoHecho) // convierte cada DTO a Hecho
             .collectList(); // vuelve a Mono<List<Hecho>>
     }
+
+//    @Override
+//    public Mono<List<Hecho>> obtenerHechosProxy(QueryParamsHechoInputDTO queryParamsHechoInputDTO) {
+//        return proxyWebClient
+//                .get()
+//                .uri("/hechos")
+//                .retrieve()
+//                .bodyToMono(ProxyJsonHechosResponseDTO.class)
+//                .flatMapMany(dto -> Flux.fromIterable(dto.getHechos())) // de Mono<List<DTO>> a Flux<DTO>
+//                .map(this::DTOtoHecho) // convierte cada DTO a Hecho
+//                .collectList(); // vuelve a Mono<List<Hecho>>
+//    }
+
 
     private Hecho DTOtoHecho(ProxyInputDTO hechoDTO) {
         Fuente fuente;

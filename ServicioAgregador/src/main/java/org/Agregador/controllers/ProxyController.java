@@ -1,19 +1,19 @@
 package org.Agregador.controllers;
 
+import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
 import org.Agregador.services.IAServiceProxy;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:3000")
 public class ProxyController{
     IAServiceProxy aServiceProxy;
-    @GetMapping("/hechos")
-    public Boolean pedirHechos() {
-        aServiceProxy.obtenerHechosProxy();
+    @PostMapping("/hechos")
+    public Boolean pedirHechos(@RequestBody QueryParamsHechoInputDTO queryParamsHechoInputDTO) {
+        aServiceProxy.obtenerHechosProxy(queryParamsHechoInputDTO).subscribe();
         return true;
     }
+
 
 
 }
