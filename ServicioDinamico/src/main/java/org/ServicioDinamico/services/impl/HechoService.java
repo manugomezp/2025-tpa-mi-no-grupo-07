@@ -28,6 +28,10 @@ public class HechoService implements IHechoService {
         Ubicacion ubicacion = new Ubicacion(hechoInputDTO.getLatitud(), hechoInputDTO.getLongitud());
         LocalDateTime fecha_del_hecho = LocalDateTime.parse(hechoInputDTO.getFechaDelHecho());
         Categoria categoria = categoriaRepository.buscar_por_ID(hechoInputDTO.getCategoriaId());
+
+
+
+
         List<ContenidoMultimedia> contenidosMultimedia = hechoInputDTO.getContenidosMultimedia()
                 .stream()
                 .map(this::mapperContenidoMultimedia)
@@ -38,9 +42,9 @@ public class HechoService implements IHechoService {
     }
 
 
-    public void editarhecho(HechoInputDTO hechoInputDTO) {
-        // TODO mas adeante. Validar permisos del usuario. Y validad si quien pide editar el hecho es quien lo creó
-        Integer limite_dias_para_editar = 7;
+    public void editarHecho(HechoInputDTO hechoInputDTO) {
+
+        int limite_dias_para_editar = 7;
         var hecho = hechosRepository.buscarID(hechoInputDTO.getId());
 
         if (hecho.getFechaDeCarga().plusDays(limite_dias_para_editar).isAfter(LocalDateTime.now())) {
@@ -63,7 +67,7 @@ public class HechoService implements IHechoService {
         }
     }
 
-        public ContenidoMultimedia mapperContenidoMultimedia (ContenidoMultimediaDTO dto){
+        private ContenidoMultimedia mapperContenidoMultimedia (ContenidoMultimediaDTO dto){
             ContenidoMultimedia contenidoMultimedia= new ContenidoMultimedia();
 
             contenidoMultimedia.setRuta(dto.getRuta());
