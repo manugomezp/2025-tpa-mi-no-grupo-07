@@ -70,7 +70,6 @@ public class AgregadorControllerPublico {
     @PostMapping("/solicitud")
     public void crearSolicitud(SolicitudInputDTO solicitudInputDTO){
         iaServiceSolicitudEliminacion.recibirSolicitud(solicitudInputDTO);
-
     }
 
 

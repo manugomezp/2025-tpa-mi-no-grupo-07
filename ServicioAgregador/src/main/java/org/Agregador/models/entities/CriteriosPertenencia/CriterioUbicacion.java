@@ -10,9 +10,9 @@ import java.util.List;
 public class CriterioUbicacion implements CriterioDePertenencia {
 
   private Long id;
-  private Ubicacion ubicacion;
+  private final Ubicacion ubicacion;
 
-  private double distanciaMaximaKm;
+  private final double distanciaMaximaKm;
 
   public CriterioUbicacion(Ubicacion ubicacion, double distanciaMaximaKm) {
     this.ubicacion = ubicacion;

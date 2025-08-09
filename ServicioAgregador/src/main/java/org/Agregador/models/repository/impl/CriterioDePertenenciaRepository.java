@@ -33,4 +33,9 @@ public class CriterioDePertenenciaRepository implements ICriterioDePertenenciaRe
                 .findFirst()
                 .orElse(null);
     }
+
+    @Override
+    public CriterioDePertenencia buscarPorNombre(String normalizado) {
+        return null;
+    }
 }

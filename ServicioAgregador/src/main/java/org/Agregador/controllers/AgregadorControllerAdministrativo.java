@@ -23,6 +23,7 @@ public class AgregadorControllerAdministrativo {
     @PostMapping("/coleccion")
     public void crearColeccion(ColeccionInputDTO coleccionInputDTO)
     {
+
          coleccionService.crearColeccion(coleccionInputDTO);
     }
 

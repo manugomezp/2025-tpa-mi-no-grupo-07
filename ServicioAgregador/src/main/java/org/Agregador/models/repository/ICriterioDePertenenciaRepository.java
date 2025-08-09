@@ -7,4 +7,6 @@ public interface ICriterioDePertenenciaRepository {
     public void guardar(CriterioDePertenencia criterioDePertenencia);
     public void borrar(CriterioDePertenencia criterioDePertenencia);
     public CriterioDePertenencia buscarID(Long id);
+    public CriterioDePertenencia buscarPorNombre(String normalizado);
+
 }

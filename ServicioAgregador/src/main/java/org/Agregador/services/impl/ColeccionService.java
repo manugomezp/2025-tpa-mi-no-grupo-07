@@ -10,13 +10,12 @@ import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.models.entities.Coleccion.Coleccion;
 import org.Agregador.models.entities.Coleccion.Hecho;
 import org.Agregador.models.entities.Coleccion.TipoConsenso;
-import org.Agregador.models.entities.CriteriosPertenencia.CriterioDePertenencia;
-import org.Agregador.models.repository.IFuenteRepository;
-import org.Agregador.models.repository.IHechoRepository;
+import org.Agregador.models.entities.Coleccion.Ubicacion;
+import org.Agregador.models.entities.CriteriosPertenencia.*;
+import org.Agregador.models.repository.*;
 import org.Agregador.services.IColeccionService;
-import org.Agregador.models.repository.IColeccionesRepository;
-import org.Agregador.models.repository.ICriterioDePertenenciaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -30,6 +29,9 @@ public class ColeccionService implements IColeccionService {
     private IColeccionesRepository coleccionesRepository;
     @Autowired
     private ICriterioDePertenenciaRepository criterioDePertenenciaRepository;
+
+    @Autowired
+    private ICategoriaRepository categoriaRepository;
 
     @Autowired
     private IHechoRepository hechoRepository;
@@ -64,9 +66,17 @@ public class ColeccionService implements IColeccionService {
             coleccion.setDescripcion(coleccionInputDTO.getDescripcion());
         }
         if(coleccionInputDTO.getCriterioDePertenenciaId() != null){
-            Long id = Long.parseLong(coleccionInputDTO.getCriterioDePertenenciaId());
-            CriterioDePertenencia criterio = criterioDePertenenciaRepository.buscarID(id);
-            coleccion.setCriterioDePertenencia(criterio);
+            //Long id = Long.parseLong(coleccionInputDTO.getCriterioDePertenenciaId());
+            List<String> criterios = coleccionInputDTO.getCriterioDePertenenciaId();
+            if(criterios.size()>1) {
+                CriterioCompuesto compuesto = new CriterioCompuesto();
+                for (String criterio : criterios) {
+                    CriterioDePertenencia criterioNuevo = obtenerCriterio(criterio, coleccionInputDTO);
+                    compuesto.addCriterio(criterioNuevo);
+                }
+                coleccion.setCriterioDePertenencia(compuesto);
+            }
+            coleccion.setCriterioDePertenencia(obtenerCriterio(criterios.stream().findFirst().stream().toString(), coleccionInputDTO));
         }
 
         coleccionesRepository.actualizarColeccion(coleccion);
@@ -107,16 +117,45 @@ public class ColeccionService implements IColeccionService {
         return hechosFiltradosXConsenso.stream().map(this::hechoToDTO).toList();
     }
 
+    public CriterioDePertenencia obtenerCriterio(String criterio, ColeccionInputDTO dto){
+        switch (criterio) {
+            case "FECHA" -> {
+                LocalDateTime fin = LocalDateTime.parse(dto.getFecha_fin());
+                LocalDateTime inicio = LocalDateTime.parse(dto.getFecha_inicio());
+                return new CriterioFecha(inicio, fin);
+            }
+            case "CATEGORIA" -> {
+                return new CriterioCategoria(categoriaRepository.buscarTipo(normalizador.normalizar(dto.getTipoCategoria())));
+            }
+            case "TITULO" -> {
+                return new CriterioTitulo(normalizador.normalizar(dto.getTitulo()));
+            }
+            case "UBICACION" -> {
+                Ubicacion ubicacion = new Ubicacion(Double.parseDouble(dto.getLatitud()), Double.parseDouble(dto.getLongitud()));
+                return new CriterioUbicacion(ubicacion, Integer.parseInt(dto.getDistanciaMaximaEnKm()));
+            }
+        }
+        return null;
+
+    }
     private Coleccion dtoToColeccion(ColeccionInputDTO coleccionInputDTO) {
         String titulo = coleccionInputDTO.getTitulo();
         String descrip = coleccionInputDTO.getDescripcion();
-        Long criterioId = Long.valueOf(coleccionInputDTO.getCriterioDePertenenciaId());
+        List<String> criterios = coleccionInputDTO.getCriterioDePertenenciaId().stream().map(criterio -> normalizador.normalizar(criterio)).toList();
+        if(criterios.size()>1) {
+            CriterioCompuesto compuesto = new CriterioCompuesto();
+            for(String criterio: criterios){
+                CriterioDePertenencia criterioNuevo = obtenerCriterio(criterio, coleccionInputDTO);
+                compuesto.addCriterio(criterioNuevo);
+            }
+            Coleccion coleccion = new Coleccion(titulo, descrip, compuesto);
+            coleccion.agregarHechos(hechoRepository.devuelveHechos(coleccionInputDTO.getHechosId()));
+            return coleccion;
+        }
+        Long criterioId = Long.valueOf(coleccionInputDTO.getCriterioDePertenenciaId().stream().findFirst().toString());
         CriterioDePertenencia criterio = criterioDePertenenciaRepository.buscarID(criterioId);
 
         Coleccion coleccion = new Coleccion(titulo, descrip, criterio);
-        // La lógica sería que la petición de crear colección con hechos llegue
-        // con los ids de los hechos y luego acá se buscan los hechos completos.
-        // El objetivo es simplificar el DTO.
         coleccion.agregarHechos(hechoRepository.devuelveHechos(coleccionInputDTO.getHechosId()));
 
         return coleccion;

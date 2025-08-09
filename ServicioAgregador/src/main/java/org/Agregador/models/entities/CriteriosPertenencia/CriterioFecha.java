@@ -12,10 +12,12 @@ public class CriterioFecha implements CriterioDePertenencia {
   private Long id;
   private final LocalDateTime fecha_inicial;
   private final LocalDateTime fecha_final;
+  private final String nombreCriterio;
 
   public CriterioFecha(LocalDateTime fecha_inicial, LocalDateTime fecha_final) {
     this.fecha_final = fecha_final;
     this.fecha_inicial = fecha_inicial;
+    this.nombreCriterio = "FECHA";
   }
 
   @Override

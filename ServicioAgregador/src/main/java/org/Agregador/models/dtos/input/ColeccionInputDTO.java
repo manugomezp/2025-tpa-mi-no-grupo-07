@@ -13,6 +13,12 @@ public class ColeccionInputDTO {
     String titulo;
     String descripcion;
     List<Long> hechosId;
-    String criterioDePertenenciaId;
+    List<String> criterioDePertenenciaId;
+    String longitud;
+    String latitud;
+    String distanciaMaximaEnKm;
+    String tipoCategoria;
+    String fecha_inicio;
+    String fecha_fin;
 
 }
