@@ -26,7 +26,7 @@ public class EstaticoController{
       return fuenteService.buscarHechosDeFuente(fuente_id);
     }
   
-    @PostMapping("/fuente")
+    @PostMapping("/fuentes")
     public boolean cargarFuente(@RequestBody FuenteDTO fuente) {
         fuenteService.importarHechosDeFuente(fuenteService.DTOToFuente(fuente));
       return true;

@@ -14,5 +14,6 @@ public interface IFuenteService {
     public void cargarFuente(FuenteDTO fuenteDTO);
     public void borrarHechos(List<HechoDTO> hechos);
     public List<HechoDTO> buscarHechos();
-    
+    public List<HechoDTO> buscarHechosDeFuente(String fuente_id);
+    public void borrarHecho(String hecho_id);
 }

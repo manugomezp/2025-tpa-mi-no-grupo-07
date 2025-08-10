@@ -45,8 +45,19 @@ public class FuenteService implements IFuenteService{
     }
 
     @Override
+    public List<HechoDTO> buscarHechosDeFuente(String fuente_id) {
+        var hechos = this.hechoRepository.buscarATodos();
+        return hechos.stream().map(this::hechoToDTO).toList();
+    }
+
+    @Override
     public void borrarHechos(List<HechoDTO> hechos){
         hechos.forEach(hecho -> hechoRepository.borrar_por_ID(hecho.getId()));
+    }
+
+    @Override
+    public void borrarHecho(String hecho_id){
+        hechoRepository.borrar_por_ID(Long.parseLong(hecho_id));
     }
 
     private HechoDTO hechoToDTO(Hecho hecho) {
@@ -68,5 +79,7 @@ public class FuenteService implements IFuenteService{
             fuenteDTO.getNombre(),
                fuenteDTO.getRuta());
     }
+
+    
 
 }

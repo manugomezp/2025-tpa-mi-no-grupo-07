@@ -18,14 +18,18 @@ public class ProxyController {
     public List<HechoDTO> buscarHechos() {
       return fuenteService.buscarHechos();
     }
+    @GetMapping("/hechos/{fuente_id}")
+    public List<HechoDTO> buscarHechosDeFuente(@PathVariable String fuente_id) {
+      return fuenteService.buscarHechosDeFuente(fuente_id);
+    }
   
-    @DeleteMapping("/hechos")
-    public boolean eliminarHechos(@RequestBody List<HechoDTO> hechos) {
-        fuenteService.borrarHechos(hechos);
+    @DeleteMapping("/hechos/{hecho_id}")
+    public boolean eliminarHecho(@PathVariable String hecho_id) {
+        fuenteService.borrarHecho(hecho_id);
       return true;
     }
 
-    @PostMapping("/fuente")
+    @PostMapping("/fuentes")
     public boolean cargarFuente(@RequestBody FuenteDTO fuente) {
         fuenteService.cargarFuente(fuente);
 
