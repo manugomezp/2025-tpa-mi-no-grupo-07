@@ -11,7 +11,7 @@ public interface IFuenteService {
 
     void importarHechosDeFuente(Fuente fuente);
 
-    public void cargarFuente(FuenteDTO fuenteDTO);
+    public Long cargarFuente(String nombre, String ruta);
 
     public List<HechoDTO> buscarHechos();
 
@@ -22,6 +22,8 @@ public interface IFuenteService {
     public void borrarHecho(String hecho_id);
 
     public Fuente DTOToFuente(FuenteDTO fuente);
+
+    public List<Long> buscarFuentes();
 
 
 

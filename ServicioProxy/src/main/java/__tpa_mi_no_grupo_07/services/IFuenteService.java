@@ -11,7 +11,7 @@ import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
 public interface IFuenteService {
 
     public void importarHechosDeFuente(Fuente fuente);
-    public void cargarFuente(FuenteDTO fuenteDTO);
+    public Long cargarFuente(String nombre, String ruta);
     public void borrarHechos(List<HechoDTO> hechos);
     public List<HechoDTO> buscarHechos();
     public List<HechoDTO> buscarHechosDeFuente(String fuente_id);

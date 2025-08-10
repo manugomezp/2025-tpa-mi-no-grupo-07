@@ -1,12 +1,16 @@
 package __tpa_mi_no_grupo_07.services.impl;
 
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
+import __tpa_mi_no_grupo_07.models.repository.IFuenteRepository;
 import __tpa_mi_no_grupo_07.models.repository.impl.FuenteRepository;
 import __tpa_mi_no_grupo_07.models.repository.impl.HechoRepository;
 import __tpa_mi_no_grupo_07.services.IFuenteService;
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
 import __tpa_mi_no_grupo_07.models.dtos.Fuente.FuenteDTO;
+import __tpa_mi_no_grupo_07.models.entities.Fuentes.AdapterImportadorCSV;
 import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
+import __tpa_mi_no_grupo_07.models.entities.Fuentes.ImportadorCSV;
+import __tpa_mi_no_grupo_07.models.entities.Fuentes.TipoFuente;
 
 import java.util.List;
 
@@ -22,7 +26,7 @@ public class FuenteService implements IFuenteService{
     HechoRepository hechoRepository;
 
     @Autowired
-    FuenteRepository fuenteRepository;
+    IFuenteRepository fuenteRepository;
 
     
     WebClient webClient;
@@ -34,9 +38,11 @@ public class FuenteService implements IFuenteService{
     }
 
     @Override
-    public void cargarFuente(FuenteDTO fuenteDTO){
-
-        fuenteRepository.guardar(this.DTOToFuente(fuenteDTO));
+    public Long cargarFuente(String nombre, String ruta){
+        Fuente fuente = new Fuente(nombre, ruta);
+        fuente.setImportadorAdapter(new AdapterImportadorCSV());
+        hechoRepository.guardar(fuente.importarFuente());
+        return fuenteRepository.guardar(fuente);
     }
 
     @Override
@@ -82,5 +88,10 @@ public class FuenteService implements IFuenteService{
             fuenteDTO.getNombre(),
                 fuenteDTO.getRuta());
         return fuente;
+    }
+
+    @Override
+    public List<Long> buscarFuentes() {
+        return this.fuenteRepository.buscarATodos().stream().map(fuente -> fuente.getId()).toList();
     }
 }

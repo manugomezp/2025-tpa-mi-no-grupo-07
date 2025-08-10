@@ -1,6 +1,9 @@
 package __tpa_mi_no_grupo_07.models.entities.Fuentes;
 
 
+import java.util.List;
+
+import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -40,6 +43,10 @@ public class Fuente {
         this.nombre = nombre;
         this.tipo = tipo;
      //   this.hechos = new ArrayList<>();
+    }
+
+    public List<Hecho> importarFuente(){
+        return this.importadorAdapter.importarFuente(this);
     }
 //    public String getRuta() {
 //        return ruta;

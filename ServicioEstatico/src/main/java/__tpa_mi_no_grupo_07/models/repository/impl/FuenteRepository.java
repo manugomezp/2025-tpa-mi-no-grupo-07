@@ -20,14 +20,20 @@ public class FuenteRepository implements IFuenteRepository{
     }
 
     @Override
-    public void guardar(Fuente fuente) {
+    public Long guardar(Fuente fuente) {
         fuente.setId(idGenerator.getAndIncrement());
         this.fuentes.add(fuente);
+        return fuente.getId();
     }
 
     @Override
     public void borrar(Fuente fuente) {
         this.fuentes.remove(fuente);
+    }
+
+    @Override
+    public List<Fuente> buscarATodos() {
+        return this.fuentes.stream().map(fuente -> fuente).toList();
     }
 
 }

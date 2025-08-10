@@ -6,7 +6,9 @@ import __tpa_mi_no_grupo_07.models.repository.IHechoRepository;
 import __tpa_mi_no_grupo_07.services.IFuenteService;
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
 import __tpa_mi_no_grupo_07.models.dtos.Fuente.FuenteDTO;
+import __tpa_mi_no_grupo_07.models.entities.Fuentes.AdapterImportadorProxyCatedra;
 import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
+import __tpa_mi_no_grupo_07.models.entities.Fuentes.ImportadorProxyCatedra;
 
 import java.util.List;
 
@@ -33,14 +35,19 @@ public class FuenteService implements IFuenteService{
     }
 
     @Override
-    public void cargarFuente(FuenteDTO fuenteDTO){
+    public Long cargarFuente(String nombre, String ruta){
 
-        fuenteRepository.guardar(this.DTOToFuente(fuenteDTO));
+        Fuente fuente = new Fuente(nombre, ruta);
+        fuente.setImportadorAdapter(new AdapterImportadorProxyCatedra(new ImportadorProxyCatedra(fuente.getRuta())));
+        var hechos = fuente.getImportadorAdapter().importarFuente(fuente, this.webClient);
+        hechoRepository.guardar(hechos);
+        fuenteRepository.guardar(fuente);
+        return fuente.getId();
     }
 
     @Override
     public List<HechoDTO> buscarHechos() {
-        var hechos = this.hechoRepository.buscarATodos();
+        List<Hecho> hechos = this.hechoRepository.buscarATodos();
         return hechos.stream().map(this::hechoToDTO).toList();
     }
 

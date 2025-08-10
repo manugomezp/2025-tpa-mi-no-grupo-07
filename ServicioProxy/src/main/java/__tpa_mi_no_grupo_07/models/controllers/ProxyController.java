@@ -30,9 +30,7 @@ public class ProxyController {
     }
 
     @PostMapping("/fuentes")
-    public boolean cargarFuente(@RequestBody FuenteDTO fuente) {
-        fuenteService.cargarFuente(fuente);
-
-      return true;
+    public Long cargarFuente(@RequestParam String nombre, @RequestParam String ruta) {
+      return fuenteService.cargarFuente(nombre, ruta);
     }
 }

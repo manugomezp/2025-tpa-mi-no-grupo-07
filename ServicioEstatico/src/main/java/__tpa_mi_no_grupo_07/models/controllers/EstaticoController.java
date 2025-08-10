@@ -7,14 +7,18 @@ import org.springframework.web.bind.annotation.*;
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
 import __tpa_mi_no_grupo_07.models.dtos.Fuente.FuenteDTO;
 import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
+import __tpa_mi_no_grupo_07.models.repository.impl.HechoRepository;
 import __tpa_mi_no_grupo_07.services.IFuenteService;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:8083")
+@CrossOrigin(origins = "http://localhost:8080")
 public class EstaticoController{
 
     @Autowired
     private IFuenteService fuenteService;
+
+    @Autowired
+    private HechoRepository hechoRepository;
 
     @GetMapping("/hechos")
     public List<HechoDTO> buscarHechos() {
@@ -27,9 +31,14 @@ public class EstaticoController{
     }
   
     @PostMapping("/fuentes")
-    public boolean cargarFuente(@RequestBody FuenteDTO fuente) {
-        fuenteService.importarHechosDeFuente(fuenteService.DTOToFuente(fuente));
-      return true;
+    public Long cargarFuente(@RequestParam String nombre, @RequestParam String ruta) {
+
+      return fuenteService.cargarFuente(nombre, ruta);
+    }
+
+    @GetMapping("/fuentes")
+    public List<Long> buscarFuentes() {
+      return fuenteService.buscarFuentes();
     }
 
     @DeleteMapping("/hechos/{hecho_id}")
