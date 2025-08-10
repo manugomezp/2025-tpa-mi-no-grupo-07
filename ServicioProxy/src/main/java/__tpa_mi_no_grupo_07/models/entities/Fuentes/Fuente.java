@@ -7,7 +7,7 @@ import lombok.Setter;
 public class Fuente {
     @Getter
     @Setter
-    private Integer id;
+    private Long id;
     private String nombre;
     @Getter
     private TipoFuente tipo;
