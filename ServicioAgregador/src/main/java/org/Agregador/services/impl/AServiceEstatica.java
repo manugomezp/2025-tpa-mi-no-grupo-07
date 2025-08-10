@@ -21,7 +21,7 @@ public class AServiceEstatica implements IAServiceEstatica {
     private WebClient estaticaWebClient;
 
     public AServiceEstatica(WebClient.Builder webClientBuilder) {
-        this.estaticaWebClient = webClientBuilder.baseUrl("https://dummyjson.com").build();
+        this.estaticaWebClient = webClientBuilder.baseUrl("http://localhost:8082").build();
         //TODO ¿CUÁL SERÍA LA URL DE LA API QUE EXPONE LA FUENTE ESTÁTICA?
     }
 

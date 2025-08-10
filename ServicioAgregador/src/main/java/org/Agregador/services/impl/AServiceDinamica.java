@@ -20,7 +20,7 @@ public class AServiceDinamica {
 
     public AServiceDinamica(WebClient.Builder webClientBuilder) {
         // TODO
-        this.dinamicaWebClient = webClientBuilder.baseUrl("https://dummyjson.com").build();
+        this.dinamicaWebClient = webClientBuilder.baseUrl("http://localhost:8081").build();
     }
 
     public Mono<List<HechoInputDTO>> obtenerHechosDinamica() {

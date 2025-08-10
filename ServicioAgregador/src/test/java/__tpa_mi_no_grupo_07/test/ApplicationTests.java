@@ -13,6 +13,9 @@ import org.Agregador.models.repository.IHechoRepository;
 import org.Agregador.models.repository.ISolicitudEliminacionRepository;
 import org.Agregador.services.IAgregadorService;
 import org.Agregador.services.IHechoService;
+import org.Agregador.services.impl.AServiceDinamica;
+import org.Agregador.services.impl.AServiceEstatica;
+import org.Agregador.services.impl.AServiceProxy;
 import org.Agregador.services.impl.AgregadorService;
 import org.junit.jupiter.api.Test;
 
@@ -44,6 +47,15 @@ class ApplicationTests {
 	private IAgregadorService agregadorService;
 	@Autowired
 	private IHechoService hechoService;
+
+	@Autowired
+	private AServiceEstatica aServiceEstatica;
+
+	@Autowired
+	private AServiceDinamica aServiceDinamica;
+
+	@Autowired
+	private AServiceProxy aServiceProxy;
 
 	@Autowired
 	private IColeccionesRepository coleccionesRepository;
@@ -140,8 +152,20 @@ class ApplicationTests {
 	}
 
 	//API de Estatico, Dinámico y Proxy
+	@Test
+	void obtenerHechosDeEstatico(){
+		//TODO: Crear los Mock necesarios
+		var hechos = aServiceEstatica.obtenerHechosEstatica();
+		assertNotNull(hechos);
+	}
 
-	/* TODO: Hay que hacer el webClient para que interactúe con las otras APIs*/
+	@Test
+	void obtenerHechosDeProxy(){
+		//TODO: Crear los Mock necesarios
+		var hechos = aServiceProxy.obtenerHechosProxy(null);
+		assertNotNull(hechos);
+	}
+	
 
 
 	// @Test

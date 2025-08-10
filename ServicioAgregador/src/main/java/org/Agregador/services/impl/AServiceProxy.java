@@ -30,7 +30,7 @@ public class AServiceProxy implements IAServiceProxy {
     private final WebClient proxyWebClient;
 
     public AServiceProxy(WebClient.Builder webClientBuilder) {
-        this.proxyWebClient = webClientBuilder.baseUrl("https://localhost:8082").build();
+        this.proxyWebClient = webClientBuilder.baseUrl("http://localhost:8083").build();
     }
 
     // Optional.ofNullable(...) -> Si el atributo es null no lo incluye en la peticion.
