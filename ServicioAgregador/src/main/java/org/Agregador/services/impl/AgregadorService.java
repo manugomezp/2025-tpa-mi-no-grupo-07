@@ -66,12 +66,12 @@ public class AgregadorService implements IAgregadorService {
     LocalDateTime fechaDeCarga = hechoInputDto.getFechaDeCarga();
     //Long id = Long.parseLong(hechoInputDto.getFuenteId());
 
-    if(!fuenteRepository.existe(hechoInputDto.getFuenteId())) {
+    if(!fuenteRepository.existeFuente(Long.parseLong(hechoInputDto.getFuenteId()))){
       fuente = new Fuente(TipoFuente.ESTATICA, hechoInputDto.getFuenteId());
       fuenteRepository.guardar(fuente);
     }
     else {
-      fuente = fuenteRepository.obtenerFuentePorRuta(hechoInputDto.getFuenteId());
+      fuente = fuenteRepository.obtenerFuentePorId(Long.parseLong(hechoInputDto.getFuenteId()));
       if(fuente.getTipoFuente() == TipoFuente.DINAMICA){
         List<ContenidoMultimedia> cmDTO = hechoInputDto.getContenidoMultimedia()
                 .stream()
