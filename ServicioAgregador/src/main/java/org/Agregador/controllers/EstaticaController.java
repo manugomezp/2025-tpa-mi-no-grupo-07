@@ -1,5 +1,6 @@
 package org.Agregador.controllers;
 
+import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.services.IAServiceEstatica;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,6 +13,5 @@ public class EstaticaController{
         aServiceEstatica.obtenerHechosEstatica().subscribe();
         return true;
     }
-
 
 }

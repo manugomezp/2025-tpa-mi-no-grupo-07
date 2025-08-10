@@ -4,6 +4,9 @@ package __tpa_mi_no_grupo_07.test;
 import org.Agregador.Application;
 import org.Agregador.controllers.AgregadorControllerAdministrativo;
 import org.Agregador.controllers.AgregadorControllerPublico;
+import org.Agregador.controllers.EstaticaController;
+import org.Agregador.controllers.MetamapaController;
+import org.Agregador.models.dtos.input.SolicitudInputDTO;
 import org.Agregador.models.repository.ICategoriaRepository;
 import org.Agregador.models.repository.IColeccionesRepository;
 import org.Agregador.models.repository.IHechoRepository;
@@ -30,6 +33,10 @@ class ApplicationTests {
 	private AgregadorControllerAdministrativo agregadorAdministrativoController;
 	@Autowired
 	private AgregadorControllerPublico agregadorPublicoController;
+
+	@Autowired
+	private MetamapaController metamapaController;
+
 	@Autowired
 	private IHechoRepository hechoRepository;
 
@@ -104,6 +111,46 @@ class ApplicationTests {
 	}
 
 	//TODO: API de Metamapa
+	@Test
+	void obtenerHechosDeMetamapa(){
+		//TODO: Crear los Mock necesarios
+		var hechos = metamapaController.obtenerHechos();
+		assertNotNull(hechos);
+	}
+
+	@Test
+	void obtenerColeccionesDeMetamapa(){
+		//TODO: Crear los Mock necesarios
+		var colecciones = metamapaController.obtenerColecciones();
+		assertNotNull(colecciones);
+	}
+
+	@Test
+	void obtenerHechosDeColeccionDeMetamapa(){
+		//TODO: Crear los Mock necesarios
+		var hechos = metamapaController.obtenerHechosDeColeccion(1L);
+		assertNotNull(hechos);
+	}
+
+	@Test
+	void crearSolicitudDeMetamapa(){
+		//TODO: Crear los Mock necesarios
+		metamapaController.crearSolicitud(new SolicitudInputDTO(null, null, null));
+		assertEquals(1, solicitudEliminacionRepository.buscarATodos().size());
+	}
+
+	//API de Estatico, Dinámico y Proxy
+
+	/* TODO: Hay que hacer el webClient para que interactúe con las otras APIs*/
+
+
+	// @Test
+	// void obtenerHechosDeEstatico(){
+	// 	//TODO: Crear los Mock necesarios
+	// 	var hechos = hechoService.buscarHechos();
+	// 	assertNotNull(hechos);
+	// }
+
 
 
 
