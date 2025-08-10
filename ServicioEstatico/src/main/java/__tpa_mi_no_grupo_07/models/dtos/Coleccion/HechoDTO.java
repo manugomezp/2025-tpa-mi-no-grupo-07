@@ -20,5 +20,6 @@ public class HechoDTO {
     private String fecha_hecho;
     private String created_at;
     private String updated_at;
+    private String fuente_id;
 
 }

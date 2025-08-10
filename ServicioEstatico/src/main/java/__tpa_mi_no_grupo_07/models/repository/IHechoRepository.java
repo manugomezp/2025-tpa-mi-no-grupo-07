@@ -12,6 +12,7 @@ public interface IHechoRepository {
     public void borrar_por_ID(Long hecho_id);
     public List<Hecho> buscarATodos();
     public Hecho buscarID(Long id);
+    public List<Hecho> buscarPorFuente(String fuente_id);
     public List<Hecho> buscarNoProcesados();
     public void actualizar(Hecho hechoActualizado);
     public Boolean buscarPorTipo( TipoFuente tipoFuente);
