@@ -58,12 +58,12 @@ public class AServiceProxy implements IAServiceProxy {
 
     private Hecho DTOtoHecho(ProxyInputDTO hechoDTO) {
         Fuente fuente;
-        if(!fuenteRepository.existe(hechoDTO.getRuta())) {
-            fuente = new Fuente(TipoFuente.PROXY, hechoDTO.getRuta());
+        if(!fuenteRepository.existe(hechoDTO.getFuenteId())) {
+            fuente = new Fuente(TipoFuente.PROXY, hechoDTO.getFuenteId());
             fuenteRepository.guardar(fuente);
         }
         else
-            fuente = fuenteRepository.obtenerFuentePorRuta(hechoDTO.getRuta());
+            fuente = fuenteRepository.obtenerFuentePorId(Long.parseLong(hechoDTO.getFuenteId()));
 
 
         return new Hecho(

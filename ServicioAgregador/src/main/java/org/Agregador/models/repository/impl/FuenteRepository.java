@@ -16,12 +16,12 @@ public class FuenteRepository implements IFuenteRepository {
     public FuenteRepository(){this.fuentes = new ArrayList<>();}
     @Override
     public Fuente obtenerFuentePorId(Long id){
-        return fuentes.stream().filter(fuente -> fuente.getId().equals(id)).findFirst().orElse(null);
+        return fuentes.stream().filter(fuente -> fuente.getIdExterno().equals(id)).findFirst().orElse(null);
     }
 
     @Override
     public void guardar(Fuente fuente){
-        fuente.setId(idGenerator.getAndIncrement());
+        fuente.setIdInterno(idGenerator.getAndIncrement());
         this.fuentes.add(fuente);
     }
 
@@ -36,7 +36,7 @@ public class FuenteRepository implements IFuenteRepository {
 
     @Override
     public Boolean existeFuente(Long id){
-        return fuentes.stream().anyMatch(fuente -> fuente.getId().equals(id));
+        return fuentes.stream().anyMatch(fuente -> fuente.getIdExterno().equals(id));
     }
 
     @Override

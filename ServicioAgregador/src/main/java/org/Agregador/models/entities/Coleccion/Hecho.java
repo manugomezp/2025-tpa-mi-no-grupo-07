@@ -13,6 +13,7 @@ import java.util.Set;
 @Setter
 public class Hecho {
     private Long id;
+    private Integer idExterno;
     private String titulo;
     private String descripcion;
     private Categoria categoria;
@@ -30,24 +31,6 @@ public class Hecho {
     private Boolean procesado;
     // Agrego lista de criterios que cumple
     private Set<TipoConsenso> tipoConsensos; //SET DADO QUE UN MISMO CONSENSO NO PUEDE APARECER DOS VECES
-
-//    public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, Fuente fuente) {
-//        this.id = id;
-//        this.titulo = titulo;
-//        this.descripcion = descripcion;
-//        this.categoria = categoria;
-//        this.ubicacion = ubicacion;
-//        this.fechaDelHecho = fechaDelHecho;
-//        // this.tipoFuente = tipoFuente;
-//        this.fuente = fuente;
-//        this.fechaDeCarga = fechaDeCarga;
-//        this.origen = origen;
-//        this.etiqueta = new ArrayList<>();
-//        this.fechaActualizacion = fechaDeCarga;
-//        this.eliminado = false;
-//        this.procesado = false;
-//        this.tipoConsensos = new HashSet<>();
-//    }
 
     public Hecho(String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, LocalDateTime fechaActualizacion, Fuente fuente, List<ContenidoMultimedia> contMM) {
         this.id = null;
@@ -68,23 +51,9 @@ public class Hecho {
         this.contenidosMultimedia = contMM;
     }
 
-//    public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho) {
-//        this.id = id;
-//        this.titulo = titulo;
-//        this.descripcion = descripcion;
-//        this.categoria = categoria;
-//        this.ubicacion = ubicacion;
-//        this.fechaDelHecho = fechaDelHecho;
-//        this.fechaDeCarga = LocalDateTime.now();
-//        this.origen = origen;
-//        this.etiqueta = new ArrayList<>();
-//        this.fechaActualizacion = fechaDeCarga;
-//        this.eliminado = false;
-//        this.procesado = false;
-//        this.tipoConsensos = new HashSet<>();
-//    }
 
-    public Hecho(String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, Fuente fuente) {
+    public Hecho(Integer idExterno, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, Fuente fuente) {
+        this.idExterno =  idExterno;
         this.id = null;
         this.titulo = titulo;
         this.descripcion = descripcion;
@@ -100,7 +69,7 @@ public class Hecho {
         this.tipoConsensos = new HashSet<>();
     }
 
-    public Hecho(String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, Fuente fuente, List<ContenidoMultimedia> contenidosMultimedia) {
+    public Hecho( String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, Fuente fuente, List<ContenidoMultimedia> contenidosMultimedia) {
         this.id = null;
         this.titulo = titulo;
         this.descripcion = descripcion;
