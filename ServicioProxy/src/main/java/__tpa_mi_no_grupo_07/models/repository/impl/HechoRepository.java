@@ -55,7 +55,7 @@ public class HechoRepository implements IHechoRepository {
 
     @Override
     public List<Hecho> buscarPorFuente(String fuente_id) {
-        return this.hechos.stream().filter(hecho -> Objects.equals(hecho.getFuente().getId(), Integer.parseInt(fuente_id))).toList();
+        return this.hechos.stream().filter(hecho -> Objects.equals(hecho.getFuente().getId(), Long.parseLong(fuente_id))).toList();
     }
 
     @Override

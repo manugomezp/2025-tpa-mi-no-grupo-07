@@ -46,7 +46,7 @@ public class FuenteService implements IFuenteService{
 
     @Override
     public List<HechoDTO> buscarHechosDeFuente(String fuente_id) {
-        var hechos = this.hechoRepository.buscarATodos();
+        var hechos = this.hechoRepository.buscarPorFuente(fuente_id);
         return hechos.stream().map(this::hechoToDTO).toList();
     }
 

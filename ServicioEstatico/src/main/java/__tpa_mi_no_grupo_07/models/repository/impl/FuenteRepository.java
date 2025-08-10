@@ -5,6 +5,7 @@ import __tpa_mi_no_grupo_07.models.repository.IFuenteRepository;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicLong;
 
 import org.springframework.stereotype.Repository;
 
@@ -12,14 +13,15 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class FuenteRepository implements IFuenteRepository{
     private List<Fuente> fuentes;
-
+    private final AtomicLong idGenerator = new AtomicLong(1);
+    
     public FuenteRepository(){
         this.fuentes = new ArrayList<>();
     }
 
     @Override
     public void guardar(Fuente fuente) {
-        fuente.setId((Integer) this.fuentes.size());
+        fuente.setId(idGenerator.getAndIncrement());
         this.fuentes.add(fuente);
     }
 
