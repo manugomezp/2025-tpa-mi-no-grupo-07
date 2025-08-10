@@ -41,7 +41,6 @@ public class AgregadorService implements IAgregadorService {
 
 
   // Dependencias inmutables; Mejor testeabilidad; Trata el warning 'field injection not recommended'
-  @Autowired
   public AgregadorService(IHechoRepository hechoRepository, IColeccionesRepository coleccionesRepository,
                           ICategoriaRepository categoriaRepository, NormalizadorStrings normalizador){
     this.hechoRepository = hechoRepository;
@@ -64,14 +63,15 @@ public class AgregadorService implements IAgregadorService {
     }
     Ubicacion ubicacion = new Ubicacion(hechoInputDto.getLatitud(), hechoInputDto.getLongitud());
     LocalDateTime fechaDelHecho = hechoInputDto.getFechaDelHecho();
+    LocalDateTime fechaDeCarga = hechoInputDto.getFechaDeCarga();
     //Long id = Long.parseLong(hechoInputDto.getFuenteId());
 
     if(!fuenteRepository.existe(hechoInputDto.getFuenteId())) {
-      fuente = new Fuente(TipoFuente.ESTATICA, hechoInputDto.getRutaFuente());
+      fuente = new Fuente(TipoFuente.ESTATICA, hechoInputDto.getFuenteId());
       fuenteRepository.guardar(fuente);
     }
     else {
-      fuente = fuenteRepository.obtenerFuentePorRuta(hechoInputDto.getRutaFuente());
+      fuente = fuenteRepository.obtenerFuentePorRuta(hechoInputDto.getFuenteId());
       if(fuente.getTipoFuente() == TipoFuente.DINAMICA){
         List<ContenidoMultimedia> cmDTO = hechoInputDto.getContenidoMultimedia()
                 .stream()
@@ -80,7 +80,7 @@ public class AgregadorService implements IAgregadorService {
         return new Hecho(titulo, descr, categoriaRepository.buscarTipo(tipoCategoria), ubicacion, tipoOrigen, fechaDelHecho, fuente,cmDTO);
       }
     }
-    return new Hecho(titulo, descr, categoriaRepository.buscarTipo(tipoCategoria), ubicacion, tipoOrigen, fechaDelHecho, fuente);
+    return new Hecho(Integer.getInteger(hechoInputDto.getIdExterno()),titulo, descr, categoriaRepository.buscarTipo(tipoCategoria), ubicacion, tipoOrigen, fechaDelHecho, fechaDeCarga, fuente);
 
   }
 
