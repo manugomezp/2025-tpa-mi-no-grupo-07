@@ -8,8 +8,7 @@ import java.util.List;
 
 @Getter
 public class ColeccionInputDTO {
-
-    Long coleccionId;
+    Long id;
     String titulo;
     String descripcion;
     List<Long> hechosId;
@@ -20,5 +19,4 @@ public class ColeccionInputDTO {
     String tipoCategoria;
     String fecha_inicio;
     String fecha_fin;
-
 }

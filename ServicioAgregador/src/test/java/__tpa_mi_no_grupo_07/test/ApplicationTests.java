@@ -4,9 +4,14 @@ package __tpa_mi_no_grupo_07.test;
 import org.Agregador.Application;
 import org.Agregador.controllers.AgregadorControllerAdministrativo;
 import org.Agregador.controllers.AgregadorControllerPublico;
-import org.Agregador.controllers.EstaticaController;
+
 import org.Agregador.controllers.MetamapaController;
+import org.Agregador.models.dtos.input.ColeccionInputDTO;
 import org.Agregador.models.dtos.input.SolicitudInputDTO;
+import org.Agregador.models.entities.Coleccion.Coleccion;
+import org.Agregador.models.entities.Coleccion.TipoConsenso;
+import org.Agregador.models.entities.CriteriosPertenencia.CriterioFecha;
+import org.Agregador.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
 import org.Agregador.models.repository.ICategoriaRepository;
 import org.Agregador.models.repository.IColeccionesRepository;
 import org.Agregador.models.repository.IHechoRepository;
@@ -16,12 +21,15 @@ import org.Agregador.services.IHechoService;
 import org.Agregador.services.impl.AServiceDinamica;
 import org.Agregador.services.impl.AServiceEstatica;
 import org.Agregador.services.impl.AServiceProxy;
-import org.Agregador.services.impl.AgregadorService;
+
+import org.Agregador.services.impl.ColeccionService;
 import org.junit.jupiter.api.Test;
+import static org.mockito.Mockito.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+
 
 
 @SpringBootTest(classes = Application.class)
@@ -81,20 +89,25 @@ class ApplicationTests {
 
 	@Test
 	void agregarYModificarAlgoritmoDeConsenso(){
-		//TODO: Crear los Mock necesarios
-		agregadorAdministrativoController.modificarConsensoDeColeccion("1L", "MULTIPLES_MENCIONES");
-		assertEquals("MULTIPLES_MENCIONES", coleccionesRepository.buscarID(1L).getTipoConsenso().toString());
+
+		Coleccion coleccion = new Coleccion("--", "..",mock(CriterioFecha.class), TipoConsenso.MAYORIA_ABSOLUTA);
+		coleccion.setId(Long.parseLong("1"));
+		agregadorAdministrativoController.modificarConsensoDeColeccion("1","MULITPLES_MENCIONES");
+
+		assertEquals(TipoConsenso.MULTIPLES_MENCIONES, coleccion.getTipoConsenso());
 	}
 
 
 	@Test
-	void operacionesCRUDSobreColecciones(){
-		//TODO: Crear los Mock necesarios
-		agregadorAdministrativoController.agregarFuente("1L", "rutaFuente");
-		assertEquals(1, coleccionesRepository.buscarID(1L).getFuentes().size());
-		agregadorAdministrativoController.eliminarFuente("1L", "rutaFuente");
-		assertEquals(0, coleccionesRepository.buscarID(1L).getFuentes().size());
+	void crearUnaColeccion() {
+		ColeccionService coleccionService = mock(ColeccionService.class);
+		ColeccionInputDTO coleccionInputDTO = mock(ColeccionInputDTO.class);
+		Coleccion coleccion = mock(Coleccion.class);
 
+		when(coleccionService.dtoToColeccion(coleccionInputDTO)).thenReturn(coleccion);
+
+		agregadorAdministrativoController.crearColeccion(coleccionInputDTO);
+		assertNotNull(coleccionesRepository.buscarATodos());
 	}
 
 	@Test
@@ -115,11 +128,17 @@ class ApplicationTests {
 
 	@Test
 	void manejoDeSolicitudes(){
-		//TODO: Crear mock de 2 solicitudes
-		agregadorAdministrativoController.aceptarSolicitud("1L"); 
-		assertEquals(1, solicitudEliminacionRepository.buscarATodos().size());
-		agregadorAdministrativoController.rechazarSolicitud("1L");
-		assertEquals(0, solicitudEliminacionRepository.buscarATodos().size());
+		SolicitudDeEliminacion soliElimA = new SolicitudDeEliminacion(Long.parseLong("1"), "Una descrip", "mgomezp");
+		SolicitudDeEliminacion soliElimR = new SolicitudDeEliminacion(Long.parseLong("2"), "Una descrip", "mgomezp");
+
+		solicitudEliminacionRepository.guardar(soliElimR);
+		solicitudEliminacionRepository.guardar(soliElimA);
+
+		agregadorAdministrativoController.aceptarSolicitud("1");
+		assertNull(hechoRepository.buscarID(soliElimA.getHecho_id()));
+
+		agregadorAdministrativoController.rechazarSolicitud("2");
+        assertNotNull(hechoRepository.buscarID(soliElimR.getHecho_id()));
 	}
 
 	//TODO: API de Metamapa

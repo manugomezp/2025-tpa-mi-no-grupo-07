@@ -13,7 +13,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = "http://localhost:8181")
 public class AgregadorControllerAdministrativo {
     @Autowired
     private IColeccionService coleccionService;

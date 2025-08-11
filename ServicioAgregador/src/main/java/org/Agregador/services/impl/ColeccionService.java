@@ -56,7 +56,7 @@ public class ColeccionService implements IColeccionService {
 
     @Override
     public void actualizarColeccion(ColeccionInputDTO coleccionInputDTO){
-        Coleccion coleccion = coleccionesRepository.buscarID(coleccionInputDTO.getColeccionId());
+        Coleccion coleccion = coleccionesRepository.buscarID(coleccionInputDTO.getId());
         if(coleccionInputDTO.getTitulo() != null){
             coleccion.setTitulo(coleccionInputDTO.getTitulo());
         }
@@ -136,7 +136,7 @@ public class ColeccionService implements IColeccionService {
         return null;
 
     }
-    private Coleccion dtoToColeccion(ColeccionInputDTO coleccionInputDTO) {
+    public Coleccion dtoToColeccion(ColeccionInputDTO coleccionInputDTO) {
         String titulo = coleccionInputDTO.getTitulo();
         String descrip = coleccionInputDTO.getDescripcion();
         List<String> criterios = coleccionInputDTO.getCriterioDePertenenciaId().stream().map(criterio -> normalizador.normalizar(criterio)).toList();
