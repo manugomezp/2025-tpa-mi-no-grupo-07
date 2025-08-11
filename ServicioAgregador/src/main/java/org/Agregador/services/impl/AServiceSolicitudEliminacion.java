@@ -31,6 +31,15 @@ public class AServiceSolicitudEliminacion implements IAServiceSolicitudEliminaci
     @Autowired
     private IDetectorDeSpam detectorDeSpam;
 
+    public AServiceSolicitudEliminacion(ISolicitudEliminacionRepository solicitudEliminacionRepository, IUsuarioRepository usuarioRepository,
+                                        IAdministradorRepository administradorRepository, IHechoRepository hechoRepository, IDetectorDeSpam detectorDeSpam){
+        this.hechoRepository = hechoRepository;
+        this.usuarioRepository = usuarioRepository;
+        this.detectorDeSpam = detectorDeSpam;
+        this.solicitudEliminacionRepository = solicitudEliminacionRepository;
+        this.administradorRepository = administradorRepository;
+    }
+
 
     private static final Logger logger = Logger.getLogger(AServiceSolicitudEliminacion.class.getName());
 

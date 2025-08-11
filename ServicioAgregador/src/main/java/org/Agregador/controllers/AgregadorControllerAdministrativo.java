@@ -20,8 +20,8 @@ public class AgregadorControllerAdministrativo {
     @Autowired
     private IAServiceSolicitudEliminacion serviceSolicitudEliminacion;
 
-    @PostMapping("/coleccion")
-    public void crearColeccion(ColeccionInputDTO coleccionInputDTO)
+    @PostMapping("/api/coleccion")
+    public void crearColeccion(@RequestBody ColeccionInputDTO coleccionInputDTO)
     {
          coleccionService.crearColeccion(coleccionInputDTO);
     }
@@ -34,7 +34,7 @@ public class AgregadorControllerAdministrativo {
     }
 
     @PatchMapping("/coleccion/:{identificador}")
-    public void actualizarColeccion(ColeccionInputDTO coleccionInputDTO, @PathVariable String identificador) {
+    public void actualizarColeccion(@RequestBody ColeccionInputDTO coleccionInputDTO, @PathVariable String identificador) {
         coleccionService.actualizarColeccion(coleccionInputDTO);
     }
 

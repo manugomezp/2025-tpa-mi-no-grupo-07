@@ -7,7 +7,6 @@ import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.services.IAServiceSolicitudEliminacion;
 import org.Agregador.services.IColeccionService;
 import org.Agregador.services.IHechoService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -16,14 +15,17 @@ import java.util.Objects;
 
 @RestController
 @RequestMapping
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = "http://localhost:8180")
 public class AgregadorControllerPublico {
-    @Autowired
-    private IColeccionService coleccionService;
-    @Autowired
-    private IAServiceSolicitudEliminacion iaServiceSolicitudEliminacion;
-    @Autowired
-    private IHechoService hechoService;
+    private final IColeccionService coleccionService;
+    private final IAServiceSolicitudEliminacion iaServiceSolicitudEliminacion;
+    private final IHechoService hechoService;
+
+    public AgregadorControllerPublico(IColeccionService coleccionService, IAServiceSolicitudEliminacion iaServiceSolicitudEliminacion, IHechoService hechoService){
+        this.coleccionService = coleccionService;
+        this.hechoService = hechoService;
+        this.iaServiceSolicitudEliminacion = iaServiceSolicitudEliminacion;
+    }
 
 
     @GetMapping("/hechos")
@@ -41,7 +43,7 @@ public class AgregadorControllerPublico {
         return hechoService.FiltrarPorParametros(params);
     }
 
-    @GetMapping("/colecciones")
+    @GetMapping("/api/colecciones")
     public List<ColeccionOutputDTO> obtenerColecciones() {
         return coleccionService.devuelveColeccionesDisponibles();
 
@@ -68,7 +70,7 @@ public class AgregadorControllerPublico {
     }
 
     @PostMapping("/solicitud")
-    public void crearSolicitud(SolicitudInputDTO solicitudInputDTO){
+    public void crearSolicitud(@RequestBody SolicitudInputDTO solicitudInputDTO){
         iaServiceSolicitudEliminacion.recibirSolicitud(solicitudInputDTO);
     }
 
