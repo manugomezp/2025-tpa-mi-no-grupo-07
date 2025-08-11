@@ -5,9 +5,9 @@ import java.util.List;
 
 @Data
 public class ProxyJsonHechosResponseDTO {
-    private List<ProxyInputDTO> hechos;
+    private List<ProxyInputDTO> data;
 
     public ProxyJsonHechosResponseDTO(List<ProxyInputDTO> hechos) {
-        this.hechos = hechos;
+        this.data = hechos;
     }
 }

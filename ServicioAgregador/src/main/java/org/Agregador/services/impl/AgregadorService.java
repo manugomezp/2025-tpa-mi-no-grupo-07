@@ -80,7 +80,7 @@ public class AgregadorService implements IAgregadorService {
         return new Hecho(titulo, descr, categoriaRepository.buscarTipo(tipoCategoria), ubicacion, tipoOrigen, fechaDelHecho, fuente,cmDTO);
       }
     }
-    return new Hecho(Integer.getInteger(hechoInputDto.getIdExterno()),titulo, descr, categoriaRepository.buscarTipo(tipoCategoria), ubicacion, tipoOrigen, fechaDelHecho, fechaDeCarga, fuente);
+    return new Hecho(Long.parseLong(hechoInputDto.getIdExterno()),titulo, descr, categoriaRepository.buscarTipo(tipoCategoria), ubicacion, tipoOrigen, fechaDelHecho, fechaDeCarga, fuente);
 
   }
 

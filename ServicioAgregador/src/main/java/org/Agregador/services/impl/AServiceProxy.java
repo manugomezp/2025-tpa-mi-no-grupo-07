@@ -50,7 +50,7 @@ public class AServiceProxy implements IAServiceProxy {
                     .build())
             .retrieve()
             .bodyToMono(ProxyJsonHechosResponseDTO.class)
-            .flatMapMany(dto -> Flux.fromIterable(dto.getHechos())) // de Mono<List<DTO>> a Flux<DTO>
+            .flatMapMany(dto -> Flux.fromIterable(dto.getData())) // de Mono<List<DTO>> a Flux<DTO>
             .map(this::DTOtoHecho) // convierte cada DTO a Hecho
             .collectList(); // vuelve a Mono<List<Hecho>>
     }
@@ -65,30 +65,28 @@ public class AServiceProxy implements IAServiceProxy {
         else
             fuente = fuenteRepository.obtenerFuentePorId(Long.parseLong(hechoDTO.getFuenteId()));
 
-
         return new Hecho(
+                hechoDTO.getIdExterno(),
             hechoDTO.getTitulo(),
             hechoDTO.getDescripcion(),
             categotriaRepository.buscarTipo(hechoDTO.getCategoria()),
             new Ubicacion(hechoDTO.getLatitud(),hechoDTO.getLongitud()),
-            TipoOrigen.CARGA_DATASET,
             LocalDateTime.parse(hechoDTO.getFechaDelHecho(), DateTimeFormatter.ISO_OFFSET_DATE_TIME),
             LocalDateTime.parse(hechoDTO.getCreated_at(), DateTimeFormatter.ISO_OFFSET_DATE_TIME),
             LocalDateTime.parse(hechoDTO.getUpdated_at(), DateTimeFormatter.ISO_OFFSET_DATE_TIME),
-            fuente,
-                hechoDTO.getContenidoMultimedia().stream().map(this::mapperContenidoMultimedia).toList()
+            fuente
         );
-
     }
 
-    public ContenidoMultimedia mapperContenidoMultimedia (ContenidoMultimediaDTO dto){
-        ContenidoMultimedia contenidoMultimedia= new ContenidoMultimedia();
-
-        contenidoMultimedia.setRuta(dto.getRuta());
-        TipoMultimedia tipo = TipoMultimedia.valueOf(dto.getTipo().toUpperCase());
-        contenidoMultimedia.setTipo(tipo);
-
-        return contenidoMultimedia;
-    }
+    /// --> Por ahora consideramos que los hechos que vienen de PROXY no tienen multimedia.
+//    public ContenidoMultimedia mapperContenidoMultimedia (ContenidoMultimediaDTO dto){
+//        ContenidoMultimedia contenidoMultimedia= new ContenidoMultimedia();
+//
+//        contenidoMultimedia.setRuta(dto.getRuta());
+//        TipoMultimedia tipo = TipoMultimedia.valueOf(dto.getTipo().toUpperCase());
+//        contenidoMultimedia.setTipo(tipo);
+//
+//        return contenidoMultimedia;
+//    }
 }
 

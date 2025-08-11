@@ -5,9 +5,9 @@ import org.Agregador.helpers.NormalizadorStrings;
 import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.models.entities.Coleccion.Hecho;
+
 import org.Agregador.models.repository.IHechoRepository;
 import org.Agregador.services.IHechoService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 
@@ -18,15 +18,20 @@ import java.util.List;
 
 @Service
 public class HechoService implements IHechoService {
-    @Autowired
-    private IHechoRepository hechoRepository;
-    @Autowired
+
+    private final IHechoRepository hechoRepository;
     public NormalizadorStrings normalizador;
-    @Autowired
     public HaversineUtil  haversine;
 
-    @Autowired
     public AServiceProxy serviceProxy;
+
+    public HechoService(IHechoRepository hechoRepository, AServiceProxy serviceProxy,
+                            HaversineUtil haversine, NormalizadorStrings normalizador){
+        this.hechoRepository = hechoRepository;
+        this.haversine = haversine;
+        this.serviceProxy = serviceProxy;
+        this.normalizador = normalizador;
+    }
 
     @Override
     public List<HechoOutputDTO> FiltrarPorParametros(QueryParamsHechoInputDTO paramsHechoInputDTO){

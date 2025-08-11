@@ -155,14 +155,14 @@ class ApplicationTests {
 	@Test
 	void obtenerHechosDeEstatico(){
 		//TODO: Crear los Mock necesarios
-		var hechos = aServiceEstatica.obtenerHechosEstatica();
+		var hechos = aServiceEstatica.obtenerHechosEstatica().block();
 		assertNotNull(hechos);
 	}
 
 	@Test
 	void obtenerHechosDeProxy(){
 		//TODO: Crear los Mock necesarios
-		var hechos = aServiceProxy.obtenerHechosProxy(null);
+		var hechos = aServiceProxy.obtenerHechosProxy(null).block();
 		assertNotNull(hechos);
 	}
 	

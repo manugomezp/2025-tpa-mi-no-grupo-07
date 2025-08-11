@@ -13,7 +13,7 @@ import java.util.Set;
 @Setter
 public class Hecho {
     private Long id;
-    private Integer idExterno;
+    private Long idExterno;
     private String titulo;
     private String descripcion;
     private Categoria categoria;
@@ -52,7 +52,7 @@ public class Hecho {
     }
 
 
-    public Hecho(Integer idExterno, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, Fuente fuente) {
+    public Hecho(Long idExterno, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, Fuente fuente) {
         this.idExterno =  idExterno;
         this.id = null;
         this.titulo = titulo;
@@ -64,6 +64,22 @@ public class Hecho {
         this.origen = origen;
         this.etiqueta = new ArrayList<>();
         this.fechaActualizacion = fechaDeCarga;
+        this.fuente = fuente;
+        this.eliminado = false;
+        this.tipoConsensos = new HashSet<>();
+    }
+
+    public Hecho(Long idExterno, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, LocalDateTime fechaActualizacion, Fuente fuente) {
+        this.idExterno =  idExterno;
+        this.id = null;
+        this.titulo = titulo;
+        this.descripcion = descripcion;
+        this.categoria = categoria;
+        this.ubicacion = ubicacion;
+        this.fechaDelHecho = fechaDelHecho;
+        this.etiqueta = new ArrayList<>();
+        this.fechaActualizacion = fechaActualizacion;
+        this.fechaDeCarga = fechaDeCarga;
         this.fuente = fuente;
         this.eliminado = false;
         this.tipoConsensos = new HashSet<>();

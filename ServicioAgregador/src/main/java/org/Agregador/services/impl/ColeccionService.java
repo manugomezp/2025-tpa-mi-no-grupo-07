@@ -14,8 +14,6 @@ import org.Agregador.models.entities.Coleccion.Ubicacion;
 import org.Agregador.models.entities.CriteriosPertenencia.*;
 import org.Agregador.models.repository.*;
 import org.Agregador.services.IColeccionService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -25,23 +23,23 @@ import java.util.List;
 
 @Service
 public class ColeccionService implements IColeccionService {
-    @Autowired
-    private IColeccionesRepository coleccionesRepository;
-    @Autowired
-    private ICriterioDePertenenciaRepository criterioDePertenenciaRepository;
-
-    @Autowired
-    private ICategoriaRepository categoriaRepository;
-
-    @Autowired
-    private IHechoRepository hechoRepository;
-    @Autowired
+    private final IColeccionesRepository coleccionesRepository;
+    private final ICriterioDePertenenciaRepository criterioDePertenenciaRepository;
+    private final ICategoriaRepository categoriaRepository;
+    private final IHechoRepository hechoRepository;
     public NormalizadorStrings normalizador;
-    @Autowired
     public HaversineUtil haversine;
     public IFuenteRepository fuenteRepository;
 
-
+    public ColeccionService(IHechoRepository hechoRepository, IColeccionesRepository coleccionesRepository,
+                            ICategoriaRepository categoriaRepository, NormalizadorStrings normalizador, IFuenteRepository fuenteRepository, ICriterioDePertenenciaRepository criterioDePertenenciaRepository){
+        this.hechoRepository = hechoRepository;
+        this.coleccionesRepository = coleccionesRepository;
+        this.categoriaRepository = categoriaRepository;
+        this.normalizador = normalizador;
+        this.fuenteRepository = fuenteRepository;
+        this.criterioDePertenenciaRepository = criterioDePertenenciaRepository;
+    }
     @Override
     public void crearColeccion(ColeccionInputDTO coleccionInputDTO){
         List<Hecho> hechos = this.hechoRepository.buscarATodos();

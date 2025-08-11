@@ -8,7 +8,7 @@ import java.util.List;
 @Setter
 @Getter
 public class ProxyInputDTO {
-     Integer IdExterno;
+     Long IdExterno;
     // Si cada fuente va a 'instanciar' sus propios hechos, los IDs se pueden repetir.
     // Por ende, sería conveniente que los hechos 'lleguen' al Agregador sin ID y que aquí
     // se le asigne uno de manera tal que no haya IDs repetidos.
@@ -17,11 +17,11 @@ public class ProxyInputDTO {
     private String categoria;
     private double latitud;
     private double longitud;
-    private String fuenteId;
     private String fechaDelHecho;
     private String created_at;
     private String updated_at;
-    Boolean procesado;
+    private String fuenteId;
+    //Boolean procesado;
     List<ContenidoMultimediaDTO> contenidoMultimedia;
 
 
@@ -32,7 +32,7 @@ public class ProxyInputDTO {
         this.latitud = latitud;
         this.longitud = longitud;
         this.fechaDelHecho = fechaDelHecho;
-        this.procesado = false;
+        //this.procesado = false;
     }
 
     public ProxyInputDTO(String fuenteId, String descripcion, String titulo, String categoria, double latitud, double longitud, String fechaDelHecho, String fechaDeCarga) {
@@ -52,7 +52,7 @@ public class ProxyInputDTO {
         this.latitud = latitud;
         this.longitud = longitud;
         this.fechaDelHecho = fechaDelHecho;
-        this.procesado = false;
+      //  this.procesado = false;
         this.contenidoMultimedia = contenidoMultimedia;
     }
 
@@ -65,7 +65,7 @@ public class ProxyInputDTO {
         this.fechaDelHecho = fechaDelHecho;
         this.created_at = created_at;
         this.updated_at = updated_at;
-        this.procesado = false;
+      //  this.procesado = false;
     }
 
 }
