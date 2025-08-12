@@ -19,4 +19,24 @@ public class ColeccionInputDTO {
     String tipoCategoria;
     String fecha_inicio;
     String fecha_fin;
+
+    public ColeccionInputDTO(String titulo, String descripcion, List<Long> hechosId, List<String> criterioDePertenenciaId, String longitud, String latitud, String distanciaMaximaEnKm, String tipoCategoria, String fecha_inicio, String fecha_fin) {
+        this.titulo = titulo;
+        this.descripcion = descripcion;
+        this.hechosId = hechosId;
+        this.criterioDePertenenciaId = criterioDePertenenciaId;
+        this.longitud = longitud;
+        this.latitud = latitud;
+        this.distanciaMaximaEnKm = distanciaMaximaEnKm;
+        this.tipoCategoria = tipoCategoria;
+        this.fecha_inicio = fecha_inicio;
+        this.fecha_fin = fecha_fin;
+    }
+
+    public ColeccionInputDTO(Long id, String titulo, String descripcion) {
+        this.id = id;
+        this.titulo = titulo;
+        this.descripcion = descripcion;
+
+    }
 }
