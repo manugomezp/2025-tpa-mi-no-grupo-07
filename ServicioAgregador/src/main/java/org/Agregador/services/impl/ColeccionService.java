@@ -13,6 +13,7 @@ import org.Agregador.models.entities.Coleccion.TipoConsenso;
 import org.Agregador.models.entities.Coleccion.Ubicacion;
 import org.Agregador.models.entities.CriteriosPertenencia.*;
 import org.Agregador.models.repository.*;
+import org.Agregador.models.repository.impl.FuenteRepository;
 import org.Agregador.services.IColeccionService;
 import org.springframework.stereotype.Service;
 
@@ -115,11 +116,17 @@ public class ColeccionService implements IColeccionService {
         return hechosFiltradosXConsenso.stream().map(this::hechoToDTO).toList();
     }
 
-    public CriterioDePertenencia obtenerCriterio(String criterio, ColeccionInputDTO dto){
+    public CriterioDePertenencia obtenerCriterio(String unCriterio, ColeccionInputDTO dto){
+        String criterio = normalizador.normalizar(unCriterio);
         switch (criterio) {
             case "FECHA" -> {
-                LocalDateTime fin = LocalDateTime.parse(dto.getFecha_fin());
-                LocalDateTime inicio = LocalDateTime.parse(dto.getFecha_inicio());
+
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+                LocalDateTime fin = LocalDateTime.parse(dto.getFecha_fin(), formatter);
+                LocalDateTime inicio = LocalDateTime.parse(dto.getFecha_inicio(), formatter);
+//
+//                LocalDateTime fin = LocalDateTime.parse(dto.getFecha_fin());
+//                LocalDateTime inicio = LocalDateTime.parse(dto.getFecha_inicio());
                 return new CriterioFecha(inicio, fin);
             }
             case "CATEGORIA" -> {
@@ -134,8 +141,8 @@ public class ColeccionService implements IColeccionService {
             }
         }
         return null;
-
     }
+
     public Coleccion dtoToColeccion(ColeccionInputDTO coleccionInputDTO) {
         String titulo = coleccionInputDTO.getTitulo();
         String descrip = coleccionInputDTO.getDescripcion();
@@ -147,14 +154,16 @@ public class ColeccionService implements IColeccionService {
                 compuesto.addCriterio(criterioNuevo);
             }
             Coleccion coleccion = new Coleccion(titulo, descrip, compuesto);
-            coleccion.agregarHechos(hechoRepository.devuelveHechos(coleccionInputDTO.getHechosId()));
+            coleccion.agregarFuentes(fuenteRepository.obtenerFuentes(coleccionInputDTO.getFuentesId()));
+         //   coleccion.agregarHechos(hechoRepository.devuelveHechos(coleccionInputDTO.getHechosId()));
             return coleccion;
         }
-        Long criterioId = Long.valueOf(coleccionInputDTO.getCriterioDePertenenciaId().stream().findFirst().toString());
-        CriterioDePertenencia criterio = criterioDePertenenciaRepository.buscarID(criterioId);
+        String tipoDeCriterio = coleccionInputDTO.getCriterioDePertenenciaId().get(0);
+        CriterioDePertenencia criterio = obtenerCriterio(tipoDeCriterio, coleccionInputDTO);
 
         Coleccion coleccion = new Coleccion(titulo, descrip, criterio);
-        coleccion.agregarHechos(hechoRepository.devuelveHechos(coleccionInputDTO.getHechosId()));
+        Long id = coleccionInputDTO.getFuentesId().get(0);
+        coleccion.agregarFuentes(fuenteRepository.obtenerFuentes(coleccionInputDTO.getFuentesId()));
 
         return coleccion;
     }
@@ -171,9 +180,9 @@ public class ColeccionService implements IColeccionService {
     @Override
     public List<HechoOutputDTO> filtrarHechosDeColeccion(Long idColeccion, QueryParamsHechoInputDTO paramsHechoInputDTO){
         Coleccion coleccion = coleccionesRepository.buscarID(idColeccion);
-        List<Hecho> hechos = coleccion.getHechos();
+        List<Hecho> hechosDeColeccion = coleccion.getHechos();
 
-        hechos = getHechos(paramsHechoInputDTO, hechos, this.normalizador);
+        List<Hecho> hechos = getHechos(paramsHechoInputDTO, hechosDeColeccion, this.normalizador);
         if (paramsHechoInputDTO.getLon() != null && paramsHechoInputDTO.getLat() != null) {
             double lat = Double.parseDouble(paramsHechoInputDTO.getLat());
             double lon = Double.parseDouble(paramsHechoInputDTO.getLon());
@@ -188,7 +197,7 @@ public class ColeccionService implements IColeccionService {
             //NORMALIZO LA CATEGORIA DE FILTRO
             String categoriaFiltro = normalizador.normalizar(paramsHechoInputDTO.getCategoria());
             //FILTRO
-            hechos = hechos.stream().filter(hecho ->  hecho.getCategoria().getTipo().equals(categoriaFiltro)).toList();
+            hechos = hechos.stream().filter(hecho ->  normalizador.normalizar(hecho.getCategoria().getTipo()).equals(categoriaFiltro)).toList();
         }
         if (paramsHechoInputDTO.getFecha_reporte_desde() != null) {
             //CONVERTIR STRING A FECHA

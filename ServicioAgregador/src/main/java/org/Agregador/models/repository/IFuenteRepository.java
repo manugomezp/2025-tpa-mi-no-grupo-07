@@ -12,5 +12,6 @@ public interface IFuenteRepository {
     public List<Fuente> buscarATodos();
     public void guardar(Fuente fuente);
     public Boolean existe(String ruta);
+    public List<Fuente> obtenerFuentes(List<Long> fuentesId);
 
 }

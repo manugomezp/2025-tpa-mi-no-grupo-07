@@ -63,10 +63,10 @@ public class AServiceSolicitudEliminacion implements IAServiceSolicitudEliminaci
     public void aceptarSolicitud(Long id){
         //TODO ENVIAR MENSAJE A USUARIO QUE EFECTUO LA SOLICITUD???
         SolicitudDeEliminacion solicitudDeEliminacion = solicitudEliminacionRepository.buscarID(id);
-        solicitudDeEliminacion.cambiarEstado(TipoEstado.ACEPTADO);
         Hecho hecho = hechoRepository.buscarID(solicitudDeEliminacion.getHecho_id());
         hecho.setEliminado(true);
         hecho.setFechaActualizacion(LocalDateTime.now());
+        solicitudDeEliminacion.cambiarEstado(TipoEstado.ACEPTADO);
         //TODO REVISAR ORIGEN DEL HECHO Y ACTUALIZARLO
         /*
         EJEMPLO DE COMO SERIA

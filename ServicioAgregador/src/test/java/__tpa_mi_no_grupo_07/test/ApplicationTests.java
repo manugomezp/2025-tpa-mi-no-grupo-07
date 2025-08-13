@@ -1,16 +1,14 @@
 package __tpa_mi_no_grupo_07.test;
 
 
+
 import org.Agregador.Application;
 import org.Agregador.DetectorSpam.DetectorSpam;
 import org.Agregador.controllers.AgregadorControllerAdministrativo;
-import org.Agregador.controllers.AgregadorControllerPublico;
 
-import org.Agregador.controllers.MetamapaController;
 import org.Agregador.helpers.HaversineUtil;
 import org.Agregador.helpers.NormalizadorStrings;
 import org.Agregador.models.dtos.input.ColeccionInputDTO;
-import org.Agregador.models.dtos.input.SolicitudInputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.models.entities.Coleccion.*;
 import org.Agregador.models.entities.CriteriosPertenencia.CriterioDePertenencia;
@@ -104,8 +102,9 @@ class ApplicationTests {
 	@Test
 	void agregarYModificarAlgoritmoDeConsenso(){
 		Coleccion coleccion = new Coleccion("--", "..",mock(CriterioFecha.class), TipoConsenso.MAYORIA_ABSOLUTA);
-		coleccion.setId(Long.parseLong("1"));
-		agregadorAdministrativoController.modificarConsensoDeColeccion("1","MULITPLES_MENCIONES");
+        coleccionesRepository.guardar(coleccion);
+        String id = coleccion.getId().toString();
+        agregadorAdministrativoController.modificarConsensoDeColeccion(id,"MULTIPLES_MENCIONES");
 
 		assertEquals(TipoConsenso.MULTIPLES_MENCIONES, coleccion.getTipoConsenso());
 	}
@@ -113,30 +112,55 @@ class ApplicationTests {
 
 	@Test
 	void crearUnaColeccion() {
-		ColeccionService coleccionService = mock(ColeccionService.class);
-		ColeccionInputDTO coleccionInputDTO = mock(ColeccionInputDTO.class);
-		Coleccion coleccion = mock(Coleccion.class);
+      LocalDateTime fecha = LocalDateTime.of(2025, 7, 17, 0, 0);
+      LocalDateTime otraFecha = LocalDateTime.of(2025, 9, 10, 23, 59, 59);
+      LocalDateTime yOtra = LocalDateTime.of(2025, 8, 9, 23, 59, 59);
 
-		when(coleccionService.dtoToColeccion(coleccionInputDTO)).thenReturn(coleccion);
+      Fuente fuente = new Fuente(TipoFuente.ESTATICA, "UnaRuta");
+      Fuente fuenteDos = new Fuente(TipoFuente.ESTATICA, "OtraRuta");
+      fuenteRepository.guardar(fuente);
+      fuenteRepository.guardar(fuenteDos);
+      Long fuenteId = fuente.getIdInterno();
+     // Long fuenteDosId = fuenteDos.getIdInterno();
 
-		agregadorAdministrativoController.crearColeccion(coleccionInputDTO);
-		assertNotNull(coleccionesRepository.buscarATodos());
+      Hecho hechoUno = new Hecho(Long.parseLong("111"),"-", "--", mock(Categoria.class), mock(Ubicacion.class), fecha, mock(LocalDateTime.class),  mock(LocalDateTime.class),  fuente);
+      Hecho hechoDos = new Hecho(Long.parseLong("222"),"-", "--",  mock(Categoria.class), mock(Ubicacion.class), otraFecha, mock(LocalDateTime.class),  mock(LocalDateTime.class), fuente);
+      Hecho hechoTres = new Hecho(Long.parseLong("333"),"-", "--",  mock(Categoria.class), mock(Ubicacion.class), yOtra, mock(LocalDateTime.class),  mock(LocalDateTime.class),  fuente);
+      Hecho hechoCuatro = new Hecho(Long.parseLong("444"),"-", "--",  mock(Categoria.class), mock(Ubicacion.class), yOtra, mock(LocalDateTime.class),  mock(LocalDateTime.class),  fuenteDos);
+
+
+        hechoRepository.guardar(List.of(hechoUno,hechoDos,hechoTres, hechoCuatro));
+
+      List<String> criterios = List.of("Fecha");
+      List<Long> fId = List.of(fuenteId);
+
+      ColeccionInputDTO coleccionInputDTO = new ColeccionInputDTO("Titulo", "descrp", List.of(),criterios,null, null, null, null, "2025-07-10 00:00:00", "2025-08-10 23:59:59", fId);
+      agregadorAdministrativoController.crearColeccion(coleccionInputDTO);
+      assertNotNull(coleccionesRepository.buscarATodos());
+      Long id = coleccionesRepository.buscarATodos().get(0).getId();
+      assertEquals(List.of(hechoUno, hechoTres), coleccionesRepository.buscarID(id).getHechos());
 	}
 
 	@Test
 	void obtenerHechosDeColeccion(){
-		Coleccion coleccion = mock(Coleccion.class);
-		coleccion.setId(Long.parseLong("10"));
-
 		Categoria cat1 = new Categoria("cat1");
-		Categoria cat2 = new Categoria("cat1");
+		Categoria cat2 = new Categoria("cat2");
+        categoriaRepository.guardar(cat1);
+        categoriaRepository.guardar(cat2);
 
-		Hecho hechoUno = new Hecho(Long.parseLong("111"),"-", "--", cat1, mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class),  mock(Fuente.class));
-		Hecho hechoDos = new Hecho(Long.parseLong("222"),"-", "--", cat2, mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class),  mock(Fuente.class));
-		Hecho hechoTres = new Hecho(Long.parseLong("333"),"-", "--", cat1, mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class),  mock(Fuente.class));
+        Hecho hechoUno = new Hecho(Long.parseLong("111"),"-", "--", cat1, mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class),  mock(Fuente.class));
+        Hecho hechoDos = new Hecho(Long.parseLong("222"),"-", "--", cat2, mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class),  mock(Fuente.class));
+        Hecho hechoTres = new Hecho(Long.parseLong("333"),"-", "--", cat1, mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class),  mock(Fuente.class));
 
-		coleccion.agregarHechos(List.of(hechoUno, hechoDos, hechoTres));
-		List<HechoOutputDTO> hechos = agregadorAdministrativoController.obtenerHechosDeColeccion("10", "cat1", null, null, null, null, null, null);
+        hechoRepository.guardar(List.of(hechoUno,hechoDos,hechoTres));
+
+        Coleccion coleccion = new Coleccion("Titulo", "descrp", mock(CriterioDePertenencia.class));
+        coleccion.agregarHecho(hechoUno);
+        coleccion.agregarHecho(hechoDos);
+        coleccion.agregarHecho(hechoTres);
+        coleccionesRepository.guardar(coleccion);
+
+		List<HechoOutputDTO> hechos = agregadorAdministrativoController.obtenerHechosDeColeccion(coleccion.getId().toString(), "cat1", null, null, null, null, null, null);
 		List<Long> dtoIds = hechos.stream().map(h -> Long.parseLong(h.getId())).toList();
 		List<Long> hechoIds = List.of(hechoUno.getId(), hechoTres.getId());
 
@@ -168,16 +192,27 @@ class ApplicationTests {
 
 	@Test
 	void aceptarRechazarSolicitudes(){
-		SolicitudDeEliminacion soliElimA = new SolicitudDeEliminacion(Long.parseLong("1"), "Una descrip", "mgomezp");
-		SolicitudDeEliminacion soliElimR = new SolicitudDeEliminacion(Long.parseLong("2"), "Una descrip", "mgomezp");
+        String descripcion = "Las nubes se desplazaban lentamente sobre el valle mientras un aroma a tierra húmeda llenaba el aire. Entre los árboles, una ardilla observaba curiosa a un viajero que avanzaba por un sendero cubierto de hojas secas. El sol, tímido, aparecía entre los huecos de las ramas, dibujando sombras irregulares en el suelo. Un río cercano murmuraba historias antiguas, y el viento, suave pero constante, parecía guiar los pasos hacia un destino desconocido. Quizás, al final del camino, aguardaba una revelación inesperada.";
+
+        Hecho hechoUno = new Hecho(Long.parseLong("111"),"-", "--", mock(), mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class),  mock(Fuente.class));
+        Hecho hechoDos = new Hecho(Long.parseLong("222"),"-", "--", mock(), mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class),  mock(Fuente.class));
+
+        hechoRepository.guardar(hechoUno);
+        hechoRepository.guardar(hechoDos);
+
+		SolicitudDeEliminacion soliElimA = new SolicitudDeEliminacion(Long.parseLong("1"), descripcion, "mgomezp");
+		SolicitudDeEliminacion soliElimR = new SolicitudDeEliminacion(Long.parseLong("2"), descripcion, "mgomezp");
+
+        soliElimA.setHecho_id(hechoUno.getId());
+        soliElimR.setHecho_id(hechoDos.getId());
 
 		solicitudEliminacionRepository.guardar(soliElimR);
 		solicitudEliminacionRepository.guardar(soliElimA);
 
-		agregadorAdministrativoController.aceptarSolicitud("1");
+		agregadorAdministrativoController.aceptarSolicitud(soliElimA.getId().toString());
 		assertNull(hechoRepository.buscarID(soliElimA.getHecho_id()));
 
-		agregadorAdministrativoController.rechazarSolicitud("2");
+		agregadorAdministrativoController.rechazarSolicitud(soliElimR.getId().toString());
         assertNotNull(hechoRepository.buscarID(soliElimR.getHecho_id()));
 	}
 
@@ -196,17 +231,16 @@ class ApplicationTests {
 	@Test
 	void actualizarColeccion(){
 		Coleccion coleccion = new Coleccion("UnTitulo", "unaDescripcion", mock(CriterioFecha.class));
-		coleccion.setId(Long.parseLong("77"));
 
 		coleccionesRepository.guardar(coleccion);
 
-		ColeccionInputDTO dto = new ColeccionInputDTO(Long.parseLong("77"), "OtroTitulo", null);
+		ColeccionInputDTO dto = new ColeccionInputDTO(coleccion.getId(), "OtroTitulo", null);
 
-		assertEquals("UnTitulo", coleccionesRepository.buscarID(Long.parseLong("77")).getTitulo());
-		assertEquals("unaDescripcion", coleccionesRepository.buscarID(Long.parseLong("77")).getTitulo());
-		agregadorAdministrativoController.actualizarColeccion(dto,"77");
-		assertEquals("OtroTitulo", coleccionesRepository.buscarID(Long.parseLong("77")).getTitulo());
-		assertEquals("unaDescripcion", coleccionesRepository.buscarID(Long.parseLong("77")).getDescripcion());
+		assertEquals("UnTitulo", coleccionesRepository.buscarID(coleccion.getId()).getTitulo());
+		assertEquals("unaDescripcion", coleccionesRepository.buscarID(coleccion.getId()).getDescripcion());
+		agregadorAdministrativoController.actualizarColeccion(dto,coleccion.getId().toString());
+		assertEquals("OtroTitulo", coleccionesRepository.buscarID(coleccion.getId()).getTitulo());
+		assertEquals("unaDescripcion", coleccionesRepository.buscarID(coleccion.getId()).getDescripcion());
 
 	}
 

@@ -19,6 +19,7 @@ public class FuenteRepository implements IFuenteRepository {
         return fuentes.stream().filter(fuente -> fuente.getIdExterno().equals(id)).findFirst().orElse(null);
     }
 
+
     @Override
     public void guardar(Fuente fuente){
         fuente.setIdInterno(idGenerator.getAndIncrement());
@@ -41,4 +42,9 @@ public class FuenteRepository implements IFuenteRepository {
 
     @Override
     public Boolean existe(String ruta){return fuentes.stream().anyMatch(fuente -> fuente.getRuta().matches(ruta));}
+
+    @Override
+    public List<Fuente> obtenerFuentes(List<Long> fuentesId) {
+       return fuentes.stream().filter(fuente -> fuentesId.contains(fuente.getIdInterno())).toList();
+    }
 }
