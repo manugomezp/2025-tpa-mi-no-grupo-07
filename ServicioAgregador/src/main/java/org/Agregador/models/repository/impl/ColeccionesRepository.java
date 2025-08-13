@@ -15,7 +15,7 @@ import java.util.concurrent.atomic.AtomicLong;
 
 @Repository
 public class ColeccionesRepository implements IColeccionesRepository {
-    private List<Coleccion> colecciones;
+    private final List<Coleccion> colecciones;
     private final AtomicLong idGenerator = new AtomicLong(1);
     public ColeccionesRepository(){
         this.colecciones = new ArrayList<>();

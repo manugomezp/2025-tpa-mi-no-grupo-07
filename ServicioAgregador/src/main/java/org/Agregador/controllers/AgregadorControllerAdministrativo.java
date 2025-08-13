@@ -20,6 +20,11 @@ public class AgregadorControllerAdministrativo {
     @Autowired
     private IAServiceSolicitudEliminacion serviceSolicitudEliminacion;
 
+    public AgregadorControllerAdministrativo(IColeccionService coleccionService, IAServiceSolicitudEliminacion solicitud){
+        this.coleccionService = coleccionService;
+        this.serviceSolicitudEliminacion = solicitud;
+    }
+
     @PostMapping("/api/coleccion")
     public void crearColeccion(@RequestBody ColeccionInputDTO coleccionInputDTO)
     {
