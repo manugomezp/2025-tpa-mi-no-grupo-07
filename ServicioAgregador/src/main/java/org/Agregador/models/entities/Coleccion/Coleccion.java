@@ -25,6 +25,7 @@ public class Coleccion {
         this.descripcion = descripcion;
         this.criterioDePertenencia = criterio;
         this.hechos= new ArrayList<>();
+        this.fuentes = new ArrayList<>();
         this.tipoConsenso = null;
     }
     public Coleccion(String titulo, String descripcion, CriterioDePertenencia criterio, TipoConsenso tipoConsenso) {
@@ -32,6 +33,7 @@ public class Coleccion {
         this.descripcion = descripcion;
         this.criterioDePertenencia = criterio;
         this.hechos= new ArrayList<>();
+        this.fuentes = new ArrayList<>();
         this.tipoConsenso = tipoConsenso;
     }
 

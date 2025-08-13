@@ -10,6 +10,7 @@ import org.Agregador.models.dtos.input.ColeccionInputDTO;
 import org.Agregador.models.dtos.input.SolicitudInputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.models.entities.Coleccion.*;
+import org.Agregador.models.entities.CriteriosPertenencia.CriterioDePertenencia;
 import org.Agregador.models.entities.CriteriosPertenencia.CriterioFecha;
 import org.Agregador.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
 import org.Agregador.models.repository.ICategoriaRepository;
@@ -132,7 +133,7 @@ class ApplicationTests {
 		Fuente fuenteDos = new Fuente(TipoFuente.ESTATICA, "OtraRuta");
 		fuenteRepository.guardar(fuenteDos);
 
-		Coleccion coleccion = mock(Coleccion.class);
+		Coleccion coleccion = new Coleccion("Titulo","Descripcion", mock(CriterioDePertenencia.class));
 		coleccion.setId(Long.parseLong("77"));
 		coleccion.agregarFuente(fuenteDos);
 

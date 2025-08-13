@@ -67,6 +67,7 @@ public class Hecho {
         this.fuente = fuente;
         this.eliminado = false;
         this.tipoConsensos = new HashSet<>();
+        this.contenidosMultimedia = new ArrayList<>();
     }
 
     public Hecho(Long idExterno, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, LocalDateTime fechaActualizacion, Fuente fuente) {
@@ -83,6 +84,7 @@ public class Hecho {
         this.fuente = fuente;
         this.eliminado = false;
         this.tipoConsensos = new HashSet<>();
+        this.contenidosMultimedia = new ArrayList<>();
     }
 
     public Hecho( String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, Fuente fuente, List<ContenidoMultimedia> contenidosMultimedia) {
