@@ -1,12 +1,8 @@
 package __tpa_mi_no_grupo_07.test;
 
-
-
-import org.Agregador.Application;
 import org.Agregador.DetectorSpam.DetectorSpam;
 import org.Agregador.controllers.AgregadorControllerAdministrativo;
 
-import org.Agregador.helpers.HaversineUtil;
 import org.Agregador.helpers.NormalizadorStrings;
 import org.Agregador.models.dtos.input.ColeccionInputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
@@ -17,17 +13,13 @@ import org.Agregador.models.entities.SolicitudDeEliminacion.SolicitudDeEliminaci
 import org.Agregador.models.repository.*;
 import org.Agregador.models.repository.impl.*;
 import org.Agregador.services.IAServiceSolicitudEliminacion;
-import org.Agregador.services.IAgregadorService;
 import org.Agregador.services.IColeccionService;
-import org.Agregador.services.IHechoService;
 import org.Agregador.services.impl.*;
 
 import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.*;
 
 import static org.junit.jupiter.api.Assertions.*;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -35,7 +27,7 @@ import java.util.List;
 
 //@SpringBootTest(classes = Application.class)
 //@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
-class ApplicationTests {
+class AgregadorAdministrativoTests {
 
 //    @Autowired
 //    private ICategoriaRepository categoriaRepository;
@@ -55,11 +47,6 @@ class ApplicationTests {
 //    @Autowired
 //    private IHechoRepository hechoRepository;
 //
-//    @Autowired
-//    private IAgregadorService agregadorService;
-//
-//    @Autowired
-//    private IHechoService hechoService;
 //
 //    @Autowired
 //    private IColeccionService coleccionService;
@@ -77,8 +64,6 @@ class ApplicationTests {
     IColeccionesRepository coleccionesRepository = new ColeccionesRepository();
     NormalizadorStrings normalizador = new NormalizadorStrings();
     IHechoRepository hechoRepository = new HechoRepository();
-    IAgregadorService agregadorService = new AgregadorService(hechoRepository, coleccionesRepository, categoriaRepository, normalizador);
-    IHechoService hechoService = new HechoService(hechoRepository, mock(AServiceProxy.class), mock(HaversineUtil.class),normalizador );
     IColeccionService coleccionService = new ColeccionService(hechoRepository, coleccionesRepository, categoriaRepository, normalizador, fuenteRepository, mock(ICriterioDePertenenciaRepository.class));
     IAServiceSolicitudEliminacion solicitudService = new AServiceSolicitudEliminacion(solicitudEliminacionRepository, mock(UsuarioRepository.class), mock(AdministradorRepository.class), hechoRepository, mock(DetectorSpam.class));
     AgregadorControllerAdministrativo agregadorAdministrativoController = new AgregadorControllerAdministrativo(coleccionService, solicitudService);
@@ -91,10 +76,8 @@ class ApplicationTests {
 
 //	@Test
 ////	void contextLoads() {
-////		assertNotNull(hechoService);
 ////		assertNotNull(categoriaRepository);
 ////		assertNotNull(hechoRepository);
-////		assertNotNull(agregadorService);
 ////		assertNotNull(coleccionesRepository);
 ////		assertNotNull(fuenteRepository);
 ////	}
@@ -156,9 +139,7 @@ class ApplicationTests {
         hechoRepository.guardar(List.of(hechoUno,hechoDos,hechoTres));
 
         Coleccion coleccion = new Coleccion("Titulo", "descrp", mock(CriterioDePertenencia.class));
-        coleccion.agregarHecho(hechoUno);
-        coleccion.agregarHecho(hechoDos);
-        coleccion.agregarHecho(hechoTres);
+        coleccion.agregarHechoTesting(List.of(hechoUno, hechoDos, hechoTres));
         coleccionesRepository.guardar(coleccion);
 
 		List<HechoOutputDTO> hechos = agregadorAdministrativoController.obtenerHechosDeColeccion(coleccion.getId().toString(), "cat1", null, null, null, null, null, null);
@@ -246,58 +227,6 @@ class ApplicationTests {
 	}
 
 	//TODO: API de Metamapa
-	// TODO REVISAR
-//	@Test
-//	void obtenerHechosDeMetamapa(){
-//		//TODO: Crear los Mock necesarios
-//		var hechos = metamapaController.obtenerHechos();
-//		assertNotNull(hechos);
-//	}
-//
-//	@Test
-//	void obtenerColeccionesDeMetamapa(){
-//		//TODO: Crear los Mock necesarios
-//		var colecciones = metamapaController.obtenerColecciones();
-//		assertNotNull(colecciones);
-//	}
-//
-//	@Test
-//	void obtenerHechosDeColeccionDeMetamapa(){
-//		//TODO: Crear los Mock necesarios
-//		var hechos = metamapaController.obtenerHechosDeColeccion(1L);
-//		assertNotNull(hechos);
-//	}
-//
-//	@Test
-//	void crearSolicitudDeMetamapa(){
-//		//TODO: Crear los Mock necesarios
-//		metamapaController.crearSolicitud(new SolicitudInputDTO(null, null, null));
-//		assertEquals(1, solicitudEliminacionRepository.buscarATodos().size());
-//	}
-//
-//	//API de Estatico, Dinámico y Proxy
-//	@Test
-//	void obtenerHechosDeEstatico(){
-//		//TODO: Crear los Mock necesarios
-//		var hechos = aServiceEstatica.obtenerHechosEstatica().block();
-//		assertNotNull(hechos);
-//	}
-//
-//	@Test
-//	void obtenerHechosDeProxy(){
-//		//TODO: Crear los Mock necesarios
-//		var hechos = aServiceProxy.obtenerHechosProxy(null).block();
-//		assertNotNull(hechos);
-//	}
-//
-//
-//
-//	// @Test
-//	// void obtenerHechosDeEstatico(){
-//	// 	//TODO: Crear los Mock necesarios
-//	// 	var hechos = hechoService.buscarHechos();
-//	// 	assertNotNull(hechos);
-//	// }
 
 
 

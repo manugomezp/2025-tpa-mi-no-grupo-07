@@ -145,7 +145,7 @@ public class AgregadorService implements IAgregadorService {
   public HechoOutputDTO hechoToDTO(Hecho hecho){
     return new HechoOutputDTO(
             hecho.getId().toString(), hecho.getTitulo(), hecho.getDescripcion(), hecho.getCategoria().getTipo(),
-            hecho.getUbicacion().getLatitudDTO(),hecho.getUbicacion().getLongitudDTO(),
+            Double.toString(hecho.getUbicacion().getLatitud()), Double.toString(hecho.getUbicacion().getLongitud()),
             hecho.getFechaDelHecho().format(DateTimeFormatter.ISO_DATE_TIME), hecho.getFechaDeCarga().format(DateTimeFormatter.ISO_DATE_TIME));
 
   }

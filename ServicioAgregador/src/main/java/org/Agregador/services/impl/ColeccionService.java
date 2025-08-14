@@ -174,7 +174,7 @@ public class ColeccionService implements IColeccionService {
     }
 
     public ColeccionOutputDTO coleccionToDTO(Coleccion coleccion){
-        return new ColeccionOutputDTO(coleccion.getHechos().stream().map(Hecho::getTitulo).toList(), coleccion.getTitulo(), coleccion.getDescripcion(), String.valueOf(coleccion.getCriterioDePertenencia().getId()));
+        return new ColeccionOutputDTO(coleccion.getId().toString(),coleccion.getHechos().stream().map(Hecho::getTitulo).toList(), coleccion.getTitulo(), coleccion.getDescripcion(), String.valueOf(coleccion.getCriterioDePertenencia().getId()));
     }
 
     @Override

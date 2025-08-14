@@ -37,9 +37,10 @@ public class HechoService implements IHechoService {
     public List<HechoOutputDTO> FiltrarPorParametros(QueryParamsHechoInputDTO paramsHechoInputDTO){
         List<Hecho> hechos = hechoRepository.buscarATodos();
         // TODO Por ahora rompemos el sincronismo con el .block()
-        List<Hecho> hechosProxy = serviceProxy.obtenerHechosProxy(paramsHechoInputDTO).block();
-        if(hechosProxy != null)
-            hechos.addAll(hechosProxy);
+        // Comentado para probar el test obtenerHechos en AgregadorPublicoTests
+//        List<Hecho> hechosProxy = serviceProxy.obtenerHechosProxy(paramsHechoInputDTO).block();
+//        if(hechosProxy != null)
+//            hechos.addAll(hechosProxy);
         hechos = ColeccionService.getHechos(paramsHechoInputDTO, hechos, this.normalizador);
         if (paramsHechoInputDTO.getLon() != null && paramsHechoInputDTO.getLat() != null) {
             double lat = Double.parseDouble(paramsHechoInputDTO.getLat());

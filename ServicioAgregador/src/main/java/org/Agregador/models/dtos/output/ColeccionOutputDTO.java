@@ -6,14 +6,15 @@ import java.util.List;
 
 @Data
 public class ColeccionOutputDTO {
-    // private String id;
+    private String id;
     private List<String> hechos; //LISTA DE TITULOS, SACAR DE NO SER NECESARIO
     private String titulo;
     private String descripcion;
     //private String fuente;
     private String criterioDePertenencia;
 
-    public ColeccionOutputDTO(List<String> hechos, String titulo, String descripcion, String criterioDePertenencia) {
+    public ColeccionOutputDTO(String id,List<String> hechos, String titulo, String descripcion, String criterioDePertenencia) {
+        this.id = id;
         this.hechos = hechos;
         this.titulo = titulo;
         this.descripcion = descripcion;

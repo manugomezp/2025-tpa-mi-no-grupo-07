@@ -1,7 +1,9 @@
 package org.Agregador.models.entities.Coleccion;
 
-import com.sun.jna.WString;
 
+import lombok.Getter;
+
+@Getter
 public class Ubicacion {
 
   private String referencia;
@@ -29,17 +31,4 @@ public class Ubicacion {
     return distancia <= distanciaMaximaKm;
   }
 
-  public double getLatitud() {
-    return latitud;
-  }
-  public String getLatitudDTO() {
-    return String.valueOf(latitud);
-  }
-
-  public double getLongitud() {
-    return longitud;
-  }
-  public String getLongitudDTO() {
-    return String.valueOf(longitud);
-  }
 }

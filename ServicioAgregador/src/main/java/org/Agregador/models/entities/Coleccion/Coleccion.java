@@ -46,18 +46,17 @@ public class Coleccion {
         return fuentes.contains(fuente);
     }
 
-    public void agregarHecho(Hecho hecho){
-        if(!hecho.getEliminado()){
-            this.hechos.add(hecho);
-        }
+
+    public void agregarHechoTesting(List<Hecho> hecho){
+        this.hechos.addAll(hecho);
     }
     public List<Hecho> filtrado(CriterioDePertenencia criterioDePertenencia){
         List<Hecho> hechosAFiltrar = hechos;
         return criterioDePertenencia.cumpleCriterio(hechosAFiltrar);
     }
 
-    public String generarHandle(Long id) {
-        return String.format("COL%05d", id);  // Ej: COL00001
+    public void generarHandle(Long id) {
+        this.setHandle(String.format("COL%05d", id));   // Ej: COL00001
     }
     public List<Hecho> getHechos() {
         return hechos.stream().filter(hecho -> !hecho.getEliminado()).collect(Collectors.toList());

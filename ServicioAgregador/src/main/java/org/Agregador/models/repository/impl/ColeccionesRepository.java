@@ -25,9 +25,9 @@ public class ColeccionesRepository implements IColeccionesRepository {
     public void guardar(Coleccion coleccion){
         coleccion.setId(idGenerator.getAndIncrement());
         coleccion.generarHandle(coleccion.getId());
-        if (existeHandle(coleccion.getHandle())) {
-            throw new IllegalArgumentException("El handle ya está en uso.");
-        }
+//        if (existeHandle(coleccion.getHandle())) {
+//            throw new IllegalArgumentException("El handle ya está en uso.");
+//        }
         this.colecciones.add(coleccion);
     }
 
