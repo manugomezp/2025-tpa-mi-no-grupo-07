@@ -34,46 +34,47 @@ import java.util.List;
 
 
 //@SpringBootTest(classes = Application.class)
+//@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
 class ApplicationTests {
-	
-//	@Autowired
-//	private ICategoriaRepository categoriaRepository;
-//	@Autowired
-//	private ISolicitudEliminacionRepository solicitudEliminacionRepository;
-//	private FuenteRepository fuenteRepository;
+
+//    @Autowired
+//    private ICategoriaRepository categoriaRepository;
 //
-//	@Autowired
-//	private AgregadorControllerAdministrativo agregadorAdministrativoController;
+//    @Autowired
+//    private ISolicitudEliminacionRepository solicitudEliminacionRepository;
 //
-//	@Autowired
-//	private MetamapaController metamapaController;
+//    @Autowired
+//    private FuenteRepository fuenteRepository;
 //
-//	@Autowired
-//	private IHechoRepository hechoRepository;
+//    @Autowired
+//    private IColeccionesRepository coleccionesRepository;
 //
-//	@Autowired
-//	private IAgregadorService agregadorService;
-//	@Autowired
-//	private IHechoService hechoService;
+//    @Autowired
+//    private NormalizadorStrings normalizador;
 //
-//	@Autowired
-//	private AServiceEstatica aServiceEstatica;
+//    @Autowired
+//    private IHechoRepository hechoRepository;
 //
-//	@Autowired
-//	private AServiceDinamica aServiceDinamica;
+//    @Autowired
+//    private IAgregadorService agregadorService;
 //
-//	@Autowired
-//	private AServiceProxy aServiceProxy;
+//    @Autowired
+//    private IHechoService hechoService;
 //
-//	@Autowired
-//	private IColeccionesRepository coleccionesRepository;
-	// private final AtomicLong idGenerator = new AtomicLong(1);
+//    @Autowired
+//    private IColeccionService coleccionService;
+//
+//    @Autowired
+//    private IAServiceSolicitudEliminacion solicitudService;
+//
+//    @Autowired
+//    private AgregadorControllerAdministrativo agregadorAdministrativoController;
+
 
     ICategoriaRepository categoriaRepository = new CategoriaRepository();
     ISolicitudEliminacionRepository solicitudEliminacionRepository = new SolicitudEliminacionRepository();
     FuenteRepository fuenteRepository = new FuenteRepository();
     IColeccionesRepository coleccionesRepository = new ColeccionesRepository();
-    //MetamapaController metamapaController = new MetamapaController();
     NormalizadorStrings normalizador = new NormalizadorStrings();
     IHechoRepository hechoRepository = new HechoRepository();
     IAgregadorService agregadorService = new AgregadorService(hechoRepository, coleccionesRepository, categoriaRepository, normalizador);
