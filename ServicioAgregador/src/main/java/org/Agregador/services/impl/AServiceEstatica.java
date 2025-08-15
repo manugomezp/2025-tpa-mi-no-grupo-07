@@ -18,11 +18,10 @@ public class AServiceEstatica implements IAServiceEstatica {
 //    public IHechoRepository hechoRepository;
 //    @Autowired
 //    public ICategoriaRepository categoriaRepository;
-    private WebClient estaticaWebClient;
+    private final WebClient estaticaWebClient;
 
     public AServiceEstatica(WebClient.Builder webClientBuilder) {
         this.estaticaWebClient = webClientBuilder.baseUrl("http://localhost:8082").build();
-        //TODO ¿CUÁL SERÍA LA URL DE LA API QUE EXPONE LA FUENTE ESTÁTICA?
     }
 
     @Override

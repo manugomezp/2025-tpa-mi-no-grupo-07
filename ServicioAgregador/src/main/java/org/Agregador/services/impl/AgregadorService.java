@@ -11,7 +11,6 @@ import org.Agregador.models.repository.IHechoRepository;
 import org.Agregador.services.IAServiceDinamica;
 import org.Agregador.services.IAServiceEstatica;
 import org.Agregador.services.IAgregadorService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.Agregador.helpers.NormalizadorStrings;
 import reactor.core.publisher.Flux;
@@ -124,42 +123,42 @@ public class AgregadorService implements IAgregadorService {
             .then();
   }
 
-  @Override
-  public List<HechoOutputDTO> obtenerHechosDeColeccion(Coleccion coleccion) {
-    return coleccion.getHechos().stream().map(this::hechoToDTO).toList();
-  }
+//  @Override
+//  public List<HechoOutputDTO> obtenerHechosDeColeccion(Coleccion coleccion) {
+//    return coleccion.getHechos().stream().map(this::hechoToDTO).toList();
+//  }
 
 
-  @Override
-  public List<HechoOutputDTO> buscarHechos() {
-    var hechos = this.hechoRepository.buscarATodos();
-    return hechos.stream().map(this::hechoToDTO).toList();
-  }
+//  @Override
+//  public List<HechoOutputDTO> buscarHechos() {
+//    var hechos = this.hechoRepository.buscarATodos();
+//    return hechos.stream().map(this::hechoToDTO).toList();
+//  }
 
-  @Override
-  public HechoOutputDTO buscarHechoPorID(Long hecho_id) {
-    var hecho = this.hechoRepository.buscarID(hecho_id);
-    return hechoToDTO(hecho);
-  }
+//  @Override
+//  public HechoOutputDTO buscarHechoPorID(Long hecho_id) {
+//    var hecho = this.hechoRepository.buscarID(hecho_id);
+//    return hechoToDTO(hecho);
+//  }
 
-  public HechoOutputDTO hechoToDTO(Hecho hecho){
-    return new HechoOutputDTO(
-            hecho.getId().toString(), hecho.getTitulo(), hecho.getDescripcion(), hecho.getCategoria().getTipo(),
-            Double.toString(hecho.getUbicacion().getLatitud()), Double.toString(hecho.getUbicacion().getLongitud()),
-            hecho.getFechaDelHecho().format(DateTimeFormatter.ISO_DATE_TIME), hecho.getFechaDeCarga().format(DateTimeFormatter.ISO_DATE_TIME));
-
-  }
+//  public HechoOutputDTO hechoToDTO(Hecho hecho){
+//    return new HechoOutputDTO(
+//            hecho.getId().toString(), hecho.getTitulo(), hecho.getDescripcion(), hecho.getCategoria().getTipo(),
+//            Double.toString(hecho.getUbicacion().getLatitud()), Double.toString(hecho.getUbicacion().getLongitud()),
+//            hecho.getFechaDelHecho().format(DateTimeFormatter.ISO_DATE_TIME), hecho.getFechaDeCarga().format(DateTimeFormatter.ISO_DATE_TIME));
+//
+//  }
 
 
   // El admin acepta la solicitudDeEliminacion que involucra al hecho.
 // Entonces, el FRONTEND envía el json con la info del hecho a eliminar
 // Acá nos interesa el id del hecho, que nos va a llegar por el controller del Agregador.
-  @Override
-  public void eliminarHecho(Long hechoId) {
-    var hecho = this.hechoRepository.buscarID(hechoId);
-    hecho.setEliminado(true);
-    this.hechoRepository.actualizar(hecho);
-  }
+//  @Override
+//  public void eliminarHecho(Long hechoId) {
+//    var hecho = this.hechoRepository.buscarID(hechoId);
+//    hecho.setEliminado(true);
+//    this.hechoRepository.actualizar(hecho);
+//  }
 
   public ContenidoMultimedia mapperContenidoMultimedia (ContenidoMultimediaDTO dto){
     ContenidoMultimedia contenidoMultimedia= new ContenidoMultimedia();
