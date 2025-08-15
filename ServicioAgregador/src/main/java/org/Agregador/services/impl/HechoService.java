@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-
+import java.util.stream.Collectors;
 
 
 @Service
@@ -41,12 +41,21 @@ public class HechoService implements IHechoService {
 //        List<Hecho> hechosProxy = serviceProxy.obtenerHechosProxy(paramsHechoInputDTO).block();
 //        if(hechosProxy != null)
 //            hechos.addAll(hechosProxy);
-        hechos = ColeccionService.getHechos(paramsHechoInputDTO, hechos, this.normalizador);
+//        hechos = ColeccionService.getHechos(paramsHechoInputDTO, hechos, this.normalizador);
+        //NO SE XQ EL HAVERSINE ACA NO ANDA. REEMPLACE CON LA FUNCION QUE HABIA HECHO ANTES EN UBICACION
+//        if (paramsHechoInputDTO.getLon() != null && paramsHechoInputDTO.getLat() != null) {
+//            double lat = Double.parseDouble(paramsHechoInputDTO.getLat());
+//            double lon = Double.parseDouble(paramsHechoInputDTO.getLon());
+//            hechos = hechos.stream().filter(hecho -> this.haversine.estaDentroDelRadio
+//                    (lat, lon, hecho.getUbicacion().getLatitud(), hecho.getUbicacion().getLongitud(),10.0)).toList();
+//        }
         if (paramsHechoInputDTO.getLon() != null && paramsHechoInputDTO.getLat() != null) {
             double lat = Double.parseDouble(paramsHechoInputDTO.getLat());
             double lon = Double.parseDouble(paramsHechoInputDTO.getLon());
-            hechos = hechos.stream().filter(hecho -> this.haversine.estaDentroDelRadio
-                    (lat, lon, hecho.getUbicacion().getLatitud(), hecho.getUbicacion().getLongitud(),10.0)).toList();
+
+            hechos = hechos.stream()
+                    .filter(hecho -> hecho.getUbicacion().estaCerca(lat, lon, 10.0))  // Usamos el método de la clase Ubicacion
+                    .toList();
         }
         return hechos.stream().map(this::hechoToDTO).toList();
     }
