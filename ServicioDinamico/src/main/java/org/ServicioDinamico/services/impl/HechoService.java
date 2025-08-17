@@ -62,8 +62,8 @@ public class HechoService implements IHechoService {
                     .toList();
 
             hecho.setContenidosMultimedia(contenidosMultimedia);
-
-
+            hecho.setProcesado(false);
+            hechosRepository.actualizar(hecho);
         }
     }
 
