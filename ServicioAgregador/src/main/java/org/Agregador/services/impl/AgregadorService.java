@@ -100,9 +100,10 @@ public class AgregadorService implements IAgregadorService {
   public Mono<List<Hecho>> ActualizarHechos(List<Hecho> hechos) {
     return null; //Flux.fromIterable(hechos);
     //TODO VERIFICAR CUANDO VIENE UN HECHO MODIFICADO DEL DINAMICO, REEMPLAZARLO Y NO CREARLO DE NUEVO (EDITARLO)
+    // Agregar id del Dinamico, asi sabemos cual es el hecho editado
   }
 
-  
+
 
   @Override
   public Mono<Void> refrescarColecciones() {
