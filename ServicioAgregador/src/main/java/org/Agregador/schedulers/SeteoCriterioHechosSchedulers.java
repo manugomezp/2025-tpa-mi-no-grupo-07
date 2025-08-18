@@ -1,6 +1,6 @@
 package org.Agregador.schedulers;
 
-import ai.djl.translate.TranslateException;
+
 import org.Agregador.helpers.AgrupadoDeHechos;
 import org.Agregador.helpers.IgualdadDeHechos.ComparadorSemanticoDeHechos;
 import org.Agregador.models.entities.Coleccion.Fuente;
@@ -37,7 +37,7 @@ public class SeteoCriterioHechosSchedulers {
 
 
     @Scheduled(cron = "0 10 3 * * *") // todos los dias a las 3:10 AM
-    public void refrescarComparacionHechos() throws TranslateException {
+    public void refrescarComparacionHechos(){
         List<Hecho> hechos = hechoRepository.buscarATodos();
         List<Fuente> fuentes = fuenteRepository.buscarATodos();
         int cantFuentes = fuentes.size();
@@ -114,6 +114,7 @@ public class SeteoCriterioHechosSchedulers {
             hechoRepository.actualizar(hecho);
         }
     }
+
 }
 
 /*

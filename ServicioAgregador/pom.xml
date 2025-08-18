@@ -113,26 +113,29 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- DJL Core API -->
-        <dependency>
-            <groupId>ai.djl</groupId>
-            <artifactId>api</artifactId>
-            <version>0.26.0</version>
-        </dependency>
+<!--        &lt;!&ndash; DJL Core API &ndash;&gt;-->
+<!--        <dependency>-->
+<!--            <groupId>ai.djl</groupId>-->
+<!--            <artifactId>api</artifactId>-->
+<!--            <version>0.26.0</version>-->
+<!--        </dependency>-->
 
-        <!-- DJL PyTorch Engine -->
-        <dependency>
-            <groupId>ai.djl.pytorch</groupId>
-            <artifactId>pytorch-engine</artifactId>
-            <version>0.26.0</version>
-        </dependency>
+<!--        &lt;!&ndash; DJL PyTorch Engine &ndash;&gt;-->
+<!--        <dependency>-->
+<!--            <groupId>ai.djl.pytorch</groupId>-->
+<!--            <artifactId>pytorch-engine</artifactId>-->
+<!--            <version>0.26.0</version>-->
+<!--        </dependency>-->
 
-        <!-- DJL HuggingFace Model Loader -->
-        <dependency>
-            <groupId>ai.djl.huggingface</groupId>
-            <artifactId>tokenizers</artifactId>
-            <version>0.33.0</version>
-        </dependency>
+<!--        &lt;!&ndash; DJL HuggingFace Model Loader &ndash;&gt;-->
+<!--        <dependency>-->
+<!--            <groupId>ai.djl.huggingface</groupId>-->
+<!--            <artifactId>tokenizers</artifactId>-->
+<!--            <version>0.33.0</version>-->
+<!--        </dependency>-->
+
+
+
 
     </dependencies>
     <build>
