@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 @CrossOrigin(origins = "http://localhost:3000")
 public class EstaticaController{
     IAServiceEstatica aServiceEstatica;
-    @GetMapping("/hechos")
+    @GetMapping("/hechos/estatica")
     public Boolean pedirHechos() {
         aServiceEstatica.obtenerHechosEstatica().subscribe();
         return true;

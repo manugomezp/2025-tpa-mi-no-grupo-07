@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 @CrossOrigin(origins = "http://localhost:3000")
 public class ProxyController{
     IAServiceProxy aServiceProxy;
-    @PostMapping("/hechos")
+    @PostMapping("/hechos/proxy")
     public Boolean pedirHechos(@RequestBody QueryParamsHechoInputDTO queryParamsHechoInputDTO) {
         aServiceProxy.obtenerHechosProxy(queryParamsHechoInputDTO).subscribe();
         return true;

@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 @CrossOrigin(origins = "http://localhost:3000")
 public class DinamicaController{
     IAServiceDinamica aServiceDinamica;
-    @GetMapping("/hechos")
+    @GetMapping("/hechos/dinamica")
     public Boolean pedirHechos() {
         aServiceDinamica.obtenerHechosDinamica().subscribe();
         return true;

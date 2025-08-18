@@ -49,7 +49,7 @@ public class AgregadorControllerAdministrativo {
     }
 
 
-    @GetMapping("/colecciones/{identificador}/hechos")
+    @GetMapping("/colecciones/{identificador}/hechosAdmin")
     public List<HechoOutputDTO> obtenerHechosDeColeccion(
             @PathVariable("identificador") String idColeccion,
             @RequestParam(required = false) String categoria,
