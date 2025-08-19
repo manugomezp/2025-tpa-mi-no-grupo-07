@@ -74,6 +74,11 @@ public class Hecho {
         this.eliminado = false;
 
     }
+    public Hecho(String titulo, String descripcion, Fuente fuente){
+        this.descripcion = descripcion;
+        this.titulo = titulo;
+        this.fuente = fuente;
+    }
 
    // public TipoFuente getTipoFuente(){
    //    return this.fuente.getTipo();

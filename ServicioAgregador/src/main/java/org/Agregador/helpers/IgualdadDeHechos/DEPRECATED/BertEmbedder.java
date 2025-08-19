@@ -1,4 +1,4 @@
-package org.Agregador.helpers.IgualdadDeHechos.DEPRECATED;
+//package org.Agregador.helpers.IgualdadDeHechos.DEPRECATED;
 //import ai.djl.Application;
 //import ai.djl.ModelException;
 //import ai.djl.inference.Predictor;

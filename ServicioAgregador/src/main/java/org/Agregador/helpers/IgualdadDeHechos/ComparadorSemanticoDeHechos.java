@@ -1,16 +1,12 @@
 package org.Agregador.helpers.IgualdadDeHechos;
 
 import lombok.Getter;
-import net.sf.extjwnl.dictionary.Dictionary;
 import org.springframework.stereotype.Component;
 
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 @Component
 public class ComparadorSemanticoDeHechos {
     // V1

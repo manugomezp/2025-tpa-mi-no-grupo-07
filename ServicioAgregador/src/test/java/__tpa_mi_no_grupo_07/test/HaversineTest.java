@@ -4,7 +4,7 @@ import org.Agregador.helpers.HaversineUtil;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-public class HelpersTest {
+public class HaversineTest {
 
     private final HaversineUtil util = new HaversineUtil();
 
