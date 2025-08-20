@@ -15,7 +15,7 @@ import java.util.Objects;
 
 @RestController
 @RequestMapping
-@CrossOrigin(origins = "http://localhost:8180")
+@CrossOrigin(origins = "http://localhost:8003")
 public class AgregadorControllerPublico {
     private final IColeccionService coleccionService;
     private final IAServiceSolicitudEliminacion iaServiceSolicitudEliminacion;

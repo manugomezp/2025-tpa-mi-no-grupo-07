@@ -2,22 +2,22 @@ package org.Agregador.services.impl;
 
 import org.Agregador.models.dtos.ContenidoMultimediaDTO;
 import org.Agregador.models.dtos.input.HechoInputDTO;
-import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.models.entities.Coleccion.*;
 import org.Agregador.models.repository.ICategoriaRepository;
 import org.Agregador.models.repository.IColeccionesRepository;
 import org.Agregador.models.repository.IFuenteRepository;
 import org.Agregador.models.repository.IHechoRepository;
+import org.Agregador.models.repository.impl.FuenteRepository;
 import org.Agregador.services.IAServiceDinamica;
 import org.Agregador.services.IAServiceEstatica;
 import org.Agregador.services.IAgregadorService;
 import org.springframework.stereotype.Service;
 import org.Agregador.helpers.NormalizadorStrings;
+import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 
@@ -31,6 +31,7 @@ public class AgregadorService implements IAgregadorService {
   //@Autowired
   public ICategoriaRepository categoriaRepository;
 
+
   public IAServiceDinamica serviceDinamica;
 
   public IAServiceEstatica serviceEstatica;
@@ -40,12 +41,16 @@ public class AgregadorService implements IAgregadorService {
 
 
   // Dependencias inmutables; Mejor testeabilidad; Trata el warning 'field injection not recommended'
-  public AgregadorService(IHechoRepository hechoRepository, IColeccionesRepository coleccionesRepository,
-                          ICategoriaRepository categoriaRepository, NormalizadorStrings normalizador){
+  public AgregadorService(IHechoRepository hechoRepository, IColeccionesRepository coleccionesRepository,WebClient.Builder webClientBuilder,
+                          ICategoriaRepository categoriaRepository, NormalizadorStrings normalizador, IFuenteRepository fuente){
     this.hechoRepository = hechoRepository;
     this.coleccionesRepository = coleccionesRepository;
     this.categoriaRepository = categoriaRepository;
     this.normalizador = normalizador;
+    this.serviceDinamica = new AServiceDinamica(webClientBuilder);
+    this.serviceEstatica = new AServiceEstatica(webClientBuilder);
+    this.fuenteRepository = fuente;
+
   }
 
 

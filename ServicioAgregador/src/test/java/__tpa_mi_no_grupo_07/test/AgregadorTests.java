@@ -6,9 +6,11 @@ import org.Agregador.helpers.NormalizadorStrings;
 import org.Agregador.models.dtos.input.HechoInputDTO;
 import org.Agregador.models.repository.ICategoriaRepository;
 import org.Agregador.models.repository.IColeccionesRepository;
+import org.Agregador.models.repository.IFuenteRepository;
 import org.Agregador.models.repository.IHechoRepository;
 import org.Agregador.models.repository.impl.CategoriaRepository;
 import org.Agregador.models.repository.impl.ColeccionesRepository;
+import org.Agregador.models.repository.impl.FuenteRepository;
 import org.Agregador.models.repository.impl.HechoRepository;
 import org.Agregador.services.impl.AServiceDinamica;
 import org.Agregador.services.impl.AServiceEstatica;
@@ -25,11 +27,14 @@ public class AgregadorTests {
     ICategoriaRepository categoriaRepository = new CategoriaRepository();
     NormalizadorStrings normalizador = new NormalizadorStrings();
     IHechoRepository hechoRepository = new HechoRepository();
-
-    AgregadorService agregador = new AgregadorService( hechoRepository, coleccionesRepository,
-            categoriaRepository,  normalizador);
+    IFuenteRepository fuenteRepository = new FuenteRepository();
 
     WebClient.Builder webClientBuilder;
+
+    AgregadorService agregador = new AgregadorService( hechoRepository, coleccionesRepository, webClientBuilder,
+            categoriaRepository,  normalizador, fuenteRepository);
+
+
     AServiceEstatica serviceEstatica = new AServiceEstatica(webClientBuilder);
     EstaticaController estaticaController = new EstaticaController(serviceEstatica);
     AServiceDinamica serviceDinamica = new AServiceDinamica(webClientBuilder);

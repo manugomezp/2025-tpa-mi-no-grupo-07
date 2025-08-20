@@ -12,7 +12,7 @@ import reactor.core.publisher.Mono;
 import java.util.List;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = "http://localhost:8004")
 public class DinamicaController{
     private final IAServiceDinamica aServiceDinamica;
     public DinamicaController(IAServiceDinamica aServiceDinamica){

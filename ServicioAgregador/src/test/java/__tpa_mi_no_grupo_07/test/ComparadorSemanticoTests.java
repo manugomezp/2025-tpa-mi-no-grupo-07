@@ -1,12 +1,11 @@
 package __tpa_mi_no_grupo_07.test;
 
-import org.Agregador.helpers.IgualdadDeHechos.ComparadorSemanticoDeHechos;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-public class ComparadorSemanticoDeHechosTest {
+public class ComparadorSemanticoTests {
 
-    private final ComparadorSemanticoDeHechos comparador = new ComparadorSemanticoDeHechos();
+    private final org.Agregador.helpers.IgualdadDeHechos.ComparadorSemanticoDeHechos comparador = new org.Agregador.helpers.IgualdadDeHechos.ComparadorSemanticoDeHechos();
 
     @Test
     public void testTitulosDiferentesEventos() {
@@ -81,7 +80,7 @@ public class ComparadorSemanticoDeHechosTest {
 
     @Test
     public void testDerrumbeVsColapso() { // NMO HAY SOLUCUION QUE NO REQUIERA API QUE DETECTE ESTE CASO O SIMILARES
-        ComparadorSemanticoDeHechos comparador = new ComparadorSemanticoDeHechos();
+        org.Agregador.helpers.IgualdadDeHechos.ComparadorSemanticoDeHechos comparador = new org.Agregador.helpers.IgualdadDeHechos.ComparadorSemanticoDeHechos();
 
         String titulo1 = "Derrumbe de edificio en el centro histórico";
         String titulo2 = "Edificio colapsado en zona del centro histórico";

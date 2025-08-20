@@ -21,7 +21,7 @@ public class AServiceEstatica implements IAServiceEstatica {
     private final WebClient estaticaWebClient;
 
     public AServiceEstatica(WebClient.Builder webClientBuilder) {
-        this.estaticaWebClient = webClientBuilder.baseUrl("http://localhost:8082").build();
+        this.estaticaWebClient = webClientBuilder.baseUrl("http://localhost:8021").build();
     }
 
     @Override
