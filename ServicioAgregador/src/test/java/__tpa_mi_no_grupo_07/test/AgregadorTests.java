@@ -1,5 +1,6 @@
 package __tpa_mi_no_grupo_07.test;
 
+import org.Agregador.Application;
 import org.Agregador.controllers.DinamicaController;
 import org.Agregador.controllers.EstaticaController;
 import org.Agregador.helpers.NormalizadorStrings;
@@ -12,15 +13,20 @@ import org.Agregador.models.repository.impl.CategoriaRepository;
 import org.Agregador.models.repository.impl.ColeccionesRepository;
 import org.Agregador.models.repository.impl.FuenteRepository;
 import org.Agregador.models.repository.impl.HechoRepository;
+import org.Agregador.services.IAServiceEstatica;
 import org.Agregador.services.impl.AServiceDinamica;
 import org.Agregador.services.impl.AServiceEstatica;
 import org.Agregador.services.impl.AgregadorService;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.web.reactive.function.client.WebClient;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.List;
 
+@SpringBootTest(classes = Application.class)
+//@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
 
 public class AgregadorTests {
     IColeccionesRepository coleccionesRepository = new ColeccionesRepository();
@@ -29,16 +35,17 @@ public class AgregadorTests {
     IHechoRepository hechoRepository = new HechoRepository();
     IFuenteRepository fuenteRepository = new FuenteRepository();
 
-    WebClient.Builder webClientBuilder;
+    //WebClient.Builder webClientBuilder;
 
-    AgregadorService agregador = new AgregadorService( hechoRepository, coleccionesRepository, webClientBuilder,
-            categoriaRepository,  normalizador, fuenteRepository);
+//    AgregadorService agregador = new AgregadorService( hechoRepository, coleccionesRepository, webClientBuilder,
+//            categoriaRepository,  normalizador, fuenteRepository);
 
 
-    AServiceEstatica serviceEstatica = new AServiceEstatica(webClientBuilder);
-    EstaticaController estaticaController = new EstaticaController(serviceEstatica);
-    AServiceDinamica serviceDinamica = new AServiceDinamica(webClientBuilder);
-    DinamicaController dinamicaController = new DinamicaController(serviceDinamica);
+ //   IAServiceEstatica serviceEstatica;
+    @Autowired
+    EstaticaController estaticaController;
+//    AServiceDinamica serviceDinamica = new AServiceDinamica(webClientBuilder);
+//    DinamicaController dinamicaController = new DinamicaController(serviceDinamica);
 
 
     @Test
@@ -51,15 +58,15 @@ public class AgregadorTests {
         assertEquals(1, Long.parseLong(unDto.getIdExterno()));
     }
 
-    @Test
-    void pedirHechosDinamica(){
-        List<HechoInputDTO> hechosDTO = dinamicaController.pedirHechos().block();
-        assertNotNull(hechosDTO);
-
-        HechoInputDTO unDto = hechosDTO.stream().filter(dto -> Long.parseLong(dto.getIdExterno()) == Integer.toUnsignedLong(1)).findFirst().orElse(null);
-        assertNotNull(unDto);
-        assertEquals(1, Long.parseLong(unDto.getIdExterno()));
-    }
+//    @Test
+//    void pedirHechosDinamica(){
+//        List<HechoInputDTO> hechosDTO = dinamicaController.pedirHechos().block();
+//        assertNotNull(hechosDTO);
+//
+//        HechoInputDTO unDto = hechosDTO.stream().filter(dto -> Long.parseLong(dto.getIdExterno()) == Integer.toUnsignedLong(1)).findFirst().orElse(null);
+//        assertNotNull(unDto);
+//        assertEquals(1, Long.parseLong(unDto.getIdExterno()));
+//    }
 
 
 

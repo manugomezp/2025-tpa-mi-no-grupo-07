@@ -41,20 +41,23 @@ public class AgregadorService implements IAgregadorService {
 
 
   // Dependencias inmutables; Mejor testeabilidad; Trata el warning 'field injection not recommended'
-  public AgregadorService(IHechoRepository hechoRepository, IColeccionesRepository coleccionesRepository,WebClient.Builder webClientBuilder,
-                          ICategoriaRepository categoriaRepository, NormalizadorStrings normalizador, IFuenteRepository fuente){
+  public AgregadorService(IHechoRepository hechoRepository, IColeccionesRepository coleccionesRepository, IAServiceEstatica serviceEstatica,
+                         IAServiceDinamica serviceDinamica, ICategoriaRepository categoriaRepository, NormalizadorStrings normalizador, IFuenteRepository fuente){
     this.hechoRepository = hechoRepository;
     this.coleccionesRepository = coleccionesRepository;
     this.categoriaRepository = categoriaRepository;
     this.normalizador = normalizador;
-    this.serviceDinamica = new AServiceDinamica(webClientBuilder);
-    this.serviceEstatica = new AServiceEstatica(webClientBuilder);
+    this.serviceDinamica = serviceDinamica;
+    this.serviceEstatica = serviceEstatica;
     this.fuenteRepository = fuente;
 
   }
 
 
-  public Hecho InputDTOToHecho(HechoInputDTO hechoInputDto, TipoOrigen tipoOrigen){
+
+
+
+    public Hecho InputDTOToHecho(HechoInputDTO hechoInputDto, TipoOrigen tipoOrigen){
     // Normalizamos título, descripción y categoria
     Fuente fuente;
     Categoria categoria;

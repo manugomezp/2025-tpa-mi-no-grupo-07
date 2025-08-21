@@ -22,8 +22,8 @@ import java.util.stream.Collectors;
 @Component
 public class SeteoCriterioHechosSchedulers {
 
-    @Autowired
-    private ComparadorSemanticoDeHechos comparador;
+//    @Autowired
+//    private ComparadorSemanticoDeHechos comparador;
 
 
     @Autowired
@@ -32,8 +32,8 @@ public class SeteoCriterioHechosSchedulers {
     @Autowired
     private IFuenteRepository fuenteRepository;
 
-    @Autowired
-    private IAgregadorService agregadorService;
+//    @Autowired
+//    private IAgregadorService agregadorService;
 
 
     @Scheduled(cron = "0 10 3 * * *") // todos los dias a las 3:10 AM

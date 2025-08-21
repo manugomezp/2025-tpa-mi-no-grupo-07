@@ -33,7 +33,6 @@ public class AgregadorPublicoTests {
     IColeccionesRepository coleccionesRepository = new ColeccionesRepository();
     NormalizadorStrings normalizador = new NormalizadorStrings();
     IHechoRepository hechoRepository = new HechoRepository();
-    IAgregadorService agregadorService = new AgregadorService(hechoRepository, coleccionesRepository, categoriaRepository, normalizador);
     IHechoService hechoService = new HechoService(hechoRepository, mock(AServiceProxy.class), mock(HaversineUtil.class),normalizador );
     IColeccionService coleccionService = new ColeccionService(hechoRepository, coleccionesRepository, categoriaRepository, normalizador, fuenteRepository, mock(ICriterioDePertenenciaRepository.class));
     IAServiceSolicitudEliminacion solicitudService = new AServiceSolicitudEliminacion(solicitudEliminacionRepository, mock(UsuarioRepository.class), mock(AdministradorRepository.class), hechoRepository, mock(DetectorSpam.class));

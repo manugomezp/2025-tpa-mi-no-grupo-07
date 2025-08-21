@@ -14,25 +14,23 @@ import java.util.List;
 @Service
 public class AServiceEstatica implements IAServiceEstatica {
 
-//    @Autowired
-//    public IHechoRepository hechoRepository;
-//    @Autowired
-//    public ICategoriaRepository categoriaRepository;
     private final WebClient estaticaWebClient;
 
-    public AServiceEstatica(WebClient.Builder webClientBuilder) {
-        this.estaticaWebClient = webClientBuilder.baseUrl("http://localhost:8021").build();
+    public AServiceEstatica(WebClient.Builder webClientBuilder){
+        System.out.println(">>> Spring está creando AServiceEstatica con WebClientBuilder: " + webClientBuilder);
+        this.estaticaWebClient = webClientBuilder.baseUrl("http://localhost:8020").build();
     }
 
     @Override
     public Mono<List<HechoInputDTO>> obtenerHechosEstatica() {
         return estaticaWebClient
                 .get()
-                .uri("/hechos")
+                .uri("http://localhost:8020/hechos/estatica")
                 .retrieve()
                 .bodyToMono(EstaticoJsonHechosResponseDTO.class)
                 .map(EstaticoJsonHechosResponseDTO::getHechos);
     }
+
 
     @Override
     public List<HechoOutputDTO> buscarHechos() {

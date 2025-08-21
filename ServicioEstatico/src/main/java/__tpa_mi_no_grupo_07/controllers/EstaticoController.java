@@ -1,4 +1,4 @@
-package __tpa_mi_no_grupo_07.models.controllers;
+package __tpa_mi_no_grupo_07.controllers;
 
 import java.util.List;
 
@@ -11,7 +11,7 @@ import __tpa_mi_no_grupo_07.models.repository.impl.HechoRepository;
 import __tpa_mi_no_grupo_07.services.IFuenteService;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:8021")
+@CrossOrigin(origins = "http://localhost:8020")
 public class EstaticoController{
 
     @Autowired
@@ -20,7 +20,7 @@ public class EstaticoController{
     @Autowired
     private HechoRepository hechoRepository;
 
-    @GetMapping("/hechos")
+    @GetMapping("/hechos/estatica")
     public List<HechoDTO> buscarHechos() {
       return fuenteService.buscarHechos();
     }

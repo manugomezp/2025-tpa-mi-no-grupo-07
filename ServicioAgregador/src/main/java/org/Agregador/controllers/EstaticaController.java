@@ -13,10 +13,15 @@ import java.util.List;
 @CrossOrigin(origins = "http://localhost:8005")
 public class EstaticaController{
     private final IAServiceEstatica aServiceEstatica;
+
     public EstaticaController(IAServiceEstatica aServiceEstatica){
         this.aServiceEstatica = aServiceEstatica;
     }
-    @GetMapping("/hechos/estatica")
+//    @GetMapping("/hechos/estatica")
+//    public Mono<List<HechoInputDTO>> pedirHechos() {
+//        return aServiceEstatica.obtenerHechosEstatica();
+//    }
+        @GetMapping("/hechos/estatica")
     public Mono<List<HechoInputDTO>> pedirHechos() {
         return aServiceEstatica.obtenerHechosEstatica();
     }
