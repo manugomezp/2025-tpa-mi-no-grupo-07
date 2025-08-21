@@ -1,5 +1,6 @@
 package org.Agregador.controllers;
 
+import org.Agregador.models.dtos.input.HechoEstaticoDTO;
 import org.Agregador.models.dtos.input.HechoInputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.services.IAServiceEstatica;
@@ -22,7 +23,7 @@ public class EstaticaController{
 //        return aServiceEstatica.obtenerHechosEstatica();
 //    }
         @GetMapping("/hechos/estatica")
-    public Mono<List<HechoInputDTO>> pedirHechos() {
+    public Mono<List<HechoEstaticoDTO>> pedirHechos() {
         return aServiceEstatica.obtenerHechosEstatica();
     }
 

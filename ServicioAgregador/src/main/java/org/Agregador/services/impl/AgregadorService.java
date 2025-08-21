@@ -1,6 +1,7 @@
 package org.Agregador.services.impl;
 
 import org.Agregador.models.dtos.ContenidoMultimediaDTO;
+import org.Agregador.models.dtos.input.HechoEstaticoDTO;
 import org.Agregador.models.dtos.input.HechoInputDTO;
 import org.Agregador.models.entities.Coleccion.*;
 import org.Agregador.models.repository.ICategoriaRepository;
@@ -54,9 +55,6 @@ public class AgregadorService implements IAgregadorService {
   }
 
 
-
-
-
     public Hecho InputDTOToHecho(HechoInputDTO hechoInputDto, TipoOrigen tipoOrigen){
     // Normalizamos título, descripción y categoria
     Fuente fuente;
@@ -97,6 +95,35 @@ public class AgregadorService implements IAgregadorService {
             .map(input -> InputDTOToHecho(input, tipoOrigen))
             .collectList();
   }
+  public Mono<List<Hecho>> InputsEstaticaToHechos(Mono<List<HechoEstaticoDTO>> dtos, TipoOrigen tipoOrigen) {
+      return dtos
+              .flatMapMany(Flux::fromIterable)
+              .map(input -> InputEstaticaToHecho(input, tipoOrigen))
+              .collectList();
+  }
+  public Hecho InputEstaticaToHecho(HechoEstaticoDTO dto, TipoOrigen tipoOrigen) {
+      Fuente fuente;
+      Categoria categoria;
+      String titulo = normalizador.normalizar(dto.getTitulo());
+      String descr = normalizador.normalizar(dto.getDescripcion());
+      String tipoCategoria = normalizador.normalizar(dto.getCategoria());
+      if(!categoriaRepository.existe(tipoCategoria)) {
+          categoria = new Categoria(tipoCategoria);
+          categoriaRepository.guardar(categoria);
+      }
+      Ubicacion ubicacion = new Ubicacion(dto.getLatitud(), dto.getLongitud());
+      LocalDateTime fechaDelHecho = LocalDateTime.parse(dto.getFecha_hecho());
+      LocalDateTime fechaDeCarga = LocalDateTime.parse(dto.getCreated_at());
+
+      if(!fuenteRepository.existe(dto.getRuta_fuente())){
+          fuente = new Fuente(TipoFuente.ESTATICA, dto.getRuta_fuente());
+          fuenteRepository.guardar(fuente);
+      }
+      else
+          fuente = fuenteRepository.obtenerFuentePorRuta(dto.getRuta_fuente());
+      return new Hecho(dto.getId(),titulo, descr, categoriaRepository.buscarTipo(tipoCategoria), ubicacion, tipoOrigen, fechaDelHecho, fechaDeCarga, fuente);
+
+  }
 
 
   public Mono<List<Hecho>> GuardarHechos(List<Hecho> hechos) {
@@ -117,7 +144,7 @@ public class AgregadorService implements IAgregadorService {
   public Mono<Void> refrescarColecciones() {
     return Flux.concat(
                     serviceEstatica.obtenerHechosEstatica()
-                            .flatMapMany(inputs -> ListaInputsToHechos(Mono.just(inputs), TipoOrigen.CARGA_DATASET)
+                            .flatMapMany(inputs -> InputsEstaticaToHechos(Mono.just(inputs), TipoOrigen.CARGA_DATASET)
                                     .flatMapMany(Flux::fromIterable)),
                     serviceDinamica.obtenerHechosDinamica()
                             .flatMapMany(inputs -> ListaInputsToHechos(Mono.just(inputs), TipoOrigen.CARGA_CONTRIBUYENTE)

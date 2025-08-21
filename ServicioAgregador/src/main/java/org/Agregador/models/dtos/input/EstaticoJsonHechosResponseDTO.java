@@ -7,9 +7,9 @@ import java.util.List;
 
 @Data
 public class EstaticoJsonHechosResponseDTO {
-    private List<HechoInputDTO> hechos;
+    private List<HechoEstaticoDTO> hechos;
 
-    public EstaticoJsonHechosResponseDTO(List<HechoInputDTO> hechos) {
+    public EstaticoJsonHechosResponseDTO(List<HechoEstaticoDTO> hechos) {
         this.hechos = hechos;
     }
 }

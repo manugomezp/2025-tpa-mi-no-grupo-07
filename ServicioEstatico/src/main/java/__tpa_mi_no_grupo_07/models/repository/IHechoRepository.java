@@ -1,7 +1,7 @@
 package __tpa_mi_no_grupo_07.models.repository;
 
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoFuente;
+import __tpa_mi_no_grupo_07.models.entities.Fuentes.TipoFuente;
 
 import java.util.List;
 

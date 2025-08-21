@@ -2,15 +2,13 @@ package __tpa_mi_no_grupo_07.services.impl;
 
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
 import __tpa_mi_no_grupo_07.models.repository.IFuenteRepository;
-import __tpa_mi_no_grupo_07.models.repository.impl.FuenteRepository;
 import __tpa_mi_no_grupo_07.models.repository.impl.HechoRepository;
 import __tpa_mi_no_grupo_07.services.IFuenteService;
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
 import __tpa_mi_no_grupo_07.models.dtos.Fuente.FuenteDTO;
 import __tpa_mi_no_grupo_07.models.entities.Fuentes.AdapterImportadorCSV;
 import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
-import __tpa_mi_no_grupo_07.models.entities.Fuentes.ImportadorCSV;
-import __tpa_mi_no_grupo_07.models.entities.Fuentes.TipoFuente;
+
 
 import java.util.List;
 
@@ -79,19 +77,18 @@ public class FuenteService implements IFuenteService{
         hechoDTO.setTitulo(hecho.getTitulo());
         hechoDTO.setCreated_at(hecho.getFechaDeCarga().toString());
         hechoDTO.setUpdated_at(hecho.getFechaActualizacion().toString());
-        hechoDTO.setFuente_id(hecho.getFuente().getId().toString());
+        hechoDTO.setRuta_fuente(hecho.getFuente().getId().toString());
         return hechoDTO;
     }
 
     public Fuente DTOToFuente(FuenteDTO fuenteDTO) {
-        Fuente fuente = new Fuente(
+        return new Fuente(
             fuenteDTO.getNombre(),
                 fuenteDTO.getRuta());
-        return fuente;
     }
 
     @Override
     public List<Long> buscarFuentes() {
-        return this.fuenteRepository.buscarATodos().stream().map(fuente -> fuente.getId()).toList();
+        return this.fuenteRepository.buscarATodos().stream().map(Fuente::getId).toList();
     }
 }

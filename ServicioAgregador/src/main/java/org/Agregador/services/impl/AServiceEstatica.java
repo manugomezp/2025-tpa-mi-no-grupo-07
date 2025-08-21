@@ -1,6 +1,7 @@
 package org.Agregador.services.impl;
 
 import org.Agregador.models.dtos.input.EstaticoJsonHechosResponseDTO;
+import org.Agregador.models.dtos.input.HechoEstaticoDTO;
 import org.Agregador.models.dtos.input.HechoInputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.services.IAServiceEstatica;
@@ -22,7 +23,7 @@ public class AServiceEstatica implements IAServiceEstatica {
     }
 
     @Override
-    public Mono<List<HechoInputDTO>> obtenerHechosEstatica() {
+    public Mono<List<HechoEstaticoDTO>> obtenerHechosEstatica() {
         return estaticaWebClient
                 .get()
                 .uri("http://localhost:8020/hechos/estatica")

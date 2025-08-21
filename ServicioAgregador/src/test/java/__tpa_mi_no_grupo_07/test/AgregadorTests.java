@@ -4,6 +4,7 @@ import org.Agregador.Application;
 import org.Agregador.controllers.DinamicaController;
 import org.Agregador.controllers.EstaticaController;
 import org.Agregador.helpers.NormalizadorStrings;
+import org.Agregador.models.dtos.input.HechoEstaticoDTO;
 import org.Agregador.models.dtos.input.HechoInputDTO;
 import org.Agregador.models.repository.ICategoriaRepository;
 import org.Agregador.models.repository.IColeccionesRepository;
@@ -29,11 +30,11 @@ import java.util.List;
 //@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
 
 public class AgregadorTests {
-    IColeccionesRepository coleccionesRepository = new ColeccionesRepository();
-    ICategoriaRepository categoriaRepository = new CategoriaRepository();
-    NormalizadorStrings normalizador = new NormalizadorStrings();
-    IHechoRepository hechoRepository = new HechoRepository();
-    IFuenteRepository fuenteRepository = new FuenteRepository();
+//    IColeccionesRepository coleccionesRepository = new ColeccionesRepository();
+//    ICategoriaRepository categoriaRepository = new CategoriaRepository();
+//    NormalizadorStrings normalizador = new NormalizadorStrings();
+//    IHechoRepository hechoRepository = new HechoRepository();
+//    IFuenteRepository fuenteRepository = new FuenteRepository();
 
     //WebClient.Builder webClientBuilder;
 
@@ -50,12 +51,12 @@ public class AgregadorTests {
 
     @Test
     void pedirHechosEstatica(){
-        List<HechoInputDTO> hechosDTO = estaticaController.pedirHechos().block();
+        List<HechoEstaticoDTO> hechosDTO = estaticaController.pedirHechos().block();
         assertNotNull(hechosDTO);
 
-        HechoInputDTO unDto = hechosDTO.stream().filter(dto -> Long.parseLong(dto.getIdExterno()) == Integer.toUnsignedLong(1)).findFirst().orElse(null);
+        HechoEstaticoDTO unDto = hechosDTO.stream().filter(dto -> dto.getId() == Integer.toUnsignedLong(1)).findFirst().orElse(null);
         assertNotNull(unDto);
-        assertEquals(1, Long.parseLong(unDto.getIdExterno()));
+        assertEquals(1, unDto.getId());
     }
 
 //    @Test

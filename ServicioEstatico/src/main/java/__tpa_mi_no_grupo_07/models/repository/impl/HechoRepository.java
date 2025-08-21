@@ -1,7 +1,7 @@
 package __tpa_mi_no_grupo_07.models.repository.impl;
 
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
-import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoFuente;
+import __tpa_mi_no_grupo_07.models.entities.Fuentes.TipoFuente;
 import __tpa_mi_no_grupo_07.models.repository.IHechoRepository;
 import org.springframework.stereotype.Repository;
 
@@ -15,7 +15,7 @@ import java.util.concurrent.atomic.AtomicLong;
 @Repository
 public class HechoRepository implements IHechoRepository {
     
-    private List<Hecho> hechos;
+    private final List<Hecho> hechos;
     private final AtomicLong idGenerator = new AtomicLong(1);
     public HechoRepository(){
         this.hechos = new ArrayList<>();
@@ -40,7 +40,7 @@ public class HechoRepository implements IHechoRepository {
 
     @Override
     public void guardar(List<Hecho> listaHechos) {
-        listaHechos.forEach(hecho -> guardar(hecho));
+        listaHechos.forEach(this::guardar);
     }
 
     @Override
@@ -56,7 +56,7 @@ public class HechoRepository implements IHechoRepository {
 
     @Override
     public List<Hecho> buscarPorFuente(String fuente_id) {
-        return this.hechos.stream().filter(hecho -> Objects.equals(hecho.getFuente().getId(), Integer.parseInt(fuente_id))).toList();
+        return this.hechos.stream().filter(hecho -> Objects.equals(hecho.getFuente().getId(),Long.parseLong(fuente_id))).toList();
     }
 
     @Override
@@ -84,8 +84,8 @@ public class HechoRepository implements IHechoRepository {
     }
 
     @Override
-    public Boolean buscarPorTipo( TipoFuente tipoFuente){
-        return hechos.stream().anyMatch(hecho -> Objects.equals(hecho.getFuente().getTipo(), tipoFuente));
+    public Boolean buscarPorTipo(TipoFuente tipoFuente){
+        return hechos.stream().anyMatch(hecho -> hecho.getFuente().getTipo() == tipoFuente);
     }
 
     public List<Hecho> devuelveHechos(List<Long> hechosId){
