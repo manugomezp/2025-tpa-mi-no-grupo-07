@@ -12,7 +12,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class FuenteRepository implements IFuenteRepository{
-    private List<Fuente> fuentes;
+    private final List<Fuente> fuentes;
     private final AtomicLong idGenerator = new AtomicLong(1);
     
     public FuenteRepository(){
@@ -33,7 +33,7 @@ public class FuenteRepository implements IFuenteRepository{
 
     @Override
     public List<Fuente> buscarATodos() {
-        return this.fuentes.stream().map(fuente -> fuente).toList();
+        return this.fuentes.stream().toList();
     }
 
 }

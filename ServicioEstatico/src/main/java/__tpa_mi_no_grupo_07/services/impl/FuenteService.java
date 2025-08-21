@@ -45,7 +45,9 @@ public class FuenteService implements IFuenteService{
 
     @Override
     public List<HechoDTO> buscarHechos() {
+    //    System.out.println(">>> Spring está en el SERVICE.");
         var hechos = this.hechoRepository.buscarATodos();
+      //  System.out.println("hecho id en SERVICE" + hechos.get(0).getId());
         return hechos.stream().map(this::hechoToDTO).toList();
     }
 
@@ -68,16 +70,21 @@ public class FuenteService implements IFuenteService{
 
     private HechoDTO hechoToDTO(Hecho hecho) {
         var hechoDTO = new HechoDTO();
+//        hechoDTO.setId(hecho.getId());
+//        hechoDTO.setCategoria(hecho.getCategoria().getTipo());
+//        hechoDTO.setFecha_hecho(hecho.getFechaDelHecho().toString());
+//        hechoDTO.setDescripcion(hecho.getDescripcion());
+//        hechoDTO.setLatitud(hecho.getUbicacion().getLatitud());
+//        hechoDTO.setLongitud(hecho.getUbicacion().getLongitud());
+//        hechoDTO.setTitulo(hecho.getTitulo());
+//        hechoDTO.setCreated_at(hecho.getFechaDeCarga().toString());
+//        hechoDTO.setUpdated_at(hecho.getFechaActualizacion().toString());
+//        hechoDTO.setRuta_fuente(hecho.getFuente().getRuta());
         hechoDTO.setId(hecho.getId());
-        hechoDTO.setCategoria(hecho.getCategoria().getTipo());
-        hechoDTO.setFecha_hecho(hecho.getFechaDelHecho().toString());
-        hechoDTO.setDescripcion(hecho.getDescripcion());
-        hechoDTO.setLatitud(hecho.getUbicacion().getLatitud());
-        hechoDTO.setLongitud(hecho.getUbicacion().getLongitud());
+     //   System.out.println("hecho id" + hechoDTO.getId());
         hechoDTO.setTitulo(hecho.getTitulo());
-        hechoDTO.setCreated_at(hecho.getFechaDeCarga().toString());
-        hechoDTO.setUpdated_at(hecho.getFechaActualizacion().toString());
-        hechoDTO.setRuta_fuente(hecho.getFuente().getId().toString());
+        hechoDTO.setDescripcion(hecho.getDescripcion());
+        hechoDTO.setRuta_fuente(hecho.getFuente().getRuta());
         return hechoDTO;
     }
 

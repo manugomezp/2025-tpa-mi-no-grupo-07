@@ -78,6 +78,7 @@ public class Hecho {
         this.descripcion = descripcion;
         this.titulo = titulo;
         this.fuente = fuente;
+        this.eliminado = false;
     }
 
    // public TipoFuente getTipoFuente(){

@@ -1,5 +1,6 @@
 package __tpa_mi_no_grupo_07.services.impl;
 
+import __tpa_mi_no_grupo_07.models.entities.Coleccion.Categoria;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
 import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
 import __tpa_mi_no_grupo_07.models.repository.IFuenteRepository;
@@ -25,6 +26,8 @@ public class SeederParaTesteo implements ISeederParaTesteo, CommandLineRunner {
         Fuente fuente =  new Fuente("Fuente Uno", "Ruta Uno");
         Fuente fuenteDos = new Fuente("Fuente Dos", "Ruta Dos");
         Fuente fuenteTres = new Fuente("Fuente Tres", "Ruta Tres");
+
+
 
         fuenteRepository.guardar(fuente);
         fuenteRepository.guardar(fuenteDos);

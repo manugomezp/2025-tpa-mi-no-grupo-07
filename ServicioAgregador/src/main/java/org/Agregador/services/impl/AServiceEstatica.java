@@ -39,6 +39,7 @@ public class AServiceEstatica implements IAServiceEstatica {
                 .uri("http://localhost:8020/hechos/estatica")
                 .retrieve()
                 .bodyToFlux(HechoEstaticoDTO.class)
+                .doOnNext(dto -> System.out.println("Recibido: " + dto.getId()))
                 .collectList();
     }
 

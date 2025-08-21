@@ -1,14 +1,14 @@
 package __tpa_mi_no_grupo_07.models.dtos.Coleccion;
 
-import java.time.LocalDateTime;
-import java.util.List;
 
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
 
-@Data
+//@Data
+@Getter
+@Setter
 public class HechoDTO {
 
     private Long id;
@@ -21,5 +21,19 @@ public class HechoDTO {
     private String created_at;
     private String updated_at;
     private String ruta_fuente;
+
+//    public HechoDTO(Long id, String titulo, String descripcion, String categoria, Double latitud, Double longitud, String fecha_hecho, String created_at, String updated_at, String ruta_fuente) {
+//        this.id = id;
+//        this.titulo = titulo;
+//        this.descripcion = descripcion;
+//        this.categoria = categoria;
+//        this.latitud = latitud;
+//        this.longitud = longitud;
+//        this.fecha_hecho = fecha_hecho;
+//        this.created_at = created_at;
+//        this.updated_at = updated_at;
+//        this.ruta_fuente = ruta_fuente;
+//    }
+
 
 }

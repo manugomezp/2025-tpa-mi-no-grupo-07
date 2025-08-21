@@ -22,7 +22,11 @@ public class EstaticoController{
 
     @GetMapping("/hechos/estatica")
     public List<HechoDTO> buscarHechos() {
-      return fuenteService.buscarHechos();
+//        System.out.println(">>> Spring está en el CONTROLLER.");
+//        System.out.println("id en controller: "+ fuenteService.buscarHechos().get(0).getId());
+      //  System.out.println(">>> Recibiendo request a /hechos");
+
+        return fuenteService.buscarHechos();
     }
 
     @GetMapping("/hechos/{fuente_id}")
