@@ -22,14 +22,24 @@ public class AServiceEstatica implements IAServiceEstatica {
         this.estaticaWebClient = webClientBuilder.baseUrl("http://localhost:8020").build();
     }
 
+//    @Override
+//    public Mono<List<HechoEstaticoDTO>> obtenerHechosEstatica() {
+//        return estaticaWebClient
+//                .get()
+//                .uri("http://localhost:8020/hechos/estatica")
+//                .retrieve()
+//                .bodyToMono(EstaticoJsonHechosResponseDTO.class)
+//                .map(EstaticoJsonHechosResponseDTO::getHechos);
+//    }
+
     @Override
     public Mono<List<HechoEstaticoDTO>> obtenerHechosEstatica() {
         return estaticaWebClient
                 .get()
                 .uri("http://localhost:8020/hechos/estatica")
                 .retrieve()
-                .bodyToMono(EstaticoJsonHechosResponseDTO.class)
-                .map(EstaticoJsonHechosResponseDTO::getHechos);
+                .bodyToFlux(HechoEstaticoDTO.class)
+                .collectList();
     }
 
 

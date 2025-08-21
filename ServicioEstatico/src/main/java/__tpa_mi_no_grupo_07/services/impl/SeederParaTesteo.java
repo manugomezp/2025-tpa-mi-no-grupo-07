@@ -6,11 +6,12 @@ import __tpa_mi_no_grupo_07.models.repository.IFuenteRepository;
 import __tpa_mi_no_grupo_07.models.repository.IHechoRepository;
 import __tpa_mi_no_grupo_07.services.ISeederParaTesteo;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Service;
 
 
 @Service
-public class SeederParaTesteo implements ISeederParaTesteo {
+public class SeederParaTesteo implements ISeederParaTesteo, CommandLineRunner {
     @Autowired
     private IHechoRepository hechoRepository;
 
@@ -46,5 +47,10 @@ public class SeederParaTesteo implements ISeederParaTesteo {
         hechoRepository.guardar(hechoSeis);
         hechoRepository.guardar(hechoSiete);
         hechoRepository.guardar(hechoOcho);
+    }
+
+    @Override
+    public void run(String... args) throws Exception {
+        this.init();
     }
 }

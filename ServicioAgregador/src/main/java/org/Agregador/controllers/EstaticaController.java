@@ -22,7 +22,7 @@ public class EstaticaController{
 //    public Mono<List<HechoInputDTO>> pedirHechos() {
 //        return aServiceEstatica.obtenerHechosEstatica();
 //    }
-        @GetMapping("/hechos/estatica")
+    @GetMapping("/hechos/estatica")
     public Mono<List<HechoEstaticoDTO>> pedirHechos() {
         return aServiceEstatica.obtenerHechosEstatica();
     }
