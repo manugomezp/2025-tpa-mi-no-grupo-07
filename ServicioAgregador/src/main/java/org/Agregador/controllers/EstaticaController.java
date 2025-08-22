@@ -18,10 +18,7 @@ public class EstaticaController{
     public EstaticaController(IAServiceEstatica aServiceEstatica){
         this.aServiceEstatica = aServiceEstatica;
     }
-//    @GetMapping("/hechos/estatica")
-//    public Mono<List<HechoInputDTO>> pedirHechos() {
-//        return aServiceEstatica.obtenerHechosEstatica();
-//    }
+
     @GetMapping("/hechos/estatica")
     public Mono<List<HechoEstaticoDTO>> pedirHechos() {
         return aServiceEstatica.obtenerHechosEstatica();

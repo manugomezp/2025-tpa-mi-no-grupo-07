@@ -1,8 +1,6 @@
 package org.Agregador.services.impl;
 
-import org.Agregador.models.dtos.input.DinamicoJsonHechosResponseDTO;
-import org.Agregador.models.dtos.input.HechoInputDTO;
-import org.Agregador.models.dtos.output.HechoOutputDTO;
+import org.Agregador.models.dtos.input.HechoDinamicoDTO;
 import org.Agregador.services.IAServiceDinamica;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -12,36 +10,23 @@ import java.util.List;
 
 @Service
 public class AServiceDinamica implements IAServiceDinamica {
-
-//    @Autowired
-//    public IHechoRepository hechoRepository;
-//    @Autowired
-//    public ICategoriaRepository categoriaRepository;
     private final WebClient dinamicaWebClient;
 
-
     public AServiceDinamica(WebClient.Builder webClientBuilder) {
-        // TODO
-        this.dinamicaWebClient = webClientBuilder.baseUrl("http://localhost:8081").build();
+        System.out.println(">>> Spring está creando AServiceDinamica con WebClientBuilder: " + webClientBuilder);
+        this.dinamicaWebClient = webClientBuilder.baseUrl("http://localhost:8030").build();
     }
+
 
     @Override
-    public List<HechoOutputDTO> buscarHechos() {
-        return List.of();
-    }
-
-    @Override
-    public HechoOutputDTO buscarHechoPorID(Long hecho_id) {
-        return null;
-    }
-
-    public Mono<List<HechoInputDTO>> obtenerHechosDinamica() {
+    public Mono<List<HechoDinamicoDTO>> obtenerHechosDinamica() {
         return dinamicaWebClient
                 .get()
-                .uri("/hechos")
+                .uri("http://localhost:8030/hechos/dinamica")
                 .retrieve()
-                .bodyToMono(DinamicoJsonHechosResponseDTO.class)
-                .map(DinamicoJsonHechosResponseDTO::getHechos);
+                .bodyToFlux(HechoDinamicoDTO.class)
+                .doOnNext(dto -> System.out.println("Recibido: " + dto.getId()))
+                .collectList();
     }
 
 

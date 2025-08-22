@@ -51,25 +51,6 @@ public class Hecho {
         this.contenidosMultimedia = contMM;
     }
 
-
-    public Hecho(Long idExterno, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, Fuente fuente) {
-        this.idExterno =  idExterno;
-        this.id = null;
-        this.titulo = titulo;
-        this.descripcion = descripcion;
-        this.categoria = categoria;
-        this.ubicacion = ubicacion;
-        this.fechaDelHecho = fechaDelHecho;
-        this.fechaDeCarga = LocalDateTime.now();
-        this.origen = origen;
-        this.etiqueta = new ArrayList<>();
-        this.fechaActualizacion = fechaDeCarga;
-        this.fuente = fuente;
-        this.eliminado = false;
-        this.tipoConsensos = new HashSet<>();
-        this.contenidosMultimedia = new ArrayList<>();
-    }
-
     public Hecho(Long idExterno, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, LocalDateTime fechaActualizacion, Fuente fuente) {
         this.idExterno =  idExterno;
         this.id = null;
@@ -103,6 +84,40 @@ public class Hecho {
         this.tipoConsensos = new HashSet<>();
         this.contenidosMultimedia = contenidosMultimedia;
     }
+
+    // CONSTRUCTOR PARA HECHO DINAMICO
+    public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, LocalDateTime fechaActualizacion, List<ContenidoMultimedia> contenidosMultimedia) {
+        this.idExterno = id;
+        this.titulo = titulo;
+        this.descripcion = descripcion;
+        this.categoria = categoria;
+        this.ubicacion = ubicacion;
+        this.fechaDelHecho = fechaDelHecho;
+        this.origen = origen;
+        this.etiqueta = new ArrayList<>();
+        this.fechaActualizacion = fechaActualizacion;
+        this.fechaDeCarga = fechaDeCarga;
+        this.eliminado = false;
+        this.tipoConsensos = new HashSet<>();
+        this.contenidosMultimedia = contenidosMultimedia;
+    }
+
+    // CONSTRUCTOR PARA HECHO ESTATICO
+
+      public Hecho(Long id,String titulo, String descr, Categoria categoria, Ubicacion ubicacion, TipoOrigen tipoOrigen,LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, Fuente fuente){
+        this.idExterno = id;
+        this.titulo = titulo;
+        this.descripcion = descr;
+        this.categoria = categoria;
+        this.ubicacion = ubicacion;
+        this.fechaDelHecho = fechaDelHecho;
+        this.fechaDeCarga = fechaDeCarga;
+        this.fuente = fuente;
+        this.eliminado = false;
+        this.origen = tipoOrigen;
+        this.tipoConsensos = new HashSet<>();
+      }
+
 
     public Boolean consensuado(TipoConsenso consenso){
         return tipoConsensos.contains(consenso);

@@ -74,9 +74,12 @@ public class Hecho {
         this.procesado = false;
     }
 
+    // CONSTRUCTOR PARA TESTEO CON AGREGADOR
+    public Hecho(String titulo, String descripcion){
+        this.titulo = titulo;
+        this.descripcion = descripcion;
+        this.eliminado = false;
+        this.procesado = false;
+    }
 
-    public Boolean getEliminado(){return eliminado;}
-    public double getLatitud(){return ubicacion.getLatitud();}
-    public double getLongitud(){return ubicacion.getLongitud();}
-    public Long getCategoriaId(){return categoria.getId();}
 }

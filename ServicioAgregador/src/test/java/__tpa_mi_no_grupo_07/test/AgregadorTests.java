@@ -4,6 +4,7 @@ import org.Agregador.Application;
 import org.Agregador.controllers.DinamicaController;
 import org.Agregador.controllers.EstaticaController;
 import org.Agregador.helpers.NormalizadorStrings;
+import org.Agregador.models.dtos.input.HechoDinamicoDTO;
 import org.Agregador.models.dtos.input.HechoEstaticoDTO;
 import org.Agregador.models.dtos.input.HechoInputDTO;
 import org.Agregador.models.repository.ICategoriaRepository;
@@ -39,8 +40,6 @@ public class AgregadorTests {
 //    AgregadorService agregador = new AgregadorService( hechoRepository, coleccionesRepository, webClientBuilder,
 //            categoriaRepository,  normalizador, fuenteRepository);
 
-
- //   IAServiceEstatica serviceEstatica;
     @Autowired
     EstaticaController estaticaController;
     @Autowired
@@ -59,12 +58,12 @@ public class AgregadorTests {
 
     @Test
     void pedirHechosDinamica(){
-        List<HechoInputDTO> hechosDTO = dinamicaController.pedirHechos().block();
+        List<HechoDinamicoDTO> hechosDTO = dinamicaController.pedirHechos().block();
         assertNotNull(hechosDTO);
 
-        HechoInputDTO unDto = hechosDTO.stream().filter(dto -> Long.parseLong(dto.getIdExterno()) == Integer.toUnsignedLong(1)).findFirst().orElse(null);
+        HechoDinamicoDTO unDto = hechosDTO.stream().filter(dto -> dto.getId() == Integer.toUnsignedLong(1)).findFirst().orElse(null);
         assertNotNull(unDto);
-        assertEquals(1, Long.parseLong(unDto.getIdExterno()));
+        assertEquals(1, unDto.getId());
     }
 
 

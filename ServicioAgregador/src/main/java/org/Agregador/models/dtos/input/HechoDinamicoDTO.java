@@ -1,9 +1,11 @@
 package org.Agregador.models.dtos.input;
 
+import lombok.Data;
 import org.Agregador.models.dtos.ContenidoMultimediaDTO;
 
 import java.util.List;
 
+@Data
 public class HechoDinamicoDTO {
     private Long id;
     private String titulo;

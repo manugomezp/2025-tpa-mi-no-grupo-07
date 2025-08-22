@@ -1,9 +1,8 @@
 package org.Agregador.controllers;
 
-import org.Agregador.models.dtos.input.HechoInputDTO;
+import org.Agregador.models.dtos.input.HechoDinamicoDTO;
+
 import org.Agregador.services.IAServiceDinamica;
-import org.Agregador.services.impl.AServiceDinamica;
-import org.Agregador.services.impl.AServiceEstatica;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -20,7 +19,7 @@ public class DinamicaController{
         this.aServiceDinamica = aServiceDinamica;
     }
     @GetMapping("/hechos/dinamica")
-    public Mono<List<HechoInputDTO>> pedirHechos() {
+    public Mono<List<HechoDinamicoDTO>> pedirHechos() {
         return aServiceDinamica.obtenerHechosDinamica();
     }
 }

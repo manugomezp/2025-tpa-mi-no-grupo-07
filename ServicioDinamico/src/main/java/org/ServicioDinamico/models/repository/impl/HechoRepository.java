@@ -15,7 +15,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class HechoRepository implements IHechoRepository {
-    private List<Hecho> hechos;
+    private final List<Hecho> hechos;
     //      Esta lista de hechos determina que la persistencia se va a hacer en memoria
     //      Si se tratara de una base de datos habría que tener un atributo que refiera
     //    a la base en que se quiere persistir, con las entidades relacionadas correspondientes.
@@ -35,10 +35,9 @@ public class HechoRepository implements IHechoRepository {
 
     @Override
     public void guardar(Hecho hecho) {
-        if(hecho.getId()!=null){
-            hecho.setId(idGenerator.getAndIncrement());
-            this.hechos.add(hecho);
-        }
+        hecho.setId(idGenerator.getAndIncrement());
+        this.hechos.add(hecho);
+
     }
 
     @Override
@@ -54,6 +53,7 @@ public class HechoRepository implements IHechoRepository {
 
     @Override
     public List<Hecho> buscarATodos() {
+        System.out.println(">>> CANTIDAD DE HECHOS EN REPOSITORY " + this.hechos.size());
         return this.hechos.stream().filter(hecho -> !hecho.getEliminado()).toList();
     }
 

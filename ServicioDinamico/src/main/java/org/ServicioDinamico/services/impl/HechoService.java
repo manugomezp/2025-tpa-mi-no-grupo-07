@@ -30,9 +30,6 @@ public class HechoService implements IHechoService {
         LocalDateTime fecha_del_hecho = LocalDateTime.parse(hechoInputDTO.getFechaDelHecho());
         Categoria categoria = categoriaRepository.buscar_por_ID(hechoInputDTO.getCategoriaId());
 
-
-
-
         List<ContenidoMultimedia> contenidosMultimedia = hechoInputDTO.getContenidosMultimedia()
                 .stream()
                 .map(this::mapperContenidoMultimedia)
@@ -89,22 +86,26 @@ public class HechoService implements IHechoService {
 
         public HechoOutputDTO hechoToDTO(Hecho hecho){
             HechoOutputDTO dto = new HechoOutputDTO();
+            dto.setId(hecho.getId());
             dto.setTitulo(hecho.getTitulo());
             dto.setDescripcion(hecho.getDescripcion());
-            dto.setId(hecho.getId());
-            dto.setCategoria(hecho.getCategoria().getTipo());
-            dto.setLatitud(hecho.getLatitud());
-            dto.setLongitud(hecho.getLongitud());
-            dto.setFechaDelHecho(hecho.getFechaDelHecho().toString());
-            dto.setFechaDeCarga(hecho.getFechaDeCarga().toString());
-            dto.setFechaDeActualizacion(hecho.getFechaActualizacion().toString());
-            dto.setContenidoMultimedia(hecho.getContenidosMultimedia().stream().map(this::mappearCMDTO).collect(Collectors.toList()));
+//            dto.setId(hecho.getId());
+//            dto.setCategoria(hecho.getCategoria().getTipo());
+//            dto.setLatitud(hecho.getLatitud());
+//            dto.setLongitud(hecho.getLongitud());
+//            dto.setFechaDelHecho(hecho.getFechaDelHecho().toString());
+//            dto.setFechaDeCarga(hecho.getFechaDeCarga().toString());
+//            dto.setFechaDeActualizacion(hecho.getFechaActualizacion().toString());
+//            dto.setContenidoMultimedia(hecho.getContenidosMultimedia().stream().map(this::mappearCMDTO).collect(Collectors.toList()));
 
             return dto;
         }
 
         @Override
         public List<HechoOutputDTO> devolverHechos(){
+            System.out.println(">>> ID HECHO X EN SERVICE " + hechosRepository.buscarATodos().get(0).getId());
+            System.out.println(">>> CANTIDAD HECHO X OUTPUT DTO EN SERVICE " + hechosRepository.buscarATodos().stream().map(this::hechoToDTO).toList().size());
+            System.out.println(">>> ID HECHO X OUTPUT DTO EN SERVICE " + hechosRepository.buscarATodos().stream().map(this::hechoToDTO).toList().get(0).getId());
             return hechosRepository.buscarATodos().stream().map(this::hechoToDTO).toList();
         }
 

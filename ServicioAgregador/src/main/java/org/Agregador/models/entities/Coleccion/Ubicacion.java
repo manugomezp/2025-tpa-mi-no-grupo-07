@@ -7,13 +7,18 @@ import lombok.Getter;
 public class Ubicacion {
 
   private String referencia;
-  private double latitud;
-  private double longitud;
+  private final double latitud;
+  private final double longitud;
 
   public Ubicacion(double latitud, double longitud) {
     this.latitud = latitud;
     this.longitud = longitud;
   }
+    public Ubicacion(double latitud, double longitud,  String referencia) {
+        this.latitud = latitud;
+        this.longitud = longitud;
+        this.referencia = referencia;
+    }
 
   public boolean estaCerca(double otraLatitud, double otraLongitud, double distanciaMaximaKm) {
     double radioTierra = 6371; // Radio de la Tierra en kilómetros
