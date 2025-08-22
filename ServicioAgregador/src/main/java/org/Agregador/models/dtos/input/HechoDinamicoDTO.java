@@ -1,0 +1,20 @@
+package org.Agregador.models.dtos.input;
+
+import org.Agregador.models.dtos.ContenidoMultimediaDTO;
+
+import java.util.List;
+
+public class HechoDinamicoDTO {
+    private Long id;
+    private String titulo;
+    private String descripcion;
+    private String categoria;
+    private Double latitud;
+    private Double longitud;
+    private String referencia;
+    private String fechaDelHecho;
+    private String fechaDeCarga;
+    private String fechaDeActualizacion;
+    private List<ContenidoMultimediaDTO> contenidoMultimedia;
+
+}

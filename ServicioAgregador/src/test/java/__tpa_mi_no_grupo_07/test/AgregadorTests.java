@@ -27,8 +27,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.List;
 
 @SpringBootTest(classes = Application.class)
-//@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
-
 public class AgregadorTests {
 //    IColeccionesRepository coleccionesRepository = new ColeccionesRepository();
 //    ICategoriaRepository categoriaRepository = new CategoriaRepository();
@@ -45,8 +43,8 @@ public class AgregadorTests {
  //   IAServiceEstatica serviceEstatica;
     @Autowired
     EstaticaController estaticaController;
-//    AServiceDinamica serviceDinamica = new AServiceDinamica(webClientBuilder);
-//    DinamicaController dinamicaController = new DinamicaController(serviceDinamica);
+    @Autowired
+    DinamicaController dinamicaController;
 
 
     @Test
@@ -59,15 +57,15 @@ public class AgregadorTests {
         assertEquals(1, unDto.getId());
     }
 
-//    @Test
-//    void pedirHechosDinamica(){
-//        List<HechoInputDTO> hechosDTO = dinamicaController.pedirHechos().block();
-//        assertNotNull(hechosDTO);
-//
-//        HechoInputDTO unDto = hechosDTO.stream().filter(dto -> Long.parseLong(dto.getIdExterno()) == Integer.toUnsignedLong(1)).findFirst().orElse(null);
-//        assertNotNull(unDto);
-//        assertEquals(1, Long.parseLong(unDto.getIdExterno()));
-//    }
+    @Test
+    void pedirHechosDinamica(){
+        List<HechoInputDTO> hechosDTO = dinamicaController.pedirHechos().block();
+        assertNotNull(hechosDTO);
+
+        HechoInputDTO unDto = hechosDTO.stream().filter(dto -> Long.parseLong(dto.getIdExterno()) == Integer.toUnsignedLong(1)).findFirst().orElse(null);
+        assertNotNull(unDto);
+        assertEquals(1, Long.parseLong(unDto.getIdExterno()));
+    }
 
 
 

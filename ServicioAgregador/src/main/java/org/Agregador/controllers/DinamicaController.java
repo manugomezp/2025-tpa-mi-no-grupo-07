@@ -15,6 +15,7 @@ import java.util.List;
 @CrossOrigin(origins = "http://localhost:8004")
 public class DinamicaController{
     private final IAServiceDinamica aServiceDinamica;
+
     public DinamicaController(IAServiceDinamica aServiceDinamica){
         this.aServiceDinamica = aServiceDinamica;
     }

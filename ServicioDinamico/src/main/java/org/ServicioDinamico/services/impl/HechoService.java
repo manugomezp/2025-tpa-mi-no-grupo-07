@@ -2,6 +2,7 @@ package org.ServicioDinamico.services.impl;
 
 import org.ServicioDinamico.models.dtos.input.ContenidoMultimediaDTO;
 import org.ServicioDinamico.models.dtos.input.HechoInputDTO;
+import org.ServicioDinamico.models.dtos.output.HechoOutputDTO;
 import org.ServicioDinamico.models.entities.Hechos.*;
 import org.ServicioDinamico.models.repository.ICategoriaRepository;
 import org.ServicioDinamico.models.repository.IHechoRepository;
@@ -75,6 +76,36 @@ public class HechoService implements IHechoService {
             contenidoMultimedia.setTipo(tipo);
 
             return contenidoMultimedia;
+        }
+
+        private ContenidoMultimediaDTO mappearCMDTO (ContenidoMultimedia contenidoMultimedia){
+            ContenidoMultimediaDTO cmDTO = new ContenidoMultimediaDTO();
+
+            cmDTO.setRuta(contenidoMultimedia.getRuta());
+            cmDTO.setTipo(contenidoMultimedia.getTipo().toString());
+
+            return cmDTO;
+        }
+
+        public HechoOutputDTO hechoToDTO(Hecho hecho){
+            HechoOutputDTO dto = new HechoOutputDTO();
+            dto.setTitulo(hecho.getTitulo());
+            dto.setDescripcion(hecho.getDescripcion());
+            dto.setId(hecho.getId());
+            dto.setCategoria(hecho.getCategoria().getTipo());
+            dto.setLatitud(hecho.getLatitud());
+            dto.setLongitud(hecho.getLongitud());
+            dto.setFechaDelHecho(hecho.getFechaDelHecho().toString());
+            dto.setFechaDeCarga(hecho.getFechaDeCarga().toString());
+            dto.setFechaDeActualizacion(hecho.getFechaActualizacion().toString());
+            dto.setContenidoMultimedia(hecho.getContenidosMultimedia().stream().map(this::mappearCMDTO).collect(Collectors.toList()));
+
+            return dto;
+        }
+
+        @Override
+        public List<HechoOutputDTO> devolverHechos(){
+            return hechosRepository.buscarATodos().stream().map(this::hechoToDTO).toList();
         }
 
 

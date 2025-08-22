@@ -1,9 +1,9 @@
 package org.ServicioDinamico.models.dtos.output;
 
-
-
 import lombok.Data;
+import org.ServicioDinamico.models.dtos.input.ContenidoMultimediaDTO;
 
+import java.util.List;
 
 @Data
 public class HechoOutputDTO {
@@ -20,5 +20,7 @@ public class HechoOutputDTO {
     private String fechaDelHecho;
     private String fechaDeCarga;
     private String fechaDeActualizacion;
+    private List<ContenidoMultimediaDTO> contenidoMultimedia;
+
 
 }
