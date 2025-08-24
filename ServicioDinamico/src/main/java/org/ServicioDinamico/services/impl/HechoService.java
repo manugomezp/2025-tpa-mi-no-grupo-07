@@ -39,7 +39,6 @@ public class HechoService implements IHechoService {
         hechosRepository.guardar(hecho);
     }
 
-
     public void editarHecho(HechoInputDTO hechoInputDTO) {
 
         int limite_dias_para_editar = 7;
@@ -84,6 +83,7 @@ public class HechoService implements IHechoService {
             return cmDTO;
         }
 
+
         public HechoOutputDTO hechoToDTO(Hecho hecho){
             HechoOutputDTO dto = new HechoOutputDTO();
             dto.setId(hecho.getId());
@@ -101,6 +101,28 @@ public class HechoService implements IHechoService {
             return dto;
         }
 
+        public List<HechoOutputDTO> obtenerHechosPendientesDeValidacion(){
+            return hechosRepository.buscarPendientesValidacion().stream().map(this::hechoToDTO).toList();
+        }
+
+
+
+    public void aceptarHecho(HechoInputDTO hechoInputDTO){
+            var hecho = hechosRepository.buscarID(hechoInputDTO.getId());
+            hecho.setValidado(true);
+        }
+
+    @Override
+    public void eliminarHecho(String hecho_id) {
+        var hecho = hechosRepository.buscarID(Long.parseLong(hecho_id));
+        hecho.setEliminado(true);
+    }
+
+
+    public void rechazarHecho(HechoInputDTO hechoInputDTO){
+            hechosRepository.borrar_por_ID(hechoInputDTO.getId());
+        }
+
         @Override
         public List<HechoOutputDTO> devolverHechos(){
             System.out.println(">>> ID HECHO X EN SERVICE " + hechosRepository.buscarATodos().get(0).getId());
@@ -108,6 +130,8 @@ public class HechoService implements IHechoService {
             System.out.println(">>> ID HECHO X OUTPUT DTO EN SERVICE " + hechosRepository.buscarATodos().stream().map(this::hechoToDTO).toList().get(0).getId());
             return hechosRepository.buscarATodos().stream().map(this::hechoToDTO).toList();
         }
+
+
 
 
 }

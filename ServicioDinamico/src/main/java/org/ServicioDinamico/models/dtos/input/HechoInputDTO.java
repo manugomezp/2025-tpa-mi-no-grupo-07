@@ -12,14 +12,16 @@ import java.util.List;
 public class HechoInputDTO {
     
     // ToDo completar cuando este el controller
-    public Long Id;
-    public String titulo;
-    public String descripcion;
-    public Long categoriaId;
-    public double latitud;
-    public double longitud;
-    public List<ContenidoMultimediaDTO> contenidosMultimedia;
-    public String fechaDelHecho;
-    public List<String> etiquetas;
+    private Long Id;
+    private String titulo;
+    private String descripcion;
+    private Long categoriaId;
+    private double latitud;
+    private double longitud;
+    private List<ContenidoMultimediaDTO> contenidosMultimedia;
+    private String fechaDelHecho;
+    private List<String> etiquetas;
+
+
 
 }

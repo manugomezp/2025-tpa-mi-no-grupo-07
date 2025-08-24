@@ -23,6 +23,7 @@ public class Hecho {
     private Ubicacion ubicacion;
     private TipoOrigen origen;
     private Boolean eliminado ;
+    private Boolean validado;
     private List<Etiqueta> etiqueta;
     private LocalDateTime fechaActualizacion;
     private Boolean procesado;
@@ -40,8 +41,10 @@ public class Hecho {
         this.origen = origen; 
         this.etiqueta = new ArrayList<>();
         this.fechaActualizacion = fechaDeCarga;
+        this.validado = false;
         this.eliminado = false;
         this.procesado = false;
+
     }
     public Hecho(Long id, String titulo, String descripcion, Categoria categoria, List<ContenidoMultimedia> contenidosMultimedia, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho) {
         this.id = id;
@@ -55,6 +58,7 @@ public class Hecho {
         this.origen = origen; 
         this.etiqueta = new ArrayList<>();
         this.fechaActualizacion = fechaDeCarga;
+        this.validado = false;
         this.eliminado = false;
         this.procesado = false;
     }
@@ -70,6 +74,7 @@ public class Hecho {
         this.origen = origen;
         this.etiqueta = new ArrayList<>();
         this.fechaActualizacion = fechaDeCarga;
+        this.validado = false;
         this.eliminado = false;
         this.procesado = false;
     }
@@ -78,8 +83,10 @@ public class Hecho {
     public Hecho(String titulo, String descripcion){
         this.titulo = titulo;
         this.descripcion = descripcion;
+        this.validado = false;
         this.eliminado = false;
         this.procesado = false;
     }
+
 
 }

@@ -7,7 +7,9 @@ public interface IHechoRepository {
     public void guardar(List<Hecho> listaHechos);
     public void borrar_por_ID(Long hecho_id);
     public List<Hecho> buscarATodos();
+    public List<Hecho> buscarPendientesValidacion();
     public Hecho buscarID(Long id);
     public List<Hecho> buscarNoProcesados();
     public void actualizar(Hecho hechoActualizado);
+
 }
