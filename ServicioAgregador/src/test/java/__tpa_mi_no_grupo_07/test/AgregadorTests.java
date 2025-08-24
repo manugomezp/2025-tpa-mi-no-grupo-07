@@ -7,6 +7,7 @@ import org.Agregador.helpers.NormalizadorStrings;
 import org.Agregador.models.dtos.input.HechoDinamicoDTO;
 import org.Agregador.models.dtos.input.HechoEstaticoDTO;
 import org.Agregador.models.dtos.input.HechoInputDTO;
+import org.Agregador.models.entities.Coleccion.Hecho;
 import org.Agregador.models.repository.ICategoriaRepository;
 import org.Agregador.models.repository.IColeccionesRepository;
 import org.Agregador.models.repository.IFuenteRepository;
@@ -15,6 +16,7 @@ import org.Agregador.models.repository.impl.CategoriaRepository;
 import org.Agregador.models.repository.impl.ColeccionesRepository;
 import org.Agregador.models.repository.impl.FuenteRepository;
 import org.Agregador.models.repository.impl.HechoRepository;
+import org.Agregador.services.IAServiceDinamica;
 import org.Agregador.services.IAServiceEstatica;
 import org.Agregador.services.impl.AServiceDinamica;
 import org.Agregador.services.impl.AServiceEstatica;
@@ -29,17 +31,23 @@ import java.util.List;
 
 @SpringBootTest(classes = Application.class)
 public class AgregadorTests {
-//    IColeccionesRepository coleccionesRepository = new ColeccionesRepository();
-//    ICategoriaRepository categoriaRepository = new CategoriaRepository();
-//    NormalizadorStrings normalizador = new NormalizadorStrings();
-//    IHechoRepository hechoRepository = new HechoRepository();
-//    IFuenteRepository fuenteRepository = new FuenteRepository();
-
-    //WebClient.Builder webClientBuilder;
-
-//    AgregadorService agregador = new AgregadorService( hechoRepository, coleccionesRepository, webClientBuilder,
-//            categoriaRepository,  normalizador, fuenteRepository);
-
+  //  @Autowired
+    IColeccionesRepository coleccionesRepository = new ColeccionesRepository();
+   // @Autowired
+    ICategoriaRepository categoriaRepository = new CategoriaRepository();
+   // @Autowired
+    NormalizadorStrings normalizador = new NormalizadorStrings();
+   // @Autowired
+    IHechoRepository hechoRepository = new HechoRepository();
+   // @Autowired
+    IFuenteRepository fuenteRepository = new FuenteRepository();
+   // @Autowired
+    IAServiceEstatica serviceEstatica;
+    @Autowired
+    IAServiceDinamica serviceDinamica;
+    @Autowired
+    AgregadorService agregador = new AgregadorService( hechoRepository, coleccionesRepository, serviceEstatica, serviceDinamica,
+            categoriaRepository,  normalizador, fuenteRepository);
     @Autowired
     EstaticaController estaticaController;
     @Autowired
@@ -64,6 +72,18 @@ public class AgregadorTests {
         HechoDinamicoDTO unDto = hechosDTO.stream().filter(dto -> dto.getId() == Integer.toUnsignedLong(1)).findFirst().orElse(null);
         assertNotNull(unDto);
         assertEquals(1, unDto.getId());
+    }
+
+    @Test
+    void refrescarColecciones(){
+        agregador.refrescarColecciones().block();
+        List<Hecho> hechos = hechoRepository.buscarATodos();
+        for(Hecho hecho : hechos){
+            System.out.println("Id del Hecho: " + hecho.getId());
+        }
+
+        assertFalse(hechos.isEmpty());
+        assertTrue(hechos.size() > 10);
     }
 
 

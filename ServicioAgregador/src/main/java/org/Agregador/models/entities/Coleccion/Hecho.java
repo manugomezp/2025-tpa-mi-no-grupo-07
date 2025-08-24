@@ -104,7 +104,7 @@ public class Hecho {
 
     // CONSTRUCTOR PARA HECHO ESTATICO
 
-      public Hecho(Long id,String titulo, String descr, Categoria categoria, Ubicacion ubicacion, TipoOrigen tipoOrigen,LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, Fuente fuente){
+      public Hecho(Long id,String titulo, String descr, Categoria categoria, Ubicacion ubicacion, TipoOrigen tipoOrigen,LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, LocalDateTime fechaActualizacion, Fuente fuente){
         this.idExterno = id;
         this.titulo = titulo;
         this.descripcion = descr;
@@ -116,6 +116,7 @@ public class Hecho {
         this.eliminado = false;
         this.origen = tipoOrigen;
         this.tipoConsensos = new HashSet<>();
+        this.fechaActualizacion = fechaActualizacion;
       }
 
 

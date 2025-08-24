@@ -4,6 +4,8 @@ import org.Agregador.models.entities.Coleccion.Hecho;
 import org.Agregador.models.entities.Coleccion.TipoFuente;
 import org.Agregador.models.repository.IHechoRepository;
 import org.springframework.stereotype.Repository;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -66,6 +68,7 @@ public class HechoRepository implements IHechoRepository {
     public List<Hecho> buscarNoProcesados(){
         return this.hechos.stream().filter(hecho -> Objects.equals(hecho.getProcesado(),false)).toList();
     }
+
 
     @Override
     public void actualizar(Hecho hechoActualizado) {

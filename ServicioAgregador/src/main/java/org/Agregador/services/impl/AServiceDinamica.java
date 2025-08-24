@@ -20,12 +20,15 @@ public class AServiceDinamica implements IAServiceDinamica {
 
     @Override
     public Mono<List<HechoDinamicoDTO>> obtenerHechosDinamica() {
+        System.out.println(">>> Iniciando request a dinamica");
         return dinamicaWebClient
                 .get()
                 .uri("http://localhost:8030/hechos/dinamica")
                 .retrieve()
                 .bodyToFlux(HechoDinamicoDTO.class)
-                .doOnNext(dto -> System.out.println("Recibido: " + dto.getId()))
+                .doOnSubscribe(sub -> System.out.println(">>> Suscripción iniciada"))
+                .doOnError(err -> System.err.println(">>> ERROR al consumir dinamica: " + err.getMessage()))
+                //.doOnNext(dto -> System.out.println("Recibido: " + dto.getId()))
                 .collectList();
     }
 
