@@ -21,7 +21,7 @@ public class HechoController {
         hechoService.subirHecho(hechoInputDTO);
     }
 
-    @PutMapping("/hecho")
+    @PutMapping("/hecho/e")
     public void editarHecho(HechoInputDTO hechoInputDTO) {
         hechoService.editarHecho(hechoInputDTO);  // Este endpoint ya sirve para aceptar un hecho. Del front cuando se haga click en aceptar, viene el boolean aceptado. Del lado del back validaremos que solo se haya editado ese campo si es perfil Administrador
     }

@@ -20,7 +20,12 @@ public class CriterioCompuesto implements CriterioDePertenencia {
     return hechos;
   }
 
-  public void addCriterio(CriterioDePertenencia criterio) {
+    @Override
+    public Boolean cumpleCriterio(Hecho hecho) {
+      return criterios.stream().allMatch(criterio -> criterio.cumpleCriterio(hecho));
+    }
+
+    public void addCriterio(CriterioDePertenencia criterio) {
     criterios.add(criterio);
   }
 }

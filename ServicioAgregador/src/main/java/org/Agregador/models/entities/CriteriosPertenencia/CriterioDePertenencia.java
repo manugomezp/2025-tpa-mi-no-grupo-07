@@ -9,5 +9,6 @@ import java.util.List;
 public interface CriterioDePertenencia {
   public Long getId();
   public List<Hecho> cumpleCriterio(List<Hecho> hechos);
+  public Boolean cumpleCriterio(Hecho hecho);
 
 }

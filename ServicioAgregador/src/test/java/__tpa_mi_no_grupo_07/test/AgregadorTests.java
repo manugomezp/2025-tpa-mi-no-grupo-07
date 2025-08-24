@@ -30,18 +30,19 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.List;
 
 @SpringBootTest(classes = Application.class)
+
 public class AgregadorTests {
-  //  @Autowired
+    @Autowired
     IColeccionesRepository coleccionesRepository = new ColeccionesRepository();
-   // @Autowired
+    @Autowired
     ICategoriaRepository categoriaRepository = new CategoriaRepository();
-   // @Autowired
+    @Autowired
     NormalizadorStrings normalizador = new NormalizadorStrings();
-   // @Autowired
+    @Autowired
     IHechoRepository hechoRepository = new HechoRepository();
-   // @Autowired
+    @Autowired
     IFuenteRepository fuenteRepository = new FuenteRepository();
-   // @Autowired
+    @Autowired
     IAServiceEstatica serviceEstatica;
     @Autowired
     IAServiceDinamica serviceDinamica;
@@ -78,6 +79,7 @@ public class AgregadorTests {
     void refrescarColecciones(){
         agregador.refrescarColecciones().block();
         List<Hecho> hechos = hechoRepository.buscarATodos();
+        System.out.println("Repo en Test: " + hechoRepository.hashCode());
         for(Hecho hecho : hechos){
             System.out.println("Id del Hecho: " + hecho.getId());
         }

@@ -25,4 +25,10 @@ public class CriterioFecha implements CriterioDePertenencia {
     return hechos.stream().filter(hecho -> hecho.getFechaDelHecho().isBefore(fecha_final) &&
         hecho.getFechaDelHecho().isAfter(fecha_inicial)).toList();
   }
+
+    @Override
+    public Boolean cumpleCriterio(Hecho hecho) {
+        return hecho.getFechaDelHecho().isBefore(fecha_final) &&
+                hecho.getFechaDelHecho().isAfter(fecha_inicial);
+    }
 }

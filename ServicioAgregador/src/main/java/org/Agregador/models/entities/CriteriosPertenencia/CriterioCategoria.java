@@ -23,4 +23,9 @@ public class CriterioCategoria implements CriterioDePertenencia {
             .toList();
   }
 
+    @Override
+    public Boolean cumpleCriterio(Hecho hecho) {
+        return hecho.getCategoria().equals(this.categoria);
+    }
+
 }

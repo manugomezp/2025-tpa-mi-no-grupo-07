@@ -18,4 +18,9 @@ public class CriterioTitulo implements CriterioDePertenencia {
   public List<Hecho> cumpleCriterio(List<Hecho> hechos) {
     return hechos.stream().filter(hecho -> hecho.getTitulo().equals(this.titulo)).toList();
   }
+
+    @Override
+    public Boolean cumpleCriterio(Hecho hecho) {
+        return hecho.getTitulo().equals(this.titulo);
+    }
 }

@@ -24,4 +24,9 @@ public class CriterioUbicacion implements CriterioDePertenencia {
     return hechos.stream().filter(hecho -> hecho.getUbicacion()
         .estaCerca(this.ubicacion.getLatitud(), this.ubicacion.getLongitud(), this.distanciaMaximaKm)).toList();
   }
+
+    @Override
+    public Boolean cumpleCriterio(Hecho hecho) {
+        return hecho.getUbicacion().estaCerca(this.ubicacion.getLatitud(), this.ubicacion.getLongitud(), this.distanciaMaximaKm);
+    }
 }

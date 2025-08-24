@@ -86,6 +86,7 @@ public class Hecho {
         this.validado = false;
         this.eliminado = false;
         this.procesado = false;
+        this.validado = true;
     }
 
 

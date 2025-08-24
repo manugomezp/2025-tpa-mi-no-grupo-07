@@ -134,7 +134,7 @@ public class AgregadorService implements IAgregadorService {
     }
 
 
-
+// IMPLEMENTACIÓN DEPRECADA PERO QUEDA COMENTADA POR LAS DUDAS!
 //      public Mono<List<Hecho>> GuardarHechos(List<Hecho> hechos) {
 //        System.out.println("LA CANTIDAD DE HECHOS ES DE " + hechos.size());
 //        return Flux.fromIterable(hechos)
@@ -162,31 +162,27 @@ public class AgregadorService implements IAgregadorService {
 //                        .subscribeOn(Schedulers.boundedElastic())
 //            .then();
 //       }
-//    public Mono<Hecho> guardarReactivo(Hecho hecho) {
-//        return Mono.fromRunnable(() -> hechoRepository.guardar(hecho))
-//                .subscribeOn(Schedulers.boundedElastic())
-//                .thenReturn(hecho); // Retorna el hecho guardado
-//    }
-//
-//    public Mono<Void> guardarTodosReactivo(List<Hecho> hechos) {
-//        return Flux.fromIterable(hechos)
-//                .flatMap(this::guardarReactivo)
-//                .then();
-//    }
+
     private Mono<Void> GuardarHechos(List<Hecho> hechos) {
         System.out.println("LA CANTIDAD DE HECHOS ES DE " + hechos.size());
 
         return Flux.fromIterable(hechos)
-                .doOnNext(hecho -> {
+                .publishOn(Schedulers.boundedElastic())
+                .map(hecho -> {
+                    System.out.println("Guardando en thread: " + Thread.currentThread().getName());
                     hechoRepository.guardar(hecho);
-                    System.out.println("Guardado: " + hecho.getId());
-
+                    List<Coleccion> colecciones = coleccionesRepository.buscarATodos();
+                    colecciones.forEach(coleccion -> coleccion.agregarHecho(hecho));
+                    colecciones.forEach(coleccionesRepository::actualizarColeccion);
+                  //  System.out.println("Guardado: " + hecho.getId());
                     hecho.setProcesado(true);
-                    hechoRepository.actualizar(hecho);
-                    System.out.println("Actualizado: " + hecho.getId());
+                //    System.out.println("SIZE HECHOS EN REPO: " + hechoRepository.buscarATodos().size());
+                //    System.out.println("Repo en GuardarHechos: " + hechoRepository.hashCode());
+
+                    //  hechoRepository.actualizar(hecho);
+                    return hecho;
                 })
-                .then()
-                .subscribeOn(Schedulers.boundedElastic()); // Ejecutar en hilo separado
+                .then();
     }
 
 
@@ -205,7 +201,8 @@ public class AgregadorService implements IAgregadorService {
                   .collectList()
                   .flatMap(this::GuardarHechos)
                   .onErrorResume(e -> {
-                      System.err.println("Error en refrescarColecciones: " + e.getMessage());
+                      //System.err.println("Error en refrescarColecciones: " + e.getMessage());
+                      System.out.println(">>> Se capturó un error en refrescarColecciones <<<");
                       // Logger del error
                       return Mono.empty();
                   });

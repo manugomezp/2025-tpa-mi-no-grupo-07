@@ -42,6 +42,11 @@ public class Coleccion {
                 .stream().filter(hecho -> !hecho.getEliminado() && admiteFuente(hecho.getFuente())).toList();
         this.hechos.addAll(cumplenCriterio.stream().toList());
     }
+    public void agregarHecho(Hecho hecho){
+        if(criterioDePertenencia.cumpleCriterio(hecho) && admiteFuente(hecho.getFuente())){
+            this.hechos.add(hecho);
+        }
+    }
     public Boolean admiteFuente(Fuente fuente){
         return fuentes.contains(fuente);
     }

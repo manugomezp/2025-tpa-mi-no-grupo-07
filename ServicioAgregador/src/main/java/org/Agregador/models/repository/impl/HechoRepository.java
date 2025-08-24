@@ -1,11 +1,8 @@
 package org.Agregador.models.repository.impl;
 
 import org.Agregador.models.entities.Coleccion.Hecho;
-import org.Agregador.models.entities.Coleccion.TipoFuente;
 import org.Agregador.models.repository.IHechoRepository;
 import org.springframework.stereotype.Repository;
-import reactor.core.publisher.Flux;
-import reactor.core.publisher.Mono;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,13 +19,6 @@ public class HechoRepository implements IHechoRepository {
         this.hechos = new ArrayList<>();
     }
 
-    //    @Override
-//    public Hecho buscarPor(Long id){
-//        return this.hechos.stream().
-//                filter(hecho -> hecho.getId().equals(id)).
-//                findFirst().
-//                orElse(null);
-//    }
 
 
     @Override
