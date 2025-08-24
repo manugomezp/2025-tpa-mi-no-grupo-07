@@ -5,14 +5,14 @@ import org.Agregador.models.entities.Coleccion.Hecho;
 import java.util.List;
 
 public interface IHechoRepository {
-    // public Hecho buscarPor(Long id);
-    public void guardar(Hecho hecho);
-    public void guardar(List<Hecho> listaHechos);
-    public void borrar_por_ID(Long hecho_id);
-    public List<Hecho> buscarATodos();
-    public Hecho buscarID(Long id);
-    public List<Hecho> buscarNoProcesados();
-    public void actualizar(Hecho hechoActualizado);
-    public List<Hecho> devuelveHechos(List<Long> id);
+     void guardar(Hecho hecho);
+     void guardar(List<Hecho> listaHechos);
+     void borrar_por_ID(Long hecho_id);
+     List<Hecho> buscarATodos();
+     Hecho buscarID(Long id);
+//     List<Hecho> buscarNoProcesados();
+     void actualizar(Hecho hechoActualizado);
+     List<Hecho> devuelveHechos(List<Long> id);
+     Long obtenerIdHechoDinamico(Long idExterno);
 
 }

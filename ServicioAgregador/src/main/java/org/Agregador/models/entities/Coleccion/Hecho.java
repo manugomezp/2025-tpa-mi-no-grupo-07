@@ -89,7 +89,7 @@ public class Hecho {
     public Boolean consensuado(TipoConsenso consenso){
         return tipoConsensos.contains(consenso);
     }
-
+    public TipoFuente obtenerTipoFuente(){return this.getFuente().getTipoFuente();}
 
 
 

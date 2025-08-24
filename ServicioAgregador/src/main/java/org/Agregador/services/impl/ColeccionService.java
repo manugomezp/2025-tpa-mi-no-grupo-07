@@ -13,7 +13,6 @@ import org.Agregador.models.entities.Coleccion.TipoConsenso;
 import org.Agregador.models.entities.Coleccion.Ubicacion;
 import org.Agregador.models.entities.CriteriosPertenencia.*;
 import org.Agregador.models.repository.*;
-import org.Agregador.models.repository.impl.FuenteRepository;
 import org.Agregador.services.IColeccionService;
 import org.springframework.stereotype.Service;
 
@@ -124,9 +123,7 @@ public class ColeccionService implements IColeccionService {
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
                 LocalDateTime fin = LocalDateTime.parse(dto.getFecha_fin(), formatter);
                 LocalDateTime inicio = LocalDateTime.parse(dto.getFecha_inicio(), formatter);
-//
-//                LocalDateTime fin = LocalDateTime.parse(dto.getFecha_fin());
-//                LocalDateTime inicio = LocalDateTime.parse(dto.getFecha_inicio());
+
                 return new CriterioFecha(inicio, fin);
             }
             case "CATEGORIA" -> {
