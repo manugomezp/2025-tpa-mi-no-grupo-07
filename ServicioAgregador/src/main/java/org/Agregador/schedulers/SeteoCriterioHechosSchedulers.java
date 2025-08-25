@@ -26,13 +26,16 @@ public class SeteoCriterioHechosSchedulers {
 //    private ComparadorSemanticoDeHechos comparador;
 
 
-    @Autowired
-    private IHechoRepository hechoRepository;
+    private final IHechoRepository hechoRepository;
 
-    @Autowired
-    private IFuenteRepository fuenteRepository;
+    private final IFuenteRepository fuenteRepository;
 
-//    @Autowired
+    public SeteoCriterioHechosSchedulers(IHechoRepository hechoRepository, IFuenteRepository fuenteRepository) {
+        this.hechoRepository = hechoRepository;
+        this.fuenteRepository = fuenteRepository;
+    }
+
+    //    @Autowired
 //    private IAgregadorService agregadorService;
 
 

@@ -34,7 +34,7 @@ public class AgregadorPublicoTests {
     IColeccionesRepository coleccionesRepository = new ColeccionesRepository();
     NormalizadorStrings normalizador = new NormalizadorStrings();
     IHechoRepository hechoRepository = new HechoRepository();
-    IHechoService hechoService = new HechoService(hechoRepository, mock(AServiceProxy.class), mock(HaversineUtil.class),normalizador );
+    IHechoService hechoService = new HechoService(hechoRepository, mock(AServiceProxy.class),normalizador );
     IColeccionService coleccionService = new ColeccionService(hechoRepository, coleccionesRepository, categoriaRepository, normalizador, fuenteRepository);
     IAServiceSolicitudEliminacion solicitudService = new AServiceSolicitudEliminacion(solicitudEliminacionRepository, mock(UsuarioRepository.class), mock(AdministradorRepository.class), hechoRepository, mock(DetectorSpam.class));
     AgregadorControllerPublico agregadorControllerPublico = new AgregadorControllerPublico(coleccionService, solicitudService, hechoService);
@@ -67,7 +67,7 @@ public class AgregadorPublicoTests {
         coleccion.setTipoConsenso(TipoConsenso.MAYORIA_SIMPLE);
         coleccionesRepository.guardar(coleccion);
 
-        List<Long> ids = agregadorControllerPublico.obtenerHechosDeColeccionConNavegacion(coleccion.getId().toString(), "CURADA", null, null, null, null, null, null, null).stream().map(hecho -> Long.parseLong(hecho.getIdInterno())).toList();
+        List<Long> ids = agregadorControllerPublico.obtenerHechosDeColeccionConNavegacion(coleccion.getId().toString(), "CURADA", null, null, null, null, null, null, null).stream().map(HechoOutputDTO::getIdInterno).toList();
         assertEquals(List.of(hechoUno.getId(), hechoDos.getId()), ids );
     }
 
@@ -106,20 +106,12 @@ public class AgregadorPublicoTests {
 
         hechoRepository.guardar(List.of(hechoUno,hechoDos,hechoTres));
 
-//        AServiceProxy serviceProxy = mock(AServiceProxy.class);
-//        QueryParamsHechoInputDTO query = new QueryParamsHechoInputDTO(null, null, null, null, null,"-34.60635" ,"-58.38305");
-//        when(serviceProxy.obtenerHechosProxy(query)).thenReturn(null);
 
-       List<Long> ids = agregadorControllerPublico.obtenerHechosConParam(null, null, null, null, null,"-34.60635" ,"-58.38305").stream().map(hecho -> Long.parseLong(hecho.getIdInterno())).toList();
+       List<Long> ids = agregadorControllerPublico.obtenerHechosConParam(null, null, null, null, null,"-34.60635" ,"-58.38305").stream().map(HechoOutputDTO::getIdInterno).toList();
        assertEquals(List.of(hechoUno.getId(), hechoDos.getId()),ids);
 
     }
 
-    @Test
-    void obtenerHechosConParams(){
-        List<HechoOutputDTO> hechosDTO = agregadorControllerPublico.obtenerHechosConParam(null, null, null, null, null,null ,null);
-
-    }
 
 
 

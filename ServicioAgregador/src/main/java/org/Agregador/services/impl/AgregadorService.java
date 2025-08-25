@@ -97,9 +97,9 @@ public class AgregadorService implements IAgregadorService {
 
     public Hecho InputDinamicaToHecho(HechoDinamicoDTO dto, TipoOrigen tipoOrigen) {
         Categoria categoria = null;
-        Long idHechoDinamico = hechoRepository.obtenerIdHechoDinamico(dto.getId());
-        if(idHechoDinamico != null){
+        if(hechoRepository.obtenerIdHechoDinamico(dto.getId()) != null){
             // Si entra acá, significa que el hecho que llega es una nueva versión de uno que YA FUE cargado.
+            Long idHechoDinamico = hechoRepository.obtenerIdHechoDinamico(dto.getId());
             hechoRepository.borrar_por_ID(idHechoDinamico);
         }
         String titulo = Optional.ofNullable(dto.getTitulo()).map(normalizador::normalizar).orElse(null);
@@ -176,15 +176,15 @@ public class AgregadorService implements IAgregadorService {
                 // La línea de arriba es para cambiar el hilo de ejecución, pero creo no es necesario para nuestro propósito
                 .map(hecho -> {
 
-               //     System.out.println("Guardando en thread: " + Thread.currentThread().getName());
+                    //     System.out.println("Guardando en thread: " + Thread.currentThread().getName());
                     hechoRepository.guardar(hecho);
-                    List<Coleccion> colecciones = coleccionesRepository.buscarATodos();
-                    colecciones.forEach(coleccion -> coleccion.agregarHecho(hecho));
-                    colecciones.forEach(coleccionesRepository::actualizarColeccion);
-                  //  System.out.println("Guardado: " + hecho.getId());
+//                    List<Coleccion> colecciones = coleccionesRepository.buscarATodos();
+//                    colecciones.forEach(coleccion -> coleccion.agregarHecho(hecho));
+//                    colecciones.forEach(coleccionesRepository::actualizarColeccion);
+                    //  System.out.println("Guardado: " + hecho.getId());
                     hecho.setProcesado(true);
-                //    System.out.println("SIZE HECHOS EN REPO: " + hechoRepository.buscarATodos().size());
-                //    System.out.println("Repo en GuardarHechos: " + hechoRepository.hashCode());
+//                    System.out.println("SIZE HECHOS EN REPO: " + hechoRepository.buscarATodos().size());
+//                    System.out.println("Repo en GuardarHechos: " + hechoRepository.hashCode());
 
                     //  hechoRepository.actualizar(hecho);
                     return hecho;
@@ -208,7 +208,7 @@ public class AgregadorService implements IAgregadorService {
                   .collectList()
                   .flatMap(this::GuardarHechos)
                   .onErrorResume(e -> {
-                      //System.err.println("Error en refrescarColecciones: " + e.getMessage());
+                      System.err.println("Error en refrescarColecciones: " + e.getMessage());
                       System.out.println(">>> Se capturó un error en refrescarColecciones <<<");
                       // Logger del error
                       return Mono.empty();

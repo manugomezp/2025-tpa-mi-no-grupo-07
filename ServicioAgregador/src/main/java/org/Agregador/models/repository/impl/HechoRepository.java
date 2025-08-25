@@ -5,10 +5,7 @@ import org.Agregador.models.entities.Coleccion.TipoFuente;
 import org.Agregador.models.repository.IHechoRepository;
 import org.springframework.stereotype.Repository;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.NoSuchElementException;
-import java.util.Objects;
+import java.util.*;
 import java.util.concurrent.atomic.AtomicLong;
 
 
@@ -40,7 +37,9 @@ public class HechoRepository implements IHechoRepository {
     public Long obtenerIdHechoDinamico(Long idExterno) {
         return hechos.stream()
                 .filter(hecho -> existeHecho(hecho, idExterno))
-                .toList().get(0).getId();
+                .findFirst()
+                .map(Hecho::getId)
+                .orElse(null);
     }
     public Boolean existeHecho(Hecho hecho, Long idExterno){
         return hecho.getIdExterno().equals(idExterno) && hecho.obtenerTipoFuente() == TipoFuente.DINAMICA;

@@ -143,7 +143,7 @@ class AgregadorAdministrativoTests {
         coleccionesRepository.guardar(coleccion);
 
 		List<HechoOutputDTO> hechos = agregadorAdministrativoController.obtenerHechosDeColeccion(coleccion.getId().toString(), "cat1", null, null, null, null, null, null);
-		List<Long> dtoIds = hechos.stream().map(h -> Long.parseLong(h.getIdInterno())).toList();
+		List<Long> dtoIds = hechos.stream().map(HechoOutputDTO::getIdInterno).toList();
 		List<Long> hechoIds = List.of(hechoUno.getId(), hechoTres.getId());
 
 		assertEquals(hechoIds, dtoIds);
