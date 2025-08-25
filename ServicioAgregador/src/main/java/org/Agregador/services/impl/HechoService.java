@@ -9,6 +9,7 @@ import org.Agregador.models.entities.Coleccion.Hecho;
 import org.Agregador.models.repository.IHechoRepository;
 import org.Agregador.services.IHechoService;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Mono;
 
 
 import java.time.format.DateTimeFormatter;
@@ -38,23 +39,22 @@ public class HechoService implements IHechoService {
         List<Hecho> hechos = hechoRepository.buscarATodos();
         // TODO Por ahora rompemos el sincronismo con el .block()
         // Comentado para probar el test obtenerHechos en AgregadorPublicoTests
-//        List<Hecho> hechosProxy = serviceProxy.obtenerHechosProxy(paramsHechoInputDTO).block();
-//        if(hechosProxy != null)
+//        Mono<List<Hecho>> hechosProxy = serviceProxy.obtenerHechosProxy(paramsHechoInputDTO);
+//        if(hechosProxy  > 0)
 //            hechos.addAll(hechosProxy);
-//        hechos = ColeccionService.getHechos(paramsHechoInputDTO, hechos, this.normalizador);
-        //NO SE XQ EL HAVERSINE ACA NO ANDA. REEMPLACE CON LA FUNCION QUE HABIA HECHO ANTES EN UBICACION
-//        if (paramsHechoInputDTO.getLon() != null && paramsHechoInputDTO.getLat() != null) {
-//            double lat = Double.parseDouble(paramsHechoInputDTO.getLat());
-//            double lon = Double.parseDouble(paramsHechoInputDTO.getLon());
-//            hechos = hechos.stream().filter(hecho -> this.haversine.estaDentroDelRadio
-//                    (lat, lon, hecho.getUbicacion().getLatitud(), hecho.getUbicacion().getLongitud(),10.0)).toList();
-//        }
+        serviceProxy.obtenerHechosProxy(paramsHechoInputDTO)
+                .filter(hechosProxy -> hechosProxy != null && !hechosProxy.isEmpty()) // Verifica que no esté vacío o null
+                .doOnNext(hechos::addAll)         // Acumula los hechos
+                .then()
+                .block();
+        // A ver... hasta que obtenerHechosProxy no termine de pedir todos los hechos el código no puede seguir; por eso el block(),
+        // el hilo que ejecuta FiltrarPorParametros se queda esperando hasta que obtenerHechosProxy termine y luego sigue la línea 52.
+        hechos = ColeccionService.getHechos(paramsHechoInputDTO, hechos, this.normalizador);
         if (paramsHechoInputDTO.getLon() != null && paramsHechoInputDTO.getLat() != null) {
             double lat = Double.parseDouble(paramsHechoInputDTO.getLat());
             double lon = Double.parseDouble(paramsHechoInputDTO.getLon());
-
             hechos = hechos.stream()
-                    .filter(hecho -> hecho.getUbicacion().estaCerca(lat, lon, 10.0))  // Usamos el método de la clase Ubicacion
+                    .filter(hecho -> hecho.getUbicacion().estaCerca(lat, lon, 10.0))
                     .toList();
         }
         return hechos.stream().map(this::hechoToDTO).toList();

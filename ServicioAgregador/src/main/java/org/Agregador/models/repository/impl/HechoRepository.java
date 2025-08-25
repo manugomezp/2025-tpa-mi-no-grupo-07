@@ -1,6 +1,7 @@
 package org.Agregador.models.repository.impl;
 
 import org.Agregador.models.entities.Coleccion.Hecho;
+import org.Agregador.models.entities.Coleccion.TipoFuente;
 import org.Agregador.models.repository.IHechoRepository;
 import org.springframework.stereotype.Repository;
 
@@ -35,6 +36,17 @@ public class HechoRepository implements IHechoRepository {
             this.guardar(hecho);
         }
     }
+    @Override
+    public Long obtenerIdHechoDinamico(Long idExterno) {
+        return hechos.stream()
+                .filter(hecho -> existeHecho(hecho, idExterno))
+                .toList().get(0).getId();
+    }
+    public Boolean existeHecho(Hecho hecho, Long idExterno){
+        return hecho.getIdExterno().equals(idExterno) && hecho.obtenerTipoFuente() == TipoFuente.DINAMICA;
+    }
+
+
 
     @Override
     public void borrar_por_ID(Long hecho_id) {
@@ -54,10 +66,10 @@ public class HechoRepository implements IHechoRepository {
             .orElse(null);
     }
 
-    @Override
-    public List<Hecho> buscarNoProcesados(){
-        return this.hechos.stream().filter(hecho -> Objects.equals(hecho.getProcesado(),false)).toList();
-    }
+//    @Override
+//    public List<Hecho> buscarNoProcesados(){
+//        return this.hechos.stream().filter(hecho -> Objects.equals(hecho.getProcesado(),false)).toList();
+//    }
 
 
     @Override

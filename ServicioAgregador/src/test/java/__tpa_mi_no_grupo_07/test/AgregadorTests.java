@@ -79,7 +79,7 @@ public class AgregadorTests {
     void refrescarColecciones(){
         agregador.refrescarColecciones().block();
         List<Hecho> hechos = hechoRepository.buscarATodos();
-        System.out.println("Repo en Test: " + hechoRepository.hashCode());
+       // System.out.println("Repo en Test: " + hechoRepository.hashCode());
         for(Hecho hecho : hechos){
             System.out.println("Id del Hecho: " + hecho.getId());
         }

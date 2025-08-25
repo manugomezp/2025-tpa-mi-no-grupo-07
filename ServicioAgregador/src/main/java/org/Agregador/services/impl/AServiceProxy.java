@@ -9,7 +9,6 @@ import org.Agregador.models.entities.Coleccion.*;
 import org.Agregador.models.repository.ICategoriaRepository;
 import org.Agregador.models.repository.IFuenteRepository;
 import org.Agregador.services.IAServiceProxy;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Flux;
@@ -23,14 +22,15 @@ import java.util.Optional;
 @Service
 public class AServiceProxy implements IAServiceProxy {
 
-    @Autowired
-    private ICategoriaRepository categotriaRepository;
-    private IFuenteRepository fuenteRepository;
+    private final ICategoriaRepository categoriaRepository;
+    private final IFuenteRepository fuenteRepository;
 
     private final WebClient proxyWebClient;
 
-    public AServiceProxy(WebClient.Builder webClientBuilder) {
-        this.proxyWebClient = webClientBuilder.baseUrl("http://localhost:8083").build();
+    public AServiceProxy(WebClient.Builder webClientBuilder, ICategoriaRepository categoriaRepository, IFuenteRepository fuenteRepository) {
+        this.proxyWebClient = webClientBuilder.baseUrl("http://localhost:8040").build();
+        this.categoriaRepository = categoriaRepository;
+        this.fuenteRepository = fuenteRepository;
     }
 
     // Optional.ofNullable(...) -> Si el atributo es null no lo incluye en la peticion.
@@ -69,7 +69,7 @@ public class AServiceProxy implements IAServiceProxy {
                 hechoDTO.getIdExterno(),
             hechoDTO.getTitulo(),
             hechoDTO.getDescripcion(),
-            categotriaRepository.buscarTipo(hechoDTO.getCategoria()),
+            categoriaRepository.buscarTipo(hechoDTO.getCategoria()),
             new Ubicacion(hechoDTO.getLatitud(),hechoDTO.getLongitud()),
             LocalDateTime.parse(hechoDTO.getFechaDelHecho(), DateTimeFormatter.ISO_OFFSET_DATE_TIME),
             LocalDateTime.parse(hechoDTO.getCreated_at(), DateTimeFormatter.ISO_OFFSET_DATE_TIME),
