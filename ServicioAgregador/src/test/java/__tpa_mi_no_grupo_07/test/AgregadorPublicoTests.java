@@ -5,6 +5,7 @@ import org.Agregador.controllers.AgregadorControllerPublico;
 import org.Agregador.helpers.HaversineUtil;
 import org.Agregador.helpers.NormalizadorStrings;
 import org.Agregador.models.dtos.input.SolicitudInputDTO;
+import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.models.entities.Coleccion.*;
 import org.Agregador.models.entities.CriteriosPertenencia.CriterioDePertenencia;
 import org.Agregador.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
@@ -34,7 +35,7 @@ public class AgregadorPublicoTests {
     NormalizadorStrings normalizador = new NormalizadorStrings();
     IHechoRepository hechoRepository = new HechoRepository();
     IHechoService hechoService = new HechoService(hechoRepository, mock(AServiceProxy.class), mock(HaversineUtil.class),normalizador );
-    IColeccionService coleccionService = new ColeccionService(hechoRepository, coleccionesRepository, categoriaRepository, normalizador, fuenteRepository, mock(ICriterioDePertenenciaRepository.class));
+    IColeccionService coleccionService = new ColeccionService(hechoRepository, coleccionesRepository, categoriaRepository, normalizador, fuenteRepository);
     IAServiceSolicitudEliminacion solicitudService = new AServiceSolicitudEliminacion(solicitudEliminacionRepository, mock(UsuarioRepository.class), mock(AdministradorRepository.class), hechoRepository, mock(DetectorSpam.class));
     AgregadorControllerPublico agregadorControllerPublico = new AgregadorControllerPublico(coleccionService, solicitudService, hechoService);
 
@@ -66,7 +67,7 @@ public class AgregadorPublicoTests {
         coleccion.setTipoConsenso(TipoConsenso.MAYORIA_SIMPLE);
         coleccionesRepository.guardar(coleccion);
 
-        List<Long> ids = agregadorControllerPublico.obtenerHechosDeColeccionConNavegacion(coleccion.getId().toString(), "CURADA", null, null, null, null, null, null, null).stream().map(hecho -> Long.parseLong(hecho.getId())).toList();
+        List<Long> ids = agregadorControllerPublico.obtenerHechosDeColeccionConNavegacion(coleccion.getId().toString(), "CURADA", null, null, null, null, null, null, null).stream().map(hecho -> Long.parseLong(hecho.getIdInterno())).toList();
         assertEquals(List.of(hechoUno.getId(), hechoDos.getId()), ids );
     }
 
@@ -109,8 +110,14 @@ public class AgregadorPublicoTests {
 //        QueryParamsHechoInputDTO query = new QueryParamsHechoInputDTO(null, null, null, null, null,"-34.60635" ,"-58.38305");
 //        when(serviceProxy.obtenerHechosProxy(query)).thenReturn(null);
 
-       List<Long> ids = agregadorControllerPublico.obtenerHechosConParam(null, null, null, null, null,"-34.60635" ,"-58.38305").stream().map(hecho -> Long.parseLong(hecho.getId())).toList();
+       List<Long> ids = agregadorControllerPublico.obtenerHechosConParam(null, null, null, null, null,"-34.60635" ,"-58.38305").stream().map(hecho -> Long.parseLong(hecho.getIdInterno())).toList();
        assertEquals(List.of(hechoUno.getId(), hechoDos.getId()),ids);
+
+    }
+
+    @Test
+    void obtenerHechosConParams(){
+        List<HechoOutputDTO> hechosDTO = agregadorControllerPublico.obtenerHechosConParam(null, null, null, null, null,null ,null);
 
     }
 

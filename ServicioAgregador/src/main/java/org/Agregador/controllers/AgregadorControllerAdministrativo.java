@@ -6,7 +6,6 @@ import org.Agregador.models.dtos.output.ColeccionOutputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.services.IAServiceSolicitudEliminacion;
 import org.Agregador.services.IColeccionService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -15,10 +14,10 @@ import java.util.List;
 @RequestMapping
 @CrossOrigin(origins = "http://localhost:8002")
 public class AgregadorControllerAdministrativo {
-    @Autowired
-    private IColeccionService coleccionService;
-    @Autowired
-    private IAServiceSolicitudEliminacion serviceSolicitudEliminacion;
+    //@Autowired
+    private final IColeccionService coleccionService;
+    //@Autowired
+    private final IAServiceSolicitudEliminacion serviceSolicitudEliminacion;
 
     public AgregadorControllerAdministrativo(IColeccionService coleccionService, IAServiceSolicitudEliminacion solicitud){
         this.coleccionService = coleccionService;
