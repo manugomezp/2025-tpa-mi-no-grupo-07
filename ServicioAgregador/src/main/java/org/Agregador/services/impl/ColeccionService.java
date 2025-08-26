@@ -3,29 +3,27 @@ package org.Agregador.services.impl;
 
 import org.Agregador.helpers.HaversineUtil;
 import org.Agregador.helpers.NormalizadorStrings;
+import org.Agregador.models.dtos.ContenidoMultimediaDTO;
 import org.Agregador.models.dtos.input.ColeccionInputDTO;
 import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
 import org.Agregador.models.dtos.output.ColeccionOutputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
-import org.Agregador.models.entities.Coleccion.Coleccion;
-import org.Agregador.models.entities.Coleccion.Hecho;
-import org.Agregador.models.entities.Coleccion.TipoConsenso;
-import org.Agregador.models.entities.Coleccion.Ubicacion;
+import org.Agregador.models.entities.Coleccion.*;
 import org.Agregador.models.entities.CriteriosPertenencia.*;
 import org.Agregador.models.repository.*;
-import org.Agregador.models.repository.impl.FuenteRepository;
 import org.Agregador.services.IColeccionService;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Optional;
 
 
 @Service
 public class ColeccionService implements IColeccionService {
     private final IColeccionesRepository coleccionesRepository;
-    private final ICriterioDePertenenciaRepository criterioDePertenenciaRepository;
+  //  private final ICriterioDePertenenciaRepository criterioDePertenenciaRepository;
     private final ICategoriaRepository categoriaRepository;
     private final IHechoRepository hechoRepository;
     public NormalizadorStrings normalizador;
@@ -33,13 +31,13 @@ public class ColeccionService implements IColeccionService {
     public IFuenteRepository fuenteRepository;
 
     public ColeccionService(IHechoRepository hechoRepository, IColeccionesRepository coleccionesRepository,
-                            ICategoriaRepository categoriaRepository, NormalizadorStrings normalizador, IFuenteRepository fuenteRepository, ICriterioDePertenenciaRepository criterioDePertenenciaRepository){
+                            ICategoriaRepository categoriaRepository, NormalizadorStrings normalizador, IFuenteRepository fuenteRepository){
         this.hechoRepository = hechoRepository;
         this.coleccionesRepository = coleccionesRepository;
         this.categoriaRepository = categoriaRepository;
         this.normalizador = normalizador;
         this.fuenteRepository = fuenteRepository;
-        this.criterioDePertenenciaRepository = criterioDePertenenciaRepository;
+       // this.criterioDePertenenciaRepository = criterioDePertenenciaRepository;
     }
     @Override
     public void crearColeccion(ColeccionInputDTO coleccionInputDTO){
@@ -108,7 +106,7 @@ public class ColeccionService implements IColeccionService {
     @Override
     public List<HechoOutputDTO> navegacionCurada(Long id, QueryParamsHechoInputDTO paramsHechoInputDTO) {
         List<HechoOutputDTO> hechosFiltradosXparams = filtrarHechosDeColeccion(id, paramsHechoInputDTO);
-        List<Long> iDs = hechosFiltradosXparams.stream().map(hecho -> Long.parseLong(hecho.getId())).toList();
+        List<Long> iDs = hechosFiltradosXparams.stream().map(HechoOutputDTO::getIdInterno).toList();
         List<Hecho> hechos = hechoRepository.devuelveHechos(iDs);
         Coleccion coleccion = coleccionesRepository.buscarID(id);
         List<Hecho> hechosFiltradosXConsenso = coleccion.filtarPorConsenso(hechos);
@@ -124,9 +122,7 @@ public class ColeccionService implements IColeccionService {
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
                 LocalDateTime fin = LocalDateTime.parse(dto.getFecha_fin(), formatter);
                 LocalDateTime inicio = LocalDateTime.parse(dto.getFecha_inicio(), formatter);
-//
-//                LocalDateTime fin = LocalDateTime.parse(dto.getFecha_fin());
-//                LocalDateTime inicio = LocalDateTime.parse(dto.getFecha_inicio());
+
                 return new CriterioFecha(inicio, fin);
             }
             case "CATEGORIA" -> {
@@ -162,7 +158,7 @@ public class ColeccionService implements IColeccionService {
         CriterioDePertenencia criterio = obtenerCriterio(tipoDeCriterio, coleccionInputDTO);
 
         Coleccion coleccion = new Coleccion(titulo, descrip, criterio);
-        Long id = coleccionInputDTO.getFuentesId().get(0);
+       // Long id = coleccionInputDTO.getFuentesId().get(0);
         coleccion.agregarFuentes(fuenteRepository.obtenerFuentes(coleccionInputDTO.getFuentesId()));
 
         return coleccion;
@@ -219,12 +215,57 @@ public class ColeccionService implements IColeccionService {
         return hechos;
     }
 
-    public HechoOutputDTO hechoToDTO(Hecho hecho){
-        return new HechoOutputDTO(
-                hecho.getId().toString(), hecho.getTitulo(), hecho.getDescripcion(), hecho.getCategoria().getTipo(),
-                String.valueOf(hecho.getUbicacion().getLatitud()), String.valueOf(hecho.getUbicacion().getLongitud()),
-                hecho.getFechaDelHecho().format(DateTimeFormatter.ISO_DATE_TIME), hecho.getFechaDeCarga().format(DateTimeFormatter.ISO_DATE_TIME));
+    public HechoOutputDTO hechoToDTO(Hecho hecho) {
+        HechoOutputDTO dto = new HechoOutputDTO();
+        Optional.ofNullable(hecho.getId())
+                .ifPresent(dto::setIdInterno);
 
+        Optional.ofNullable(hecho.getTitulo())
+                .ifPresent(dto::setTitulo);
+
+        Optional.ofNullable(hecho.getDescripcion())
+                .ifPresent(dto::setDescripcion);
+
+        Optional.ofNullable(hecho.getCategoria())
+                .map(Categoria::getTipo)
+                .ifPresent(dto::setCategoria);
+
+        Optional.ofNullable(hecho.getUbicacion())
+                .map(Ubicacion::getLatitud)
+                .ifPresent(dto::setLatitud);
+
+        Optional.ofNullable(hecho.getUbicacion())
+                .map(Ubicacion::getLongitud)
+                .ifPresent(dto::setLongitud);
+
+        Optional.ofNullable(hecho.getFechaDelHecho())
+                .map(f -> f.format(DateTimeFormatter.ISO_DATE_TIME))
+                .ifPresent(dto::setFechaDelHecho);
+
+        Optional.ofNullable(hecho.getFechaDeCarga())
+                .map(f -> f.format(DateTimeFormatter.ISO_DATE_TIME))
+                .ifPresent(dto::setFechaDeCarga);
+
+        Optional.ofNullable(hecho.getFechaActualizacion())
+                .map(f -> f.format(DateTimeFormatter.ISO_DATE_TIME))
+                .ifPresent(dto::setFechaDeActualizacion);
+
+        Optional.ofNullable(hecho.getContenidosMultimedia())
+                .map(list -> list.stream()
+                        .map(this::mappearCMDTO)
+                        .toList())
+                .ifPresent(dto::setCmDTO);
+
+        return dto;
+    }
+
+    private ContenidoMultimediaDTO mappearCMDTO (ContenidoMultimedia contenidoMultimedia){
+        ContenidoMultimediaDTO cmDTO = new ContenidoMultimediaDTO();
+
+        cmDTO.setRuta(contenidoMultimedia.getRuta());
+        cmDTO.setTipo(contenidoMultimedia.getTipo().toString());
+
+        return cmDTO;
     }
     public Boolean cambiarConsenso(String idColeccion, String nuevoConsenso) {
         try {

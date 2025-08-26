@@ -22,5 +22,5 @@ public class RefrescoColeccionesScheduler {
 //                //.doOnError()
 //
 //        Logger.getAnonymousLogger().info("77");
-//    }//TODO REVISAR/RE HACER ESTE CRON
+//    }
 }

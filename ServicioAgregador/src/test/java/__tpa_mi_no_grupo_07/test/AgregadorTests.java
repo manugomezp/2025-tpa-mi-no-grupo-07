@@ -6,7 +6,6 @@ import org.Agregador.controllers.EstaticaController;
 import org.Agregador.helpers.NormalizadorStrings;
 import org.Agregador.models.dtos.input.HechoDinamicoDTO;
 import org.Agregador.models.dtos.input.HechoEstaticoDTO;
-import org.Agregador.models.dtos.input.HechoInputDTO;
 import org.Agregador.models.entities.Coleccion.Hecho;
 import org.Agregador.models.repository.ICategoriaRepository;
 import org.Agregador.models.repository.IColeccionesRepository;
@@ -18,13 +17,10 @@ import org.Agregador.models.repository.impl.FuenteRepository;
 import org.Agregador.models.repository.impl.HechoRepository;
 import org.Agregador.services.IAServiceDinamica;
 import org.Agregador.services.IAServiceEstatica;
-import org.Agregador.services.impl.AServiceDinamica;
-import org.Agregador.services.impl.AServiceEstatica;
 import org.Agregador.services.impl.AgregadorService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.web.reactive.function.client.WebClient;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.List;
@@ -33,22 +29,21 @@ import java.util.List;
 
 public class AgregadorTests {
     @Autowired
-    IColeccionesRepository coleccionesRepository = new ColeccionesRepository();
+    IColeccionesRepository coleccionesRepository;
     @Autowired
-    ICategoriaRepository categoriaRepository = new CategoriaRepository();
+    ICategoriaRepository categoriaRepository;
     @Autowired
-    NormalizadorStrings normalizador = new NormalizadorStrings();
+    NormalizadorStrings normalizador;
     @Autowired
-    IHechoRepository hechoRepository = new HechoRepository();
+    IHechoRepository hechoRepository;
     @Autowired
-    IFuenteRepository fuenteRepository = new FuenteRepository();
+    IFuenteRepository fuenteRepository;
     @Autowired
     IAServiceEstatica serviceEstatica;
     @Autowired
     IAServiceDinamica serviceDinamica;
     @Autowired
-    AgregadorService agregador = new AgregadorService( hechoRepository, coleccionesRepository, serviceEstatica, serviceDinamica,
-            categoriaRepository,  normalizador, fuenteRepository);
+    AgregadorService agregador;
     @Autowired
     EstaticaController estaticaController;
     @Autowired

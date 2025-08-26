@@ -64,7 +64,7 @@ class AgregadorAdministrativoTests {
     IColeccionesRepository coleccionesRepository = new ColeccionesRepository();
     NormalizadorStrings normalizador = new NormalizadorStrings();
     IHechoRepository hechoRepository = new HechoRepository();
-    IColeccionService coleccionService = new ColeccionService(hechoRepository, coleccionesRepository, categoriaRepository, normalizador, fuenteRepository, mock(ICriterioDePertenenciaRepository.class));
+    IColeccionService coleccionService = new ColeccionService(hechoRepository, coleccionesRepository, categoriaRepository, normalizador, fuenteRepository);
     IAServiceSolicitudEliminacion solicitudService = new AServiceSolicitudEliminacion(solicitudEliminacionRepository, mock(UsuarioRepository.class), mock(AdministradorRepository.class), hechoRepository, mock(DetectorSpam.class));
     AgregadorControllerAdministrativo agregadorAdministrativoController = new AgregadorControllerAdministrativo(coleccionService, solicitudService);
 
@@ -143,7 +143,7 @@ class AgregadorAdministrativoTests {
         coleccionesRepository.guardar(coleccion);
 
 		List<HechoOutputDTO> hechos = agregadorAdministrativoController.obtenerHechosDeColeccion(coleccion.getId().toString(), "cat1", null, null, null, null, null, null);
-		List<Long> dtoIds = hechos.stream().map(h -> Long.parseLong(h.getId())).toList();
+		List<Long> dtoIds = hechos.stream().map(HechoOutputDTO::getIdInterno).toList();
 		List<Long> hechoIds = List.of(hechoUno.getId(), hechoTres.getId());
 
 		assertEquals(hechoIds, dtoIds);
