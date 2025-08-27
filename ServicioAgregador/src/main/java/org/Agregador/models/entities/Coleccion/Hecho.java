@@ -34,7 +34,7 @@ public class Hecho {
 
 
     // CONSTRUCTOR PARA HECHO PROXY
-    public Hecho(Long idExterno, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, LocalDateTime fechaActualizacion, Fuente fuente) {
+    public Hecho(Long idExterno, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, LocalDateTime fechaActualizacion) {
         this.idExterno =  idExterno;
         this.id = null;
         this.titulo = titulo;
@@ -45,7 +45,7 @@ public class Hecho {
         this.etiqueta = new ArrayList<>();
         this.fechaActualizacion = fechaActualizacion;
         this.fechaDeCarga = fechaDeCarga;
-        this.fuente = fuente;
+     //   this.fuente = fuente;
         this.eliminado = false;
         this.tipoConsensos = new HashSet<>();
         this.contenidosMultimedia = new ArrayList<>();

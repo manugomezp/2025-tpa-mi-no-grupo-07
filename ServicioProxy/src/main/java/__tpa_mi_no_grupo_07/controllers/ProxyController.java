@@ -1,4 +1,4 @@
-package __tpa_mi_no_grupo_07.models.controllers;
+package __tpa_mi_no_grupo_07.controllers;
 
 import java.util.List;
 
@@ -9,12 +9,12 @@ import __tpa_mi_no_grupo_07.models.dtos.Fuente.FuenteDTO;
 import __tpa_mi_no_grupo_07.services.IFuenteService;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:8082")
+@CrossOrigin(origins = "http://localhost:8040")
 public class ProxyController {
     @Autowired
     private IFuenteService fuenteService;
 
-    @GetMapping("/hechos")
+    @GetMapping("/hechos/proxy")
     public List<HechoDTO> buscarHechos() {
       return fuenteService.buscarHechos();
     }

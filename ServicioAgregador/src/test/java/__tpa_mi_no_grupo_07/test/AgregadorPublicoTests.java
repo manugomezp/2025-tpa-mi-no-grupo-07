@@ -42,7 +42,7 @@ public class AgregadorPublicoTests {
 
     @Test
     void crearSolicitudDeEliminacion() {
-        Hecho hechoUno = new Hecho(Long.parseLong("111"),"-", "--", mock(), mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class),  mock(Fuente.class));
+        Hecho hechoUno = new Hecho(Long.parseLong("111"),"-", "--", mock(), mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class));
         hechoRepository.guardar(hechoUno);
 
         SolicitudInputDTO dto = new SolicitudInputDTO(hechoUno.getId(),  "Las nubes se desplazaban lentamente sobre el valle mientras un aroma a tierra húmeda llenaba el aire. Entre los árboles, una ardilla observaba curiosa a un viajero que avanzaba por un sendero cubierto de hojas secas. El sol, tímido, aparecía entre los huecos de las ramas, dibujando sombras irregulares en el suelo. Un río cercano murmuraba historias antiguas, y el viento, suave pero constante, parecía guiar los pasos hacia un destino desconocido. Quizás, al final del camino, aguardaba una revelación inesperada."
@@ -54,9 +54,9 @@ public class AgregadorPublicoTests {
 
     @Test
     void obtenerHechosConNavCurada(){
-        Hecho hechoUno = new Hecho(Long.parseLong("111"),"-", "--", mock(), mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class),  mock(Fuente.class));
-        Hecho hechoDos = new Hecho(Long.parseLong("222"),"-", "--", mock(), mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class),  mock(Fuente.class));
-        Hecho hechoTres = new Hecho(Long.parseLong("333"),"-", "--", mock(), mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class),  mock(Fuente.class));
+        Hecho hechoUno = new Hecho(Long.parseLong("111"),"-", "--", mock(), mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class));
+        Hecho hechoDos = new Hecho(Long.parseLong("222"),"-", "--", mock(), mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class));
+        Hecho hechoTres = new Hecho(Long.parseLong("333"),"-", "--", mock(), mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class));
         hechoUno.setTipoConsensos(Set.of(TipoConsenso.MAYORIA_SIMPLE));
         hechoDos.setTipoConsensos(Set.of(TipoConsenso.MAYORIA_SIMPLE));
         hechoTres.setTipoConsensos(Set.of(TipoConsenso.MAYORIA_ABSOLUTA));
@@ -100,9 +100,9 @@ public class AgregadorPublicoTests {
         Ubicacion teatroColon = new Ubicacion(-34.6031, -58.3834);
         Ubicacion centroLaPlata = new Ubicacion(-34.9214, -57.9545);
 
-        Hecho hechoUno = new Hecho(Long.parseLong("111"),"-", "--", mock(),obelisco, mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class),  fuente);
-        Hecho hechoDos = new Hecho(Long.parseLong("222"),"-", "--", mock(),teatroColon, mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class),  fuenteDos);
-        Hecho hechoTres = new Hecho(Long.parseLong("333"),"-", "--", mock(), centroLaPlata, mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class),  fuenteTres);
+        Hecho hechoUno = new Hecho(Long.parseLong("111"),"Titulo UNO", "desc", mock(Categoria.class), obelisco, mock(TipoOrigen.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class), fuente);
+        Hecho hechoDos = new Hecho(Long.parseLong("111"),"Titulo DOS", "desc", mock(Categoria.class), teatroColon, mock(TipoOrigen.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class), fuenteDos);
+        Hecho hechoTres = new Hecho(Long.parseLong("111"),"Titulo TRES", "desc", mock(Categoria.class), centroLaPlata, mock(TipoOrigen.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class), fuenteTres);
 
         hechoRepository.guardar(List.of(hechoUno,hechoDos,hechoTres));
 

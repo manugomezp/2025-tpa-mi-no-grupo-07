@@ -44,11 +44,21 @@ public class HechoService implements IHechoService {
 //        Mono<List<Hecho>> hechosProxy = serviceProxy.obtenerHechosProxy(paramsHechoInputDTO);
 //        if(hechosProxy  > 0)
 //            hechos.addAll(hechosProxy);
-        serviceProxy.obtenerHechosProxy(paramsHechoInputDTO)
-                .filter(hechosProxy -> hechosProxy != null && !hechosProxy.isEmpty()) // Verifica que no esté vacío o null
-                .doOnNext(hechos::addAll)         // Acumula los hechos
-                .then()
+//        serviceProxy.obtenerHechosProxy(paramsHechoInputDTO)
+//
+//                .filter(hechosProxy -> hechosProxy != null && !hechosProxy.isEmpty()) // Verifica que no esté vacío o null
+//                .doOnNext(h -> System.out.println("CANTIDAD DE HECHOS OBTENIDOS " + h.size()))
+//                .doOnNext(hechos::addAll)         // Acumula los hechos
+//                .then()
+//                .block();
+        List<Hecho> hechosProxyList = serviceProxy.obtenerHechosProxy(paramsHechoInputDTO)
+                .filter(hechosProxy -> hechosProxy != null && !hechosProxy.isEmpty())
                 .block();
+
+        if (hechosProxyList != null) {
+            System.out.println("Cantidad de hechos obtenidos: " + hechosProxyList.size());
+            hechos.addAll(hechosProxyList);
+        }
         // A ver... hasta que obtenerHechosProxy no termine de pedir todos los hechos el código no puede seguir; por eso el block(),
         // el hilo que ejecuta FiltrarPorParametros se queda esperando hasta que obtenerHechosProxy termine y luego sigue la línea 52.
         hechos = ColeccionService.getHechos(paramsHechoInputDTO, hechos, this.normalizador);

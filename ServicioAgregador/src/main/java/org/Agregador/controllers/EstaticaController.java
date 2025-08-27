@@ -1,10 +1,7 @@
 package org.Agregador.controllers;
 
 import org.Agregador.models.dtos.input.HechoEstaticoDTO;
-import org.Agregador.models.dtos.input.HechoInputDTO;
-import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.services.IAServiceEstatica;
-import org.Agregador.services.impl.AServiceEstatica;
 import org.springframework.web.bind.annotation.*;
 import reactor.core.publisher.Mono;
 

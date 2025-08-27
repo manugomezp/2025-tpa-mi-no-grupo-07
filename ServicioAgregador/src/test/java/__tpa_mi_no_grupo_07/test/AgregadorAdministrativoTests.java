@@ -107,10 +107,10 @@ class AgregadorAdministrativoTests {
       Long fuenteId = fuente.getIdInterno();
      // Long fuenteDosId = fuenteDos.getIdInterno();
 
-      Hecho hechoUno = new Hecho(Long.parseLong("111"),"-", "--", mock(Categoria.class), mock(Ubicacion.class), fecha, mock(LocalDateTime.class),  mock(LocalDateTime.class),  fuente);
-      Hecho hechoDos = new Hecho(Long.parseLong("222"),"-", "--",  mock(Categoria.class), mock(Ubicacion.class), otraFecha, mock(LocalDateTime.class),  mock(LocalDateTime.class), fuente);
-      Hecho hechoTres = new Hecho(Long.parseLong("333"),"-", "--",  mock(Categoria.class), mock(Ubicacion.class), yOtra, mock(LocalDateTime.class),  mock(LocalDateTime.class),  fuente);
-      Hecho hechoCuatro = new Hecho(Long.parseLong("444"),"-", "--",  mock(Categoria.class), mock(Ubicacion.class), yOtra, mock(LocalDateTime.class),  mock(LocalDateTime.class),  fuenteDos);
+      Hecho hechoUno = new Hecho(Long.parseLong("111"),"-", "--", mock(Categoria.class), mock(Ubicacion.class),mock(TipoOrigen.class), fecha, mock(LocalDateTime.class),  mock(LocalDateTime.class),  fuente);
+      Hecho hechoDos = new Hecho(Long.parseLong("222"),"-", "--",  mock(Categoria.class), mock(Ubicacion.class),mock(TipoOrigen.class), otraFecha, mock(LocalDateTime.class),  mock(LocalDateTime.class), fuente);
+      Hecho hechoTres = new Hecho(Long.parseLong("333"),"-", "--",  mock(Categoria.class), mock(Ubicacion.class),mock(TipoOrigen.class), yOtra, mock(LocalDateTime.class),  mock(LocalDateTime.class),  fuente);
+      Hecho hechoCuatro = new Hecho(Long.parseLong("444"),"-", "--",  mock(Categoria.class), mock(Ubicacion.class),mock(TipoOrigen.class), yOtra, mock(LocalDateTime.class),  mock(LocalDateTime.class),  fuenteDos);
 
 
         hechoRepository.guardar(List.of(hechoUno,hechoDos,hechoTres, hechoCuatro));
@@ -132,9 +132,9 @@ class AgregadorAdministrativoTests {
         categoriaRepository.guardar(cat1);
         categoriaRepository.guardar(cat2);
 
-        Hecho hechoUno = new Hecho(Long.parseLong("111"),"-", "--", cat1, mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class),  mock(Fuente.class));
-        Hecho hechoDos = new Hecho(Long.parseLong("222"),"-", "--", cat2, mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class),  mock(Fuente.class));
-        Hecho hechoTres = new Hecho(Long.parseLong("333"),"-", "--", cat1, mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class),  mock(Fuente.class));
+        Hecho hechoUno = new Hecho(Long.parseLong("111"),"-", "--", cat1, mock(Ubicacion.class),mock(TipoOrigen.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class),  mock(Fuente.class));
+        Hecho hechoDos = new Hecho(Long.parseLong("222"),"-", "--", cat2, mock(Ubicacion.class),mock(TipoOrigen.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class),  mock(Fuente.class));
+        Hecho hechoTres = new Hecho(Long.parseLong("333"),"-", "--", cat1, mock(Ubicacion.class),mock(TipoOrigen.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class),  mock(Fuente.class));
 
         hechoRepository.guardar(List.of(hechoUno,hechoDos,hechoTres));
 
@@ -176,8 +176,8 @@ class AgregadorAdministrativoTests {
 	void aceptarRechazarSolicitudes(){
         String descripcion = "Las nubes se desplazaban lentamente sobre el valle mientras un aroma a tierra húmeda llenaba el aire. Entre los árboles, una ardilla observaba curiosa a un viajero que avanzaba por un sendero cubierto de hojas secas. El sol, tímido, aparecía entre los huecos de las ramas, dibujando sombras irregulares en el suelo. Un río cercano murmuraba historias antiguas, y el viento, suave pero constante, parecía guiar los pasos hacia un destino desconocido. Quizás, al final del camino, aguardaba una revelación inesperada.";
 
-        Hecho hechoUno = new Hecho(Long.parseLong("111"),"-", "--", mock(), mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class),  mock(Fuente.class));
-        Hecho hechoDos = new Hecho(Long.parseLong("222"),"-", "--", mock(), mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class),  mock(Fuente.class));
+        Hecho hechoUno = new Hecho(Long.parseLong("111"),"-", "--", mock(), mock(Ubicacion.class),mock(TipoOrigen.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class),  mock(Fuente.class));
+        Hecho hechoDos = new Hecho(Long.parseLong("222"),"-", "--", mock(), mock(Ubicacion.class),mock(TipoOrigen.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class),  mock(Fuente.class));
 
         hechoRepository.guardar(hechoUno);
         hechoRepository.guardar(hechoDos);
