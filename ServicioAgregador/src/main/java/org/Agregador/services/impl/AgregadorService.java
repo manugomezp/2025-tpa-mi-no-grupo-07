@@ -10,6 +10,7 @@ import org.Agregador.models.repository.IFuenteRepository;
 import org.Agregador.models.repository.IHechoRepository;
 import org.Agregador.services.IAServiceDinamica;
 import org.Agregador.services.IAServiceEstatica;
+import org.Agregador.services.IAServiceProxy;
 import org.Agregador.services.IAgregadorService;
 import org.springframework.stereotype.Service;
 import org.Agregador.helpers.NormalizadorStrings;
@@ -35,6 +36,7 @@ public class AgregadorService implements IAgregadorService {
       public IAServiceDinamica serviceDinamica;
 
       public IAServiceEstatica serviceEstatica;
+
       //@Autowired
       public NormalizadorStrings normalizador;
       public IFuenteRepository fuenteRepository;
@@ -60,7 +62,6 @@ public class AgregadorService implements IAgregadorService {
                   .collectList();
       }
       public Hecho InputEstaticaToHecho(HechoEstaticoDTO dto, TipoOrigen tipoOrigen) {
-          Fuente fuente;
           Categoria categoria;
           String titulo = Optional.ofNullable(dto.getTitulo()).map(normalizador::normalizar).orElse(null);
           String descr = Optional.ofNullable(dto.getDescripcion()).map(normalizador::normalizar).orElse(null);
@@ -83,13 +84,8 @@ public class AgregadorService implements IAgregadorService {
           LocalDateTime fechaActualizacion = Optional.ofNullable(dto.getUpdated_at())
                   .map(LocalDateTime::parse)
                   .orElse(null);
+          Fuente fuente = fuenteRepository.obtenerFuentePorRuta(dto.getRuta_fuente());
 
-          if(dto.getRuta_fuente() != null && !fuenteRepository.existe(dto.getRuta_fuente())){
-              fuente = new Fuente(TipoFuente.ESTATICA, dto.getRuta_fuente());
-              fuenteRepository.guardar(fuente);
-          }
-          else
-              fuente = fuenteRepository.obtenerFuentePorRuta(dto.getRuta_fuente());
           //System.out.println("NO ROMPO PORQUE ACEPTO NULLS, GIL" );
           return new Hecho(dto.getId(),titulo, descr, categoriaRepository.buscarTipo(tipoCategoria), ubicacion, tipoOrigen, fechaDelHecho, fechaDeCarga, fechaActualizacion, fuente);
 
@@ -128,7 +124,7 @@ public class AgregadorService implements IAgregadorService {
                 .map(this::mapperContenidoMultimedia)
                 .toList();
 
-        return new Hecho(dto.getId(), titulo, descr, categoria, ubicacion ,tipoOrigen, fechaDelHecho, fechaDeCarga,  fechaActualizacion,  contenidosMultimedia);
+        return new Hecho(dto.getId(), titulo, descr, categoria, ubicacion ,tipoOrigen, fechaDelHecho, fechaDeCarga,  fechaActualizacion,  contenidosMultimedia, fuenteRepository.obtenerFuenteDinamica());
 
     }
     public Mono<List<Hecho>> InputsDinamicaToHechos(Mono<List<HechoDinamicoDTO>> dtos, TipoOrigen tipoOrigen) {
@@ -269,6 +265,8 @@ public class AgregadorService implements IAgregadorService {
 
     return contenidoMultimedia;
   }
+
+
 
 }
 

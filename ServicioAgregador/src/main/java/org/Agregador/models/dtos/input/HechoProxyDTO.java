@@ -13,4 +13,5 @@ public class HechoProxyDTO {
     private String fecha_hecho;
     private String created_at;
     private String updated_at;
+    private String rutaFuente;
 }

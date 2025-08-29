@@ -66,7 +66,7 @@ class AgregadorAdministrativoTests {
     IHechoRepository hechoRepository = new HechoRepository();
     IColeccionService coleccionService = new ColeccionService(hechoRepository, coleccionesRepository, categoriaRepository, normalizador, fuenteRepository);
     IAServiceSolicitudEliminacion solicitudService = new AServiceSolicitudEliminacion(solicitudEliminacionRepository, mock(UsuarioRepository.class), mock(AdministradorRepository.class), hechoRepository, mock(DetectorSpam.class));
-    AgregadorControllerAdministrativo agregadorAdministrativoController = new AgregadorControllerAdministrativo(coleccionService, solicitudService);
+    AgregadorControllerAdministrativo agregadorAdministrativoController = new AgregadorControllerAdministrativo(coleccionService, solicitudService, mock(FuenteService.class));
 
 //    AServiceEstatica aServiceEstatica = new AServiceEstatica();
 //    AServiceDinamica aServiceDinamica = new AServiceDinamica();
@@ -226,7 +226,6 @@ class AgregadorAdministrativoTests {
 
 	}
 
-	//TODO: API de Metamapa
 
 
 

@@ -34,7 +34,7 @@ public class Hecho {
 
 
     // CONSTRUCTOR PARA HECHO PROXY
-    public Hecho(Long idExterno, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, LocalDateTime fechaActualizacion) {
+    public Hecho(Long idExterno, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, LocalDateTime fechaActualizacion, Fuente fuente) {
         this.idExterno =  idExterno;
         this.id = null;
         this.titulo = titulo;
@@ -45,14 +45,14 @@ public class Hecho {
         this.etiqueta = new ArrayList<>();
         this.fechaActualizacion = fechaActualizacion;
         this.fechaDeCarga = fechaDeCarga;
-     //   this.fuente = fuente;
+        this.fuente = fuente;
         this.eliminado = false;
         this.tipoConsensos = new HashSet<>();
         this.contenidosMultimedia = new ArrayList<>();
     }
 
     // CONSTRUCTOR PARA HECHO DINAMICO
-    public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, LocalDateTime fechaActualizacion, List<ContenidoMultimedia> contenidosMultimedia) {
+    public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, LocalDateTime fechaActualizacion, List<ContenidoMultimedia> contenidosMultimedia, Fuente fuente) {
         this.idExterno = id;
         this.titulo = titulo;
         this.descripcion = descripcion;
@@ -66,6 +66,7 @@ public class Hecho {
         this.eliminado = false;
         this.tipoConsensos = new HashSet<>();
         this.contenidosMultimedia = contenidosMultimedia;
+        this.fuente = fuente;
     }
 
     // CONSTRUCTOR PARA HECHO ESTATICO

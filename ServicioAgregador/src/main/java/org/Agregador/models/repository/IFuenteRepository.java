@@ -2,16 +2,18 @@ package org.Agregador.models.repository;
 
 import org.Agregador.models.entities.Coleccion.Coleccion;
 import org.Agregador.models.entities.Coleccion.Fuente;
+import org.Agregador.models.repository.impl.FuenteRepository;
 
 import java.util.List;
 
 public interface IFuenteRepository {
-    public Fuente obtenerFuentePorId(Long id);
-    public Fuente obtenerFuentePorRuta(String ruta);
-    public Boolean existeFuente(Long id);
-    public List<Fuente> buscarATodos();
-    public void guardar(Fuente fuente);
-    public Boolean existe(String ruta);
-    public List<Fuente> obtenerFuentes(List<Long> fuentesId);
+     //Fuente obtenerFuentePorId(Long id);
+     Fuente obtenerFuentePorRuta(String ruta);
+   //  Boolean existeFuente(Long id);
+     List<Fuente> buscarATodos();
+     void guardar(Fuente fuente);
+     Boolean existe(String ruta);
+     List<Fuente> obtenerFuentes(List<Long> fuentesId);
+     Fuente obtenerFuenteDinamica();
 
 }

@@ -1,6 +1,7 @@
 package org.Agregador.models.repository.impl;
 
 import org.Agregador.models.entities.Coleccion.Fuente;
+import org.Agregador.models.entities.Coleccion.TipoFuente;
 import org.Agregador.models.repository.IFuenteRepository;
 import org.springframework.stereotype.Repository;
 
@@ -14,16 +15,21 @@ public class FuenteRepository implements IFuenteRepository {
     private  final AtomicLong idGenerator = new AtomicLong(1);
 
     public FuenteRepository(){this.fuentes = new ArrayList<>();}
-    @Override
-    public Fuente obtenerFuentePorId(Long id){
-        return fuentes.stream().filter(fuente -> fuente.getIdExterno().equals(id)).findFirst().orElse(null);
-    }
+//    @Override
+//    public Fuente obtenerFuentePorId(Long id){
+//        return fuentes.stream().filter(fuente -> fuente.getIdExterno().equals(id)).findFirst().orElse(null);
+//    }
 
 
     @Override
     public void guardar(Fuente fuente){
         fuente.setIdInterno(idGenerator.getAndIncrement());
         this.fuentes.add(fuente);
+    }
+
+    @Override
+    public Fuente obtenerFuenteDinamica(){
+        return fuentes.stream().filter(fuente -> fuente.getTipoFuente().equals(TipoFuente.DINAMICA)).findFirst().orElse(null);
     }
 
     @Override
@@ -35,11 +41,11 @@ public class FuenteRepository implements IFuenteRepository {
         return this.fuentes;
     }
 
-    @Override
-    public Boolean existeFuente(Long id){
-        return fuentes.stream().anyMatch(fuente -> fuente.getIdExterno().equals(id));
-    }
-
+//    @Override
+//    public Boolean existeFuente(Long id){
+//        return fuentes.stream().anyMatch(fuente -> fuente.getIdExterno().equals(id));
+//    }
+//
     @Override
     public Boolean existe(String ruta){return fuentes.stream().anyMatch(fuente -> fuente.getRuta().matches(ruta));}
 

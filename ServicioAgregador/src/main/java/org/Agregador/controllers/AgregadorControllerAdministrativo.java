@@ -2,10 +2,13 @@ package org.Agregador.controllers;
 
 import org.Agregador.models.dtos.input.ColeccionInputDTO;
 import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
+import org.Agregador.models.dtos.input.RutaFuenteDTO;
 import org.Agregador.models.dtos.output.ColeccionOutputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.services.IAServiceSolicitudEliminacion;
 import org.Agregador.services.IColeccionService;
+import org.Agregador.services.IFuenteService;
+import org.Agregador.services.impl.FuenteService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,10 +21,12 @@ public class AgregadorControllerAdministrativo {
     private final IColeccionService coleccionService;
     //@Autowired
     private final IAServiceSolicitudEliminacion serviceSolicitudEliminacion;
+    private final IFuenteService fuenteService;
 
-    public AgregadorControllerAdministrativo(IColeccionService coleccionService, IAServiceSolicitudEliminacion solicitud){
+    public AgregadorControllerAdministrativo(IColeccionService coleccionService, IAServiceSolicitudEliminacion solicitud, IFuenteService fuenteService){
         this.coleccionService = coleccionService;
         this.serviceSolicitudEliminacion = solicitud;
+        this.fuenteService = fuenteService;
     }
 
     @PostMapping("/api/coleccion")
@@ -91,6 +96,12 @@ public class AgregadorControllerAdministrativo {
         coleccionService.eliminarFuente(idCole, rutaFuente);
     }
 
+    // OBTENER LAS FUENTES DE LOS SERVICIOS ESTÁTICO Y PROXY
+    // LAS CARGA EL ADMIN
+    @PostMapping("/fuentes")
+    public void cargarFuentes(@RequestBody List<RutaFuenteDTO> rutas){
+        fuenteService.cargarFuentes(rutas);
+    }
 
 
     //SOLICITUDES

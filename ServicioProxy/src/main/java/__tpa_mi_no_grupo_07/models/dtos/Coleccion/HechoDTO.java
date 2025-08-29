@@ -3,6 +3,7 @@ package __tpa_mi_no_grupo_07.models.dtos.Coleccion;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import __tpa_mi_no_grupo_07.models.entities.Coleccion.ContenidoMultimedia;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
@@ -20,5 +21,6 @@ public class HechoDTO {
     private String fecha_hecho;
     private String created_at;
     private String updated_at;
+    private String rutaFuente;
 
 }

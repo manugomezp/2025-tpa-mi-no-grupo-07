@@ -21,14 +21,14 @@ import java.util.Optional;
 public class AServiceProxy implements IAServiceProxy {
 
     private final ICategoriaRepository categoriaRepository;
-    //private final IFuenteRepository fuenteRepository;
+    private final IFuenteRepository fuenteRepository;
     NormalizadorStrings  normalizador;
     private final WebClient proxyWebClient;
 
     public AServiceProxy(WebClient.Builder webClientBuilder, ICategoriaRepository categoriaRepository, IFuenteRepository fuenteRepository,  NormalizadorStrings normalizador) {
         this.proxyWebClient = webClientBuilder.baseUrl("http://localhost:8040").build();
         this.categoriaRepository = categoriaRepository;
-       // this.fuenteRepository = fuenteRepository;
+        this.fuenteRepository = fuenteRepository;
         this.normalizador = normalizador;
     }
 
@@ -54,7 +54,7 @@ public class AServiceProxy implements IAServiceProxy {
                 //  .flatMapMany(dto -> Flux.fromIterable(dto.getData())) // de Mono<List<DTO>> a Flux<DTO>
             .map(this::DTOtoHecho)// convierte cada DTO a Hecho
             .collectList()
-                .doOnNext(hechos -> System.out.println("CANTIDAD EN OBTENERHECHOSPROXY: " + hechos.size())); // vuelve a Mono<List<Hecho>>
+                .doOnNext(hechos -> System.out.println("CANTIDAD EN OBTENER HECHOS PROXY: " + hechos.size())); // vuelve a Mono<List<Hecho>>
     }
 
 
@@ -81,8 +81,9 @@ public class AServiceProxy implements IAServiceProxy {
         LocalDateTime fechaActualizacion = Optional.ofNullable(dto.getUpdated_at())
                 .map(LocalDateTime::parse)
                 .orElse(null);
+        Fuente fuente = fuenteRepository.obtenerFuentePorRuta(dto.getRutaFuente());
 
-        return new Hecho(id, titulo, descr, categoriaRepository.buscarTipo(tipoCategoria), ubicacion, fechaDelHecho, fechaDeCarga, fechaActualizacion);
+        return new Hecho(id, titulo, descr, categoriaRepository.buscarTipo(tipoCategoria), ubicacion, fechaDelHecho, fechaDeCarga, fechaActualizacion, fuente);
 
 
     }
