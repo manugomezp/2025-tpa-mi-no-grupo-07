@@ -29,4 +29,10 @@ public class FuenteRepository implements IFuenteRepository{
         this.fuentes.remove(fuente);
     }
 
+    // MANU -- 29-08
+    @Override
+    public Boolean existe(String ruta) {
+        return fuentes.stream().anyMatch(fuente -> fuente.getRuta().equals(ruta));
+    }
+
 }

@@ -15,6 +15,7 @@ public class ProxyController{
     public ProxyController(IAServiceProxy serviceProxy){
         this.aServiceProxy = serviceProxy;
     }
+
     @PostMapping("/hechos/proxy")
     public Mono<List<Hecho>> pedirHechos(@RequestBody QueryParamsHechoInputDTO queryParamsHechoInputDTO) {
         return aServiceProxy.obtenerHechosProxy(queryParamsHechoInputDTO);

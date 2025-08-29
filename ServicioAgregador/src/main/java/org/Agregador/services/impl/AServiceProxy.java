@@ -4,6 +4,7 @@ package org.Agregador.services.impl;
 import org.Agregador.helpers.NormalizadorStrings;
 import org.Agregador.models.dtos.input.HechoProxyDTO;
 import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
+import org.Agregador.models.dtos.output.RutaFuenteODTO;
 import org.Agregador.models.entities.Coleccion.*;
 import org.Agregador.models.repository.ICategoriaRepository;
 import org.Agregador.models.repository.IFuenteRepository;
@@ -55,6 +56,16 @@ public class AServiceProxy implements IAServiceProxy {
             .map(this::DTOtoHecho)// convierte cada DTO a Hecho
             .collectList()
                 .doOnNext(hechos -> System.out.println("CANTIDAD EN OBTENER HECHOS PROXY: " + hechos.size())); // vuelve a Mono<List<Hecho>>
+    }
+
+    @Override
+    public Mono<Void> enviarFuentes(List<RutaFuenteODTO> rutas) {
+        return proxyWebClient
+                .post()
+                .uri("http://localhost:8020/cargarFuentes")
+                .bodyValue(rutas)
+                .retrieve()
+                .bodyToMono(Void.class);
     }
 
 

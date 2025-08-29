@@ -2,6 +2,7 @@ package __tpa_mi_no_grupo_07.controllers;
 
 import java.util.List;
 
+import __tpa_mi_no_grupo_07.models.dtos.Fuente.RutaDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
@@ -29,8 +30,14 @@ public class ProxyController {
       return true;
     }
 
+//    @PostMapping("/fuentes")
+//    public Long cargarFuente(@RequestParam String nombre, @RequestParam String ruta) {
+//      return fuenteService.cargarFuente(nombre, ruta);
+//    }
+
+    // MANU-- 29-08
     @PostMapping("/fuentes")
-    public Long cargarFuente(@RequestParam String nombre, @RequestParam String ruta) {
-      return fuenteService.cargarFuente(nombre, ruta);
+    public void cargarFuente(@RequestBody List<RutaDTO> rutas) {
+        fuenteService.cargarFuentes(rutas);
     }
 }

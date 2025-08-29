@@ -6,6 +6,6 @@ import org.Agregador.models.entities.Coleccion.Fuente;
 import java.util.List;
 
 public interface IFuenteService {
-    void enviarFuentes();
+    void enviarFuentes(List<RutaFuenteDTO> rutas);
     void cargarFuentes(List<RutaFuenteDTO> rutas);
 }

@@ -1,11 +1,13 @@
 package org.Agregador.services;
 
 import org.Agregador.models.dtos.input.HechoEstaticoDTO;
+import org.Agregador.models.dtos.output.RutaFuenteODTO;
 import reactor.core.publisher.Mono;
 
 import java.util.List;
 
 public interface IAServiceEstatica {
 
-    public Mono<List<HechoEstaticoDTO>> obtenerHechosEstatica();
+     Mono<List<HechoEstaticoDTO>> obtenerHechosEstatica();
+     Mono<Void> enviarFuentes(List<RutaFuenteODTO> rutas);
 }

@@ -2,10 +2,10 @@ package org.Agregador.services.impl;
 
 import org.Agregador.helpers.NormalizadorStrings;
 import org.Agregador.models.dtos.input.RutaFuenteDTO;
+import org.Agregador.models.dtos.output.RutaFuenteODTO;
 import org.Agregador.models.entities.Coleccion.Fuente;
 import org.Agregador.models.entities.Coleccion.TipoFuente;
 import org.Agregador.models.repository.IFuenteRepository;
-import org.Agregador.models.repository.impl.FuenteRepository;
 import org.Agregador.services.IAServiceEstatica;
 import org.Agregador.services.IAServiceProxy;
 import org.Agregador.services.IFuenteService;
@@ -29,8 +29,20 @@ public class FuenteService implements IFuenteService {
     }
 
     @Override
-    public void enviarFuentes() {
-        //TODO
+    public void enviarFuentes(List<RutaFuenteDTO> rutas) {
+        List<RutaFuenteODTO> rutasEstatica = rutas.stream()
+                .filter(ruta -> obtenerTipoFuente(ruta.getTipo()).equals(TipoFuente.ESTATICA))
+                .map(rutaFuenteDTO -> new RutaFuenteODTO(rutaFuenteDTO.getRuta()))
+                .toList();
+        List<RutaFuenteODTO> rutasProxy = rutas.stream()
+                .filter(ruta -> obtenerTipoFuente(ruta.getTipo()).equals(TipoFuente.PROXY))
+                .map(rutaFuenteDTO -> new  RutaFuenteODTO(rutaFuenteDTO.getRuta()))
+                .toList();
+        // A VER... El método enviar fuentes va a terminar de ejecutar y los ...enviarFuentes
+        // se separan del flujo mediante el .block()
+
+        serviceEstatica.enviarFuentes(rutasEstatica).subscribe();
+        serviceProxy.enviarFuentes(rutasProxy).subscribe();
     }
 
     @Override
@@ -41,6 +53,7 @@ public class FuenteService implements IFuenteService {
                 Fuente fuente = new Fuente(tipoFuente, ruta.getRuta());
                 fuenteRepository.guardar(fuente);
             }
+            this.enviarFuentes(rutas);
         }
     }
 

@@ -1,5 +1,6 @@
 package __tpa_mi_no_grupo_07.services.impl;
 
+import __tpa_mi_no_grupo_07.models.dtos.Fuente.RutaDTO;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
 import __tpa_mi_no_grupo_07.models.repository.IFuenteRepository;
 import __tpa_mi_no_grupo_07.models.repository.IHechoRepository;
@@ -67,6 +68,17 @@ public class FuenteService implements IFuenteService{
     @Override
     public void borrarHecho(String hecho_id){
         hechoRepository.borrar_por_ID(Long.parseLong(hecho_id));
+    }
+
+
+    // MANU-- 29-08
+    @Override
+    public void cargarFuentes(List<RutaDTO> rutas) {
+        for(RutaDTO ruta : rutas){
+            if(!fuenteRepository.existe(ruta.getRuta())) {
+               // TODO instanciar fuente y guardarla en el REPO
+            }
+        }
     }
 
     private HechoDTO hechoToDTO(Hecho hecho) {
