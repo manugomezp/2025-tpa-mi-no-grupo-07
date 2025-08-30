@@ -35,4 +35,9 @@ public class FuenteRepository implements IFuenteRepository{
         return fuentes.stream().anyMatch(fuente -> fuente.getRuta().equals(ruta));
     }
 
+    @Override
+    public Fuente buscarPorID(Long id) {
+        return this.fuentes.stream().filter(fuente -> fuente.getId().equals(id)).findFirst().orElse(null);
+    }
+
 }

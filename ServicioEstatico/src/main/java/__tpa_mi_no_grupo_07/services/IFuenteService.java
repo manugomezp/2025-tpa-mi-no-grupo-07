@@ -21,7 +21,10 @@ public interface IFuenteService {
 
     public void borrarHechos(List<HechoDTO> hechos);
 
-    public void borrarHecho(String hecho_id);
+
+    public void borrarHecho(Long hecho_id);
+
+    public void borrarFuente(Long fuente_id);
 
     public Fuente DTOToFuente(FuenteDTO fuente);
 

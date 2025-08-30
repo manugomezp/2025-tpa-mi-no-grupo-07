@@ -43,8 +43,14 @@ public class EstaticoController{
     }
 
     @DeleteMapping("/hechos/{hecho_id}")
-    public boolean eliminarHecho(@PathVariable String hecho_id) {
+    public boolean eliminarHecho(@PathVariable Long hecho_id) {
         fuenteService.borrarHecho(hecho_id);
+      return true;
+    }
+
+    @DeleteMapping("/fuentes/{fuente_id}")
+    public boolean eliminarFuente(@PathVariable Long fuente_id) {
+        fuenteService.borrarFuente(fuente_id);
       return true;
     }
 

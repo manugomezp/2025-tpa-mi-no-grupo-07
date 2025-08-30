@@ -40,4 +40,10 @@ public class ProxyController {
     public List<Long> cargarFuente(@RequestBody List<RutaDTO> rutas) {
         return fuenteService.cargarFuentes(rutas);
     }
+
+    @DeleteMapping("/fuentes/{fuente_id}")
+    public boolean eliminarFuente(@PathVariable Long fuente_id) {
+        fuenteService.borrarFuente(fuente_id);
+      return true;
+    }
 }

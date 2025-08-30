@@ -8,4 +8,5 @@ public interface IFuenteRepository {
     public Long guardar(Fuente fuente);
     public void borrar(Fuente fuente);
     public List<Fuente> buscarATodos();
+    public Fuente buscarPorID(Long id);
 }

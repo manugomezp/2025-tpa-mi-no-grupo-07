@@ -97,6 +97,15 @@ public class FuenteService implements IFuenteService{
                fuenteDTO.getRuta());
     }
 
+    @Override
+    public void borrarFuente(Long fuente_id) {
+        var fuente = this.fuenteRepository.buscarPorID(fuente_id);
+        var hechos = this.hechoRepository.buscarPorFuente(fuente_id.toString ());
+        hechos.forEach(hecho -> hechoRepository.borrar_por_ID(hecho.getId()));
+
+        fuenteRepository.borrar(fuente);
+    }
+
     
 
 }

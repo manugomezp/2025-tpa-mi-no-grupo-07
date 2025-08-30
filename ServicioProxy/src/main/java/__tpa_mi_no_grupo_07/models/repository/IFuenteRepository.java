@@ -6,4 +6,5 @@ public interface IFuenteRepository {
     public void guardar(Fuente fuente);
     public void borrar(Fuente fuente);
     Boolean existe(String ruta);
+    public Fuente buscarPorID(Long id);
 }

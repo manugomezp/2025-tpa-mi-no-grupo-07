@@ -67,12 +67,23 @@ public class FuenteService implements IFuenteService{
     public void borrarHechos(List<HechoDTO> hechos){
         hechos.forEach(hecho -> hechoRepository.borrar_por_ID(hecho.getId()));
     }
-    
+
+
     @Override
-    public void borrarHecho(String hecho_id){
-        hechoRepository.borrar_por_ID(Long.parseLong(hecho_id));
+    public void borrarHecho(Long hecho_id){
+        hechoRepository.borrar_por_ID(hecho_id);
     }
 
+    @Override
+    public void borrarFuente(Long fuente_id){
+        
+        var fuente = this.fuenteRepository.buscarPorID(fuente_id);
+        var hechos = this.hechoRepository.buscarPorFuente(fuente.getId().toString());
+
+        hechos.forEach(hecho -> hechoRepository.borrar_por_ID(hecho.getId()));
+        
+        fuenteRepository.borrar(fuente);
+    }
 
     private HechoDTO hechoToDTO(Hecho hecho) {
         var hechoDTO = new HechoDTO();
