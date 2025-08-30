@@ -71,14 +71,10 @@ public class FuenteService implements IFuenteService{
     }
 
 
-    // MANU-- 29-08
+    
     @Override
-    public void cargarFuentes(List<RutaDTO> rutas) {
-        for(RutaDTO ruta : rutas){
-            if(!fuenteRepository.existe(ruta.getRuta())) {
-               // TODO instanciar fuente y guardarla en el REPO
-            }
-        }
+    public List<Long> cargarFuentes(List<RutaDTO> rutas) {
+        return rutas.stream().map(ruta -> this.cargarFuente(ruta.getNombre(), ruta.getRuta())).toList();
     }
 
     private HechoDTO hechoToDTO(Hecho hecho) {

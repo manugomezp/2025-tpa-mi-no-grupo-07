@@ -37,7 +37,7 @@ public class ProxyController {
 
     // MANU-- 29-08
     @PostMapping("/fuentes")
-    public void cargarFuente(@RequestBody List<RutaDTO> rutas) {
-        fuenteService.cargarFuentes(rutas);
+    public List<Long> cargarFuente(@RequestBody List<RutaDTO> rutas) {
+        return fuenteService.cargarFuentes(rutas);
     }
 }
