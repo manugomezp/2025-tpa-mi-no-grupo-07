@@ -2,6 +2,7 @@ package org.Agregador.services.impl;
 
 import org.Agregador.helpers.NormalizadorStrings;
 import org.Agregador.models.dtos.input.RutaFuenteDTO;
+import org.Agregador.models.dtos.output.FuenteDTO;
 import org.Agregador.models.dtos.output.RutaFuenteODTO;
 import org.Agregador.models.entities.Coleccion.Fuente;
 import org.Agregador.models.entities.Coleccion.TipoFuente;
@@ -11,6 +12,7 @@ import org.Agregador.services.IAServiceProxy;
 import org.Agregador.services.IFuenteService;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -56,6 +58,34 @@ public class FuenteService implements IFuenteService {
             this.enviarFuentes(rutas);
         }
     }
+
+    @Override
+    public void eliminarFuente(Long id){
+        fuenteRepository.eliminar(id);
+        Fuente fuente = fuenteRepository.obtenerFuentePorId(id);
+        if(fuente.getTipoFuente().equals(TipoFuente.ESTATICA))
+            serviceEstatica.bajaFuente(fuente.getRuta()).subscribe();
+        else if(fuente.getTipoFuente().equals(TipoFuente.PROXY))
+            serviceProxy.bajaFuente(fuente.getRuta()).subscribe();
+    }
+
+    @Override
+    public List<FuenteDTO> buscar(){
+       List<Fuente> fuentes = fuenteRepository.buscarATodos();
+
+       return fuentes.stream().map(this::fuenteToDTO).toList();
+    }
+
+    public FuenteDTO fuenteToDTO(Fuente fuente){
+        FuenteDTO dto = new FuenteDTO();
+
+        dto.setNombre(fuente.getNombre());
+        dto.setId(fuente.getIdInterno());
+        dto.setRuta(fuente.getRuta());
+        return dto;
+    }
+
+
 
     public TipoFuente obtenerTipoFuente(String tipo){
         return switch (tipo) {

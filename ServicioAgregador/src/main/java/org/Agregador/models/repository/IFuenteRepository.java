@@ -7,7 +7,7 @@ import org.Agregador.models.repository.impl.FuenteRepository;
 import java.util.List;
 
 public interface IFuenteRepository {
-     //Fuente obtenerFuentePorId(Long id);
+     Fuente obtenerFuentePorId(Long id);
      Fuente obtenerFuentePorRuta(String ruta);
    //  Boolean existeFuente(Long id);
      List<Fuente> buscarATodos();
@@ -15,5 +15,6 @@ public interface IFuenteRepository {
      Boolean existe(String ruta);
      List<Fuente> obtenerFuentes(List<Long> fuentesId);
      Fuente obtenerFuenteDinamica();
+     void eliminar(Long id);
 
 }

@@ -95,13 +95,6 @@ public class AgregadorControllerAdministrativo {
         coleccionService.eliminarFuente(idCole, rutaFuente);
     }
 
-    // OBTENER LAS FUENTES DE LOS SERVICIOS ESTÁTICO Y PROXY
-    // LAS CARGA EL ADMIN
-    @PostMapping("/fuentes")
-    public void cargarFuentes(@RequestBody List<RutaFuenteDTO> rutas){
-        fuenteService.cargarFuentes(rutas);
-    }
-
 
     //SOLICITUDES
     @PostMapping("/solicitudes/{identificador}/aceptar")

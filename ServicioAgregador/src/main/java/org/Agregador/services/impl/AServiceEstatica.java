@@ -1,8 +1,10 @@
 package org.Agregador.services.impl;
 
+
 import org.Agregador.models.dtos.input.HechoEstaticoDTO;
 import org.Agregador.models.dtos.output.RutaFuenteODTO;
 import org.Agregador.services.IAServiceEstatica;
+import org.springframework.http.HttpMethod;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
@@ -36,8 +38,18 @@ public class AServiceEstatica implements IAServiceEstatica {
     public Mono<Void> enviarFuentes(List<RutaFuenteODTO> rutas) {
         return estaticaWebClient
                 .post()
-                .uri("http://localhost:8020/cargarFuentes")
+                .uri("http://localhost:8020/fuentes")
                 .bodyValue(rutas)
+                .retrieve()
+                .bodyToMono(Void.class);
+    }
+
+    @Override
+    public Mono<Void> bajaFuente(String ruta) {
+        return estaticaWebClient
+                .method(HttpMethod.DELETE)
+                .uri("http://localhost:8020/fuente")
+                .bodyValue(ruta)
                 .retrieve()
                 .bodyToMono(Void.class);
     }

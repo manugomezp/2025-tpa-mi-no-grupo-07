@@ -15,10 +15,10 @@ public class FuenteRepository implements IFuenteRepository {
     private  final AtomicLong idGenerator = new AtomicLong(1);
 
     public FuenteRepository(){this.fuentes = new ArrayList<>();}
-//    @Override
-//    public Fuente obtenerFuentePorId(Long id){
-//        return fuentes.stream().filter(fuente -> fuente.getIdExterno().equals(id)).findFirst().orElse(null);
-//    }
+    @Override
+    public Fuente obtenerFuentePorId(Long id){
+        return fuentes.stream().filter(fuente -> fuente.getIdExterno().equals(id)).findFirst().orElse(null);
+    }
 
 
     @Override
@@ -30,6 +30,11 @@ public class FuenteRepository implements IFuenteRepository {
     @Override
     public Fuente obtenerFuenteDinamica(){
         return fuentes.stream().filter(fuente -> fuente.getTipoFuente().equals(TipoFuente.DINAMICA)).findFirst().orElse(null);
+    }
+
+    @Override
+    public void eliminar(Long id) {
+
     }
 
     @Override

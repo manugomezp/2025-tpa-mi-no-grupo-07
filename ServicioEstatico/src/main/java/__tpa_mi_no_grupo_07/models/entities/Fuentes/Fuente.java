@@ -4,13 +4,18 @@ package __tpa_mi_no_grupo_07.models.entities.Fuentes;
 import java.util.List;
 
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
+import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
+
+@Table
 public class Fuente {
     @Getter
     @Setter
+    @Id
     private Long id;
+
     private String nombre;
     @Getter
     private TipoFuente tipo;

@@ -10,4 +10,5 @@ public interface IAServiceProxy {
 
     Mono<List<Hecho>> obtenerHechosProxy(QueryParamsHechoInputDTO queryParamsHechoInputDTO);
     Mono<Void> enviarFuentes(List<RutaFuenteODTO> rutas);
+    Mono<Void> bajaFuente(String ruta);
 }

@@ -19,8 +19,8 @@ public class ProxyController{
     @PostMapping("/hechos/proxy")
     public Mono<List<Hecho>> pedirHechos(@RequestBody QueryParamsHechoInputDTO queryParamsHechoInputDTO) {
         return aServiceProxy.obtenerHechosProxy(queryParamsHechoInputDTO);
-
     }
+
 
 
 

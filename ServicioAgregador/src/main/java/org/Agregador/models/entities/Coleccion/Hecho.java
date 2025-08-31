@@ -1,7 +1,10 @@
 package org.Agregador.models.entities.Coleccion;
 
 
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -11,25 +14,65 @@ import java.util.Set;
 
 @Getter
 @Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Entity
+@Table(name="hecho")
 public class Hecho {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(name="id_externo")
     private Long idExterno;
+
+    @Column(name="titulo")
     private String titulo;
+
+    @Column(name="descripcion")
     private String descripcion;
+
+
+    @ManyToOne(fetch=FetchType.EAGER)
+    @JoinColumn(name = "categoria_id", nullable = false)
     private Categoria categoria;
+
+    @OneToMany(mappedBy="contenido_multimedia")
     private List<ContenidoMultimedia> contenidosMultimedia;
+
+    @Column(nullable=false)
     private LocalDateTime fechaDelHecho;
+    @Column(nullable=false)
     private LocalDateTime fechaDeCarga;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name="fuente_id", nullable = false)
     private Fuente fuente;
     // El hecho tiene que saber de qué fuente viene. En caso de ser eliminado (soft-delete)
     // La instancia de fuente tiene que saber que ese Hecho no debe volver a ser enviado al Agregador.
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name="ubicacion_id", nullable = false)
     private Ubicacion ubicacion;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable=false)
     private TipoOrigen origen;
+
+    @Column
     private Boolean eliminado;
+
+    @OneToMany(fetch = FetchType.EAGER, mappedBy = "hecho")
     private List<Etiqueta> etiqueta;
+
+    @Column
     private LocalDateTime fechaActualizacion;
+
+    @Column
     private Boolean procesado;
     // Agrego lista de criterios que cumple
+
+    @Enumerated(EnumType.STRING)
+    @Column
     private Set<TipoConsenso> tipoConsensos; //SET DADO QUE UN MISMO CONSENSO NO PUEDE APARECER DOS VECES
 
 

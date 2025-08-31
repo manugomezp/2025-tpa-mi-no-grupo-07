@@ -1,11 +1,20 @@
 package org.Agregador.models.entities.Coleccion;
 
 
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 @Getter
+@AllArgsConstructor
+@NoArgsConstructor(force = true)
+@Entity
+@Table(name="ubicacion")
 public class Ubicacion {
-
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
   private String referencia;
   private final Double latitud;
   private final Double longitud;

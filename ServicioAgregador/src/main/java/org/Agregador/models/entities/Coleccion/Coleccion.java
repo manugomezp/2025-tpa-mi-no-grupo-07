@@ -1,6 +1,9 @@
 
 package org.Agregador.models.entities.Coleccion;
 
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 import org.Agregador.models.entities.CriteriosPertenencia.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -10,13 +13,24 @@ import java.util.stream.Collectors;
 
 @Setter
 @Getter
+@AllArgsConstructor
+@NoArgsConstructor
+@Entity
+@Table(name = "coleccion")
 public class Coleccion {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column
     private String handle;
+    //TODO
     private List<Hecho> hechos;
+    @Column(name = "titulo")
     private String titulo;
+    @Column(name = "descripcion")
     private String descripcion;
+    //TODO
     private List<Fuente> fuentes;
+
     private CriterioDePertenencia criterioDePertenencia;
     private TipoConsenso tipoConsenso;
 

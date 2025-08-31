@@ -9,6 +9,7 @@ import org.Agregador.models.entities.Coleccion.*;
 import org.Agregador.models.repository.ICategoriaRepository;
 import org.Agregador.models.repository.IFuenteRepository;
 import org.Agregador.services.IAServiceProxy;
+import org.springframework.http.HttpMethod;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
@@ -62,7 +63,7 @@ public class AServiceProxy implements IAServiceProxy {
     public Mono<Void> enviarFuentes(List<RutaFuenteODTO> rutas) {
         return proxyWebClient
                 .post()
-                .uri("http://localhost:8020/cargarFuentes")
+                .uri("http://localhost:8040/fuentes")
                 .bodyValue(rutas)
                 .retrieve()
                 .bodyToMono(Void.class);
@@ -97,6 +98,16 @@ public class AServiceProxy implements IAServiceProxy {
         return new Hecho(id, titulo, descr, categoriaRepository.buscarTipo(tipoCategoria), ubicacion, fechaDelHecho, fechaDeCarga, fechaActualizacion, fuente);
 
 
+    }
+
+    @Override
+    public Mono<Void> bajaFuente(String ruta) {
+        return proxyWebClient
+                .method(HttpMethod.DELETE)
+                .uri("http://localhost:8040/fuente")
+                .bodyValue(ruta)
+                .retrieve()
+                .bodyToMono(Void.class);
     }
 
     /// --> Por ahora consideramos que los hechos que vienen de PROXY no tienen multimedia.
