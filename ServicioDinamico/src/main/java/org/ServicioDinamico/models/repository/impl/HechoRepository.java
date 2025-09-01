@@ -54,7 +54,7 @@ public class HechoRepository implements IHechoRepository {
     @Override
     public List<Hecho> buscarATodos() {
         System.out.println(">>> CANTIDAD DE HECHOS EN REPOSITORY " + this.hechos.size());
-        return this.hechos.stream().filter(hecho -> !hecho.getEliminado() && hecho.getValidado()).toList();
+        return this.hechos.stream().filter(hecho -> !hecho.getEliminado() && hecho.getValidado()).toList(); //Revisar si cambiamos acá entre buscar todos y buscar validados
     }
 
     @Override

@@ -1,7 +1,10 @@
 package org.ServicioDinamico.models.entities.Hechos;
 
 
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.ServicioDinamico.models.entities.Hechos.Ubicacion;
 
@@ -12,20 +15,54 @@ import java.util.Objects;
 
 @Getter
 @Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Entity
+@Table(name="hecho")
 public class Hecho {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(name="titulo")
     private String titulo;
+
+    @Column(name="descripcion")
     private String descripcion;
+
+    @ManyToOne(fetch=FetchType.EAGER)
+    @JoinColumn(name = "categoria_id", nullable = false)
     private Categoria categoria;
+
+    @OneToMany(mappedBy="contenido_multimedia")
     private List<ContenidoMultimedia> contenidosMultimedia;
+
+    @Column(nullable=false)
     private LocalDateTime fechaDelHecho;
+
+    @Column(nullable=false)
     private LocalDateTime fechaDeCarga;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name="ubicacion_id", nullable = false)
     private Ubicacion ubicacion;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable=false)
     private TipoOrigen origen;
+
+    @Column(name="eliminado")
     private Boolean eliminado ;
+
+    @Column(name="validado")
     private Boolean validado;
+
+    @OneToMany(fetch = FetchType.EAGER, mappedBy = "hecho")
     private List<Etiqueta> etiqueta;
+
+    @Column(name="fecha_actualizacion")
     private LocalDateTime fechaActualizacion;
+
+    @Column(name="procesado")
     private Boolean procesado;
 
 

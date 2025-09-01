@@ -25,7 +25,7 @@ public class Hecho {
     @Column(name="id_externo")
     private Long idExterno;
 
-    @Column(name="titulo")
+
     private String titulo;
 
     @Column(name="descripcion")
@@ -58,16 +58,16 @@ public class Hecho {
     @Column(nullable=false)
     private TipoOrigen origen;
 
-    @Column
+    @Column(name="eliminado")
     private Boolean eliminado;
 
     @OneToMany(fetch = FetchType.EAGER, mappedBy = "hecho")
     private List<Etiqueta> etiqueta;
 
-    @Column
+    @Column(name="fecha_actualizacion")
     private LocalDateTime fechaActualizacion;
 
-    @Column
+    @Column(name="procesado")
     private Boolean procesado;
     // Agrego lista de criterios que cumple
 

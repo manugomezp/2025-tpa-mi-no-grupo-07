@@ -107,11 +107,6 @@ public class HechoService implements IHechoService {
 
 
 
-    public void aceptarHecho(HechoInputDTO hechoInputDTO){
-            var hecho = hechosRepository.buscarID(hechoInputDTO.getId());
-            hecho.setValidado(true);
-        }
-
     @Override
     public void eliminarHecho(String hecho_id) {
         var hecho = hechosRepository.buscarID(Long.parseLong(hecho_id));
@@ -119,9 +114,7 @@ public class HechoService implements IHechoService {
     }
 
 
-    public void rechazarHecho(HechoInputDTO hechoInputDTO){
-            hechosRepository.borrar_por_ID(hechoInputDTO.getId());
-        }
+
 
         @Override
         public List<HechoOutputDTO> devolverHechos(){

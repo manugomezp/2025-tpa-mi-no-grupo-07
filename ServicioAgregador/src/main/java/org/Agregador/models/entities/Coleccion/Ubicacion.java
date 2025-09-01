@@ -15,9 +15,14 @@ public class Ubicacion {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-  private String referencia;
-  private final Double latitud;
-  private final Double longitud;
+    @Column(nullable=false)
+    private String referencia;
+
+    @Column(nullable=false)
+    private final Double latitud;
+
+    @Column(nullable=false)
+    private final Double longitud;
 
   public Ubicacion(Double latitud, Double longitud) {
     this.latitud = latitud;

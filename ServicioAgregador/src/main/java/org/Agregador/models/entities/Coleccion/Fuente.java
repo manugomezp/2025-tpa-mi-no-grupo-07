@@ -1,9 +1,6 @@
 package org.Agregador.models.entities.Coleccion;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -19,10 +16,21 @@ public class Fuente {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable=false)
     private TipoFuente tipoFuente;
+
+    @Column(name="ruta")
     private String ruta;
+
+    @Column(name="nombre")
     private String nombre;
+
+    @Column(name="id_interno")
     private Long idInterno;
+
+    @Column(name="id_externo")
     private Long idExterno;
 
     public Fuente(TipoFuente tipoFuente, String ruta){
