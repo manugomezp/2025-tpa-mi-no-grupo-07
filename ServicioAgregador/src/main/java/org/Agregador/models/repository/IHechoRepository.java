@@ -14,5 +14,6 @@ public interface IHechoRepository {
      void actualizar(Hecho hechoActualizado);
      List<Hecho> devuelveHechos(List<Long> id);
      Long obtenerIdHechoDinamico(Long idExterno);
+     void borrarHechosPorFuente(Long idFuente);
 
 }

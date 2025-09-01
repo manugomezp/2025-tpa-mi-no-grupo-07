@@ -2,7 +2,6 @@ package org.Agregador.controllers;
 
 import org.Agregador.models.dtos.input.RutaFuenteDTO;
 import org.Agregador.models.dtos.output.FuenteDTO;
-import org.Agregador.models.entities.Coleccion.Fuente;
 import org.Agregador.services.IFuenteService;
 import org.springframework.web.bind.annotation.*;
 

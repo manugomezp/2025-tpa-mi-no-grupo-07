@@ -41,6 +41,18 @@ public class HechoRepository implements IHechoRepository {
                 .map(Hecho::getId)
                 .orElse(null);
     }
+
+    @Override
+    public void borrarHechosPorFuente(Long idFuente) {
+        List<Hecho> hechos = this.buscarATodos();
+        for(Hecho hecho: hechos){
+            if(hecho.getFuente().getId().equals(idFuente)){
+                this.hechos.remove(hecho);
+                hecho.setEliminado(true);
+            }
+        }
+    }
+
     public Boolean existeHecho(Hecho hecho, Long idExterno){
         return hecho.getIdExterno().equals(idExterno) && hecho.obtenerTipoFuente() == TipoFuente.DINAMICA;
     }
@@ -50,7 +62,7 @@ public class HechoRepository implements IHechoRepository {
     @Override
     public void borrar_por_ID(Long hecho_id) {
         this.hechos.stream().filter( hecho -> Objects.equals(hecho.getId(), hecho_id)).findFirst()
-                .ifPresent( hecho -> {hecho.setEliminado(true);});
+                .ifPresent( hecho -> hecho.setEliminado(true));
     }
 
     @Override

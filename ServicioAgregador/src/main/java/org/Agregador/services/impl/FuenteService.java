@@ -7,6 +7,7 @@ import org.Agregador.models.dtos.output.RutaFuenteODTO;
 import org.Agregador.models.entities.Coleccion.Fuente;
 import org.Agregador.models.entities.Coleccion.TipoFuente;
 import org.Agregador.models.repository.IFuenteRepository;
+import org.Agregador.models.repository.IHechoRepository;
 import org.Agregador.services.IAServiceEstatica;
 import org.Agregador.services.IAServiceProxy;
 import org.Agregador.services.IFuenteService;
@@ -22,12 +23,14 @@ public class FuenteService implements IFuenteService {
     private final NormalizadorStrings normalizadorStrings;
     IAServiceProxy serviceProxy;
     IAServiceEstatica  serviceEstatica;
+    IHechoRepository hechoRepository;
 
-    public FuenteService(IAServiceProxy serviceProxy, IAServiceEstatica serviceEstatica, IFuenteRepository fuenteRepository, NormalizadorStrings normalizadorStrings) {
+    public FuenteService(IAServiceProxy serviceProxy, IAServiceEstatica serviceEstatica, IFuenteRepository fuenteRepository, IHechoRepository   hechoRepository, NormalizadorStrings normalizadorStrings) {
         this.serviceProxy = serviceProxy;
         this.serviceEstatica = serviceEstatica;
         this.fuenteRepository = fuenteRepository;
         this.normalizadorStrings = normalizadorStrings;
+        this.hechoRepository = hechoRepository;
     }
 
     @Override
@@ -62,6 +65,7 @@ public class FuenteService implements IFuenteService {
     @Override
     public void eliminarFuente(Long id){
         fuenteRepository.eliminar(id);
+        hechoRepository.borrarHechosPorFuente(id);
         Fuente fuente = fuenteRepository.obtenerFuentePorId(id);
         if(fuente.getTipoFuente().equals(TipoFuente.ESTATICA))
             serviceEstatica.bajaFuente(fuente.getRuta()).subscribe();
