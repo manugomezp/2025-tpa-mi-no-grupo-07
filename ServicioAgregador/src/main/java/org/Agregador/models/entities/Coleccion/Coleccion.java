@@ -22,13 +22,23 @@ public class Coleccion {
     private Long id;
     @Column
     private String handle;
-    //TODO
+    @ManyToMany
+    @JoinTable(
+            name = "coleccion_hecho", // Nombre de la tabla intermedia
+            joinColumns = @JoinColumn(name = "coleccion_id"), // FK hacia Coleccion
+            inverseJoinColumns = @JoinColumn(name = "hecho_id") // FK hacia Hecho
+    )
     private List<Hecho> hechos;
     @Column(name = "titulo")
     private String titulo;
     @Column(name = "descripcion")
     private String descripcion;
-    //TODO
+    @ManyToMany
+    @JoinTable(
+            name = "coleccion_fuente",
+            joinColumns = @JoinColumn(name = "coleccion_id"),
+            inverseJoinColumns = @JoinColumn(name = "fuente_id")
+    )
     private List<Fuente> fuentes;
 
     private CriterioDePertenencia criterioDePertenencia;
