@@ -95,7 +95,7 @@ public class AServiceProxy implements IAServiceProxy {
                 .orElse(null);
         Fuente fuente = fuenteRepository.findByRuta(dto.getRutaFuente()).get();
 
-        return new Hecho(id, titulo, descr, categoriaRepository.findByTipo(tipoCategoria), ubicacion, fechaDelHecho, fechaDeCarga, fechaActualizacion, fuente);
+        return new Hecho(id, titulo, descr, categoriaRepository.findByTipo(tipoCategoria).get(), ubicacion, fechaDelHecho, fechaDeCarga, fechaActualizacion, fuente);
 
 
     }

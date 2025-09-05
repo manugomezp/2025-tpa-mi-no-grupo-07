@@ -88,7 +88,7 @@ public class AgregadorService implements IAgregadorService {
           Optional<Fuente> fuente = fuenteRepository.findByRuta(dto.getRuta_fuente());
 
           //System.out.println("NO ROMPO PORQUE ACEPTO NULLS, GIL" );
-          return new Hecho(dto.getId(),titulo, descr, categoriaRepository.findByTipo(tipoCategoria), ubicacion, tipoOrigen, fechaDelHecho, fechaDeCarga, fechaActualizacion, fuente);
+          return new Hecho(dto.getId(),titulo, descr, categoriaRepository.findByTipo(tipoCategoria).get(), ubicacion, tipoOrigen, fechaDelHecho, fechaDeCarga, fechaActualizacion, fuente.get());
 
       }
 
@@ -127,7 +127,7 @@ public class AgregadorService implements IAgregadorService {
                 .toList();
 
         return new Hecho(dto.getId(), titulo, descr, categoria, ubicacion ,tipoOrigen, fechaDelHecho, fechaDeCarga,  fechaActualizacion,  contenidosMultimedia, fuenteRepository.obtenerFuenteDinamica());
-        
+
 
     }
     public Mono<List<Hecho>> InputsDinamicaToHechos(Mono<List<HechoDinamicoDTO>> dtos, TipoOrigen tipoOrigen) {

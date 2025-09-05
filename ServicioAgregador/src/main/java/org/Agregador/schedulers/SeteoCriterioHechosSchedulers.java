@@ -41,8 +41,8 @@ public class SeteoCriterioHechosSchedulers {
 
     @Scheduled(cron = "0 10 3 * * *") // todos los dias a las 3:10 AM
     public void refrescarComparacionHechos(){
-        List<Hecho> hechos = hechoRepository.buscarATodos();
-        List<Fuente> fuentes = fuenteRepository.buscarATodos();
+        List<Hecho> hechos = hechoRepository.findAll();
+        List<Fuente> fuentes = fuenteRepository.findAll();
         int cantFuentes = fuentes.size();
 
 
@@ -113,9 +113,7 @@ public class SeteoCriterioHechosSchedulers {
                 .flatMap(grupo -> grupo.getHechos().stream())
                 .toList();
         //Actualizamos todos los hechos
-        for (Hecho hecho : hechos) {
-            hechoRepository.actualizar(hecho);
-        }
+        hechoRepository.saveAll(hechos);
     }
 
 }
