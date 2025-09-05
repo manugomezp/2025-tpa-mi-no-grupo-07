@@ -2,7 +2,6 @@ package __tpa_mi_no_grupo_07.test;
 
 import org.Agregador.DetectorSpam.DetectorSpam;
 import org.Agregador.controllers.AgregadorControllerPublico;
-import org.Agregador.helpers.HaversineUtil;
 import org.Agregador.helpers.NormalizadorStrings;
 import org.Agregador.models.dtos.input.SolicitudInputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
@@ -10,9 +9,8 @@ import org.Agregador.models.entities.Coleccion.*;
 import org.Agregador.models.entities.CriteriosPertenencia.CriterioDePertenencia;
 import org.Agregador.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
 import org.Agregador.models.repository.*;
-import org.Agregador.models.repository.impl.*;
+import org.Agregador.models.repository.impl_deprecated.*;
 import org.Agregador.services.IAServiceSolicitudEliminacion;
-import org.Agregador.services.IAgregadorService;
 import org.Agregador.services.IColeccionService;
 import org.Agregador.services.IHechoService;
 import org.Agregador.services.impl.*;

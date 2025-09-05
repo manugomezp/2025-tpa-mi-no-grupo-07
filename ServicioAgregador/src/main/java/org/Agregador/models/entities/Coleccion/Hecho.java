@@ -7,10 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 @Getter
 @Setter
@@ -77,7 +74,7 @@ public class Hecho {
 
 
     // CONSTRUCTOR PARA HECHO PROXY
-    public Hecho(Long idExterno, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, LocalDateTime fechaActualizacion, Fuente fuente) {
+    public Hecho(Long idExterno, String titulo, String descripcion, Optional<Categoria> categoria, Ubicacion ubicacion, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, LocalDateTime fechaActualizacion, Fuente fuente) {
         this.idExterno =  idExterno;
         this.id = null;
         this.titulo = titulo;
@@ -114,7 +111,7 @@ public class Hecho {
 
     // CONSTRUCTOR PARA HECHO ESTATICO
 
-      public Hecho(Long id,String titulo, String descr, Categoria categoria, Ubicacion ubicacion, TipoOrigen tipoOrigen,LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, LocalDateTime fechaActualizacion, Fuente fuente){
+      public Hecho(Long id, String titulo, String descr, Optional<Categoria> categoria, Ubicacion ubicacion, TipoOrigen tipoOrigen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, LocalDateTime fechaActualizacion, Optional<Fuente> fuente){
         this.idExterno = id;
         this.titulo = titulo;
         this.descripcion = descr;

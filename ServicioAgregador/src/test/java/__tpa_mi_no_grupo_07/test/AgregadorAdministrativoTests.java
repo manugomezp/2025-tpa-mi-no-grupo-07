@@ -11,7 +11,7 @@ import org.Agregador.models.entities.CriteriosPertenencia.CriterioDePertenencia;
 import org.Agregador.models.entities.CriteriosPertenencia.CriterioFecha;
 import org.Agregador.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
 import org.Agregador.models.repository.*;
-import org.Agregador.models.repository.impl.*;
+import org.Agregador.models.repository.impl_deprecated.*;
 import org.Agregador.services.IAServiceSolicitudEliminacion;
 import org.Agregador.services.IColeccionService;
 import org.Agregador.services.impl.*;

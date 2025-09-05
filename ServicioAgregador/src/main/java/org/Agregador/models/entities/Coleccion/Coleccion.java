@@ -40,7 +40,7 @@ public class Coleccion {
             inverseJoinColumns = @JoinColumn(name = "fuente_id")
     )
     private List<Fuente> fuentes;
-
+//TODO
     private CriterioDePertenencia criterioDePertenencia;
     private TipoConsenso tipoConsenso;
 

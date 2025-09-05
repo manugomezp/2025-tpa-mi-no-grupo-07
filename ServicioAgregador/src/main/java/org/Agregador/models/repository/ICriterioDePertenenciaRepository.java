@@ -1,12 +1,15 @@
 package org.Agregador.models.repository;
 
-
 import org.Agregador.models.entities.CriteriosPertenencia.CriterioDePertenencia;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
-public interface ICriterioDePertenenciaRepository {
-    public void guardar(CriterioDePertenencia criterioDePertenencia);
-    public void borrar(CriterioDePertenencia criterioDePertenencia);
-    public CriterioDePertenencia buscarID(Long id);
-    public CriterioDePertenencia buscarPorNombre(String normalizado);
+import java.util.Optional;
+
+@Repository
+public interface ICriterioDePertenenciaRepository extends JpaRepository<CriterioDePertenencia, Long> {
+
+    // Buscar por nombre normalizado
+    Optional<CriterioDePertenencia> findByNombre(String normalizado);
 
 }

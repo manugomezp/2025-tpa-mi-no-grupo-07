@@ -78,9 +78,9 @@ public class AServiceProxy implements IAServiceProxy {
         String tipoCategoria = Optional.ofNullable(dto.getCategoria())
                 .map(normalizador::normalizar)
                 .orElse(null);
-        if(tipoCategoria != null && !categoriaRepository.existe(tipoCategoria)) {
+        if(tipoCategoria != null && !categoriaRepository.existsByTipo(tipoCategoria)) {
             categoria = new Categoria(tipoCategoria);
-            categoriaRepository.guardar(categoria);
+            categoriaRepository.save(categoria);
         }
         Ubicacion ubicacion = new Ubicacion(dto.getLatitud(), dto.getLongitud());
 
@@ -93,9 +93,9 @@ public class AServiceProxy implements IAServiceProxy {
         LocalDateTime fechaActualizacion = Optional.ofNullable(dto.getUpdated_at())
                 .map(LocalDateTime::parse)
                 .orElse(null);
-        Fuente fuente = fuenteRepository.obtenerFuentePorRuta(dto.getRutaFuente());
+        Fuente fuente = fuenteRepository.findByRuta(dto.getRutaFuente()).get();
 
-        return new Hecho(id, titulo, descr, categoriaRepository.buscarTipo(tipoCategoria), ubicacion, fechaDelHecho, fechaDeCarga, fechaActualizacion, fuente);
+        return new Hecho(id, titulo, descr, categoriaRepository.findByTipo(tipoCategoria), ubicacion, fechaDelHecho, fechaDeCarga, fechaActualizacion, fuente);
 
 
     }

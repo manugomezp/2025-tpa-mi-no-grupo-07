@@ -53,17 +53,17 @@ public class AServiceSolicitudEliminacion implements IAServiceSolicitudEliminaci
         SolicitudDeEliminacion solicitud = new SolicitudDeEliminacion(solicitudInputDTO.getIdHecho(),
                 solicitudInputDTO.getDescripcion(),solicitudInputDTO.getNombreUsuario());
 
-        Administrador administrador = administradorRepository.buscarAlAzar();
+        Administrador administrador = administradorRepository.findAlAzar().get();
         solicitud.setAdminEncargado(administrador);
-        solicitudEliminacionRepository.guardar(solicitud);
+        solicitudEliminacionRepository.save(solicitud);
     }
 
 
     @Override
     public void aceptarSolicitud(Long id){
         //TODO ENVIAR MENSAJE A USUARIO QUE EFECTUO LA SOLICITUD???
-        SolicitudDeEliminacion solicitudDeEliminacion = solicitudEliminacionRepository.buscarID(id);
-        Hecho hecho = hechoRepository.buscarID(solicitudDeEliminacion.getHecho_id());
+        SolicitudDeEliminacion solicitudDeEliminacion = solicitudEliminacionRepository.findById(id).get();
+        Hecho hecho = hechoRepository.findById(solicitudDeEliminacion.getHecho_id()).get();
         hecho.setEliminado(true);
         hecho.setFechaActualizacion(LocalDateTime.now());
         solicitudDeEliminacion.cambiarEstado(TipoEstado.ACEPTADO);
@@ -73,16 +73,16 @@ public class AServiceSolicitudEliminacion implements IAServiceSolicitudEliminaci
         Fuente fuente = hecho.getFuente();
         ENVIAR POST A ESTA FUENTE CON EL ID HEHCO Y QUE FUE ELIMINADO
          */
-        hechoRepository.actualizar(hecho);
-        solicitudEliminacionRepository.actualizar(solicitudDeEliminacion);
+        hechoRepository.save(hecho);
+        solicitudEliminacionRepository.save(solicitudDeEliminacion);
     }
     @Override
     public void rechazarSolicitud(Long id){
         //TODO ENVIAR MENSAJE A USUARIO QUE EFECTUO LA SOLICITUD???
-        SolicitudDeEliminacion solicitudDeEliminacion = solicitudEliminacionRepository.buscarID(id);
+        SolicitudDeEliminacion solicitudDeEliminacion = solicitudEliminacionRepository.findById(id).get();
         //solicitudDeEliminacion.cambiarEstado(TipoEstado.RECHAZADO);
 
         // LA CONSIGNA DICE QUE UNA VEZ RECHAZADA, SE ELIMINA POR COMPLETO.
-        solicitudEliminacionRepository.eliminarPorId(solicitudDeEliminacion.getId());
+        solicitudEliminacionRepository.deleteById(solicitudDeEliminacion.getId());
     }
 }

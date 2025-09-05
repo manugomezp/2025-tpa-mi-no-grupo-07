@@ -41,21 +41,21 @@ public class ColeccionService implements IColeccionService {
     }
     @Override
     public void crearColeccion(ColeccionInputDTO coleccionInputDTO){
-        List<Hecho> hechos = this.hechoRepository.buscarATodos();
+        List<Hecho> hechos = this.hechoRepository.findAll();
         Coleccion coleccion = this.dtoToColeccion(coleccionInputDTO);
         coleccion.agregarHechos(hechos);
-        coleccionesRepository.guardar(coleccion);
+        coleccionesRepository.save(coleccion);
     }
 
     @Override
     public void eliminarColeccion(Long id){
-        Coleccion coleccion = coleccionesRepository.buscarID(id);
-        coleccionesRepository.borrar(coleccion);
+        Coleccion coleccion = coleccionesRepository.findById(id).get();
+        coleccionesRepository.delete(coleccion);
     }
 
     @Override
     public void actualizarColeccion(ColeccionInputDTO coleccionInputDTO){
-        Coleccion coleccion = coleccionesRepository.buscarID(coleccionInputDTO.getId());
+        Coleccion coleccion = coleccionesRepository.findById(coleccionInputDTO.getId()).get();
         if(coleccionInputDTO.getTitulo() != null){
             coleccion.setTitulo(coleccionInputDTO.getTitulo());
         }
@@ -76,15 +76,15 @@ public class ColeccionService implements IColeccionService {
             coleccion.setCriterioDePertenencia(obtenerCriterio(criterios.stream().findFirst().stream().toString(), coleccionInputDTO));
         }
 
-        coleccionesRepository.actualizarColeccion(coleccion);
+        coleccionesRepository.save(coleccion);
     }
 
     @Override
     public void agregarFuente(Long idCole, String ruta) {
         try {
-            Coleccion coleccionRepos = coleccionesRepository.buscarID(idCole);
-            coleccionRepos.agregarFuente(fuenteRepository.obtenerFuentePorRuta(ruta));
-            coleccionesRepository.actualizarColeccion(coleccionRepos);
+            Coleccion coleccionRepos = coleccionesRepository.findById(idCole).get();
+            coleccionRepos.agregarFuente(fuenteRepository.findByRuta(ruta).get());
+            coleccionesRepository.save(coleccionRepos);
         }
         catch (Exception e){
             System.out.println("El id proporcionado no está asociado a ninguna fuente o coleccion." + e.getMessage());
@@ -94,9 +94,9 @@ public class ColeccionService implements IColeccionService {
     @Override
     public void eliminarFuente(Long idCole, String ruta) {
         try {
-            Coleccion coleccionRepos = coleccionesRepository.buscarID(idCole);
-            coleccionRepos.eliminarFuente(fuenteRepository.obtenerFuentePorRuta(ruta));
-            coleccionesRepository.actualizarColeccion(coleccionRepos);
+            Coleccion coleccionRepos = coleccionesRepository.findById(idCole).get();
+            coleccionRepos.eliminarFuente(fuenteRepository.findByRuta(ruta).get());
+            coleccionesRepository.save(coleccionRepos);
         }
         catch(Exception e){
             System.out.println("El id proporcionado no está asociado a ninguna fuente o coleccion." + e.getMessage());
@@ -107,8 +107,8 @@ public class ColeccionService implements IColeccionService {
     public List<HechoOutputDTO> navegacionCurada(Long id, QueryParamsHechoInputDTO paramsHechoInputDTO) {
         List<HechoOutputDTO> hechosFiltradosXparams = filtrarHechosDeColeccion(id, paramsHechoInputDTO);
         List<Long> iDs = hechosFiltradosXparams.stream().map(HechoOutputDTO::getIdInterno).toList();
-        List<Hecho> hechos = hechoRepository.devuelveHechos(iDs);
-        Coleccion coleccion = coleccionesRepository.buscarID(id);
+        List<Hecho> hechos = hechoRepository.findByIdIn(iDs);
+        Coleccion coleccion = coleccionesRepository.findById(id).get();
         List<Hecho> hechosFiltradosXConsenso = coleccion.filtarPorConsenso(hechos);
 
         return hechosFiltradosXConsenso.stream().map(this::hechoToDTO).toList();
@@ -126,7 +126,7 @@ public class ColeccionService implements IColeccionService {
                 return new CriterioFecha(inicio, fin);
             }
             case "CATEGORIA" -> {
-                return new CriterioCategoria(categoriaRepository.buscarTipo(normalizador.normalizar(dto.getTipoCategoria())));
+                return new CriterioCategoria(categoriaRepository.findByTipo(normalizador.normalizar(dto.getTipoCategoria())).get());
             }
             case "TITULO" -> {
                 return new CriterioTitulo(normalizador.normalizar(dto.getTitulo()));
@@ -150,7 +150,7 @@ public class ColeccionService implements IColeccionService {
                 compuesto.addCriterio(criterioNuevo);
             }
             Coleccion coleccion = new Coleccion(titulo, descrip, compuesto);
-            coleccion.agregarFuentes(fuenteRepository.obtenerFuentes(coleccionInputDTO.getFuentesId()));
+            coleccion.agregarFuentes(fuenteRepository.findByIdIn(coleccionInputDTO.getFuentesId()));
          //   coleccion.agregarHechos(hechoRepository.devuelveHechos(coleccionInputDTO.getHechosId()));
             return coleccion;
         }
@@ -159,14 +159,14 @@ public class ColeccionService implements IColeccionService {
 
         Coleccion coleccion = new Coleccion(titulo, descrip, criterio);
        // Long id = coleccionInputDTO.getFuentesId().get(0);
-        coleccion.agregarFuentes(fuenteRepository.obtenerFuentes(coleccionInputDTO.getFuentesId()));
+        coleccion.agregarFuentes(fuenteRepository.findByIdIn(coleccionInputDTO.getFuentesId()));
 
         return coleccion;
     }
 
     @Override
     public List<ColeccionOutputDTO> devuelveColeccionesDisponibles(){
-        return coleccionesRepository.buscarATodos().stream().map(this::coleccionToDTO).toList();
+        return coleccionesRepository.findAll().stream().map(this::coleccionToDTO).toList();
     }
 
     public ColeccionOutputDTO coleccionToDTO(Coleccion coleccion){
@@ -175,7 +175,7 @@ public class ColeccionService implements IColeccionService {
 
     @Override
     public List<HechoOutputDTO> filtrarHechosDeColeccion(Long idColeccion, QueryParamsHechoInputDTO paramsHechoInputDTO){
-        Coleccion coleccion = coleccionesRepository.buscarID(idColeccion);
+        Coleccion coleccion = coleccionesRepository.findById(idColeccion).get();
         List<Hecho> hechosDeColeccion = coleccion.getHechos();
 
         List<Hecho> hechos = getHechos(paramsHechoInputDTO, hechosDeColeccion, this.normalizador);
@@ -270,12 +270,12 @@ public class ColeccionService implements IColeccionService {
     public Boolean cambiarConsenso(String idColeccion, String nuevoConsenso) {
         try {
             TipoConsenso consenso = TipoConsenso.valueOf(nuevoConsenso.toUpperCase());
-            Coleccion coleccion = coleccionesRepository.buscarID(Long.valueOf(idColeccion));
+            Coleccion coleccion = coleccionesRepository.findById(Long.valueOf(idColeccion)).orElse(null);
             if (coleccion == null) {
                 return false; // No existe la colección con ese ID
             }
             coleccion.setTipoConsenso(consenso);
-            coleccionesRepository.actualizarColeccion(coleccion);
+            coleccionesRepository.save(coleccion);
             return true; // éxito
         } catch (IllegalArgumentException e) {
             // El string no coincide con ningún valor del enum

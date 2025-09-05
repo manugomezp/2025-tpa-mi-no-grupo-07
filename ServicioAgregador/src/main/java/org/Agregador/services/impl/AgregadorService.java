@@ -7,6 +7,7 @@ import org.Agregador.models.entities.Coleccion.*;
 import org.Agregador.models.repository.ICategoriaRepository;
 import org.Agregador.models.repository.IColeccionesRepository;
 import org.Agregador.models.repository.IFuenteRepository;
+
 import org.Agregador.models.repository.IHechoRepository;
 import org.Agregador.services.IAServiceDinamica;
 import org.Agregador.services.IAServiceEstatica;
@@ -68,9 +69,9 @@ public class AgregadorService implements IAgregadorService {
           String tipoCategoria = Optional.ofNullable(dto.getCategoria())
                   .map(normalizador::normalizar)
                   .orElse(null);
-          if(tipoCategoria != null && !categoriaRepository.existe(tipoCategoria)) {
+          if(tipoCategoria != null && !categoriaRepository.existsByTipo(tipoCategoria)) {
               categoria = new Categoria(tipoCategoria);
-              categoriaRepository.guardar(categoria);
+              categoriaRepository.save(categoria);
           }
           //System.out.println("ESTOY A PUNTO DE ROMPER EN ESTATICA" );
           Ubicacion ubicacion = new Ubicacion(dto.getLatitud(), dto.getLongitud());
@@ -84,28 +85,29 @@ public class AgregadorService implements IAgregadorService {
           LocalDateTime fechaActualizacion = Optional.ofNullable(dto.getUpdated_at())
                   .map(LocalDateTime::parse)
                   .orElse(null);
-          Fuente fuente = fuenteRepository.obtenerFuentePorRuta(dto.getRuta_fuente());
+          Optional<Fuente> fuente = fuenteRepository.findByRuta(dto.getRuta_fuente());
 
           //System.out.println("NO ROMPO PORQUE ACEPTO NULLS, GIL" );
-          return new Hecho(dto.getId(),titulo, descr, categoriaRepository.buscarTipo(tipoCategoria), ubicacion, tipoOrigen, fechaDelHecho, fechaDeCarga, fechaActualizacion, fuente);
+          return new Hecho(dto.getId(),titulo, descr, categoriaRepository.findByTipo(tipoCategoria), ubicacion, tipoOrigen, fechaDelHecho, fechaDeCarga, fechaActualizacion, fuente);
 
       }
+
 
     public Hecho InputDinamicaToHecho(HechoDinamicoDTO dto, TipoOrigen tipoOrigen) {
         Categoria categoria = null;
         if(hechoRepository.obtenerIdHechoDinamico(dto.getId()) != null){
             // Si entra acá, significa que el hecho que llega es una nueva versión de uno que YA FUE cargado.
             Long idHechoDinamico = hechoRepository.obtenerIdHechoDinamico(dto.getId());
-            hechoRepository.borrar_por_ID(idHechoDinamico);
+            hechoRepository.deleteById(idHechoDinamico);
         }
         String titulo = Optional.ofNullable(dto.getTitulo()).map(normalizador::normalizar).orElse(null);
         String descr = Optional.ofNullable(dto.getDescripcion()).map(normalizador::normalizar).orElse(null);
         String tipoCategoria = Optional.ofNullable(dto.getCategoria())
                 .map(normalizador::normalizar)
                 .orElse(null);
-        if(tipoCategoria != null && !categoriaRepository.existe(tipoCategoria)) {
+        if(tipoCategoria != null && !categoriaRepository.existsByTipo(tipoCategoria)) {
             categoria = new Categoria(tipoCategoria);
-            categoriaRepository.guardar(categoria);
+            categoriaRepository.save(categoria);
         }
 
         Ubicacion ubicacion = new Ubicacion(dto.getLatitud(), dto.getLongitud(), dto.getReferencia());
@@ -125,6 +127,7 @@ public class AgregadorService implements IAgregadorService {
                 .toList();
 
         return new Hecho(dto.getId(), titulo, descr, categoria, ubicacion ,tipoOrigen, fechaDelHecho, fechaDeCarga,  fechaActualizacion,  contenidosMultimedia, fuenteRepository.obtenerFuenteDinamica());
+        
 
     }
     public Mono<List<Hecho>> InputsDinamicaToHechos(Mono<List<HechoDinamicoDTO>> dtos, TipoOrigen tipoOrigen) {
@@ -173,7 +176,7 @@ public class AgregadorService implements IAgregadorService {
                 .map(hecho -> {
 
                     //     System.out.println("Guardando en thread: " + Thread.currentThread().getName());
-                    hechoRepository.guardar(hecho);
+                    hechoRepository.save(hecho);
 //                    List<Coleccion> colecciones = coleccionesRepository.buscarATodos();
 //                    colecciones.forEach(coleccion -> coleccion.agregarHecho(hecho));
 //                    colecciones.forEach(coleccionesRepository::actualizarColeccion);
