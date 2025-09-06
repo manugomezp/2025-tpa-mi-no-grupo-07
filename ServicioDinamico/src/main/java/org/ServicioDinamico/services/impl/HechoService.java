@@ -28,7 +28,7 @@ public class HechoService implements IHechoService {
         String descrp = hechoInputDTO.getDescripcion();
         Ubicacion ubicacion = new Ubicacion(hechoInputDTO.getLatitud(), hechoInputDTO.getLongitud());
         LocalDateTime fecha_del_hecho = LocalDateTime.parse(hechoInputDTO.getFechaDelHecho());
-        Categoria categoria = categoriaRepository.buscar_por_ID(hechoInputDTO.getCategoriaId());
+        Categoria categoria = categoriaRepository.findById(hechoInputDTO.getCategoriaId()).get();
 
         List<ContenidoMultimedia> contenidosMultimedia = hechoInputDTO.getContenidosMultimedia()
                 .stream()
@@ -36,19 +36,19 @@ public class HechoService implements IHechoService {
                 .toList();
 
         Hecho hecho = new Hecho(titulo, descrp, categoria,contenidosMultimedia , ubicacion, TipoOrigen.CARGA_CONTRIBUYENTE, fecha_del_hecho);
-        hechosRepository.guardar(hecho);
+        hechosRepository.save(hecho);
     }
 
     public void editarHecho(HechoInputDTO hechoInputDTO) {
 
         int limite_dias_para_editar = 7;
-        var hecho = hechosRepository.buscarID(hechoInputDTO.getId());
+        var hecho = hechosRepository.findById(hechoInputDTO.getId()).get();
 
         if (hecho.getFechaDeCarga().plusDays(limite_dias_para_editar).isAfter(LocalDateTime.now())) {
 
             hecho.setTitulo(hechoInputDTO.getTitulo());
             hecho.setDescripcion(hechoInputDTO.getDescripcion());
-            Categoria categoria = categoriaRepository.buscar_por_ID(hechoInputDTO.getCategoriaId());
+            Categoria categoria = categoriaRepository.findById(hechoInputDTO.getCategoriaId()).get();
             hecho.setCategoria(categoria);
             Ubicacion ubicacion = new Ubicacion(hechoInputDTO.getLatitud(), hechoInputDTO.getLongitud());
             hecho.setUbicacion(ubicacion);
@@ -60,7 +60,7 @@ public class HechoService implements IHechoService {
 
             hecho.setContenidosMultimedia(contenidosMultimedia);
             hecho.setProcesado(false);
-            hechosRepository.actualizar(hecho);
+            hechosRepository.save(hecho);
         }
     }
 
@@ -109,8 +109,9 @@ public class HechoService implements IHechoService {
 
     @Override
     public void eliminarHecho(String hecho_id) {
-        var hecho = hechosRepository.buscarID(Long.parseLong(hecho_id));
+        var hecho = hechosRepository.findById(Long.parseLong(hecho_id)).get();
         hecho.setEliminado(true);
+        hechosRepository.save(hecho);
     }
 
 

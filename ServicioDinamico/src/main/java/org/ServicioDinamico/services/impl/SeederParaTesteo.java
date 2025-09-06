@@ -26,14 +26,14 @@ public class SeederParaTesteo implements ISeederParaTesteo, CommandLineRunner {
         Hecho hechoSiete = new Hecho("hechoSiete", "Una Descripcion");
         Hecho hechoOcho = new Hecho("hechoOcho", "Una Descripcion");
 
-        hechoRepository.guardar(unHecho);
-        hechoRepository.guardar(hechoDos);
-        hechoRepository.guardar(hechoTres);
-        hechoRepository.guardar(hechoCuatro);
-        hechoRepository.guardar(hechoCinco);
-        hechoRepository.guardar(hechoSeis);
-        hechoRepository.guardar(hechoSiete);
-        hechoRepository.guardar(hechoOcho);
+        hechoRepository.save(unHecho);
+        hechoRepository.save(hechoDos);
+        hechoRepository.save(hechoTres);
+        hechoRepository.save(hechoCuatro);
+        hechoRepository.save(hechoCinco);
+        hechoRepository.save(hechoSeis);
+        hechoRepository.save(hechoSiete);
+        hechoRepository.save(hechoOcho);
 
         System.out.println(">>> : ESTUVE EN EL SEEDER " + hechoRepository.buscarATodos().size());
         System.out.println(">>> ID HECHO X OUTPUT DTO EN SEEDER " + hechoRepository.buscarATodos().get(0).getId());
