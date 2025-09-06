@@ -9,6 +9,8 @@ import jakarta.annotation.Generated;
 import jakarta.persistence.Column;
 import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -32,7 +34,7 @@ public class Fuente {
     @Column(name = "nombre", nullable = true)
     private String nombre;
     
-    @Column(name = "tipo", nullable = true)
+    @Enumerated(EnumType.STRING)
     private TipoFuente tipo;
     
     @Column(name = "ruta", nullable = false)

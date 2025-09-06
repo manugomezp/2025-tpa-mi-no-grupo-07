@@ -41,8 +41,9 @@ public class FuenteService implements IFuenteService{
     public Long cargarFuente(String nombre, String ruta){
         Fuente fuente = new Fuente(nombre, ruta);
         fuente.setImportadorAdapter(new AdapterImportadorCSV());
+        Long fuente_id = fuenteRepository.save(fuente).getId();
         hechoRepository.saveAll(fuente.importarFuente());
-        return fuenteRepository.save(fuente).getId();
+        return fuente_id;
     }
 
     @Override

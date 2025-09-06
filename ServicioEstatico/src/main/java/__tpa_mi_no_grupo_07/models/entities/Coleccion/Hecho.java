@@ -3,9 +3,14 @@ package __tpa_mi_no_grupo_07.models.entities.Coleccion;
 
 import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
 import jakarta.annotation.Generated;
+import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
@@ -39,13 +44,12 @@ public class Hecho {
     @Column(name = "descripcion", nullable = true, length = 1000)
     private String descripcion;
 
-    @ManyToOne
-    @JoinColumn(name = "categoria_id")
+    @Embedded
     private Categoria categoria;
 
-    @OneToMany
-    @JoinColumn(name = "hecho_id")
-    private List<ContenidoMultimedia> contenidosMultimedia;
+    @ElementCollection(fetch = FetchType.LAZY)
+    @CollectionTable(name = "hecho_contenidos_multimedia", joinColumns = @JoinColumn(name = "hecho_id"))
+    private List<ContenidoMultimedia> contenidosMultimedia = new ArrayList<>();
     
     @Column(name = "fecha_del_hecho")
     private LocalDateTime fechaDelHecho;
@@ -61,10 +65,10 @@ public class Hecho {
     @JoinColumn(name = "fuente_id")
     private Fuente fuente; // En lugar del atributo tipoFuente
     //private TipoFuente tipoFuente;
-    @OneToOne
+    @Embedded
     private Ubicacion ubicacion;
 
-    @Enumerated
+    @Enumerated(EnumType.STRING)
     private TipoOrigen origen;
 
     @Column(name = "eliminado_flag")
@@ -73,7 +77,7 @@ public class Hecho {
     @Column(name = "procesado_flag")
     private Boolean procesado;
 
-    @OneToMany
+    @OneToMany(fetch = FetchType.EAGER)
     @JoinColumn(name = "hecho_id")
     private List<Etiqueta> etiqueta;
     
