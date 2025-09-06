@@ -44,8 +44,6 @@ public class Hecho {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name="fuente_id", nullable = false)
     private Fuente fuente;
-    // El hecho tiene que saber de qué fuente viene. En caso de ser eliminado (soft-delete)
-    // La instancia de fuente tiene que saber que ese Hecho no debe volver a ser enviado al Agregador.
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name="ubicacion_id", nullable = false)

@@ -68,7 +68,7 @@ public class ColeccionService implements IColeccionService {
             if(criterios.size()>1) {
                 CriterioCompuesto compuesto = new CriterioCompuesto();
                 for (String criterio : criterios) {
-                    CriterioDePertenencia criterioNuevo = obtenerCriterio(criterio, coleccionInputDTO);
+                    CriterioPertenencia criterioNuevo = obtenerCriterio(criterio, coleccionInputDTO);
                     compuesto.addCriterio(criterioNuevo);
                 }
                 coleccion.setCriterioDePertenencia(compuesto);
@@ -114,7 +114,7 @@ public class ColeccionService implements IColeccionService {
         return hechosFiltradosXConsenso.stream().map(this::hechoToDTO).toList();
     }
 
-    public CriterioDePertenencia obtenerCriterio(String unCriterio, ColeccionInputDTO dto){
+    public CriterioPertenencia obtenerCriterio(String unCriterio, ColeccionInputDTO dto){
         String criterio = normalizador.normalizar(unCriterio);
         switch (criterio) {
             case "FECHA" -> {
@@ -146,7 +146,7 @@ public class ColeccionService implements IColeccionService {
         if(criterios.size()>1) {
             CriterioCompuesto compuesto = new CriterioCompuesto();
             for(String criterio: criterios){
-                CriterioDePertenencia criterioNuevo = obtenerCriterio(criterio, coleccionInputDTO);
+                CriterioPertenencia criterioNuevo = obtenerCriterio(criterio, coleccionInputDTO);
                 compuesto.addCriterio(criterioNuevo);
             }
             Coleccion coleccion = new Coleccion(titulo, descrip, compuesto);
@@ -155,7 +155,7 @@ public class ColeccionService implements IColeccionService {
             return coleccion;
         }
         String tipoDeCriterio = coleccionInputDTO.getCriterioDePertenenciaId().get(0);
-        CriterioDePertenencia criterio = obtenerCriterio(tipoDeCriterio, coleccionInputDTO);
+        CriterioPertenencia criterio = obtenerCriterio(tipoDeCriterio, coleccionInputDTO);
 
         Coleccion coleccion = new Coleccion(titulo, descrip, criterio);
        // Long id = coleccionInputDTO.getFuentesId().get(0);

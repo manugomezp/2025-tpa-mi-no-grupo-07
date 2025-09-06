@@ -30,7 +30,7 @@ public class AgregadorService implements IAgregadorService {
       //@Autowired
       private final IHechoRepository hechoRepository;
       //@Autowired
-      private final IColeccionesRepository coleccionesRepository;
+     // private final IColeccionesRepository coleccionesRepository;
       //@Autowired
       public ICategoriaRepository categoriaRepository;
 
@@ -47,7 +47,7 @@ public class AgregadorService implements IAgregadorService {
       public AgregadorService(IHechoRepository hechoRepository, IColeccionesRepository coleccionesRepository, IAServiceEstatica serviceEstatica,
                              IAServiceDinamica serviceDinamica, ICategoriaRepository categoriaRepository, NormalizadorStrings normalizador, IFuenteRepository fuente){
         this.hechoRepository = hechoRepository;
-        this.coleccionesRepository = coleccionesRepository;
+       // this.coleccionesRepository = coleccionesRepository;
         this.categoriaRepository = categoriaRepository;
         this.normalizador = normalizador;
         this.serviceDinamica = serviceDinamica;
@@ -172,6 +172,7 @@ public class AgregadorService implements IAgregadorService {
 
         return Flux.fromIterable(hechos)
               //  .publishOn(Schedulers.boundedElastic())
+                .publishOn(Schedulers.boundedElastic())
                 // La línea de arriba es para cambiar el hilo de ejecución, pero creo no es necesario para nuestro propósito
                 .map(hecho -> {
 

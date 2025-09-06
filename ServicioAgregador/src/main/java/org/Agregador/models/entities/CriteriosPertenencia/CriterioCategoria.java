@@ -1,15 +1,21 @@
 package org.Agregador.models.entities.CriteriosPertenencia;
 
 
+import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import org.Agregador.models.entities.Coleccion.Categoria;
 import org.Agregador.models.entities.Coleccion.Hecho;
 
 import java.util.List;
+@Entity
+@Table(name = "criterio_categoria")
 @Getter
-public class CriterioCategoria implements CriterioDePertenencia {
+@NoArgsConstructor
+public class CriterioCategoria extends CriterioPertenencia {
 
-  private Long id;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "categoria_id", nullable = false)
   private Categoria categoria;
 
   public CriterioCategoria(Categoria categoria) {

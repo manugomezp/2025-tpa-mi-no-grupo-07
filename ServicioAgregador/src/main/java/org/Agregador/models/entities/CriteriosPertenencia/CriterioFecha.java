@@ -1,13 +1,18 @@
 package org.Agregador.models.entities.CriteriosPertenencia;
 
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import org.Agregador.models.entities.Coleccion.Hecho;
 
 import java.time.LocalDateTime;
 import java.util.List;
+@Entity
+@Table(name = "criterio_fecha")
 @Getter
-public class CriterioFecha implements CriterioDePertenencia {
+public class CriterioFecha extends CriterioPertenencia {
 
   private Long id;
   private final LocalDateTime fecha_inicial;

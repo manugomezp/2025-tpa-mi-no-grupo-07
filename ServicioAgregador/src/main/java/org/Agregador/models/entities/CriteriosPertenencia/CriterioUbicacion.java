@@ -1,18 +1,27 @@
 package org.Agregador.models.entities.CriteriosPertenencia;
 
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import org.Agregador.models.entities.Coleccion.Hecho;
 import org.Agregador.models.entities.Coleccion.Ubicacion;
 
 import java.util.List;
+@Entity
+@Table(name = "criterio_ubicacion")
 @Getter
-public class CriterioUbicacion implements CriterioDePertenencia {
+@NoArgsConstructor
+public class CriterioUbicacion extends CriterioPertenencia {
 
-  private Long id;
-  private final Ubicacion ubicacion;
-
-  private final double distanciaMaximaKm;
+  //private Long id;
+  @OneToOne
+  private Ubicacion ubicacion;
+  @Column(nullable = false)
+  private double distanciaMaximaKm;
 
   public CriterioUbicacion(Ubicacion ubicacion, double distanciaMaximaKm) {
     this.ubicacion = ubicacion;

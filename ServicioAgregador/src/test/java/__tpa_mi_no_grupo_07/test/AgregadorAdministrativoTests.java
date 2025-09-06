@@ -9,6 +9,7 @@ import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.models.entities.Coleccion.*;
 import org.Agregador.models.entities.CriteriosPertenencia.CriterioDePertenencia;
 import org.Agregador.models.entities.CriteriosPertenencia.CriterioFecha;
+import org.Agregador.models.entities.CriteriosPertenencia.CriterioPertenencia;
 import org.Agregador.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
 import org.Agregador.models.repository.*;
 
@@ -68,7 +69,7 @@ class AgregadorAdministrativoTests {
 
 	@Test
 	void agregarYModificarAlgoritmoDeConsenso(){
-		Coleccion coleccion = new Coleccion("--", "..",mock(CriterioFecha.class), TipoConsenso.MAYORIA_ABSOLUTA);
+		Coleccion coleccion = new Coleccion("--", "..",mock(CriterioPertenencia.class), TipoConsenso.MAYORIA_ABSOLUTA);
         coleccionesRepository.save(coleccion);
         String id = coleccion.getId().toString();
         agregadorAdministrativoController.modificarConsensoDeColeccion(id,"MULTIPLES_MENCIONES");

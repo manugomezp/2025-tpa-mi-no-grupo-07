@@ -40,11 +40,16 @@ public class Coleccion {
             inverseJoinColumns = @JoinColumn(name = "fuente_id")
     )
     private List<Fuente> fuentes;
-//TODO
-    private CriterioDePertenencia criterioDePertenencia;
+
+    // Si te pido la colección traeme también su criterio de pertenencia, por eso el EAGER.
+    @ManyToOne(fetch = FetchType.EAGER)
+    private CriterioPertenencia criterioDePertenencia;
+
+    @Enumerated(EnumType.STRING)
+    @Column
     private TipoConsenso tipoConsenso;
 
-    public Coleccion(String titulo, String descripcion, CriterioDePertenencia criterio) {
+    public Coleccion(String titulo, String descripcion, CriterioPertenencia criterio) {
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.criterioDePertenencia = criterio;
@@ -52,7 +57,7 @@ public class Coleccion {
         this.fuentes = new ArrayList<>();
         this.tipoConsenso = null;
     }
-    public Coleccion(String titulo, String descripcion, CriterioDePertenencia criterio, TipoConsenso tipoConsenso) {
+    public Coleccion(String titulo, String descripcion, CriterioPertenencia criterio, TipoConsenso tipoConsenso) {
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.criterioDePertenencia = criterio;
