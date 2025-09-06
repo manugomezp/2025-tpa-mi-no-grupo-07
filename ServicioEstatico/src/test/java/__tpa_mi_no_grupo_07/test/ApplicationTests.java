@@ -9,6 +9,7 @@ import __tpa_mi_no_grupo_07.Application;
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
 import __tpa_mi_no_grupo_07.models.entities.Fuentes.*;
+import __tpa_mi_no_grupo_07.models.repository.IHechoRepository;
 import __tpa_mi_no_grupo_07.models.repository.impl.HechoRepository;
 import __tpa_mi_no_grupo_07.services.impl.FuenteService;
 
@@ -23,7 +24,7 @@ class ApplicationTests {
     private FuenteService fuenteService;
 
     @Autowired
-    private HechoRepository hechoRepository;
+    private IHechoRepository hechoRepository;
 
     @Test
     void contextLoads() {
@@ -34,17 +35,10 @@ class ApplicationTests {
     @Test
     void testImportarHechosDeFuente() {
         // Crear una fuente de prueba
-        Fuente fuente = new Fuente("test", TipoFuente.ESTATICA, "F:/DdS/2025-tpa-mi-no-grupo-07/ServicioEstatico/ArchivosFuentesEstaticas/desastres_naturales_argentina.csv");
-
-        // Configurar el adaptador de importación
-        ImportadorFuente importadorAdapter = new AdapterImportadorCSV();
-        fuente.setImportadorAdapter(importadorAdapter);
-
-        // Importar hechos
-        fuenteService.importarHechosDeFuente(fuente);
+        fuenteService.cargarFuente("Fuente de Prueba", "F:/DdS/2025-tpa-mi-no-grupo-07/ServicioEstatico/ArchivosFuentesEstaticas/test_estatica.csv");
 
         // Verificar resultados
-        assertNotNull(hechoRepository.buscarATodos());
-        assertFalse(hechoRepository.buscarATodos().isEmpty());
+        assertNotNull(hechoRepository.findAll());
+        assertFalse(hechoRepository.findAll().isEmpty());
     }
 }
