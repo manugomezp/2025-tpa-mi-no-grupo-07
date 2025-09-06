@@ -3,29 +3,42 @@ package __tpa_mi_no_grupo_07.models.entities.Fuentes;
 
 import java.util.List;
 
+import __tpa_mi_no_grupo_07.converters.ImportadorFuenteConverter;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
+import jakarta.annotation.Generated;
+import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-
-@Table
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Entity
+@Table(name = "fuente")
 public class Fuente {
-    @Getter
-    @Setter
+    
     @Id
+    @GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "nombre", nullable = true)
     private String nombre;
-    @Getter
+    
+    @Column(name = "tipo", nullable = true)
     private TipoFuente tipo;
-    @Getter
+    
+    @Column(name = "ruta", nullable = false)
     private String ruta;
-    //@Getter
-    //@Setter
-    //private List<Hecho> hechos;
-    @Setter
-    @Getter
+    
+    @Convert(converter = ImportadorFuenteConverter.class)
     private ImportadorFuente importadorAdapter;
 
 
@@ -53,25 +66,6 @@ public class Fuente {
     public List<Hecho> importarFuente(){
         return this.importadorAdapter.importarFuente(this);
     }
-//    public String getRuta() {
-//        return ruta;
-//    }
-    //public void importarFuente(){
-       // this.setHechos(this.importadorAdapter.importarFuente(this));
-    //}
 
-//    public List<Hecho> getHechos(){
-//        return this.hechos;
-//    }
-
-//    public void setHechos(List<Hecho> i_hechos){
-//        this.hechos = i_hechos;
-//    }
-// Importar fuente no podriamos hacer que devuelva una lista de hechos?
-
-	// public void setImportadorAdapter(ImportadorFuente importador) {
-	// 	// TODO Auto-generated method stub
-	// 	this.importadorAdapter = importador;
-	// }
 }
 

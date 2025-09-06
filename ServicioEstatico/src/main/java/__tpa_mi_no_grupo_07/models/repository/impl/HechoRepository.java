@@ -12,88 +12,88 @@ import java.util.Objects;
 import java.util.concurrent.atomic.AtomicLong;
 
 
-@Repository
-public class HechoRepository implements IHechoRepository {
+// @Repository
+public class HechoRepository/*  implements IHechoRepository */{
     
-    private final List<Hecho> hechos;
-    private final AtomicLong idGenerator = new AtomicLong(1);
-    public HechoRepository(){
-        this.hechos = new ArrayList<>();
-    }
+//     private final List<Hecho> hechos;
+//     private final AtomicLong idGenerator = new AtomicLong(1);
+//     public HechoRepository(){
+//         this.hechos = new ArrayList<>();
+//     }
 
-    //    @Override
-//    public Hecho buscarPor(Long id){
-//        return this.hechos.stream().
-//                filter(hecho -> hecho.getId().equals(id)).
-//                findFirst().
-//                orElse(null);
-//    }
+//     //    @Override
+// //    public Hecho buscarPor(Long id){
+// //        return this.hechos.stream().
+// //                filter(hecho -> hecho.getId().equals(id)).
+// //                findFirst().
+// //                orElse(null);
+// //    }
 
 
-    @Override
-    public void guardar(Hecho hecho) {
-        if(hecho.getId()==null){
-        hecho.setId(idGenerator.getAndIncrement());
-        this.hechos.add(hecho);
-        }
-    }
+//     @Override
+//     public void guardar(Hecho hecho) {
+//         if(hecho.getId()==null){
+//         hecho.setId(idGenerator.getAndIncrement());
+//         this.hechos.add(hecho);
+//         }
+//     }
 
-    @Override
-    public void guardar(List<Hecho> listaHechos) {
-        listaHechos.forEach(this::guardar);
-    }
+//     @Override
+//     public void guardar(List<Hecho> listaHechos) {
+//         listaHechos.forEach(this::guardar);
+//     }
 
-    @Override
-    public void borrar_por_ID(Long hecho_id) {
-        this.hechos.stream().filter( hecho -> Objects.equals(hecho.getId(), hecho_id)).findFirst()
-                .ifPresent( hecho -> {hecho.setEliminado(true);});
-    }
+//     @Override
+//     public void borrar_por_ID(Long hecho_id) {
+//         this.hechos.stream().filter( hecho -> Objects.equals(hecho.getId(), hecho_id)).findFirst()
+//                 .ifPresent( hecho -> {hecho.setEliminado(true);});
+//     }
 
-    @Override
-    public List<Hecho> buscarATodos() {
+//     @Override
+//     public List<Hecho> buscarATodos() {
 
-        System.out.println(">>> CANTIDAD DE HECHOS EN EL REPO ." + this.hechos.size());
+//         System.out.println(">>> CANTIDAD DE HECHOS EN EL REPO ." + this.hechos.size());
 
-        return this.hechos.stream().filter(hecho -> !hecho.getEliminado()).toList();
-    }
+//         return this.hechos.stream().filter(hecho -> !hecho.getEliminado()).toList();
+//     }
 
-    @Override
-    public List<Hecho> buscarPorFuente(String fuente_id) {
-        return this.hechos.stream().filter(hecho -> Objects.equals(hecho.getFuente().getId(),Long.parseLong(fuente_id))).toList();
-    }
+//     @Override
+//     public List<Hecho> buscarPorFuente(String fuente_id) {
+//         return this.hechos.stream().filter(hecho -> Objects.equals(hecho.getFuente().getId(),Long.parseLong(fuente_id))).toList();
+//     }
 
-    @Override
-    public Hecho buscarID(Long id) {
-        return hechos.stream().filter(hecho -> Objects.equals(hecho.getId(), id) && !hecho.getEliminado())
-            .findFirst()
-            .orElse(null);
-    }
+//     @Override
+//     public Hecho buscarID(Long id) {
+//         return hechos.stream().filter(hecho -> Objects.equals(hecho.getId(), id) && !hecho.getEliminado())
+//             .findFirst()
+//             .orElse(null);
+//     }
 
-    @Override
-    public List<Hecho> buscarNoProcesados(){
-        return this.hechos.stream().filter(hecho -> Objects.equals(hecho.getProcesado(),false)).toList();
-    }
+//     @Override
+//     public List<Hecho> buscarNoProcesados(){
+//         return this.hechos.stream().filter(hecho -> Objects.equals(hecho.getProcesado(),false)).toList();
+//     }
 
-    @Override
-    public void actualizar(Hecho hechoActualizado) {
-        for (int i = 0; i < hechos.size(); i++) {
-            Hecho hechoExistente = hechos.get(i);
-            if (Objects.equals(hechoExistente.getId(), hechoActualizado.getId())) {
-                hechos.set(i, hechoActualizado);
-                return;
-            }
-        }
-        throw new NoSuchElementException("No se encontró un hecho con ID: " + hechoActualizado.getId());
-    }
+//     @Override
+//     public void actualizar(Hecho hechoActualizado) {
+//         for (int i = 0; i < hechos.size(); i++) {
+//             Hecho hechoExistente = hechos.get(i);
+//             if (Objects.equals(hechoExistente.getId(), hechoActualizado.getId())) {
+//                 hechos.set(i, hechoActualizado);
+//                 return;
+//             }
+//         }
+//         throw new NoSuchElementException("No se encontró un hecho con ID: " + hechoActualizado.getId());
+//     }
 
-    @Override
-    public Boolean buscarPorTipo(TipoFuente tipoFuente){
-        return hechos.stream().anyMatch(hecho -> hecho.getFuente().getTipo() == tipoFuente);
-    }
+//     @Override
+//     public Boolean buscarPorTipo(TipoFuente tipoFuente){
+//         return hechos.stream().anyMatch(hecho -> hecho.getFuente().getTipo() == tipoFuente);
+//     }
 
-    public List<Hecho> devuelveHechos(List<Long> hechosId){
-        return hechosId.stream().map(this::buscarID).toList();
-    }
+//     public List<Hecho> devuelveHechos(List<Long> hechosId){
+//         return hechosId.stream().map(this::buscarID).toList();
+//     }
 
 }
 

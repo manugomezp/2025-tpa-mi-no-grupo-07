@@ -2,6 +2,7 @@ package __tpa_mi_no_grupo_07.services.impl;
 
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
 import __tpa_mi_no_grupo_07.models.repository.IFuenteRepository;
+import __tpa_mi_no_grupo_07.models.repository.IHechoRepository;
 import __tpa_mi_no_grupo_07.models.repository.impl.HechoRepository;
 import __tpa_mi_no_grupo_07.services.IFuenteService;
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
@@ -22,7 +23,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 public class FuenteService implements IFuenteService{
 
     @Autowired
-    HechoRepository hechoRepository;
+    IHechoRepository hechoRepository;
 
     @Autowired
     IFuenteRepository fuenteRepository;
@@ -33,15 +34,15 @@ public class FuenteService implements IFuenteService{
     @Override
     public void importarHechosDeFuente(Fuente fuente){
         List<Hecho> hechos = fuente.getImportadorAdapter().importarFuente(fuente);
-        hechoRepository.guardar(hechos);
+        hechoRepository.saveAll(hechos);
     }
 
     @Override
     public Long cargarFuente(String nombre, String ruta){
         Fuente fuente = new Fuente(nombre, ruta);
         fuente.setImportadorAdapter(new AdapterImportadorCSV());
-        hechoRepository.guardar(fuente.importarFuente());
-        return fuenteRepository.guardar(fuente);
+        hechoRepository.saveAll(fuente.importarFuente());
+        return fuenteRepository.save(fuente).getId();
     }
 
     @Override
@@ -52,37 +53,39 @@ public class FuenteService implements IFuenteService{
     @Override
     public List<HechoDTO> buscarHechos() {
     //    System.out.println(">>> Spring está en el SERVICE.");
-        var hechos = this.hechoRepository.buscarATodos();
+        var hechos = hechoRepository.findAll();
       //  System.out.println("hecho id en SERVICE" + hechos.get(0).getId());
         return hechos.stream().map(this::hechoToDTO).toList();
     }
 
     @Override
     public List<HechoDTO> buscarHechosDeFuente(String fuente_id) {
-        var hechos = this.hechoRepository.buscarPorFuente(fuente_id);
+        var hechos = hechoRepository.findByFuenteId(Long.parseLong(fuente_id));
         return hechos.stream().map(this::hechoToDTO).toList();
     }
 
     @Override
     public void borrarHechos(List<HechoDTO> hechos){
-        hechos.forEach(hecho -> hechoRepository.borrar_por_ID(hecho.getId()));
+        hechos.forEach(hecho -> hechoRepository.findById(hecho.getId()));
     }
 
 
     @Override
     public void borrarHecho(Long hecho_id){
-        hechoRepository.borrar_por_ID(hecho_id);
+        hechoRepository.deleteById(hecho_id);
     }
 
     @Override
     public void borrarFuente(Long fuente_id){
         
-        var fuente = this.fuenteRepository.buscarPorID(fuente_id);
-        var hechos = this.hechoRepository.buscarPorFuente(fuente.getId().toString());
+        var fuente = fuenteRepository.findById(fuente_id);
+        var hechos = hechoRepository.findByFuenteId(fuente_id);
 
-        hechos.forEach(hecho -> hechoRepository.borrar_por_ID(hecho.getId()));
+        // hechos.forEach(hecho -> hechoRepository.borrar_por_ID(hecho.getId()));
+
+        hechoRepository.deleteAll(hechos);
         
-        fuenteRepository.borrar(fuente);
+        fuenteRepository.deleteById(fuente_id);
     }
 
     private HechoDTO hechoToDTO(Hecho hecho) {
@@ -113,6 +116,6 @@ public class FuenteService implements IFuenteService{
 
     @Override
     public List<Long> buscarFuentes() {
-        return this.fuenteRepository.buscarATodos().stream().map(Fuente::getId).toList();
+        return fuenteRepository.findAll().stream().map(fuente -> fuente.getId()).toList();
     }
 }

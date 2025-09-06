@@ -2,7 +2,20 @@ package __tpa_mi_no_grupo_07.models.entities.Coleccion;
 
 
 import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
+import jakarta.annotation.Generated;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -10,22 +23,63 @@ import java.util.List;
 
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Entity
+@Table(name = "hecho")
 public class Hecho {
+
+    @Id
+    @GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
     private Long id;
+    
+    @Column(name = "titulo", nullable = false)
     private String titulo;
+
+    @Column(name = "descripcion", nullable = true, length = 1000)
     private String descripcion;
+
+    @ManyToOne
+    @JoinColumn(name = "categoria_id")
     private Categoria categoria;
+
+    @OneToMany
+    @JoinColumn(name = "hecho_id")
     private List<ContenidoMultimedia> contenidosMultimedia;
+    
+    @Column(name = "fecha_del_hecho")
     private LocalDateTime fechaDelHecho;
+
+    @Column(name = "fecha_de_carga")
     private LocalDateTime fechaDeCarga;
+
+    @Column(name = "fecha_de_actualizacion", nullable = true)
+    private LocalDateTime fechaActualizacion;
+
+
+    @ManyToOne
+    @JoinColumn(name = "fuente_id")
     private Fuente fuente; // En lugar del atributo tipoFuente
     //private TipoFuente tipoFuente;
+    @OneToOne
     private Ubicacion ubicacion;
+
+    @Enumerated
     private TipoOrigen origen;
+
+    @Column(name = "eliminado_flag")
     private Boolean eliminado ;
-    private List<Etiqueta> etiqueta;
-    private LocalDateTime fechaActualizacion;
+
+    @Column(name = "procesado_flag")
     private Boolean procesado;
+
+    @OneToMany
+    @JoinColumn(name = "hecho_id")
+    private List<Etiqueta> etiqueta;
+    
+    
+
+    
     //private Fuente fuente;
 
 

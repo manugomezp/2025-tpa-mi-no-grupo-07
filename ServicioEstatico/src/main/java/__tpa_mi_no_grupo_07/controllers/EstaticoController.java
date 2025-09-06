@@ -12,7 +12,8 @@ import __tpa_mi_no_grupo_07.services.IFuenteService;
 @CrossOrigin(origins = "http://localhost:8020")
 public class EstaticoController{
 
-    private final IFuenteService fuenteService;
+  @Autowired
+  private final IFuenteService fuenteService;
 
     public EstaticoController(IFuenteService fuenteService){
         this.fuenteService = fuenteService;

@@ -1,9 +1,27 @@
 package __tpa_mi_no_grupo_07.models.entities.Coleccion;
 
+import jakarta.annotation.Generated;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "ubicacion")
 public class Ubicacion {
 
+  @Id
+  @GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
+  private Long id;
+
+  @Column(name = "referencia", nullable = true)
   private String referencia;
+
+  @Column(name = "latitud", nullable = false)
   private double latitud;
+
+  @Column(name = "longitud", nullable = false)
   private double longitud;
 
   public Ubicacion(double latitud, double longitud) {
