@@ -4,6 +4,9 @@ package __tpa_mi_no_grupo_07.models.entities.Fuentes;
 import java.util.List;
 
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
@@ -14,6 +17,7 @@ public class Fuente {
     @Getter
     @Setter
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String nombre;

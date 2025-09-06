@@ -34,7 +34,7 @@ public class FuenteService implements IFuenteService{
 
     @Override
     public void importarHechosDeFuente(Fuente fuente){
-        hechoRepository.guardar(fuente.getImportadorAdapter().importarFuente(fuente, this.webClient));
+        hechoRepository.saveAll(fuente.getImportadorAdapter().importarFuente(fuente, this.webClient));
     }
 
     @Override
@@ -43,8 +43,8 @@ public class FuenteService implements IFuenteService{
         Fuente fuente = new Fuente(nombre, ruta);
         fuente.setImportadorAdapter(new AdapterImportadorProxyCatedra(new ImportadorProxyCatedra(fuente.getRuta())));
         var hechos = fuente.getImportadorAdapter().importarFuente(fuente, this.webClient);
-        hechoRepository.guardar(hechos);
-        fuenteRepository.guardar(fuente);
+        hechoRepository.saveAll(hechos);
+        fuenteRepository.save(fuente);
         return fuente.getId();
     }
 
@@ -56,18 +56,18 @@ public class FuenteService implements IFuenteService{
 
     @Override
     public List<HechoDTO> buscarHechosDeFuente(String fuente_id) {
-        var hechos = this.hechoRepository.buscarPorFuente(fuente_id);
+        var hechos = this.hechoRepository.buscarPorFuente(Long.valueOf(fuente_id));
         return hechos.stream().map(this::hechoToDTO).toList();
     }
 
     @Override
     public void borrarHechos(List<HechoDTO> hechos){
-        hechos.forEach(hecho -> hechoRepository.borrar_por_ID(hecho.getId()));
+        hechos.forEach(hecho -> hechoRepository.deleteById(hecho.getId()));
     }
 
     @Override
     public void borrarHecho(String hecho_id){
-        hechoRepository.borrar_por_ID(Long.parseLong(hecho_id));
+        hechoRepository.deleteById(Long.parseLong(hecho_id));
     }
 
 
@@ -99,11 +99,11 @@ public class FuenteService implements IFuenteService{
 
     @Override
     public void borrarFuente(Long fuente_id) {
-        var fuente = this.fuenteRepository.buscarPorID(fuente_id);
-        var hechos = this.hechoRepository.buscarPorFuente(fuente_id.toString ());
-        hechos.forEach(hecho -> hechoRepository.borrar_por_ID(hecho.getId()));
+        var fuente = this.fuenteRepository.findById(fuente_id);
+        var hechos = this.hechoRepository.buscarPorFuente(fuente_id);
+        hechos.forEach(hecho -> hechoRepository.deleteById(hecho.getId()));
 
-        fuenteRepository.borrar(fuente);
+        fuenteRepository.delete(fuente.get());
     }
 
     

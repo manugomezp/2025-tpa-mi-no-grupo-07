@@ -2,6 +2,10 @@ package __tpa_mi_no_grupo_07.models.entities.Coleccion;
 
 
 import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import lombok.Getter;
 import lombok.Setter;
 import java.time.LocalDateTime;
@@ -10,7 +14,10 @@ import java.util.List;
 
 @Getter
 @Setter
+@Entity
 public class Hecho {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String titulo;
     private String descripcion;

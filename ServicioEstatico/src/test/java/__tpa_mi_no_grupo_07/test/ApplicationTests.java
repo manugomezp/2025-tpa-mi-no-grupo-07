@@ -1,5 +1,6 @@
 package __tpa_mi_no_grupo_07.test;
 
+import __tpa_mi_no_grupo_07.models.repository.IHechoRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -9,7 +10,7 @@ import __tpa_mi_no_grupo_07.Application;
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
 import __tpa_mi_no_grupo_07.models.entities.Fuentes.*;
-import __tpa_mi_no_grupo_07.models.repository.impl.HechoRepository;
+
 import __tpa_mi_no_grupo_07.services.impl.FuenteService;
 
 import java.util.List;
@@ -23,7 +24,7 @@ class ApplicationTests {
     private FuenteService fuenteService;
 
     @Autowired
-    private HechoRepository hechoRepository;
+    private IHechoRepository hechoRepository;
 
     @Test
     void contextLoads() {
@@ -44,7 +45,7 @@ class ApplicationTests {
         fuenteService.importarHechosDeFuente(fuente);
 
         // Verificar resultados
-        assertNotNull(hechoRepository.buscarATodos());
-        assertFalse(hechoRepository.buscarATodos().isEmpty());
+        assertNotNull(hechoRepository.findAll());
+        assertFalse(hechoRepository.findAll().isEmpty());
     }
 }
