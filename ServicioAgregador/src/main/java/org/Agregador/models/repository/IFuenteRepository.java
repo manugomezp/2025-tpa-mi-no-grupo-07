@@ -1,20 +1,26 @@
 package org.Agregador.models.repository;
 
-import org.Agregador.models.entities.Coleccion.Coleccion;
 import org.Agregador.models.entities.Coleccion.Fuente;
-import org.Agregador.models.repository.impl.FuenteRepository;
+import org.Agregador.models.entities.Coleccion.TipoFuente;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
-public interface IFuenteRepository {
-     Fuente obtenerFuentePorId(Long id);
-     Fuente obtenerFuentePorRuta(String ruta);
-   //  Boolean existeFuente(Long id);
-     List<Fuente> buscarATodos();
-     void guardar(Fuente fuente);
-     Boolean existe(String ruta);
-     List<Fuente> obtenerFuentes(List<Long> fuentesId);
-     Fuente obtenerFuenteDinamica();
-     void eliminar(Long id);
+@Repository
+public interface IFuenteRepository extends JpaRepository<Fuente, Long> {
 
+    Optional<Fuente> findByRuta(String ruta);
+
+    boolean existsByRuta(String ruta);
+
+    List<Fuente> findByIdIn(List<Long> ids);
+
+    Optional<Fuente> findFirstByTipoFuente(TipoFuente tipoFuente);
+
+    // Obtener la fuente dinámica directamente
+    default Fuente obtenerFuenteDinamica() {
+        return findFirstByTipoFuente(TipoFuente.DINAMICA).orElse(null);
+    }
 }

@@ -44,7 +44,7 @@ public class FuenteService implements IFuenteService{
         fuente.setImportadorAdapter(new AdapterImportadorProxyCatedra(new ImportadorProxyCatedra(fuente.getRuta())));
         var hechos = fuente.getImportadorAdapter().importarFuente(fuente, this.webClient);
         hechoRepository.guardar(hechos);
-        fuenteRepository.guardar(fuente);
+        fuenteRepository.save(fuente);
         return fuente.getId();
     }
 
@@ -56,7 +56,7 @@ public class FuenteService implements IFuenteService{
 
     @Override
     public List<HechoDTO> buscarHechosDeFuente(String fuente_id) {
-        var hechos = this.hechoRepository.buscarPorFuente(fuente_id);
+        var hechos = this.hechoRepository.buscarPorFuente(Long.valueOf(fuente_id));
         return hechos.stream().map(this::hechoToDTO).toList();
     }
 
@@ -99,11 +99,11 @@ public class FuenteService implements IFuenteService{
 
     @Override
     public void borrarFuente(Long fuente_id) {
-        var fuente = this.fuenteRepository.buscarPorID(fuente_id);
-        var hechos = this.hechoRepository.buscarPorFuente(fuente_id.toString ());
+        var fuente = this.fuenteRepository.findById(fuente_id);
+        var hechos = this.hechoRepository.buscarPorFuente(fuente_id);
         hechos.forEach(hecho -> hechoRepository.borrar_por_ID(hecho.getId()));
 
-        fuenteRepository.borrar(fuente);
+        fuenteRepository.delete(fuente.get());
     }
 
     

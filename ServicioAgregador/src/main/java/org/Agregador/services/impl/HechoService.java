@@ -39,7 +39,7 @@ public class HechoService implements IHechoService {
 
     @Override
     public List<HechoOutputDTO> FiltrarPorParametros(QueryParamsHechoInputDTO paramsHechoInputDTO){
-        List<Hecho> hechos = hechoRepository.buscarATodos();
+        List<Hecho> hechos = hechoRepository.findAll();
         // Comentado para probar el test obtenerHechos en AgregadorPublicoTests
 //        Mono<List<Hecho>> hechosProxy = serviceProxy.obtenerHechosProxy(paramsHechoInputDTO);
 //        if(hechosProxy  > 0)

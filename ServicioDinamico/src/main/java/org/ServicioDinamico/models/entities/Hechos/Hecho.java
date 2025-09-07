@@ -33,7 +33,8 @@ public class Hecho {
     @JoinColumn(name = "categoria_id", nullable = false)
     private Categoria categoria;
 
-    @OneToMany(mappedBy="contenido_multimedia")
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "hecho_id")
     private List<ContenidoMultimedia> contenidosMultimedia;
 
     @Column(nullable=false)
@@ -42,7 +43,7 @@ public class Hecho {
     @Column(nullable=false)
     private LocalDateTime fechaDeCarga;
 
-    @OneToOne(fetch = FetchType.LAZY)
+    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     @JoinColumn(name="ubicacion_id", nullable = false)
     private Ubicacion ubicacion;
 
@@ -56,7 +57,12 @@ public class Hecho {
     @Column(name="validado")
     private Boolean validado;
 
-    @OneToMany(fetch = FetchType.EAGER, mappedBy = "hecho")
+    @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
+    @JoinTable(
+            name = "hecho_etiqueta",
+            joinColumns = @JoinColumn(name = "hecho_id"),
+            inverseJoinColumns = @JoinColumn(name = "etiqueta_id")
+    )
     private List<Etiqueta> etiqueta;
 
     @Column(name="fecha_actualizacion")

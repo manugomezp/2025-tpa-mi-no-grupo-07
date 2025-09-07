@@ -54,9 +54,9 @@ public class FuenteService implements IFuenteService {
     public void cargarFuentes(List<RutaFuenteDTO> rutas){
         for(RutaFuenteDTO ruta: rutas){
             TipoFuente tipoFuente = obtenerTipoFuente(normalizadorStrings.normalizar(ruta.getTipo()));
-            if(!fuenteRepository.existe(ruta.getRuta())){
+            if(!fuenteRepository.existsByRuta(ruta.getRuta())){
                 Fuente fuente = new Fuente(tipoFuente, ruta.getRuta());
-                fuenteRepository.guardar(fuente);
+                fuenteRepository.save(fuente);
             }
             this.enviarFuentes(rutas);
         }
@@ -64,9 +64,9 @@ public class FuenteService implements IFuenteService {
 
     @Override
     public void eliminarFuente(Long id){
-        fuenteRepository.eliminar(id);
-        hechoRepository.borrarHechosPorFuente(id);
-        Fuente fuente = fuenteRepository.obtenerFuentePorId(id);
+        fuenteRepository.deleteById(id);
+        hechoRepository.softDeleteByFuenteId(id);
+        Fuente fuente = fuenteRepository.findById(id).get();
         if(fuente.getTipoFuente().equals(TipoFuente.ESTATICA))
             serviceEstatica.bajaFuente(fuente.getRuta()).subscribe();
         else if(fuente.getTipoFuente().equals(TipoFuente.PROXY))
@@ -75,7 +75,7 @@ public class FuenteService implements IFuenteService {
 
     @Override
     public List<FuenteDTO> buscar(){
-       List<Fuente> fuentes = fuenteRepository.buscarATodos();
+       List<Fuente> fuentes = fuenteRepository.findAll();
 
        return fuentes.stream().map(this::fuenteToDTO).toList();
     }

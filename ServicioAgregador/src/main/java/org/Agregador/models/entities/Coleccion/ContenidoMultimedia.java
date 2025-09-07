@@ -10,14 +10,15 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@Entity
-@Table
+@Embeddable
 public class ContenidoMultimedia {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     @Column(name="ruta")
     String ruta;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable=false)
     TipoMultimedia tipo;
