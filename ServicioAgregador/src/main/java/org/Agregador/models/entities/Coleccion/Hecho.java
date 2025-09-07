@@ -22,7 +22,7 @@ public class Hecho {
     @Column(name="id_externo")
     private Long idExterno;
 
-
+    @Column(name="titulo")
     private String titulo;
 
     @Column(name="descripcion")

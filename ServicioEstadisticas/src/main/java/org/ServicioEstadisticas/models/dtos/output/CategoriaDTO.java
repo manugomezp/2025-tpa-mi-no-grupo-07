@@ -4,7 +4,7 @@ public class CategoriaDTO {
     String nombre;
 
     public CategoriaDTO(String nombre) {
-        this.nombre = provincia;
+        this.nombre = nombre;
     }
 
 
