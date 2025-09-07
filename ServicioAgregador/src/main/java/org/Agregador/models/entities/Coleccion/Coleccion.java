@@ -22,7 +22,7 @@ public class Coleccion {
     private Long id;
     @Column
     private String handle;
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
             name = "coleccion_hecho", // Nombre de la tabla intermedia
             joinColumns = @JoinColumn(name = "coleccion_id"), // FK hacia Coleccion

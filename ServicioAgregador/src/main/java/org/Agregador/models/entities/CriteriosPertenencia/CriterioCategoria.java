@@ -18,8 +18,12 @@ public class CriterioCategoria extends CriterioPertenencia {
   @JoinColumn(name = "categoria_id", nullable = false)
   private Categoria categoria;
 
+  @Column
+  private  String nombreCriterio;
+
   public CriterioCategoria(Categoria categoria) {
     this.categoria = categoria;
+    this.nombreCriterio = "CATEGORIA";
   }
 
   @Override

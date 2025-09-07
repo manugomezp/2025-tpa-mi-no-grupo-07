@@ -23,9 +23,13 @@ public class CriterioUbicacion extends CriterioPertenencia {
   @Column(nullable = false)
   private double distanciaMaximaKm;
 
+  @Column
+  private String nombreCriterio;
+
   public CriterioUbicacion(Ubicacion ubicacion, double distanciaMaximaKm) {
     this.ubicacion = ubicacion;
     this.distanciaMaximaKm = distanciaMaximaKm;
+    this.nombreCriterio = "UBICACION";
   }
 
   @Override

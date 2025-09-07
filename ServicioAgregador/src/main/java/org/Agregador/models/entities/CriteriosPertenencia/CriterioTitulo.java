@@ -1,5 +1,6 @@
 package org.Agregador.models.entities.CriteriosPertenencia;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.Getter;
@@ -13,11 +14,14 @@ import java.util.List;
 @NoArgsConstructor
 public class CriterioTitulo extends CriterioPertenencia {
 
-  private Long id;
+  @Column
   private String titulo;
+  @Column
+  private  String nombreCriterio;
 
   public CriterioTitulo(String titulo) {
     this.titulo = titulo;
+    this.nombreCriterio = "TITULO";
   }
 
   @Override

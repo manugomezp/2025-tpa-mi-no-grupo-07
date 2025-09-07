@@ -54,7 +54,7 @@ class AgregadorAdministrativoTests {
 		normalizador = new NormalizadorStrings();
 		coleccionService = new ColeccionService(hechoRepository, coleccionesRepository, categoriaRepository, normalizador, fuenteRepository);
 		solicitudService = new AServiceSolicitudEliminacion(solicitudEliminacionRepository, mock(IUsuarioRepository.class), mock(IAdministradorRepository.class), hechoRepository, mock(org.Agregador.DetectorSpam.DetectorSpam.class));
-		agregadorAdministrativoController = new AgregadorControllerAdministrativo(coleccionService, solicitudService, mock(IFuenteService.class));
+		agregadorAdministrativoController = new AgregadorControllerAdministrativo(coleccionService, solicitudService, mock(IFuenteService.class), mock(), mock());
 	}
 
 
@@ -122,7 +122,7 @@ class AgregadorAdministrativoTests {
 
         hechoRepository.saveAll(List.of(hechoUno,hechoDos,hechoTres));
 
-        Coleccion coleccion = new Coleccion("Titulo", "descrp", mock(CriterioDePertenencia.class));
+        Coleccion coleccion = new Coleccion("Titulo", "descrp", mock(CriterioPertenencia.class));
         coleccion.agregarHechoTesting(List.of(hechoUno, hechoDos, hechoTres));
         coleccionesRepository.save(coleccion);
 
@@ -141,7 +141,7 @@ class AgregadorAdministrativoTests {
 		Fuente fuenteDos = new Fuente(TipoFuente.ESTATICA, "OtraRuta");
 		fuenteRepository.save(fuenteDos);
 
-		Coleccion coleccion = new Coleccion("Titulo","Descripcion", mock(CriterioDePertenencia.class));
+		Coleccion coleccion = new Coleccion("Titulo","Descripcion", mock(CriterioPertenencia.class));
 		coleccion.agregarFuente(fuenteDos);
 
 		coleccionesRepository.save(coleccion);

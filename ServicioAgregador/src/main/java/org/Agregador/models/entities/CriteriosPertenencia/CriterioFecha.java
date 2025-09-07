@@ -1,8 +1,10 @@
 package org.Agregador.models.entities.CriteriosPertenencia;
 
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.Agregador.models.entities.Coleccion.Hecho;
@@ -12,12 +14,16 @@ import java.util.List;
 @Entity
 @Table(name = "criterio_fecha")
 @Getter
+@NoArgsConstructor //genera un constructor sin parámetros porque es lo que necesita JPA para instanciar a la clase
 public class CriterioFecha extends CriterioPertenencia {
 
-  private Long id;
-  private final LocalDateTime fecha_inicial;
-  private final LocalDateTime fecha_final;
-  private final String nombreCriterio;
+  @Column
+  private  LocalDateTime fecha_inicial;
+  @Column
+  private  LocalDateTime fecha_final;
+
+  @Column
+  private  String nombreCriterio;
 
   public CriterioFecha(LocalDateTime fecha_inicial, LocalDateTime fecha_final) {
     this.fecha_final = fecha_final;

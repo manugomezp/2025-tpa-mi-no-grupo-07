@@ -1,5 +1,6 @@
 package org.Agregador.models.entities.SolicitudDeEliminacion;
 
+import jakarta.persistence.*;
 import org.Agregador.models.entities.Usuario.Administrador;
 import lombok.Getter;
 import lombok.Setter;
@@ -8,16 +9,36 @@ import java.time.LocalDateTime;
 
 @Getter
 @Setter
+@Entity
+@Table(name = "solicitud_de_eliminacion")
 public class SolicitudDeEliminacion {
-
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(name = "hecho_id", nullable = false)
     private Long hecho_id;
+
+    @Column(name = "descripcion", nullable = false, length = 1000)
     private String descripcion;
+
+    @Column(name = "nombre_usuario")
     private String nombreUsuario;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "admin_id")
     private Administrador adminEncargado;
+
+    @Enumerated(EnumType.STRING)
     private TipoEstado estado;
-    //Historial cambios de estado
+
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "trazabilidad_id")
     private TrazabilidadSolicitud trazabilidadSolicitud;
+
+    // Constructor sin argumentos requerido por JPA
+    protected SolicitudDeEliminacion() {
+    }
 
     public SolicitudDeEliminacion(Long id_hecho, String descripcion, String nombreUsuario) {
         this.hecho_id = id_hecho;

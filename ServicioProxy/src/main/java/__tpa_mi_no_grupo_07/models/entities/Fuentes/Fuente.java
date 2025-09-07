@@ -1,23 +1,36 @@
 package __tpa_mi_no_grupo_07.models.entities.Fuentes;
 
 
+import __tpa_mi_no_grupo_07.converters.ImportadorFuenteConverter;
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Entity
+@Table(name = "fuente")
 public class Fuente {
-    @Getter
-    @Setter
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(name = "nombre", nullable = false)
     private String nombre;
-    @Getter
+
+    @Enumerated(EnumType.STRING)
     private TipoFuente tipo;
-    @Getter
+
+    @Column(name = "ruta", nullable = false)
     private String ruta;
-    //@Getter
-    //@Setter
-    //private List<Hecho> hechos;
-    @Setter
-    @Getter
+
+    @Convert(converter = ImportadorFuenteConverter.class)
     private ImportadorFuente importadorAdapter;
 
 

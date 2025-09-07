@@ -26,6 +26,7 @@
 		<module>ServicioEstatico</module>
 		<module>ServicioDinamico</module>
 		<module>ServicioProxy</module>
+		<module>ServicioEstadisticas</module>
 	</modules>
     <scm>
 		<connection/>

@@ -1,8 +1,7 @@
 package org.Agregador.models.entities.CriteriosPertenencia;
 
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import org.Agregador.models.entities.Coleccion.Hecho;
 
@@ -14,6 +13,10 @@ import java.util.List;
 public class CriterioCompuesto extends CriterioPertenencia {
 
  // private Long id;
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(name = "compuesto_tipo_criterio", // Nombre de la tabla intermedia
+            joinColumns = @JoinColumn(name = "criterio_compuesto_id"), // FK hacia criterio compuesto
+            inverseJoinColumns = @JoinColumn(name = "criterio_id"))
   private List<CriterioPertenencia> criterios = new ArrayList<>();
 
   @Override

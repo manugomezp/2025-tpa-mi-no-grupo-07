@@ -12,15 +12,15 @@ import java.util.logging.Logger;
 
 @Component
 public class RefrescoColeccionesScheduler {
-//    private final IAgregadorService agregadorService;
-//    public RefrescoColeccionesScheduler(IAgregadorService agregadorService) {this.agregadorService = agregadorService;}
-//
-//    @Scheduled(fixedRate = 1000*60*60) //1000 ms = 1 s
-//    public void refrescarColecciones() {
-//        agregadorService.refrescarColecciones().subscribe();
-//                //.doOnSuccess() --> Un logger para estos casos.
-//                //.doOnError()
-//
-//        Logger.getAnonymousLogger().info("77");
-//    }
+    private final IAgregadorService agregadorService;
+    public RefrescoColeccionesScheduler(IAgregadorService agregadorService) {this.agregadorService = agregadorService;}
+
+    @Scheduled(fixedRate = 1000*60*60) //1000 ms = 1 s
+    public void refrescarColecciones() {
+        agregadorService.refrescarColecciones().subscribe();
+                //.doOnSuccess() --> Un logger para estos casos.
+                //.doOnError()
+
+        Logger.getAnonymousLogger().info("77");
+    }
 }
