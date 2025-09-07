@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import org.Agregador.models.entities.Coleccion.Hecho;
 
 import java.util.List;
+
 @Entity
 @Table(name = "criterio_titulo")
 @Getter
@@ -16,8 +17,8 @@ public class CriterioTitulo extends CriterioPertenencia {
 
   @Column
   private String titulo;
-  @Column
-  private  String nombreCriterio;
+
+
 
   public CriterioTitulo(String titulo) {
     this.titulo = titulo;
@@ -26,11 +27,13 @@ public class CriterioTitulo extends CriterioPertenencia {
 
   @Override
   public List<Hecho> cumpleCriterio(List<Hecho> hechos) {
-    return hechos.stream().filter(hecho -> hecho.getTitulo().equals(this.titulo)).toList();
+    return hechos.stream()
+            .filter(hecho -> hecho.getTitulo().equals(this.titulo))
+            .toList();
   }
 
-    @Override
-    public Boolean cumpleCriterio(Hecho hecho) {
-        return hecho.getTitulo().equals(this.titulo);
-    }
+  @Override
+  public Boolean cumpleCriterio(Hecho hecho) {
+    return hecho.getTitulo().equals(this.titulo);
+  }
 }

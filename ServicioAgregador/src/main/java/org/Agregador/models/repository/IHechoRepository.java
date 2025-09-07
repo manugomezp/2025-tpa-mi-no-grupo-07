@@ -25,8 +25,8 @@ public interface IHechoRepository extends JpaRepository<Hecho, Long> {
      List<Hecho> findByIdIn(List<Long> ids);
 
      // Obtener ID de hecho dinámico
-     Optional<Hecho> findByIdExternoAndTipoFuente(Long idExterno, TipoFuente tipoFuente);
-// ID COLECCION | CATEGORIA | PROVINCIA | FECHA_TIEMPO
+     Optional<Hecho> findByIdExternoAndFuente_TipoFuente(Long idExterno, TipoFuente tipoFuente);
+
 
      // Methodo nuevo para replicar el viejo
      @Query("SELECT h.id FROM Hecho h WHERE h.idExterno = :idExterno AND h.fuente.tipoFuente = org.Agregador.models.entities.Coleccion.TipoFuente.DINAMICA")

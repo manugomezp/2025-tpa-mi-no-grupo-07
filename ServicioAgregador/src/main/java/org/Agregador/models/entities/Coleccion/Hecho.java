@@ -22,7 +22,7 @@ public class Hecho {
     @Column(name="id_externo")
     private Long idExterno;
 
-    @Column(name="titulo")
+
     private String titulo;
 
     @Column(name="descripcion")
@@ -33,7 +33,8 @@ public class Hecho {
     @JoinColumn(name = "categoria_id", nullable = false)
     private Categoria categoria;
 
-    @OneToMany(mappedBy="contenido_multimedia")
+    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "hecho_id") // FK en la tabla contenido_multimedia
     private List<ContenidoMultimedia> contenidosMultimedia;
 
     @Column(nullable=false)
@@ -56,7 +57,12 @@ public class Hecho {
     @Column(name="eliminado")
     private Boolean eliminado;
 
-    @OneToMany(fetch = FetchType.EAGER, mappedBy = "hecho")
+    @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
+    @JoinTable(
+            name = "hecho_etiqueta",
+            joinColumns = @JoinColumn(name = "hecho_id"),
+            inverseJoinColumns = @JoinColumn(name = "etiqueta_id")
+    )
     private List<Etiqueta> etiqueta;
 
     @Column(name="fecha_actualizacion")

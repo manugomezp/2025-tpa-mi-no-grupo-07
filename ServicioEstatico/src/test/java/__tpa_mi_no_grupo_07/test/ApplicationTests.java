@@ -5,11 +5,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 
-import org.ServicioEstatico.Application;
+import __tpa_mi_no_grupo_07.Application;
+import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
+import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
 import __tpa_mi_no_grupo_07.models.entities.Fuentes.*;
-import org.ServicioEstatico.models.repository.IHechoRepository;
+import __tpa_mi_no_grupo_07.models.repository.IHechoRepository;
 import __tpa_mi_no_grupo_07.models.repository.impl.HechoRepository;
-import org.ServicioEstatico.services.impl.FuenteService;
+import __tpa_mi_no_grupo_07.services.impl.FuenteService;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 

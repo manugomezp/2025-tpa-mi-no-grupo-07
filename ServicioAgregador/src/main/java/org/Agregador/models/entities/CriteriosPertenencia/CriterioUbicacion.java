@@ -1,6 +1,5 @@
 package org.Agregador.models.entities.CriteriosPertenencia;
 
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToOne;
@@ -11,20 +10,20 @@ import org.Agregador.models.entities.Coleccion.Hecho;
 import org.Agregador.models.entities.Coleccion.Ubicacion;
 
 import java.util.List;
+
 @Entity
 @Table(name = "criterio_ubicacion")
 @Getter
 @NoArgsConstructor
 public class CriterioUbicacion extends CriterioPertenencia {
 
-  //private Long id;
   @OneToOne
   private Ubicacion ubicacion;
+
   @Column(nullable = false)
   private double distanciaMaximaKm;
 
-  @Column
-  private String nombreCriterio;
+
 
   public CriterioUbicacion(Ubicacion ubicacion, double distanciaMaximaKm) {
     this.ubicacion = ubicacion;
@@ -34,12 +33,15 @@ public class CriterioUbicacion extends CriterioPertenencia {
 
   @Override
   public List<Hecho> cumpleCriterio(List<Hecho> hechos) {
-    return hechos.stream().filter(hecho -> hecho.getUbicacion()
-        .estaCerca(this.ubicacion.getLatitud(), this.ubicacion.getLongitud(), this.distanciaMaximaKm)).toList();
+    return hechos.stream()
+            .filter(hecho -> hecho.getUbicacion()
+                    .estaCerca(this.ubicacion.getLatitud(), this.ubicacion.getLongitud(), this.distanciaMaximaKm))
+            .toList();
   }
 
-    @Override
-    public Boolean cumpleCriterio(Hecho hecho) {
-        return hecho.getUbicacion().estaCerca(this.ubicacion.getLatitud(), this.ubicacion.getLongitud(), this.distanciaMaximaKm);
-    }
+  @Override
+  public Boolean cumpleCriterio(Hecho hecho) {
+    return hecho.getUbicacion()
+            .estaCerca(this.ubicacion.getLatitud(), this.ubicacion.getLongitud(), this.distanciaMaximaKm);
+  }
 }

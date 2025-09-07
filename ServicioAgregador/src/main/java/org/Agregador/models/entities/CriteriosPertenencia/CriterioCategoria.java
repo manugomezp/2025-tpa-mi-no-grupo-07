@@ -1,6 +1,5 @@
 package org.Agregador.models.entities.CriteriosPertenencia;
 
-
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -8,6 +7,7 @@ import org.Agregador.models.entities.Coleccion.Categoria;
 import org.Agregador.models.entities.Coleccion.Hecho;
 
 import java.util.List;
+
 @Entity
 @Table(name = "criterio_categoria")
 @Getter
@@ -18,8 +18,7 @@ public class CriterioCategoria extends CriterioPertenencia {
   @JoinColumn(name = "categoria_id", nullable = false)
   private Categoria categoria;
 
-  @Column
-  private  String nombreCriterio;
+
 
   public CriterioCategoria(Categoria categoria) {
     this.categoria = categoria;
@@ -33,9 +32,8 @@ public class CriterioCategoria extends CriterioPertenencia {
             .toList();
   }
 
-    @Override
-    public Boolean cumpleCriterio(Hecho hecho) {
-        return hecho.getCategoria().equals(this.categoria);
-    }
-
+  @Override
+  public Boolean cumpleCriterio(Hecho hecho) {
+    return hecho.getCategoria().equals(this.categoria);
+  }
 }
