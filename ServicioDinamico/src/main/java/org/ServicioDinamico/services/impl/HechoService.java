@@ -27,7 +27,7 @@ public class HechoService implements IHechoService {
         String titulo = hechoInputDTO.getTitulo();
         String descrp = hechoInputDTO.getDescripcion();
         Ubicacion ubicacion = new Ubicacion(hechoInputDTO.getLatitud(), hechoInputDTO.getLongitud());
-        LocalDateTime fecha_del_hecho = LocalDateTime.parse(hechoInputDTO.getFechaDelHecho());
+        LocalDateTime fecha_del_hecho = null;//TODO ARREGLAR ESTO LocalDateTime.parse(hechoInputDTO.getFechaDelHecho());
         Categoria categoria = categoriaRepository.findById(hechoInputDTO.getCategoriaId()).get();
 
         List<ContenidoMultimedia> contenidosMultimedia = hechoInputDTO.getContenidosMultimedia()
