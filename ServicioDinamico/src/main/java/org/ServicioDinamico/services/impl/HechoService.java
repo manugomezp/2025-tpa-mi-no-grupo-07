@@ -108,8 +108,8 @@ public class HechoService implements IHechoService {
 
 
     @Override
-    public void eliminarHecho(String hecho_id) {
-        var hecho = hechosRepository.findById(Long.parseLong(hecho_id)).get();
+    public void eliminarHecho(Long hecho_id) {
+        var hecho = hechosRepository.findById(hecho_id).get();
         hecho.setEliminado(true);
         hechosRepository.save(hecho);
     }

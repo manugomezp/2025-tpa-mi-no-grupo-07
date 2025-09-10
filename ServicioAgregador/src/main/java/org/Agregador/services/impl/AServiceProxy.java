@@ -110,6 +110,16 @@ public class AServiceProxy implements IAServiceProxy {
                 .bodyToMono(Void.class);
     }
 
+    @Override
+    public Mono<Void> eliminarHecho(Long id) {
+        return proxyWebClient
+                .method(HttpMethod.DELETE)
+                .uri("http://localhost:8040/hecho")
+                .bodyValue(id)
+                .retrieve()
+                .bodyToMono(Void.class);
+    }
+
     /// --> Por ahora consideramos que los hechos que vienen de PROXY no tienen multimedia.
 //    public ContenidoMultimedia mapperContenidoMultimedia (ContenidoMultimediaDTO dto){
 //        ContenidoMultimedia contenidoMultimedia= new ContenidoMultimedia();

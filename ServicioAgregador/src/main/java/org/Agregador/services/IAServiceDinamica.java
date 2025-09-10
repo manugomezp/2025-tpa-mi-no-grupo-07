@@ -8,4 +8,6 @@ import java.util.List;
 public interface IAServiceDinamica {
 
     public Mono<List<HechoDinamicoDTO>> obtenerHechosDinamica();
+    Mono<Void> eliminarHecho(Long id);
+
 }

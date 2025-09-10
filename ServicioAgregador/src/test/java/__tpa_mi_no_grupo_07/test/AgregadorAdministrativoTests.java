@@ -53,7 +53,7 @@ class AgregadorAdministrativoTests {
 
 		normalizador = new NormalizadorStrings();
 		coleccionService = new ColeccionService(hechoRepository, coleccionesRepository, categoriaRepository, normalizador, fuenteRepository);
-		solicitudService = new AServiceSolicitudEliminacion(solicitudEliminacionRepository, mock(IUsuarioRepository.class), mock(IAdministradorRepository.class), hechoRepository, mock(org.Agregador.DetectorSpam.DetectorSpam.class));
+		solicitudService = new AServiceSolicitudEliminacion(solicitudEliminacionRepository, mock(IUsuarioRepository.class), mock(IAdministradorRepository.class), hechoRepository, mock(org.Agregador.DetectorSpam.DetectorSpam.class), mock(), mock(), mock());
 		agregadorAdministrativoController = new AgregadorControllerAdministrativo(coleccionService, solicitudService, mock(IFuenteService.class), mock(), mock());
 	}
 

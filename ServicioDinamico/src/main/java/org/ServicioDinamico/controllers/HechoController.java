@@ -27,8 +27,8 @@ public class HechoController {
     }
 
 
-    @DeleteMapping("/hechos/{hecho_id}")
-    public boolean eliminarHecho(@PathVariable String hecho_id) {
+    @DeleteMapping("/hechos")
+    public boolean eliminarHecho(@RequestBody Long hecho_id) {
         hechoService.eliminarHecho(hecho_id);
         return true;
     }
@@ -52,5 +52,7 @@ public class HechoController {
     public void aceptarHecho(HechoInputDTO hechoInputDTO){
         hechoService.subirHecho(hechoInputDTO);
     }
+
+
 }
 

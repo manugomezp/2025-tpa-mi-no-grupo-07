@@ -66,8 +66,8 @@ public class FuenteService implements IFuenteService{
     }
 
     @Override
-    public void borrarHecho(String hecho_id){
-        hechoRepository.borrar_por_ID(Long.parseLong(hecho_id));
+    public void borrarHecho(Long hecho_id){
+        hechoRepository.borrar_por_ID(hecho_id);
     }
 
 

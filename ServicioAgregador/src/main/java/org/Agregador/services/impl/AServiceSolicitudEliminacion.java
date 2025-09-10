@@ -2,7 +2,9 @@ package org.Agregador.services.impl;
 
 import org.Agregador.DetectorSpam.IDetectorDeSpam;
 import org.Agregador.models.dtos.input.SolicitudInputDTO;
+import org.Agregador.models.dtos.output.RutaFuenteODTO;
 import org.Agregador.models.entities.Coleccion.Hecho;
+import org.Agregador.models.entities.Coleccion.TipoFuente;
 import org.Agregador.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
 import org.Agregador.models.entities.SolicitudDeEliminacion.TipoEstado;
 import org.Agregador.models.entities.Usuario.Administrador;
@@ -13,6 +15,7 @@ import org.Agregador.models.repository.IUsuarioRepository;
 import org.Agregador.services.IAServiceSolicitudEliminacion;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Mono;
 
 import java.time.LocalDateTime;
 import java.util.logging.Logger;
@@ -20,24 +23,26 @@ import java.util.logging.Logger;
 @Service
 public class AServiceSolicitudEliminacion implements IAServiceSolicitudEliminacion {
 
-    @Autowired
+    private final AServiceDinamica aServiceDinamica;
     public ISolicitudEliminacionRepository solicitudEliminacionRepository;
-    @Autowired
     public IUsuarioRepository usuarioRepository;
-    @Autowired
     public IAdministradorRepository administradorRepository;
-    @Autowired
     public IHechoRepository hechoRepository;
-    @Autowired
-    private IDetectorDeSpam detectorDeSpam;
+    private final IDetectorDeSpam detectorDeSpam;
+    private final AServiceEstatica aServiceEstatica;
+    private final AServiceProxy aServiceProxy;
 
     public AServiceSolicitudEliminacion(ISolicitudEliminacionRepository solicitudEliminacionRepository, IUsuarioRepository usuarioRepository,
-                                        IAdministradorRepository administradorRepository, IHechoRepository hechoRepository, IDetectorDeSpam detectorDeSpam){
+                                        IAdministradorRepository administradorRepository, IHechoRepository hechoRepository, IDetectorDeSpam detectorDeSpam, AServiceDinamica aServiceDinamica,
+                                        AServiceEstatica aServiceEstatica, AServiceProxy aServiceProxy){
         this.hechoRepository = hechoRepository;
         this.usuarioRepository = usuarioRepository;
         this.detectorDeSpam = detectorDeSpam;
         this.solicitudEliminacionRepository = solicitudEliminacionRepository;
         this.administradorRepository = administradorRepository;
+        this.aServiceDinamica = aServiceDinamica;
+        this.aServiceEstatica = aServiceEstatica;
+        this.aServiceProxy = aServiceProxy;
     }
 
 
@@ -67,15 +72,26 @@ public class AServiceSolicitudEliminacion implements IAServiceSolicitudEliminaci
         hecho.setEliminado(true);
         hecho.setFechaActualizacion(LocalDateTime.now());
         solicitudDeEliminacion.cambiarEstado(TipoEstado.ACEPTADO);
-        //TODO REVISAR ORIGEN DEL HECHO Y ACTUALIZARLO
-        /*
-        EJEMPLO DE COMO SERIA
-        Fuente fuente = hecho.getFuente();
-        ENVIAR POST A ESTA FUENTE CON EL ID HEHCO Y QUE FUE ELIMINADO
-         */
+
+        eliminarHechoEnFuente(hecho);
+
         hechoRepository.save(hecho);
         solicitudEliminacionRepository.save(solicitudDeEliminacion);
     }
+
+    public void eliminarHechoEnFuente(Hecho hecho){
+        String ruta = hecho.getFuente().getRuta();
+        TipoFuente tipo = hecho.getFuente().getTipoFuente();
+        switch (tipo) {
+            case ESTATICA -> aServiceEstatica.eliminarHecho(hecho.getIdExterno()).block();
+            case PROXY -> aServiceProxy.eliminarHecho(hecho.getIdExterno()).block();
+            case DINAMICA -> aServiceDinamica.eliminarHecho(hecho.getIdExterno()).block();
+            default -> throw new UnsupportedOperationException("El tipo de fuente del hecho " + hecho.getId() + " no es valido");
+        }
+
+    }
+
+
     @Override
     public void rechazarSolicitud(Long id){
         //TODO ENVIAR MENSAJE A USUARIO QUE EFECTUO LA SOLICITUD???

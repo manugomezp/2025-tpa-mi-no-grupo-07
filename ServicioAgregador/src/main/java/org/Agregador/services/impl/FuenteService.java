@@ -43,7 +43,7 @@ public class FuenteService implements IFuenteService {
                 .filter(ruta -> obtenerTipoFuente(ruta.getTipo()).equals(TipoFuente.PROXY))
                 .map(rutaFuenteDTO -> new  RutaFuenteODTO(rutaFuenteDTO.getRuta()))
                 .toList();
-        // A VER... El método enviar fuentes va a terminar de ejecutar y los ...enviarFuentes
+        // A VER... enviar fuentes va a terminar de ejecutar y los enviarFuentes
         // se separan del flujo mediante el .block()
 
         serviceEstatica.enviarFuentes(rutasEstatica).subscribe();

@@ -17,11 +17,9 @@ import java.util.Optional;
 @Service
 public class AServiceEstadisticas {
 
-    IHechoRepository hechoRepository;
-    IColeccionesRepository coleccionesRepository;
+    private final IColeccionesRepository coleccionesRepository;
 
-    public AServiceEstadisticas(IHechoRepository hechoRepository,  IColeccionesRepository coleccionesRepository){
-        this.hechoRepository = hechoRepository;
+    public AServiceEstadisticas( IColeccionesRepository coleccionesRepository){
         this.coleccionesRepository = coleccionesRepository;
     }
 

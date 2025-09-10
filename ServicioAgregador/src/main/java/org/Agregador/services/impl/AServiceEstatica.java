@@ -54,4 +54,14 @@ public class AServiceEstatica implements IAServiceEstatica {
                 .bodyToMono(Void.class);
     }
 
+    @Override
+    public Mono<Void> eliminarHecho(Long id) {
+        return estaticaWebClient
+                .method(HttpMethod.DELETE)
+                .uri("http://localhost:8020/hecho")
+                .bodyValue(id)
+                .retrieve()
+                .bodyToMono(Void.class);
+    }
+
 }
