@@ -17,26 +17,27 @@ public class SeederParaTesteo implements ISeederParaTesteo, CommandLineRunner {
     @Override
     public void init() {
 
-        Hecho unHecho = new Hecho("unHecho", "Una Descripcion");
-        Hecho hechoDos = new Hecho("hechoDos", "Una Descripcion");
-        Hecho hechoTres = new Hecho("hechoTres", "Una Descripcion");
-        Hecho hechoCuatro = new Hecho("hechoCuatro", "Una Descripcion");
-        Hecho hechoCinco = new Hecho("hechoCinco", "Una Descripcion");
-        Hecho hechoSeis = new Hecho("hechoSeis", "Una Descripcion");
-        Hecho hechoSiete = new Hecho("hechoSiete", "Una Descripcion");
-        Hecho hechoOcho = new Hecho("hechoOcho", "Una Descripcion");
-
-        hechoRepository.save(unHecho);
-        hechoRepository.save(hechoDos);
-        hechoRepository.save(hechoTres);
-        hechoRepository.save(hechoCuatro);
-        hechoRepository.save(hechoCinco);
-        hechoRepository.save(hechoSeis);
-        hechoRepository.save(hechoSiete);
-        hechoRepository.save(hechoOcho);
-
-        System.out.println(">>> : ESTUVE EN EL SEEDER " + hechoRepository.buscarATodos().size());
-        System.out.println(">>> ID HECHO X OUTPUT DTO EN SEEDER " + hechoRepository.buscarATodos().get(0).getId());
+        //TODO USAR UN CONSTRUCTOR Q NO REVIENTE CON JPA!!!!
+//        Hecho unHecho = new Hecho("unHecho", "Una Descripcion");
+//        Hecho hechoDos = new Hecho("hechoDos", "Una Descripcion");
+//        Hecho hechoTres = new Hecho("hechoTres", "Una Descripcion");
+//        Hecho hechoCuatro = new Hecho("hechoCuatro", "Una Descripcion");
+//        Hecho hechoCinco = new Hecho("hechoCinco", "Una Descripcion");
+//        Hecho hechoSeis = new Hecho("hechoSeis", "Una Descripcion");
+//        Hecho hechoSiete = new Hecho("hechoSiete", "Una Descripcion");
+//        Hecho hechoOcho = new Hecho("hechoOcho", "Una Descripcion");
+//
+//        hechoRepository.save(unHecho);
+//        hechoRepository.save(hechoDos);
+//        hechoRepository.save(hechoTres);
+//        hechoRepository.save(hechoCuatro);
+//        hechoRepository.save(hechoCinco);
+//        hechoRepository.save(hechoSeis);
+//        hechoRepository.save(hechoSiete);
+//        hechoRepository.save(hechoOcho);
+//
+//        System.out.println(">>> : ESTUVE EN EL SEEDER " + hechoRepository.buscarATodos().size());
+//        System.out.println(">>> ID HECHO X OUTPUT DTO EN SEEDER " + hechoRepository.buscarATodos().get(0).getId());
 
     }
 

@@ -29,6 +29,8 @@ public class Ubicacion {
         this.longitud = longitud;
     }
 
+
+
     // Getters y Setters
     public Long getId() {
         return id;

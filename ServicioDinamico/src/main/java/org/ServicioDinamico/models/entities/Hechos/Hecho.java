@@ -29,10 +29,9 @@ public class Hecho {
     @Column(name="descripcion")
     private String descripcion;
 
-    @ManyToOne(fetch=FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "categoria_id", nullable = false)
     private Categoria categoria;
-
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "hecho_id")
     private List<ContenidoMultimedia> contenidosMultimedia;
@@ -123,14 +122,34 @@ public class Hecho {
     }
 
     // CONSTRUCTOR PARA TESTEO CON AGREGADOR
-    public Hecho(String titulo, String descripcion){
-        this.titulo = titulo;
-        this.descripcion = descripcion;
-        this.validado = false;
-        this.eliminado = false;
-        this.procesado = false;
-        this.validado = true;
-    }
+//    public Hecho(String titulo, String descripcion){
+//        this.titulo = titulo;
+//        this.descripcion = descripcion;
+//
+//        // Categoria dummy
+//        //this.categoria = new Categoria("Dummy");
+//
+//        // Ubicacion dummy
+//        this.ubicacion = new Ubicacion(-34.6037, -58.3816); // Ejemplo: Buenos Aires
+//        this.ubicacion.setReferencia("Ubicación dummy");
+//
+//        // Fecha
+//        this.fechaDelHecho = LocalDateTime.now();
+//        this.fechaDeCarga = LocalDateTime.now();
+//        this.fechaActualizacion = this.fechaDeCarga;
+//
+//        // Contenidos y etiquetas vacíos
+//        this.contenidosMultimedia = new ArrayList<>();
+//        this.etiqueta = new ArrayList<>();
+//
+//        // Origen dummy
+//        this.origen = TipoOrigen.CARGA_MANUAL;
+//
+//        // Flags
+//        this.validado = true;
+//        this.eliminado = false;
+//        this.procesado = false;
+//    }
 
 
 }
