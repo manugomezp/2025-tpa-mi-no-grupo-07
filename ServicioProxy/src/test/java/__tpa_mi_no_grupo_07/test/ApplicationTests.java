@@ -1,5 +1,8 @@
 package __tpa_mi_no_grupo_07.test;
 
+import __tpa_mi_no_grupo_07.models.repository.IFuenteRepository;
+import __tpa_mi_no_grupo_07.models.repository.IHechoRepository;
+import __tpa_mi_no_grupo_07.services.IFuenteService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -20,10 +23,14 @@ import static org.junit.jupiter.api.Assertions.*;
 class ApplicationTests {
 
     @Autowired
-    private FuenteService fuenteService;
+    private IFuenteService fuenteService;
 
     @Autowired
-    private HechoRepository hechoRepository;
+    private IHechoRepository hechoRepository;
+
+    @Autowired
+    private IFuenteRepository fuenteRepository;
+
     
     @Test
     void contextLoads() {
@@ -35,6 +42,7 @@ class ApplicationTests {
     void testImportarHechosDeFuente() {
         // Crear una fuente de prueba
         Fuente fuente = new Fuente("test", "https://api-ddsi.disilab.ar/public");
+        fuenteRepository.save(fuente);
         
         // Configurar el adaptador de importación
         ImportadorProxyCatedra importadorProxy = new ImportadorProxyCatedra(fuente.getRuta());

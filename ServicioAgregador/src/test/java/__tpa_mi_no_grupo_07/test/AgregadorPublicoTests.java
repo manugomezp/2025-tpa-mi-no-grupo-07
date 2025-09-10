@@ -7,6 +7,7 @@ import org.Agregador.models.dtos.input.SolicitudInputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.models.entities.Coleccion.*;
 import org.Agregador.models.entities.CriteriosPertenencia.CriterioDePertenencia;
+import org.Agregador.models.entities.CriteriosPertenencia.CriterioPertenencia;
 import org.Agregador.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
 import org.Agregador.models.repository.*;
 
@@ -73,7 +74,7 @@ public class AgregadorPublicoTests {
         hechoTres.setTipoConsensos(Set.of(TipoConsenso.MAYORIA_ABSOLUTA));
         hechoRepository.saveAll(List.of(hechoUno,hechoDos,hechoTres));
 
-        Coleccion coleccion = new Coleccion("laColec", "...", mock(CriterioDePertenencia.class));
+        Coleccion coleccion = new Coleccion("laColec", "...", mock(CriterioPertenencia.class));
         coleccion.agregarHechoTesting(List.of(hechoUno,hechoDos,hechoTres));
         coleccion.setTipoConsenso(TipoConsenso.MAYORIA_SIMPLE);
         coleccionesRepository.save(coleccion);
@@ -84,15 +85,15 @@ public class AgregadorPublicoTests {
 
     @Test
     void obtenerColecciones(){
-        Coleccion uno = new Coleccion("Uno", "...",  mock(CriterioDePertenencia.class));
-        Coleccion dos = new Coleccion("dos", "...",  mock(CriterioDePertenencia.class));
-        Coleccion tres = new Coleccion("tres", "...",  mock(CriterioDePertenencia.class));
+        Coleccion uno = new Coleccion("Uno", "...",  mock(CriterioPertenencia.class));
+        Coleccion dos = new Coleccion("dos", "...",  mock(CriterioPertenencia.class));
+        Coleccion tres = new Coleccion("tres", "...",  mock(CriterioPertenencia.class));
 
         coleccionesRepository.save(uno);
         coleccionesRepository.save(dos);
         coleccionesRepository.save(tres);
 
-        List<Long> ids = agregadorControllerPublico.obtenerColecciones().stream().map(col -> Long.parseLong(col.getId())).toList();
+        List<Long> ids = agregadorControllerPublico.obtenerColecciones().stream().map(col -> Long.parseLong(String.valueOf(col.getId()))).toList();
         assertEquals(List.of(uno.getId(), dos.getId(), tres.getId()), ids);
     }
 
