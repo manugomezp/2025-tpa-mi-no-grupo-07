@@ -1,9 +1,6 @@
 package org.Agregador.models.entities.CriteriosPertenencia;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.Agregador.models.entities.Coleccion.Hecho;
@@ -12,9 +9,9 @@ import org.Agregador.models.entities.Coleccion.Ubicacion;
 import java.util.List;
 
 @Entity
-@Table(name = "criterio_ubicacion")
 @Getter
 @NoArgsConstructor
+@DiscriminatorValue("ubicacion")
 public class CriterioUbicacion extends CriterioPertenencia {
 
   @OneToOne

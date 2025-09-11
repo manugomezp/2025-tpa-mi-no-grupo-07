@@ -8,14 +8,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "criterio_compuesto")
 @Getter
+@DiscriminatorValue("compuesto")
 public class CriterioCompuesto extends CriterioPertenencia {
 
-    @ManyToMany(fetch = FetchType.EAGER)
-    @JoinTable(name = "compuesto_tipo_criterio",
-            joinColumns = @JoinColumn(name = "criterio_compuesto_id"),
-            inverseJoinColumns = @JoinColumn(name = "criterio_id"))
+
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @JoinColumn(name = "criterio_compuesto_id")
     private List<CriterioPertenencia> criterios = new ArrayList<>();
 
     @Override

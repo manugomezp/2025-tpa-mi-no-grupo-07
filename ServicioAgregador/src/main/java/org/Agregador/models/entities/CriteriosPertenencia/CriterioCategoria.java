@@ -9,9 +9,9 @@ import org.Agregador.models.entities.Coleccion.Hecho;
 import java.util.List;
 
 @Entity
-@Table(name = "criterio_categoria")
 @Getter
 @NoArgsConstructor
+@DiscriminatorValue("categoria")
 public class CriterioCategoria extends CriterioPertenencia {
 
   @ManyToOne(fetch = FetchType.LAZY)

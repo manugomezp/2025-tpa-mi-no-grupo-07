@@ -8,9 +8,10 @@ import java.util.List;
 
 @Getter
 @Entity
-@Inheritance(strategy = InheritanceType.JOINED)
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@Table(name = "criterio_de_pertenencia")
+@DiscriminatorColumn(name = "tipo")
 public abstract class CriterioPertenencia {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

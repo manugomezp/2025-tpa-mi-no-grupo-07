@@ -1,6 +1,7 @@
 package org.Agregador.models.entities.CriteriosPertenencia;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.Getter;
@@ -10,9 +11,9 @@ import org.Agregador.models.entities.Coleccion.Hecho;
 import java.util.List;
 
 @Entity
-@Table(name = "criterio_titulo")
 @Getter
 @NoArgsConstructor
+@DiscriminatorValue("titulo")
 public class CriterioTitulo extends CriterioPertenencia {
 
   @Column
