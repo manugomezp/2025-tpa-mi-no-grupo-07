@@ -1,12 +1,10 @@
 package __tpa_mi_no_grupo_07.test;
 
-import org.Agregador.DetectorSpam.DetectorSpam;
 import org.Agregador.controllers.AgregadorControllerPublico;
 import org.Agregador.helpers.NormalizadorStrings;
 import org.Agregador.models.dtos.input.SolicitudInputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.models.entities.Coleccion.*;
-import org.Agregador.models.entities.CriteriosPertenencia.CriterioDePertenencia;
 import org.Agregador.models.entities.CriteriosPertenencia.CriterioPertenencia;
 import org.Agregador.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
 import org.Agregador.models.repository.*;
@@ -14,7 +12,7 @@ import org.Agregador.models.repository.*;
 import org.Agregador.services.IAServiceSolicitudEliminacion;
 import org.Agregador.services.IColeccionService;
 import org.Agregador.services.IHechoService;
-import org.Agregador.services.impl.*;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;

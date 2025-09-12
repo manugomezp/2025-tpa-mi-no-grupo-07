@@ -25,7 +25,7 @@ public class CriterioUbicacion extends CriterioPertenencia {
   public CriterioUbicacion(Ubicacion ubicacion, double distanciaMaximaKm) {
     this.ubicacion = ubicacion;
     this.distanciaMaximaKm = distanciaMaximaKm;
-    this.nombreCriterio = "UBICACION";
+    this.tipoCriterio = "UBICACION";
   }
 
   @Override

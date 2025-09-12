@@ -84,7 +84,7 @@ public class Coleccion {
     public void agregarHechoTesting(List<Hecho> hecho){
         this.hechos.addAll(hecho);
     }
-    public List<Hecho> filtrado(CriterioDePertenencia criterioDePertenencia){
+    public List<Hecho> filtrado(CriterioPertenencia criterioDePertenencia){
         List<Hecho> hechosAFiltrar = hechos;
         return criterioDePertenencia.cumpleCriterio(hechosAFiltrar);
     }

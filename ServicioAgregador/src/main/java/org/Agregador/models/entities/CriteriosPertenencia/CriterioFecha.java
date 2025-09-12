@@ -28,7 +28,7 @@ public class CriterioFecha extends CriterioPertenencia {
   public CriterioFecha(LocalDateTime fecha_inicial, LocalDateTime fecha_final) {
     this.fecha_inicial = fecha_inicial;
     this.fecha_final = fecha_final;
-    this.nombreCriterio = "FECHA";
+    this.tipoCriterio = "FECHA";
   }
 
   @Override

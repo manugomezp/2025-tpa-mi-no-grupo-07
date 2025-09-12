@@ -22,7 +22,7 @@ public class CriterioCategoria extends CriterioPertenencia {
 
   public CriterioCategoria(Categoria categoria) {
     this.categoria = categoria;
-    this.nombreCriterio = "CATEGORIA";
+    this.tipoCriterio = "CATEGORIA";
   }
 
   @Override

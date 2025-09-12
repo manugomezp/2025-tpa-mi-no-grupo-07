@@ -13,8 +13,10 @@ import java.util.List;
 public class CriterioCompuesto extends CriterioPertenencia {
 
 
-    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    @JoinColumn(name = "criterio_compuesto_id")
+    @ManyToMany
+    @JoinTable(name = "criterio_compuesto_id",
+        joinColumns = @JoinColumn(name = "compuesto_id"),
+        inverseJoinColumns = @JoinColumn(name = "criterio_id"))
     private List<CriterioPertenencia> criterios = new ArrayList<>();
 
     @Override

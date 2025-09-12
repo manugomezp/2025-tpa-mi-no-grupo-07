@@ -16,7 +16,7 @@ public abstract class CriterioPertenencia {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @Column
-    String nombreCriterio;
+    String tipoCriterio;
 
     abstract public List<Hecho> cumpleCriterio(List<Hecho> hechos);
 
