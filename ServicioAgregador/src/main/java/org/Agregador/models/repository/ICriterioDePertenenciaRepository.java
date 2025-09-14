@@ -8,6 +8,6 @@ import java.util.Optional;
 
 @Repository
 public interface ICriterioDePertenenciaRepository extends JpaRepository<CriterioPertenencia, Long> {
-    Optional<CriterioPertenencia> findByNombreCriterio(String nombreCriterio);
+    Optional<CriterioPertenencia> findByTipoCriterio(String nombreCriterio);
 
 }

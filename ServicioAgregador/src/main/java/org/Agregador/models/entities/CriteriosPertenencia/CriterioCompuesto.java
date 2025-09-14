@@ -14,7 +14,7 @@ public class CriterioCompuesto extends CriterioPertenencia {
 
 
     @ManyToMany
-    @JoinTable(name = "criterio_compuesto_id",
+    @JoinTable(name = "criterio_compuesto",
         joinColumns = @JoinColumn(name = "compuesto_id"),
         inverseJoinColumns = @JoinColumn(name = "criterio_id"))
     private List<CriterioPertenencia> criterios = new ArrayList<>();

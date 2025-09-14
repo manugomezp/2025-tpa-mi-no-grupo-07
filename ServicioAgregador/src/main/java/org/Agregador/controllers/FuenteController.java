@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:8007")
+@CrossOrigin(origins = "http://localhost:8001")
 public class FuenteController {
 
     private final IFuenteService fuenteService;

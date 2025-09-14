@@ -9,7 +9,7 @@ import reactor.core.publisher.Mono;
 import java.util.List;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:8006")
+@CrossOrigin(origins = "http://localhost:8001")
 public class ProxyController{
     private final IAServiceProxy aServiceProxy;
     public ProxyController(IAServiceProxy serviceProxy){
