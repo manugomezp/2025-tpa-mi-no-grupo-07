@@ -35,6 +35,8 @@ public class EstadisticaController {
     public Integer obtenerHoraConMasHechosPorCategoria(String categoria){
         return this.estadisticaService.obtenerHoraConMasHechosPorCategoria(categoria);
     }
+    // TODO UNICO ENDPOINT
+    // Clase ESTADISTICA/s
 
 }
 

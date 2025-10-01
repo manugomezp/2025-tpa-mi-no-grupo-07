@@ -103,7 +103,7 @@ public class IHechoRepositoryTest {
         assertThat(resultado.get().getEliminado()).isFalse();
     }
 
-    
+
 
     private Hecho crearHecho(Long idExterno, String titulo, Categoria categoria,
                              Ubicacion ubicacion, Fuente fuente, boolean eliminado) {
