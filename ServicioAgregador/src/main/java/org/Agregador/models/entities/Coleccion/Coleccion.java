@@ -34,7 +34,7 @@ public class Coleccion {
     private String titulo;
     @Column(name = "descripcion")
     private String descripcion;
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
             name = "coleccion_fuente",
             joinColumns = @JoinColumn(name = "coleccion_id"),

@@ -15,7 +15,7 @@ public class Ubicacion {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(nullable=false)
+    @Column
     private String referencia;
 
     @Column(nullable=false)

@@ -13,7 +13,7 @@ import java.util.List;
 public class CriterioCompuesto extends CriterioPertenencia {
 
 
-    @ManyToMany
+    @ManyToMany(fetch =  FetchType.EAGER)
     @JoinTable(name = "criterio_compuesto",
         joinColumns = @JoinColumn(name = "compuesto_id"),
         inverseJoinColumns = @JoinColumn(name = "criterio_id"))
