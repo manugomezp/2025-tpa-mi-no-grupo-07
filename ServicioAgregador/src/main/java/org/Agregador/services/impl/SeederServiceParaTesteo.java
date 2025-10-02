@@ -34,9 +34,9 @@ public class SeederServiceParaTesteo implements ISeederParaTesteo, CommandLineRu
     @Override
     public void init() {
 
-        Fuente fuente = new Fuente(TipoFuente.ESTATICA, "https://drive.google.com/drive/u/0/folders/1m20Jt-AEGuVRlok3-eO26c84fm3C2Hau");
+        Fuente fuente = new Fuente(TipoFuente.ESTATICA, "C:/Users/manuy/2025-tpa-mi-no-grupo-07/ServicioEstatico/ArchivosFuentesEstaticas/desastres_naturales_argentina.csv");
         fuenteRepository.save(fuente);
-        // COL1
+        // COL1\
         LocalDateTime fecha_inicial = LocalDateTime.parse("2024-01-01T00:00:00");
         LocalDateTime fecha_final = LocalDateTime.parse("2024-12-31T23:59:59");
         CriterioFecha criterioFecha = new CriterioFecha(fecha_inicial, fecha_final);
@@ -44,15 +44,15 @@ public class SeederServiceParaTesteo implements ISeederParaTesteo, CommandLineRu
         Coleccion coleccionUno = new Coleccion("Hechos- 2024", "Contiene todo tipo de hechos ocurridos en 2024 a nivel nacional", criterioFecha);
        coleccionUno.agregarFuente(fuente);
         // COL2
-        Categoria desastreNatural =  new Categoria("Desastre Natural");
-        categoriaRepository.save(desastreNatural);
-        System.out.println("EL ID DE LA CATEGORÍA ES: " + desastreNatural.getId());
+        Categoria vendaval =  new Categoria("Vendaval");
+        categoriaRepository.save(vendaval);
+        System.out.println("EL ID DE LA CATEGORÍA ES: " + vendaval.getId());
 
-        CriterioCategoria criterioCategoria = new CriterioCategoria(desastreNatural);
-        Coleccion coleccionDos = new Coleccion("Desastres Naturales", "Contiene hechos historicos catalogados bajo la categoria 'Desastre Natural'", criterioCategoria);
+        CriterioCategoria criterioCategoria = new CriterioCategoria(vendaval);
+        Coleccion coleccionDos = new Coleccion("Vendaval", "Contiene hechos historicos catalogados bajo la categoria 'Vendaval'", criterioCategoria);
         coleccionDos.agregarFuente(fuente);
         // OTRAS COL LUEGO...
-        Coleccion coleccionTres = new Coleccion("Desastres Naturales 2", "Contiene hechos historicos catalogados bajo la categoria 'Desastre Natural'", criterioCategoria);
+        Coleccion coleccionTres = new Coleccion("Vendaval 2", "Contiene hechos historicos catalogados bajo la categoria 'Vendaval'", criterioCategoria);
         // Como no se agregó la fuente esta colección debería terminar vacía
         // OTRAS COL LUEGO..
         CriterioCompuesto criterioCompuesto = new CriterioCompuesto();

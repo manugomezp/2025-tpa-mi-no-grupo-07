@@ -66,10 +66,16 @@ public class AgregadorService implements IAgregadorService {
           Categoria categoria;
           String titulo = Optional.ofNullable(dto.getTitulo()).map(normalizador::normalizar).orElse(null);
           String descr = Optional.ofNullable(dto.getDescripcion()).map(normalizador::normalizar).orElse(null);
-          String tipoCategoria = Optional.ofNullable(dto.getCategoria())
-                  .map(normalizador::normalizar)
-                  .orElse(null);
-          if(tipoCategoria != null && !categoriaRepository.existsByTipo(tipoCategoria)) {
+//          String tipoCategoria = Optional.ofNullable(dto.getCategoria())
+//                  .map(normalizador::normalizar)
+//                  .orElse(null);
+          String tipoCategoria = dto.getCategoria();
+          if(tipoCategoria == null){
+              System.out.println("El hecho no será admitido hasta no ser categorizado. El titulo del hecho es: " + dto.getTitulo());
+              // vamos a aceptar hechos con categoría nula pero los vamos a ocultar con el flag eliminado, dando la posibilidad de que el admin los categorice.
+          }
+          else if(!categoriaRepository.existsByTipo(tipoCategoria)) {
+              // TODO considerar normalización y su inversa
               categoria = new Categoria(tipoCategoria);
               categoriaRepository.save(categoria);
           }
@@ -108,6 +114,7 @@ public class AgregadorService implements IAgregadorService {
         if(tipoCategoria != null && !categoriaRepository.existsByTipo(tipoCategoria)) {
             categoria = new Categoria(tipoCategoria);
             categoriaRepository.save(categoria);
+            // TODO REVISAR CUANDO SE TESTEE LA RECOLECCIÓN DE HECHOS DE DINÁMICA
         }
 
         Ubicacion ubicacion = new Ubicacion(dto.getLatitud(), dto.getLongitud(), dto.getReferencia());
@@ -167,7 +174,7 @@ public class AgregadorService implements IAgregadorService {
 //       }
 
     private Mono<Void> GuardarHechos(List<Hecho> hechos) {
-        System.out.println("LA CANTIDAD DE HECHOS ES DE " + hechos.size());
+        //System.out.println("LA CANTIDAD DE HECHOS ES DE " + hechos.size());
 
         return Flux.fromIterable(hechos)
               //  .publishOn(Schedulers.boundedElastic())
@@ -192,27 +199,56 @@ public class AgregadorService implements IAgregadorService {
     }
 
 
-      @Override
-      public Mono<Void> refrescarColecciones() {
-          return Flux.concat(
-                          serviceDinamica.obtenerHechosDinamica()
-                                  .doOnNext(inputs -> System.out.println(">>> Llegaron inputs DINAMICA: " + inputs))
-                                  .flatMapMany(inputs -> InputsDinamicaToHechos(Mono.just(inputs), TipoOrigen.CARGA_CONTRIBUYENTE)
-                                          .flatMapMany(Flux::fromIterable)),
-                          serviceEstatica.obtenerHechosEstatica()
-                                  .doOnNext(inputs -> System.out.println(">>> Llegaron inputs ESTATICA: " + inputs))
-                                  .flatMapMany(inputs -> InputsEstaticaToHechos(Mono.just(inputs), TipoOrigen.CARGA_DATASET)
-                                          .flatMapMany(Flux::fromIterable))
-                  )
-                  .collectList()
-                  .flatMap(this::GuardarHechos)
-                  .onErrorResume(e -> {
-                      System.err.println("Error en refrescarColecciones: " + e.getMessage());
-                      System.out.println(">>> Se capturó un error en refrescarColecciones <<<");
-                      // Logger del error
-                      return Mono.empty();
-                  });
-      }
+//      @Override
+//      public Mono<Void> refrescarColecciones() {
+//          return Flux.concat(
+//                          serviceDinamica.obtenerHechosDinamica()
+//                                  .doOnNext(inputs -> System.out.println(">>> Llegaron inputs DINAMICA: " + inputs))
+//                                  .flatMapMany(inputs -> InputsDinamicaToHechos(Mono.just(inputs), TipoOrigen.CARGA_CONTRIBUYENTE)
+//                                          .flatMapMany(Flux::fromIterable)),
+//                          serviceEstatica.obtenerHechosEstatica()
+//                                  .doOnNext(inputs -> System.out.println(">>> Llegaron inputs ESTATICA: " + inputs))
+//                                  .flatMapMany(inputs -> InputsEstaticaToHechos(Mono.just(inputs), TipoOrigen.CARGA_DATASET)
+//                                          .flatMapMany(Flux::fromIterable))
+//                  )
+//                  .collectList()
+//                  .flatMap(this::GuardarHechos)
+//                  .onErrorResume(e -> {
+//                      System.err.println("Error en refrescarColecciones: " + e.getMessage());
+//                      System.out.println(">>> Se capturó un error en refrescarColecciones <<<");
+//                      // Logger del error
+//                      return Mono.empty();
+//                  });
+//      }
+
+    @Override
+    public Mono<Void> refrescarColecciones() {
+        Flux<Hecho> dinamicaFlux = serviceDinamica.obtenerHechosDinamica()
+                .doOnNext(inputs -> System.out.println(">>> Llegaron inputs DINAMICA: " + inputs))
+                .flatMapMany(inputs -> InputsDinamicaToHechos(Mono.just(inputs), TipoOrigen.CARGA_CONTRIBUYENTE)
+                        .flatMapMany(Flux::fromIterable))
+                .onErrorResume(e -> {
+                    System.err.println("Error al obtener hechos DINÁMICA: " + e.getMessage());
+                    return Flux.empty(); // ignora error, no rompe
+                });
+
+        Flux<Hecho> estaticaFlux = serviceEstatica.obtenerHechosEstatica()
+                //.doOnNext(inputs -> System.out.println(">>> Llegaron inputs ESTATICA: " + inputs))
+                .flatMapMany(inputs -> InputsEstaticaToHechos(Mono.just(inputs), TipoOrigen.CARGA_DATASET)
+                        .flatMapMany(Flux::fromIterable))
+                .onErrorResume(e -> {
+                    System.err.println("Error al obtener hechos ESTÁTICA: " + e.getMessage());
+                    return Flux.empty(); // ignora error, no rompe
+                });
+
+        return Flux.concat(dinamicaFlux, estaticaFlux)
+                .collectList()
+                .flatMap(this::GuardarHechos)
+                .onErrorResume(e -> {
+                    System.err.println("Error en refrescarColecciones: " + e.getMessage());
+                    return Mono.empty();
+                });
+    }
 
 //        private Mono<List<Hecho>> GuardarHechos(List<Hecho> hechos) {
 //        System.out.println("LA CANTIDAD DE HECHOS ES DE " + hechos.size());
