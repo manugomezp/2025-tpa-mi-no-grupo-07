@@ -64,15 +64,21 @@ public class AgregadorService implements IAgregadorService {
       }
       public Hecho InputEstaticaToHecho(HechoEstaticoDTO dto, TipoOrigen tipoOrigen) {
           Categoria categoria;
+          Categoria nula;
           String titulo = Optional.ofNullable(dto.getTitulo()).map(normalizador::normalizar).orElse(null);
           String descr = Optional.ofNullable(dto.getDescripcion()).map(normalizador::normalizar).orElse(null);
 //          String tipoCategoria = Optional.ofNullable(dto.getCategoria())
 //                  .map(normalizador::normalizar)
 //                  .orElse(null);
           String tipoCategoria = dto.getCategoria();
+          // vamos a aceptar hechos con categoría nula pero los vamos a ocultar con el flag eliminado, dando la posibilidad de que el admin los categorice.
           if(tipoCategoria == null){
               System.out.println("El hecho no será admitido hasta no ser categorizado. El titulo del hecho es: " + dto.getTitulo());
-              // vamos a aceptar hechos con categoría nula pero los vamos a ocultar con el flag eliminado, dando la posibilidad de que el admin los categorice.
+              if(!categoriaRepository.existsByTipo("SIN CATEGORIA")) {
+                  nula = new Categoria("SIN CATEGORIA");
+                  categoriaRepository.save(nula);
+              }
+              tipoCategoria = "SIN CATEGORIA";
           }
           else if(!categoriaRepository.existsByTipo(tipoCategoria)) {
               // TODO considerar normalización y su inversa
@@ -93,6 +99,7 @@ public class AgregadorService implements IAgregadorService {
                   .orElse(null);
           Optional<Fuente> fuente = fuenteRepository.findByRuta(dto.getRuta_fuente());
 
+
           //System.out.println("NO ROMPO PORQUE ACEPTO NULLS, GIL" );
           return new Hecho(dto.getId(),titulo, descr, categoriaRepository.findByTipo(tipoCategoria).get(), ubicacion, tipoOrigen, fechaDelHecho, fechaDeCarga, fechaActualizacion, fuente.get());
 
@@ -104,7 +111,7 @@ public class AgregadorService implements IAgregadorService {
         if(hechoRepository.obtenerIdHechoDinamico(dto.getId()) != null){
             // Si entra acá, significa que el hecho que llega es una nueva versión de uno que YA FUE cargado.
             Long idHechoDinamico = hechoRepository.obtenerIdHechoDinamico(dto.getId());
-            hechoRepository.deleteById(idHechoDinamico);
+            hechoRepository.borrarPorIdDinamico(idHechoDinamico);
         }
         String titulo = Optional.ofNullable(dto.getTitulo()).map(normalizador::normalizar).orElse(null);
         String descr = Optional.ofNullable(dto.getDescripcion()).map(normalizador::normalizar).orElse(null);
@@ -137,6 +144,7 @@ public class AgregadorService implements IAgregadorService {
 
 
     }
+
     public Mono<List<Hecho>> InputsDinamicaToHechos(Mono<List<HechoDinamicoDTO>> dtos, TipoOrigen tipoOrigen) {
         return dtos
                 .flatMapMany(Flux::fromIterable)
