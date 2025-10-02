@@ -15,14 +15,13 @@ import java.util.List;
 public class CriterioCategoria extends CriterioPertenencia {
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "categoria_id", nullable = false)
+  @JoinColumn(name = "categoria_id")
   private Categoria categoria;
 
 
 
   public CriterioCategoria(Categoria categoria) {
     this.categoria = categoria;
-    this.tipoCriterio = "CATEGORIA";
   }
 
   @Override

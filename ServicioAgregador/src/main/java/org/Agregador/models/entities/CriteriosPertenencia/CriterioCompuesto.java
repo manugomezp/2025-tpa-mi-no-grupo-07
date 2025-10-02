@@ -19,6 +19,7 @@ public class CriterioCompuesto extends CriterioPertenencia {
         inverseJoinColumns = @JoinColumn(name = "criterio_id"))
     private List<CriterioPertenencia> criterios = new ArrayList<>();
 
+
     @Override
     public List<Hecho> cumpleCriterio(List<Hecho> hechos) {
         for (CriterioPertenencia criterio : criterios) {

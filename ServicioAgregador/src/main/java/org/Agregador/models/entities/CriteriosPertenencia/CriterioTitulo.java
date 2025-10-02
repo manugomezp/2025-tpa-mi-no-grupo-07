@@ -23,7 +23,6 @@ public class CriterioTitulo extends CriterioPertenencia {
 
   public CriterioTitulo(String titulo) {
     this.titulo = titulo;
-    this.tipoCriterio = "TITULO";
   }
 
   @Override

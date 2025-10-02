@@ -30,7 +30,7 @@ public class AgregadorService implements IAgregadorService {
       //@Autowired
       private final IHechoRepository hechoRepository;
       //@Autowired
-     // private final IColeccionesRepository coleccionesRepository;
+      private final IColeccionesRepository coleccionesRepository;
       //@Autowired
       public ICategoriaRepository categoriaRepository;
 
@@ -47,7 +47,7 @@ public class AgregadorService implements IAgregadorService {
       public AgregadorService(IHechoRepository hechoRepository, IColeccionesRepository coleccionesRepository, IAServiceEstatica serviceEstatica,
                              IAServiceDinamica serviceDinamica, ICategoriaRepository categoriaRepository, NormalizadorStrings normalizador, IFuenteRepository fuente){
         this.hechoRepository = hechoRepository;
-       // this.coleccionesRepository = coleccionesRepository;
+        this.coleccionesRepository = coleccionesRepository;
         this.categoriaRepository = categoriaRepository;
         this.normalizador = normalizador;
         this.serviceDinamica = serviceDinamica;
@@ -176,16 +176,16 @@ public class AgregadorService implements IAgregadorService {
                 .map(hecho -> {
 
                     //     System.out.println("Guardando en thread: " + Thread.currentThread().getName());
-                    hechoRepository.save(hecho);
-//                    List<Coleccion> colecciones = coleccionesRepository.buscarATodos();
-//                    colecciones.forEach(coleccion -> coleccion.agregarHecho(hecho));
-//                    colecciones.forEach(coleccionesRepository::actualizarColeccion);
+                   // hechoRepository.save(hecho);
+                    List<Coleccion> colecciones = coleccionesRepository.findAll();
+                    colecciones.forEach(coleccion -> coleccion.agregarHecho(hecho));
+                    coleccionesRepository.saveAll(colecciones);
                     //  System.out.println("Guardado: " + hecho.getId());
                     hecho.setProcesado(true);
 //                    System.out.println("SIZE HECHOS EN REPO: " + hechoRepository.buscarATodos().size());
 //                    System.out.println("Repo en GuardarHechos: " + hechoRepository.hashCode());
 
-                    //  hechoRepository.actualizar(hecho);
+                    hechoRepository.save(hecho);
                     return hecho;
                 })
                 .then();

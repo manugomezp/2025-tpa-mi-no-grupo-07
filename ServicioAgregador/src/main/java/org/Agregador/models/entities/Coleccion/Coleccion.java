@@ -9,6 +9,7 @@ import lombok.Getter;
 import lombok.Setter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
 @Setter
@@ -72,9 +73,10 @@ public class Coleccion {
         this.hechos.addAll(cumplenCriterio.stream().toList());
     }
     public void agregarHecho(Hecho hecho){
-        if(criterioDePertenencia.cumpleCriterio(hecho) && admiteFuente(hecho.getFuente())){
+
+        if(criterioDePertenencia.cumpleCriterio(hecho) && admiteFuente(hecho.getFuente()))
             this.hechos.add(hecho);
-        }
+
     }
     public Boolean admiteFuente(Fuente fuente){
         return fuentes.contains(fuente);
