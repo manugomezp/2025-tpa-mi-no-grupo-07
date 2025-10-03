@@ -12,6 +12,8 @@ import java.util.List;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
+import static java.lang.Long.parseLong;
+
 @Setter
 @Getter
 @AllArgsConstructor
@@ -23,7 +25,8 @@ public class Coleccion {
     private Long id;
     @Column
     private String handle;
-    @ManyToMany(fetch = FetchType.EAGER)
+    //si se borra una colección también se va a borrar las tablas intermedias "coleccion_hecho"
+    @ManyToMany(fetch = FetchType.EAGER, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinTable(
             name = "coleccion_hecho", // Nombre de la tabla intermedia
             joinColumns = @JoinColumn(name = "coleccion_id"), // FK hacia Coleccion
@@ -34,7 +37,7 @@ public class Coleccion {
     private String titulo;
     @Column(name = "descripcion")
     private String descripcion;
-    @ManyToMany(fetch = FetchType.EAGER)
+    @ManyToMany(fetch = FetchType.EAGER )
     @JoinTable(
             name = "coleccion_fuente",
             joinColumns = @JoinColumn(name = "coleccion_id"),
@@ -72,14 +75,26 @@ public class Coleccion {
                 .stream().filter(hecho -> !hecho.getEliminado() && admiteFuente(hecho.getFuente())).toList();
         this.hechos.addAll(cumplenCriterio.stream().toList());
     }
+    public Long nroFuente(){
+        if(this.fuentes.isEmpty())
+            return Long.parseLong("11110000");
+        else
+            return fuentes.get(0).getId();
+    }
     public void agregarHecho(Hecho hecho){
+        System.out.println("ESTOY POR GUARDAR UN HECHO JUJU.");
+        System.out.println("el criterio es: " + criterioDePertenencia.getId());
 
-        if(criterioDePertenencia.cumpleCriterio(hecho) && admiteFuente(hecho.getFuente()))
+        System.out.println("La fuente de la colección es: " + this.nroFuente());
+        System.out.println("La fuente del hecho es: " + hecho.getFuente().getId());
+        if(criterioDePertenencia.cumpleCriterio(hecho) && admiteFuente(hecho.getFuente())) {
+            System.out.println("VOY A GUARDAR UN HECHO JUJU.");
             this.hechos.add(hecho);
+        }
 
     }
     public Boolean admiteFuente(Fuente fuente){
-        return fuentes.contains(fuente);
+        return fuentes.stream().map(Fuente::getId).toList().contains(fuente.getId());
     }
 
 

@@ -37,11 +37,11 @@ public class SeederServiceParaTesteo implements ISeederParaTesteo, CommandLineRu
         Fuente fuente = new Fuente(TipoFuente.ESTATICA, "C:/Users/manuy/2025-tpa-mi-no-grupo-07/ServicioEstatico/ArchivosFuentesEstaticas/desastres_naturales_argentina.csv");
         fuenteRepository.save(fuente);
         // COL1\
-        LocalDateTime fecha_inicial = LocalDateTime.parse("2024-01-01T00:00:00");
-        LocalDateTime fecha_final = LocalDateTime.parse("2024-12-31T23:59:59");
+        LocalDateTime fecha_inicial = LocalDateTime.parse("2007-01-01T00:00:00");
+        LocalDateTime fecha_final = LocalDateTime.parse("2007-12-31T23:59:59");
         CriterioFecha criterioFecha = new CriterioFecha(fecha_inicial, fecha_final);
 
-        Coleccion coleccionUno = new Coleccion("Hechos- 2024", "Contiene todo tipo de hechos ocurridos en 2024 a nivel nacional", criterioFecha);
+        Coleccion coleccionUno = new Coleccion("Hechos- 2007", "Contiene todo tipo de hechos ocurridos en 2007 a nivel nacional", criterioFecha);
        coleccionUno.agregarFuente(fuente);
         // COL2
         Categoria vendaval =  new Categoria("Vendaval");

@@ -12,4 +12,5 @@ public interface IColeccionesRepository extends JpaRepository<Coleccion, Long> {
     // Buscar por handle
     Optional<Coleccion> findByHandle(String handle);
 
+
 }

@@ -10,6 +10,7 @@ import org.Agregador.services.IAServiceDinamica;
 import org.Agregador.services.IAServiceEstatica;
 import org.Agregador.services.IAServiceProxy;
 import org.Agregador.services.IAgregadorService;
+import org.apache.logging.log4j.util.Cast;
 import org.springframework.stereotype.Service;
 import org.Agregador.helpers.NormalizadorStrings;
 import reactor.core.publisher.Flux;
@@ -71,7 +72,7 @@ public class AgregadorService implements IAgregadorService {
 //                  .map(normalizador::normalizar)
 //                  .orElse(null);
           String tipoCategoria = normalizador.normalizar(dto.getCategoria());
-          System.out.println("LA CATEGORIA DE " + dto.getTitulo() + " TIENE ESTE NOMBRE " + dto.getCategoria());
+        //  System.out.println("LA CATEGORIA DE " + dto.getTitulo() + " TIENE ESTE NOMBRE " + dto.getCategoria());
           // vamos a aceptar hechos con categoría nula pero los vamos a ocultar con el flag eliminado, dando la posibilidad de que el admin los categorice.
           if(tipoCategoria == null){
               System.out.println("El hecho no será admitido hasta no ser categorizado. El titulo del hecho es: " + dto.getTitulo());
@@ -93,7 +94,7 @@ public class AgregadorService implements IAgregadorService {
           LocalDateTime fechaDelHecho = Optional.ofNullable(dto.getFecha_hecho())
                   .map(LocalDateTime::parse)
                   .orElse(null);
-          System.out.println("LA FECHA DE " + dto.getTitulo() + " ES ESTA " + dto.getFecha_hecho());
+        //  System.out.println("LA FECHA DE " + dto.getTitulo() + " ES ESTA " + dto.getFecha_hecho());
 
           LocalDateTime fechaDeCarga = Optional.ofNullable(dto.getCreated_at())
                   .map(LocalDateTime::parse)
@@ -195,16 +196,20 @@ public class AgregadorService implements IAgregadorService {
                 .map(hecho -> {
 
                     //     System.out.println("Guardando en thread: " + Thread.currentThread().getName());
-                   // hechoRepository.save(hecho);
+                    Hecho hechoPersistido = hechoRepository.save(hecho);
+                   // Long id = hecho.getId();
+                    System.out.println("ID DEL HECHO: " + hechoPersistido.getId());
+                    System.out.println("FUENTE DEL HECHO: " + hechoPersistido.getFuente().getId());
                     List<Coleccion> colecciones = coleccionesRepository.findAll();
-                    colecciones.forEach(coleccion -> coleccion.agregarHecho(hecho));
+                    System.out.println("FUENTE DE COLECCION: " + colecciones.get(0).getFuentes().get(0).getId());
+                    colecciones.forEach(coleccion -> coleccion.agregarHecho(hechoPersistido));
                     coleccionesRepository.saveAll(colecciones);
-                    //  System.out.println("Guardado: " + hecho.getId());
-                    hecho.setProcesado(true);
+                    System.out.println("Guardado: " + coleccionesRepository.findAll().get(0).getHechos().size());
+                    hechoPersistido.setProcesado(true);
 //                    System.out.println("SIZE HECHOS EN REPO: " + hechoRepository.buscarATodos().size());
 //                    System.out.println("Repo en GuardarHechos: " + hechoRepository.hashCode());
 
-                    hechoRepository.save(hecho);
+                    hechoRepository.save(hechoPersistido);
                     return hecho;
                 })
                 .then();

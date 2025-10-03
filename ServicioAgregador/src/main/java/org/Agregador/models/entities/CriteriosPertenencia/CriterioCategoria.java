@@ -14,7 +14,7 @@ import java.util.List;
 @DiscriminatorValue("categoria")
 public class CriterioCategoria extends CriterioPertenencia {
 
-  @ManyToOne(fetch = FetchType.LAZY)
+  @ManyToOne(fetch = FetchType.EAGER)
   @JoinColumn(name = "categoria_id")
   private Categoria categoria;
 

@@ -25,7 +25,7 @@ public class Hecho {
 
     private String titulo;
 
-    @Column(name="descripcion")
+    @Column(name="descripcion", columnDefinition = "TEXT")
     private String descripcion;
 
 
