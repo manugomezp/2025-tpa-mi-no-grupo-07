@@ -99,11 +99,11 @@ public class FuenteService implements IFuenteService{
 
     @Override
     public void borrarFuente(Long fuente_id) {
-        var fuente = this.fuenteRepository.findById(fuente_id);
+        var fuente = this.fuenteRepository.buscar_por_ID(fuente_id);
         var hechos = this.hechoRepository.buscarPorFuente(fuente_id);
         hechos.forEach(hecho -> hechoRepository.borrar_por_ID(hecho.getId()));
 
-        fuenteRepository.delete(fuente.get());
+        fuenteRepository.borrar(fuente);
     }
 
     
