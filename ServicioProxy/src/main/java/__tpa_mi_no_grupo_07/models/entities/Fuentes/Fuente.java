@@ -13,24 +13,24 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Entity
-@Table(name = "fuente")
+//@Entity
+//@Table(name = "fuente")
 public class Fuente {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    //@Id
+    //@GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "nombre", nullable = false)
+    //@Column(name = "nombre", nullable = false)
     private String nombre;
 
-    @Enumerated(EnumType.STRING)
+    //@Enumerated(EnumType.STRING)
     private TipoFuente tipo;
 
-    @Column(name = "ruta", nullable = false)
+    //@Column(name = "ruta", nullable = false)
     private String ruta;
 
-    @Convert(converter = ImportadorFuenteConverter.class)
+    //@Convert(converter = ImportadorFuenteConverter.class)
     private ImportadorFuente importadorAdapter;
 
 

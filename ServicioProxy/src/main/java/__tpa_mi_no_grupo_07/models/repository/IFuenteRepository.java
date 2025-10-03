@@ -10,6 +10,8 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface IFuenteRepository extends JpaRepository<Fuente, Long> {
-
+public interface IFuenteRepository {
+  public void guardar(Fuente fuente);
+  public void borrar(Fuente fuente);
+  public Fuente buscar_por_ID(Long fuente_id);
 }
