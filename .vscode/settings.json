@@ -17,5 +17,6 @@
             "password": "root",
             "database": "mysql"
         }
-    ]
+    ],
+    "java.compile.nullAnalysis.mode": "automatic"
 }

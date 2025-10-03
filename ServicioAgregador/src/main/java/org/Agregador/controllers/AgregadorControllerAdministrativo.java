@@ -2,30 +2,35 @@ package org.Agregador.controllers;
 
 import org.Agregador.models.dtos.input.ColeccionInputDTO;
 import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
-import org.Agregador.models.dtos.input.RutaFuenteDTO;
+
+import org.Agregador.models.dtos.output.ColeccionHechosDTO;
 import org.Agregador.models.dtos.output.ColeccionOutputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.services.IAServiceSolicitudEliminacion;
 import org.Agregador.services.IColeccionService;
 import org.Agregador.services.IFuenteService;
+import org.Agregador.services.impl.AServiceEstadisticas;
+import org.Agregador.services.impl.AgregadorService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping
-@CrossOrigin(origins = "http://localhost:8002")
+@CrossOrigin(origins = "http://localhost:8001")
 public class AgregadorControllerAdministrativo {
     //@Autowired
     private final IColeccionService coleccionService;
     //@Autowired
     private final IAServiceSolicitudEliminacion serviceSolicitudEliminacion;
-    private final IFuenteService fuenteService;
+    private final AServiceEstadisticas aServiceEstadisticas;
+   // private final IFuenteService fuenteService;
 
-    public AgregadorControllerAdministrativo(IColeccionService coleccionService, IAServiceSolicitudEliminacion solicitud, IFuenteService fuenteService){
+    public AgregadorControllerAdministrativo(IColeccionService coleccionService, IAServiceSolicitudEliminacion solicitud, IFuenteService fuenteService, AgregadorService agregadorService, AServiceEstadisticas aServiceEstadisticas){
         this.coleccionService = coleccionService;
         this.serviceSolicitudEliminacion = solicitud;
-        this.fuenteService = fuenteService;
+      //  this.agregadorService = agregadorService;
+        this.aServiceEstadisticas = aServiceEstadisticas;
     }
 
     @PostMapping("/api/coleccion")
@@ -106,6 +111,12 @@ public class AgregadorControllerAdministrativo {
     public void rechazarSolicitud(
             @PathVariable("identificador") String idSolicitud){
         serviceSolicitudEliminacion.rechazarSolicitud(Long.valueOf(idSolicitud));
+    }
+
+    // ENDPOINT PARA EL SERVICIO DE ESTADÍSTICAS
+    @GetMapping("/estadisticas/colecciones")
+    public List<ColeccionHechosDTO> enviarColeccionesYHechos(){
+       return aServiceEstadisticas.devolerColeccionesConHechos();
     }
 
 

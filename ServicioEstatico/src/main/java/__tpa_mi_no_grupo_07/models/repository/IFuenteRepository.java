@@ -15,5 +15,7 @@ public interface IFuenteRepository extends JpaRepository<Fuente, Long> {
     // public List<Fuente> buscarATodos();
     // public Fuente buscarPorID(Long id);
 
+    Fuente findFuenteByRuta(String ruta);
+    Fuente findFuenteById(Long id);
     
 }

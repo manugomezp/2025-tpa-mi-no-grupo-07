@@ -6,4 +6,5 @@ import lombok.Data;
 public class RutaFuenteDTO {
     private String ruta;
     private String tipo;
+
 }

@@ -1,9 +1,13 @@
 package org.ServicioEstadisticas.models.repository;
 
+import org.ServicioEstadisticas.models.entities.Hecho;
 import org.ServicioEstadisticas.models.entities.Provincia;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-public interface IProvinciaRepository {
-    public List<Provincia>  get_all();
+@Repository
+public interface IProvinciaRepository extends JpaRepository<Provincia, Long> {
+
 }

@@ -8,7 +8,7 @@ import reactor.core.publisher.Mono;
 import java.util.List;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:8005")
+@CrossOrigin(origins = "http://localhost:8001")
 public class EstaticaController{
     private final IAServiceEstatica aServiceEstatica;
 

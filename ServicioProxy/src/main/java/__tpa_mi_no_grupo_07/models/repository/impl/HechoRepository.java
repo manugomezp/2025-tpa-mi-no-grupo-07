@@ -4,12 +4,12 @@ import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.TipoFuente;
 import __tpa_mi_no_grupo_07.models.repository.IHechoRepository;
 import org.springframework.stereotype.Repository;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicLong;
-
 
 @Repository
 public class HechoRepository implements IHechoRepository {
@@ -31,10 +31,10 @@ public class HechoRepository implements IHechoRepository {
     @Override
     public void guardar(Hecho hecho) {
         if(hecho.getId()==null){
-        hecho.setId(idGenerator.getAndIncrement());
-    }
+            hecho.setId(idGenerator.getAndIncrement());
+        }
         this.hechos.add(hecho);
-        
+
     }
 
     @Override
@@ -54,15 +54,15 @@ public class HechoRepository implements IHechoRepository {
     }
 
     @Override
-    public List<Hecho> buscarPorFuente(String fuente_id) {
-        return this.hechos.stream().filter(hecho -> Objects.equals(hecho.getFuente().getId(), Long.parseLong(fuente_id))).toList();
+    public List<Hecho> buscarPorFuente(Long fuente_id) {
+        return this.hechos.stream().filter(hecho -> Objects.equals(hecho.getFuente().getId(), fuente_id)).toList();
     }
 
     @Override
     public Hecho buscarID(Long id) {
         return hechos.stream().filter(hecho -> Objects.equals(hecho.getId(), id) && !hecho.getEliminado())
-            .findFirst()
-            .orElse(null);
+                .findFirst()
+                .orElse(null);
     }
 
     @Override
@@ -92,4 +92,3 @@ public class HechoRepository implements IHechoRepository {
     }
 
 }
-

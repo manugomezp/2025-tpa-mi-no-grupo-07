@@ -15,7 +15,7 @@ public class GeoLocalizacionService implements IGeoLocalizacionService {
     @Override
     public Provincia determinarProvincia(Double latitud, Double longitud) {
         Point punto = crearPunto(latitud, longitud);
-        List<Provincia> provincias = provinciaRepository.get_all();
+        List<Provincia> provincias = provinciaRepository.findAll();
         return provincias.stream()
                 .filter(provincia -> provincia.getGeometria().contains(punto))
                 .findFirst()

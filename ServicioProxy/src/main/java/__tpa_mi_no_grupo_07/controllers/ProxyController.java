@@ -24,8 +24,8 @@ public class ProxyController {
       return fuenteService.buscarHechosDeFuente(fuente_id);
     }
   
-    @DeleteMapping("/hechos/{hecho_id}")
-    public boolean eliminarHecho(@PathVariable String hecho_id) {
+    @DeleteMapping("/hechos")
+    public boolean eliminarHecho(@RequestBody Long hecho_id) {
         fuenteService.borrarHecho(hecho_id);
       return true;
     }

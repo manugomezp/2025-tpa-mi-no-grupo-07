@@ -2,6 +2,7 @@ package org.Agregador.services.impl;
 
 import org.Agregador.models.dtos.input.HechoDinamicoDTO;
 import org.Agregador.services.IAServiceDinamica;
+import org.springframework.http.HttpMethod;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
@@ -30,6 +31,16 @@ public class AServiceDinamica implements IAServiceDinamica {
                 .doOnError(err -> System.err.println(">>> ERROR al consumir dinamica: " + err.getMessage()))
                 //.doOnNext(dto -> System.out.println("Recibido: " + dto.getId()))
                 .collectList();
+    }
+
+    @Override
+    public Mono<Void> eliminarHecho(Long id) {
+        return dinamicaWebClient
+                .method(HttpMethod.DELETE)
+                .uri("http://localhost:8030/hecho")
+                .bodyValue(id)
+                .retrieve()
+                .bodyToMono(Void.class);
     }
 
 

@@ -7,10 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 @Getter
 @Setter
@@ -33,10 +30,11 @@ public class Hecho {
 
 
     @ManyToOne(fetch=FetchType.EAGER)
-    @JoinColumn(name = "categoria_id", nullable = false)
+    @JoinColumn(name = "categoria_id")
     private Categoria categoria;
 
-    @OneToMany(mappedBy="contenido_multimedia")
+    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "hecho_id") // FK en la tabla contenido_multimedia
     private List<ContenidoMultimedia> contenidosMultimedia;
 
     @Column(nullable=false)
@@ -47,8 +45,6 @@ public class Hecho {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name="fuente_id", nullable = false)
     private Fuente fuente;
-    // El hecho tiene que saber de qué fuente viene. En caso de ser eliminado (soft-delete)
-    // La instancia de fuente tiene que saber que ese Hecho no debe volver a ser enviado al Agregador.
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name="ubicacion_id", nullable = false)
@@ -61,7 +57,12 @@ public class Hecho {
     @Column(name="eliminado")
     private Boolean eliminado;
 
-    @OneToMany(fetch = FetchType.EAGER, mappedBy = "hecho")
+    @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
+    @JoinTable(
+            name = "hecho_etiqueta",
+            joinColumns = @JoinColumn(name = "hecho_id"),
+            inverseJoinColumns = @JoinColumn(name = "etiqueta_id")
+    )
     private List<Etiqueta> etiqueta;
 
     @Column(name="fecha_actualizacion")
@@ -114,7 +115,7 @@ public class Hecho {
 
     // CONSTRUCTOR PARA HECHO ESTATICO
 
-      public Hecho(Long id,String titulo, String descr, Categoria categoria, Ubicacion ubicacion, TipoOrigen tipoOrigen,LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, LocalDateTime fechaActualizacion, Fuente fuente){
+      public Hecho(Long id, String titulo, String descr, Categoria categoria, Ubicacion ubicacion, TipoOrigen tipoOrigen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, LocalDateTime fechaActualizacion, Fuente fuente){
         this.idExterno = id;
         this.titulo = titulo;
         this.descripcion = descr;

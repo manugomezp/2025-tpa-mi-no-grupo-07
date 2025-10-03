@@ -30,7 +30,7 @@ public class AServiceEstatica implements IAServiceEstatica {
                 .uri("http://localhost:8020/hechos/estatica")
                 .retrieve()
                 .bodyToFlux(HechoEstaticoDTO.class)
-                .doOnNext(dto -> System.out.println("Recibido: " + dto.getId()))
+             //   .doOnNext(dto -> System.out.println("Recibido: " + dto.getId()))
                 .collectList();
     }
 
@@ -50,6 +50,16 @@ public class AServiceEstatica implements IAServiceEstatica {
                 .method(HttpMethod.DELETE)
                 .uri("http://localhost:8020/fuente")
                 .bodyValue(ruta)
+                .retrieve()
+                .bodyToMono(Void.class);
+    }
+
+    @Override
+    public Mono<Void> eliminarHecho(Long id) {
+        return estaticaWebClient
+                .method(HttpMethod.DELETE)
+                .uri("http://localhost:8020/hecho")
+                .bodyValue(id)
                 .retrieve()
                 .bodyToMono(Void.class);
     }

@@ -8,7 +8,7 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table
+@Table(name="contenidoMultimedia")
 public class ContenidoMultimedia {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -78,9 +78,9 @@ public class AServiceProxy implements IAServiceProxy {
         String tipoCategoria = Optional.ofNullable(dto.getCategoria())
                 .map(normalizador::normalizar)
                 .orElse(null);
-        if(tipoCategoria != null && !categoriaRepository.existe(tipoCategoria)) {
+        if(tipoCategoria != null && !categoriaRepository.existsByTipo(tipoCategoria)) {
             categoria = new Categoria(tipoCategoria);
-            categoriaRepository.guardar(categoria);
+            categoriaRepository.save(categoria);
         }
         Ubicacion ubicacion = new Ubicacion(dto.getLatitud(), dto.getLongitud());
 
@@ -93,9 +93,9 @@ public class AServiceProxy implements IAServiceProxy {
         LocalDateTime fechaActualizacion = Optional.ofNullable(dto.getUpdated_at())
                 .map(LocalDateTime::parse)
                 .orElse(null);
-        Fuente fuente = fuenteRepository.obtenerFuentePorRuta(dto.getRutaFuente());
+        Fuente fuente = fuenteRepository.findByRuta(dto.getRutaFuente()).get();
 
-        return new Hecho(id, titulo, descr, categoriaRepository.buscarTipo(tipoCategoria), ubicacion, fechaDelHecho, fechaDeCarga, fechaActualizacion, fuente);
+        return new Hecho(id, titulo, descr, categoriaRepository.findByTipo(tipoCategoria).get(), ubicacion, fechaDelHecho, fechaDeCarga, fechaActualizacion, fuente);
 
 
     }
@@ -106,6 +106,16 @@ public class AServiceProxy implements IAServiceProxy {
                 .method(HttpMethod.DELETE)
                 .uri("http://localhost:8040/fuente")
                 .bodyValue(ruta)
+                .retrieve()
+                .bodyToMono(Void.class);
+    }
+
+    @Override
+    public Mono<Void> eliminarHecho(Long id) {
+        return proxyWebClient
+                .method(HttpMethod.DELETE)
+                .uri("http://localhost:8040/hecho")
+                .bodyValue(id)
                 .retrieve()
                 .bodyToMono(Void.class);
     }

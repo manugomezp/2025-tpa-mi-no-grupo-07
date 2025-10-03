@@ -11,4 +11,6 @@ public interface IAServiceEstatica {
      Mono<List<HechoEstaticoDTO>> obtenerHechosEstatica();
      Mono<Void> enviarFuentes(List<RutaFuenteODTO> rutas);
      Mono<Void> bajaFuente(String ruta);
+    Mono<Void> eliminarHecho(Long id);
+
 }

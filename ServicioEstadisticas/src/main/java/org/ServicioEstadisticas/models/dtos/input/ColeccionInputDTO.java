@@ -6,7 +6,7 @@ import java.util.List;
 
 @Getter
 public class ColeccionInputDTO {
-    private String id;
+    private Long id;
     private List<HechoInputDTO> hechos;
     private String titulo;
     private String descripcion;

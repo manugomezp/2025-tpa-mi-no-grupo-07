@@ -9,6 +9,7 @@ import lombok.Getter;
 import lombok.Setter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
 @Setter
@@ -22,7 +23,7 @@ public class Coleccion {
     private Long id;
     @Column
     private String handle;
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
             name = "coleccion_hecho", // Nombre de la tabla intermedia
             joinColumns = @JoinColumn(name = "coleccion_id"), // FK hacia Coleccion
@@ -33,7 +34,7 @@ public class Coleccion {
     private String titulo;
     @Column(name = "descripcion")
     private String descripcion;
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
             name = "coleccion_fuente",
             joinColumns = @JoinColumn(name = "coleccion_id"),
@@ -41,10 +42,15 @@ public class Coleccion {
     )
     private List<Fuente> fuentes;
 
-    private CriterioDePertenencia criterioDePertenencia;
+    // Si te pido la colección traeme también su criterio de pertenencia, por eso el EAGER.
+    @ManyToOne(fetch = FetchType.EAGER)
+    private CriterioPertenencia criterioDePertenencia;
+
+    @Enumerated(EnumType.STRING)
+    @Column
     private TipoConsenso tipoConsenso;
 
-    public Coleccion(String titulo, String descripcion, CriterioDePertenencia criterio) {
+    public Coleccion(String titulo, String descripcion, CriterioPertenencia criterio) {
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.criterioDePertenencia = criterio;
@@ -52,7 +58,7 @@ public class Coleccion {
         this.fuentes = new ArrayList<>();
         this.tipoConsenso = null;
     }
-    public Coleccion(String titulo, String descripcion, CriterioDePertenencia criterio, TipoConsenso tipoConsenso) {
+    public Coleccion(String titulo, String descripcion, CriterioPertenencia criterio, TipoConsenso tipoConsenso) {
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.criterioDePertenencia = criterio;
@@ -67,9 +73,10 @@ public class Coleccion {
         this.hechos.addAll(cumplenCriterio.stream().toList());
     }
     public void agregarHecho(Hecho hecho){
-        if(criterioDePertenencia.cumpleCriterio(hecho) && admiteFuente(hecho.getFuente())){
+
+        if(criterioDePertenencia.cumpleCriterio(hecho) && admiteFuente(hecho.getFuente()))
             this.hechos.add(hecho);
-        }
+
     }
     public Boolean admiteFuente(Fuente fuente){
         return fuentes.contains(fuente);
@@ -79,7 +86,7 @@ public class Coleccion {
     public void agregarHechoTesting(List<Hecho> hecho){
         this.hechos.addAll(hecho);
     }
-    public List<Hecho> filtrado(CriterioDePertenencia criterioDePertenencia){
+    public List<Hecho> filtrado(CriterioPertenencia criterioDePertenencia){
         List<Hecho> hechosAFiltrar = hechos;
         return criterioDePertenencia.cumpleCriterio(hechosAFiltrar);
     }

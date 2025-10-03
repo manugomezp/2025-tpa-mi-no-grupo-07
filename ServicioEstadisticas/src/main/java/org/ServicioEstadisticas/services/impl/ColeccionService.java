@@ -15,7 +15,7 @@ public class ColeccionService implements IColeccionService {
 
     public ColeccionService(WebClient.Builder webClientBuilder){
         System.out.println(">>> Spring está creando ColeccionService con WebClientBuilder: " + webClientBuilder);
-        this.agregadorWebClient = webClientBuilder.baseUrl("http://localhost:8040").build();
+        this.agregadorWebClient = webClientBuilder.baseUrl("http://localhost:8001").build();
     }
 
     @Override
@@ -29,7 +29,7 @@ public class ColeccionService implements IColeccionService {
     public Mono<List<ColeccionInputDTO>> obtenerColecciones() {
         return agregadorWebClient
                 .get()
-                .uri("http://localhost:8020/hechos/estatica")
+                .uri("http://localhost:8001/estadisticas/colecciones")
                 .retrieve()
                 .bodyToFlux(ColeccionInputDTO.class)
                 .doOnNext(dto -> System.out.println("Recibido: " + dto.getId()))

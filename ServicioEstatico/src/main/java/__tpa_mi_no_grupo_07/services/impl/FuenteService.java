@@ -3,7 +3,6 @@ package __tpa_mi_no_grupo_07.services.impl;
 import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
 import __tpa_mi_no_grupo_07.models.repository.IFuenteRepository;
 import __tpa_mi_no_grupo_07.models.repository.IHechoRepository;
-import __tpa_mi_no_grupo_07.models.repository.impl.HechoRepository;
 import __tpa_mi_no_grupo_07.services.IFuenteService;
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
 import __tpa_mi_no_grupo_07.models.dtos.Fuente.FuenteDTO;
@@ -54,8 +53,8 @@ public class FuenteService implements IFuenteService{
     @Override
     public List<HechoDTO> buscarHechos() {
     //    System.out.println(">>> Spring está en el SERVICE.");
-        var hechos = hechoRepository.findAll();
-      //  System.out.println("hecho id en SERVICE" + hechos.get(0).getId());
+        List<Hecho> hechos = hechoRepository.findAll();
+        System.out.println("hecho id en SERVICE" + hechos.get(0).getId());
         return hechos.stream().map(this::hechoToDTO).toList();
     }
 
@@ -91,21 +90,18 @@ public class FuenteService implements IFuenteService{
 
     private HechoDTO hechoToDTO(Hecho hecho) {
         var hechoDTO = new HechoDTO();
-//        hechoDTO.setId(hecho.getId());
-//        hechoDTO.setCategoria(hecho.getCategoria().getTipo());
-//        hechoDTO.setFecha_hecho(hecho.getFechaDelHecho().toString());
-//        hechoDTO.setDescripcion(hecho.getDescripcion());
-//        hechoDTO.setLatitud(hecho.getUbicacion().getLatitud());
-//        hechoDTO.setLongitud(hecho.getUbicacion().getLongitud());
-//        hechoDTO.setTitulo(hecho.getTitulo());
-//        hechoDTO.setCreated_at(hecho.getFechaDeCarga().toString());
-//        hechoDTO.setUpdated_at(hecho.getFechaActualizacion().toString());
-//        hechoDTO.setRuta_fuente(hecho.getFuente().getRuta());
         hechoDTO.setId(hecho.getId());
-     //   System.out.println("hecho id" + hechoDTO.getId());
-        hechoDTO.setTitulo(hecho.getTitulo());
+        hechoDTO.setCategoria(hecho.getCategoria().getTipo());
+        hechoDTO.setFecha_hecho(hecho.getFechaDelHecho().toString());
         hechoDTO.setDescripcion(hecho.getDescripcion());
+        hechoDTO.setLatitud(hecho.getUbicacion().getLatitud());
+        hechoDTO.setLongitud(hecho.getUbicacion().getLongitud());
+        hechoDTO.setTitulo(hecho.getTitulo());
+        hechoDTO.setCreated_at(hecho.getFechaDeCarga().toString());
+        hechoDTO.setUpdated_at(hecho.getFechaActualizacion().toString());
         hechoDTO.setRuta_fuente(hecho.getFuente().getRuta());
+        hechoDTO.setId(hecho.getId());
+        hechoDTO.setDescripcion(hecho.getDescripcion());
         return hechoDTO;
     }
 

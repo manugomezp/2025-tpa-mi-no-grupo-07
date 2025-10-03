@@ -33,7 +33,7 @@ public class AgregadorAPIsTests {
         Hecho hechoUno = new Hecho(Long.parseLong("111"),"-", "--", mock(), mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class), mock(Fuente.class));
         Hecho hechoDos = new Hecho(Long.parseLong("222"),"-", "--", mock(), mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class), mock(Fuente.class));
         Hecho hechoTres = new Hecho(Long.parseLong("333"),"-", "--", mock(), mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class), mock(Fuente.class));
-        hechoRepository.guardar(List.of(hechoUno,hechoDos,hechoTres));
+        hechoRepository.saveAll(List.of(hechoUno,hechoDos,hechoTres));
         Long idHechoUno = hechoUno.getId();
 
         List<HechoOutputDTO> hechosDTO = agregadorControllerPublico.obtenerHechosConParam(null, null, null, null, null,null ,null);

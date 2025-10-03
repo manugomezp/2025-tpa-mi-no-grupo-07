@@ -29,11 +29,11 @@ public class Hecho {
     @Column(name="descripcion")
     private String descripcion;
 
-    @ManyToOne(fetch=FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "categoria_id", nullable = false)
     private Categoria categoria;
-
-    @OneToMany(mappedBy="contenido_multimedia")
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "hecho_id")
     private List<ContenidoMultimedia> contenidosMultimedia;
 
     @Column(nullable=false)
@@ -42,7 +42,7 @@ public class Hecho {
     @Column(nullable=false)
     private LocalDateTime fechaDeCarga;
 
-    @OneToOne(fetch = FetchType.LAZY)
+    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     @JoinColumn(name="ubicacion_id", nullable = false)
     private Ubicacion ubicacion;
 
@@ -56,7 +56,12 @@ public class Hecho {
     @Column(name="validado")
     private Boolean validado;
 
-    @OneToMany(fetch = FetchType.EAGER, mappedBy = "hecho")
+    @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
+    @JoinTable(
+            name = "hecho_etiqueta",
+            joinColumns = @JoinColumn(name = "hecho_id"),
+            inverseJoinColumns = @JoinColumn(name = "etiqueta_id")
+    )
     private List<Etiqueta> etiqueta;
 
     @Column(name="fecha_actualizacion")
@@ -117,14 +122,34 @@ public class Hecho {
     }
 
     // CONSTRUCTOR PARA TESTEO CON AGREGADOR
-    public Hecho(String titulo, String descripcion){
-        this.titulo = titulo;
-        this.descripcion = descripcion;
-        this.validado = false;
-        this.eliminado = false;
-        this.procesado = false;
-        this.validado = true;
-    }
+//    public Hecho(String titulo, String descripcion){
+//        this.titulo = titulo;
+//        this.descripcion = descripcion;
+//
+//        // Categoria dummy
+//        //this.categoria = new Categoria("Dummy");
+//
+//        // Ubicacion dummy
+//        this.ubicacion = new Ubicacion(-34.6037, -58.3816); // Ejemplo: Buenos Aires
+//        this.ubicacion.setReferencia("Ubicación dummy");
+//
+//        // Fecha
+//        this.fechaDelHecho = LocalDateTime.now();
+//        this.fechaDeCarga = LocalDateTime.now();
+//        this.fechaActualizacion = this.fechaDeCarga;
+//
+//        // Contenidos y etiquetas vacíos
+//        this.contenidosMultimedia = new ArrayList<>();
+//        this.etiqueta = new ArrayList<>();
+//
+//        // Origen dummy
+//        this.origen = TipoOrigen.CARGA_MANUAL;
+//
+//        // Flags
+//        this.validado = true;
+//        this.eliminado = false;
+//        this.procesado = false;
+//    }
 
 
 }
