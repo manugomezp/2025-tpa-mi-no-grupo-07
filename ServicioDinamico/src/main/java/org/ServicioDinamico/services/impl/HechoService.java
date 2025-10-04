@@ -1,10 +1,13 @@
 package org.ServicioDinamico.services.impl;
 
+import jakarta.transaction.Transactional;
 import org.ServicioDinamico.models.dtos.input.ContenidoMultimediaDTO;
 import org.ServicioDinamico.models.dtos.input.HechoInputDTO;
 import org.ServicioDinamico.models.dtos.output.HechoOutputDTO;
 import org.ServicioDinamico.models.entities.Hechos.*;
+import org.ServicioDinamico.models.entities.Usuario.Usuario;
 import org.ServicioDinamico.models.repository.ICategoriaRepository;
+import org.ServicioDinamico.models.repository.IHechoHistorialRepository;
 import org.ServicioDinamico.models.repository.IHechoRepository;
 import org.ServicioDinamico.services.IHechoService;
 
@@ -22,6 +25,8 @@ public class HechoService implements IHechoService {
     private IHechoRepository hechosRepository;
     @Autowired
     private ICategoriaRepository categoriaRepository;
+    @Autowired
+    private IHechoHistorialRepository hechoHistorialRepository;
 
     public void subirHecho(HechoInputDTO hechoInputDTO) {
         String titulo = hechoInputDTO.getTitulo();
@@ -39,17 +44,33 @@ public class HechoService implements IHechoService {
         hechosRepository.save(hecho);
     }
 
-    public void editarHecho(HechoInputDTO hechoInputDTO) {
-
+    @Transactional
+    //public void editarHecho(HechoInputDTO hechoInputDTO, Usuario usuario)
+    public void editarHecho(HechoInputDTO hechoInputDTO){
         int limite_dias_para_editar = 7;
-        var hecho = hechosRepository.findById(hechoInputDTO.getId()).get();
+        var hecho = hechosRepository.findById(hechoInputDTO.getId())
+                .orElseThrow(() -> new RuntimeException("Hecho no encontrado"));
 
+        // Validar ventana de 7 días
         if (hecho.getFechaDeCarga().plusDays(limite_dias_para_editar).isAfter(LocalDateTime.now())) {
 
+            // --- Guardar estado anterior en historial ---
+            HechoHistorial historial = new HechoHistorial();
+            historial.setHecho(hecho);
+            historial.setTitulo(hecho.getTitulo());
+            historial.setDescripcion(hecho.getDescripcion());
+            historial.setFechaActualizacion(LocalDateTime.now());
+            //historial.setUsuario(usuario); // usuario que hizo la modificación TODO
+            hechoHistorialRepository.save(historial);
+
+            // --- Actualizar el hecho ---
             hecho.setTitulo(hechoInputDTO.getTitulo());
             hecho.setDescripcion(hechoInputDTO.getDescripcion());
-            Categoria categoria = categoriaRepository.findById(hechoInputDTO.getCategoriaId()).get();
+
+            Categoria categoria = categoriaRepository.findById(hechoInputDTO.getCategoriaId())
+                    .orElseThrow(() -> new RuntimeException("Categoría no encontrada"));
             hecho.setCategoria(categoria);
+
             Ubicacion ubicacion = new Ubicacion(hechoInputDTO.getLatitud(), hechoInputDTO.getLongitud());
             hecho.setUbicacion(ubicacion);
 
@@ -57,9 +78,11 @@ public class HechoService implements IHechoService {
                     .stream()
                     .map(this::mapperContenidoMultimedia)
                     .toList();
-
             hecho.setContenidosMultimedia(contenidosMultimedia);
+
             hecho.setProcesado(false);
+            hecho.setFechaActualizacion(LocalDateTime.now());
+
             hechosRepository.save(hecho);
         }
     }
