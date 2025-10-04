@@ -29,7 +29,7 @@ class ApplicationTests {
     @Test
     void testImportarHechosDeFuente() {
         // Crear una fuente de prueba
-        fuenteService.cargarFuente("Fuente de Prueba", "F:/Usuario/UTN/3er año/DDS/TP/2025-tpa-mi-no-grupo-07/ServicioEstatico/ArchivosFuentesEstaticas/test_estatica.csv");
+        fuenteService.cargarFuente("Fuente de Prueba", "C:/Users/ignac/IdeaProjects/2025-tpa-mi-no-grupo-07/ServicioEstatico/ArchivosFuentesEstaticas/test_estatica.csv");
 
         // Verificar resultados
         assertNotNull(hechoRepository.findAll());
