@@ -46,8 +46,7 @@ public class Hecho {
     @JoinColumn(name="fuente_id", nullable = false)
     private Fuente fuente;
 
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name="ubicacion_id", nullable = false)
+    @Embedded
     private Ubicacion ubicacion;
 
     @Enumerated(EnumType.STRING)
