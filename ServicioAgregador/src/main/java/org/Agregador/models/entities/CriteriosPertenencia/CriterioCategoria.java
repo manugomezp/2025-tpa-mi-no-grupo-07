@@ -33,6 +33,6 @@ public class CriterioCategoria extends CriterioPertenencia {
 
   @Override
   public Boolean cumpleCriterio(Hecho hecho) {
-    return hecho.getCategoria().equals(this.categoria);
+    return hecho.getCategoria().getId().equals(this.categoria.getId());
   }
 }

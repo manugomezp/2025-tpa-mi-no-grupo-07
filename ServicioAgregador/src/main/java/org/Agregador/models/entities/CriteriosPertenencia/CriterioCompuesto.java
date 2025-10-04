@@ -30,6 +30,7 @@ public class CriterioCompuesto extends CriterioPertenencia {
 
     @Override
     public Boolean cumpleCriterio(Hecho hecho) {
+        System.out.println("Por verificar el criterio compuesto");
         return criterios.stream().allMatch(criterio -> criterio.cumpleCriterio(hecho));
     }
 

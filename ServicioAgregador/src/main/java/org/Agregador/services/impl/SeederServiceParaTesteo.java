@@ -42,24 +42,24 @@ public class SeederServiceParaTesteo implements ISeederParaTesteo, CommandLineRu
         CriterioFecha criterioFecha = new CriterioFecha(fecha_inicial, fecha_final);
 
         Coleccion coleccionUno = new Coleccion("Hechos- 2007", "Contiene todo tipo de hechos ocurridos en 2007 a nivel nacional", criterioFecha);
-       coleccionUno.agregarFuente(fuente);
+        coleccionUno.agregarFuente(fuente);
         // COL2
-        Categoria vendaval =  new Categoria("Vendaval");
-        categoriaRepository.save(vendaval);
-        System.out.println("EL ID DE LA CATEGORÍA ES: " + vendaval.getId());
+        Categoria rafagas =  new Categoria("RAFAGAS DE MAS DE 100 KM/H");
+        categoriaRepository.save(rafagas);
+        System.out.println("EL ID DE LA CATEGORÍA ES: " + rafagas.getId());
 
-        CriterioCategoria criterioCategoria = new CriterioCategoria(vendaval);
-        Coleccion coleccionDos = new Coleccion("Vendaval", "Contiene hechos historicos catalogados bajo la categoria 'Vendaval'", criterioCategoria);
+        CriterioCategoria criterioCategoria = new CriterioCategoria(rafagas);
+        Coleccion coleccionDos = new Coleccion("RAFAGAS", "Contiene hechos historicos catalogados bajo la categoria 'RAFAGAS...'", criterioCategoria);
         coleccionDos.agregarFuente(fuente);
         // OTRAS COL LUEGO...
-        Coleccion coleccionTres = new Coleccion("Vendaval 2", "Contiene hechos historicos catalogados bajo la categoria 'Vendaval'", criterioCategoria);
+        Coleccion coleccionTres = new Coleccion("RAFAGAS 2", "Contiene hechos historicos catalogados bajo la categoria 'RAFAGAS...'", criterioCategoria);
         // Como no se agregó la fuente esta colección debería terminar vacía
         // OTRAS COL LUEGO..
         CriterioCompuesto criterioCompuesto = new CriterioCompuesto();
         criterioCompuesto.addCriterio(criterioCategoria);
         criterioCompuesto.addCriterio(criterioFecha);
-        Coleccion coleccionCuatro = new Coleccion("Desastres Naturales en 2024.", "Contiene desastres naturales ocurridos en el anio 2010", criterioCompuesto);
-
+        Coleccion coleccionCuatro = new Coleccion("Rafagas en 2007.", "Contiene Vendavales ocurridos en el anio 2010", criterioCompuesto);
+        coleccionCuatro.agregarFuente(fuente);
 
         criterioDePertenenciaRepository.save(criterioCategoria);
         criterioDePertenenciaRepository.save(criterioFecha);
