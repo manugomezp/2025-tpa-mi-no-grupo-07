@@ -1,7 +1,7 @@
 package __tpa_mi_no_grupo_07.test;
 
 import org.ServicioDinamico.models.dtos.input.ContenidoMultimediaDTO;
-import org.ServicioDinamico.models.dtos.input.HechoInputDTO;
+import org.ServicioDinamico.models.dtos.input.EdicionHechoInputDTO;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -9,8 +9,8 @@ import java.util.List;
 
 public class TestDataHelper {
     
-    public static HechoInputDTO crearHechoInputDTODePrueba() {
-        HechoInputDTO hechoDTO = new HechoInputDTO();
+    public static EdicionHechoInputDTO crearHechoInputDTODePrueba() {
+        EdicionHechoInputDTO hechoDTO = new EdicionHechoInputDTO();
         hechoDTO.setTitulo("Hecho de Prueba");
         hechoDTO.setDescripcion("Este es un hecho creado para testing");
         hechoDTO.setCategoriaId(1L);
@@ -34,11 +34,11 @@ public class TestDataHelper {
         return hechoDTO;
     }
     
-    public static List<HechoInputDTO> crearListaHechosInputDTODePrueba() {
-        List<HechoInputDTO> hechos = new ArrayList<>();
+    public static List<EdicionHechoInputDTO> crearListaHechosInputDTODePrueba() {
+        List<EdicionHechoInputDTO> hechos = new ArrayList<>();
         
         for (int i = 1; i <= 3; i++) {
-            HechoInputDTO hecho = new HechoInputDTO();
+            EdicionHechoInputDTO hecho = new EdicionHechoInputDTO();
             hecho.setTitulo("Hecho de Prueba " + i);
             hecho.setDescripcion("Descripción del hecho " + i);
             hecho.setCategoriaId(1L);

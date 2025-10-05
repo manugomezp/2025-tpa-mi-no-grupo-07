@@ -1,12 +1,20 @@
 package org.ServicioDinamico.services.impl;
 
 
+
+import org.ServicioDinamico.models.entities.Hechos.Categoria;
 import org.ServicioDinamico.models.entities.Hechos.Hecho;
+import org.ServicioDinamico.models.entities.Hechos.TipoOrigen;
+import org.ServicioDinamico.models.entities.Hechos.Ubicacion;
+import org.ServicioDinamico.models.repository.ICategoriaRepository;
 import org.ServicioDinamico.models.repository.IHechoRepository;
 import org.ServicioDinamico.services.ISeederParaTesteo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
 
 
 @Service
@@ -14,31 +22,78 @@ public class SeederParaTesteo implements ISeederParaTesteo, CommandLineRunner {
     @Autowired
     private IHechoRepository hechoRepository;
 
+    @Autowired
+    private ICategoriaRepository categoriaRepository;
+
+    @org.springframework.beans.factory.annotation.Value("${app.seeder.limpiar_bd}")
+    private boolean limpiar_bd;
+
     @Override
     public void init() {
+        // Borrar datos existentes si está habilitado
+        if (limpiar_bd) {
+            System.out.println(">>> SEEDER: Limpiando base de datos...");
+            hechoRepository.deleteAll();
+            categoriaRepository.deleteAll();
+            System.out.println(">>> SEEDER: Base de datos limpiada");
+        }
 
-        //TODO USAR UN CONSTRUCTOR Q NO REVIENTE CON JPA!!!!
-//        Hecho unHecho = new Hecho("unHecho", "Una Descripcion");
-//        Hecho hechoDos = new Hecho("hechoDos", "Una Descripcion");
-//        Hecho hechoTres = new Hecho("hechoTres", "Una Descripcion");
-//        Hecho hechoCuatro = new Hecho("hechoCuatro", "Una Descripcion");
-//        Hecho hechoCinco = new Hecho("hechoCinco", "Una Descripcion");
-//        Hecho hechoSeis = new Hecho("hechoSeis", "Una Descripcion");
-//        Hecho hechoSiete = new Hecho("hechoSiete", "Una Descripcion");
-//        Hecho hechoOcho = new Hecho("hechoOcho", "Una Descripcion");
-//
-//        hechoRepository.save(unHecho);
-//        hechoRepository.save(hechoDos);
-//        hechoRepository.save(hechoTres);
-//        hechoRepository.save(hechoCuatro);
-//        hechoRepository.save(hechoCinco);
-//        hechoRepository.save(hechoSeis);
-//        hechoRepository.save(hechoSiete);
-//        hechoRepository.save(hechoOcho);
-//
-//        System.out.println(">>> : ESTUVE EN EL SEEDER " + hechoRepository.buscarATodos().size());
-//        System.out.println(">>> ID HECHO X OUTPUT DTO EN SEEDER " + hechoRepository.buscarATodos().get(0).getId());
+        // Crear 3 categorías
+        Categoria categoriaIncendio = new Categoria("Incendio");
+        Categoria categoriaInundacion = new Categoria("Inundación");
+        Categoria categoriaAccidente = new Categoria("Accidente");
 
+        categoriaRepository.save(categoriaIncendio);
+        categoriaRepository.save(categoriaInundacion);
+        categoriaRepository.save(categoriaAccidente);
+
+        // Crear 3 hechos
+        Ubicacion ubicacion1 = new Ubicacion(-34.6037, -58.3816); // Buenos Aires
+        ubicacion1.setReferencia("Centro de Buenos Aires");
+        Hecho hecho1 = new Hecho(
+            "Incendio en edificio céntrico",
+            "Se reporta incendio en edificio de oficinas en zona céntrica",
+            categoriaIncendio,
+            new ArrayList<>(),
+            ubicacion1,
+            TipoOrigen.CARGA_CONTRIBUYENTE,
+            LocalDateTime.now()
+        );
+        hecho1.setValidado(true);
+
+        Ubicacion ubicacion2 = new Ubicacion(-34.6158, -58.4333);
+        ubicacion2.setReferencia("Avenida Rivadavia");
+        Hecho hecho2 = new Hecho(
+            "Inundación en avenida principal",
+            "Calle inundada por rotura de caño maestro",
+            categoriaInundacion,
+            new ArrayList<>(),
+            ubicacion2,
+            TipoOrigen.CARGA_CONTRIBUYENTE,
+            LocalDateTime.now()
+        );
+        hecho2.setValidado(true);
+
+        Ubicacion ubicacion3 = new Ubicacion(-34.6092, -58.3842);
+        ubicacion3.setReferencia("Autopista 9 de Julio");
+        Hecho hecho3 = new Hecho(
+            "Accidente de tránsito múltiple",
+            "Choque en cadena en autopista durante hora pico",
+            categoriaAccidente,
+            new ArrayList<>(),
+            ubicacion3,
+            TipoOrigen.CARGA_CONTRIBUYENTE,
+            LocalDateTime.now()
+        );
+        hecho3.setValidado(true);
+
+        hechoRepository.save(hecho1);
+        hechoRepository.save(hecho2);
+        hechoRepository.save(hecho3);
+
+        System.out.println(">>> SEEDER: Se crearon 3 categorías y 3 hechos");
+        System.out.println(">>> Total de hechos: " + hechoRepository.count());
+        System.out.println(">>> Total de categorías: " + categoriaRepository.count());
     }
 
     @Override
