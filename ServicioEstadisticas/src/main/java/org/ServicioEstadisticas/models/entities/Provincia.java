@@ -9,6 +9,7 @@ import org.locationtech.jts.geom.MultiPolygon;
 @Getter
 @Entity
 @Table(name = "provincia")
+
 public class Provincia {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
