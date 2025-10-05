@@ -20,10 +20,8 @@ import java.util.List;
 public class EstadisticaController {
     @Autowired
     IEstadisticaService estadisticaService;
-
     @Autowired
     private ICsvExportService csvExportService;
-
     @GetMapping("/provincia-mas-hechos/{coleccionId}")
     public ProvinciaDTO obtenerProvinciaConMasHechosPorColeccion(Long coleccionId){
         return this.estadisticaService.obtenerProvinciaConMasHechos(coleccionId);
@@ -42,17 +40,16 @@ public class EstadisticaController {
     public Integer obtenerHoraConMasHechosPorCategoria(String categoria){
         return this.estadisticaService.obtenerHoraConMasHechosPorCategoria(categoria);
     }
-    // TODO UNICO ENDPOINT
+    
     // Clase ESTADISTICA/s
     @GetMapping(value = "/hechos.csv", produces = "text/csv")
     public ResponseEntity<byte[]> exportarHechosCsv() {
         byte[] csv = csvExportService.exportarHechosCsv();
 
         return ResponseEntity.ok()
-            .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=hechos.csv")
-            .header(HttpHeaders.CONTENT_TYPE, "text/csv; charset=UTF-8")
-            .body(csv);
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=hechos.csv")
+                .header(HttpHeaders.CONTENT_TYPE, "text/csv; charset=UTF-8")
+                .body(csv);
     }
-
 }
 
