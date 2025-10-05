@@ -1,4 +1,4 @@
-package __tpa_mi_no_grupo_07.test.Persistencia.Ubicacion;
+package __tpa_mi_no_grupo_07.test.Ubicacion;
 
 
 import org.Agregador.models.entities.Coleccion.Ubicacion;
