@@ -1,18 +1,10 @@
 package __tpa_mi_no_grupo_07.test;
 
-import org.ServicioEstadisticas.models.dtos.output.CategoriaDTO;
-import org.ServicioEstadisticas.models.dtos.output.ProvinciaDTO;
-import org.ServicioEstadisticas.models.entities.Hecho;
-import org.ServicioEstadisticas.models.repository.IHechoRepository;
-import org.ServicioEstadisticas.models.repository.IProvinciaRepository;
 import org.ServicioEstadisticas.services.IEstadisticaService;
-import org.ServicioEstadisticas.services.impl.EstadisticaService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import static org.junit.jupiter.api.Assertions.*;
-
-import java.util.List;
 
 @SpringBootTest
 public class EstadisticaTest {

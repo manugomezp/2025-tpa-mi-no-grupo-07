@@ -14,7 +14,7 @@ import java.util.List;
 @DiscriminatorValue("ubicacion")
 public class CriterioUbicacion extends CriterioPertenencia {
 
-  @OneToOne
+  @Embedded
   private Ubicacion ubicacion;
 
   @Column

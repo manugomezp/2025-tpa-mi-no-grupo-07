@@ -1,11 +1,8 @@
 package __tpa_mi_no_grupo_07.test;
 
-import org.ServicioEstadisticas.models.entities.Provincia;
-import org.ServicioEstadisticas.models.repository.IProvinciaRepository;
-import org.ServicioEstadisticas.services.IProvinciaSeederService;
+import org.ServicioEstadisticas.Application;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.locationtech.jts.geom.MultiPolygon;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;

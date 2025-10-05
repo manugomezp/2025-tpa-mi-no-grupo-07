@@ -1,17 +1,11 @@
 package org.ServicioEstadisticas.services.impl;
 
 
-import org.ServicioEstadisticas.models.dtos.output.CategoriaDTO;
-import org.ServicioEstadisticas.models.dtos.output.ProvinciaDTO;
-import org.ServicioEstadisticas.models.entities.Provincia;
+import org.ServicioEstadisticas.models.dtos.output.EstadisticasDTO;
 import org.ServicioEstadisticas.models.repository.IHechoRepository;
-import org.ServicioEstadisticas.models.repository.IProvinciaRepository;
 import org.ServicioEstadisticas.services.IEstadisticaService;
-import org.ServicioEstadisticas.services.IHechoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-import java.time.LocalDateTime;
 
 @Service
 public class EstadisticaService implements IEstadisticaService {
@@ -19,6 +13,33 @@ public class EstadisticaService implements IEstadisticaService {
     IHechoRepository hechoRepository;
     @Autowired
     IProvinciaRepository provinciaRepository;
+
+    @Override
+    public EstadisticasDTO obtenerEstadisticas() {
+        String provinciaMayorColeccion = null;
+        try {
+            ProvinciaDTO provinciaDTO = obtenerProvinciaConMasHechos(null);
+            provinciaMayorColeccion = provinciaDTO != null ? provinciaDTO.getProvincia() : null;
+        } catch (Exception e) {
+            provinciaMayorColeccion = null;
+        }
+
+        CategoriaDTO categoriaDTO = obtenerCategoriaConMasHechos();
+        String categoriaMayor = categoriaDTO != null ? categoriaDTO.getNombre() : null;
+
+        ProvinciaDTO provinciaCategoriaDTO = obtenerProvinciaConMasHechosPorCategoria(categoriaMayor);
+        String provinciaMayorCategoria = provinciaCategoriaDTO != null ? provinciaCategoriaDTO.getProvincia() : null;
+
+        Integer horaMayorCategoria = obtenerHoraConMasHechosPorCategoria(categoriaMayor);
+
+        return EstadisticasDTO.builder()
+                .provinciaMayorHechosColeccion(provinciaMayorColeccion)
+                .categoriaMayorHechos(categoriaMayor)
+                .provinciaMayorHechosCategoria(provinciaMayorCategoria)
+                .horaMayorHechosCategoria(horaMayorCategoria)
+                .solicitudesEliminacionSpam(null)
+                .build();
+    }
 
     @Override
     public ProvinciaDTO obtenerProvinciaConMasHechos(Long coleccionID) {

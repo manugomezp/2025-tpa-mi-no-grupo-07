@@ -8,10 +8,7 @@ import org.Agregador.models.entities.CriteriosPertenencia.CriterioCategoria;
 import org.Agregador.models.entities.CriteriosPertenencia.CriterioCompuesto;
 import org.Agregador.models.entities.CriteriosPertenencia.CriterioFecha;
 import org.Agregador.models.entities.CriteriosPertenencia.CriterioPertenencia;
-import org.Agregador.models.repository.ICategoriaRepository;
-import org.Agregador.models.repository.IColeccionesRepository;
-import org.Agregador.models.repository.ICriterioDePertenenciaRepository;
-import org.Agregador.models.repository.IFuenteRepository;
+import org.Agregador.models.repository.*;
 import org.Agregador.services.ISeederParaTesteo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
@@ -27,15 +24,29 @@ public class SeederServiceParaTesteo implements ISeederParaTesteo, CommandLineRu
     @Autowired
     private IFuenteRepository fuenteRepository;
     @Autowired
+    private IHechoRepository hechoRepository;
+    @Autowired
     private ICriterioDePertenenciaRepository criterioDePertenenciaRepository;
     @Autowired
     private ICategoriaRepository categoriaRepository;
+    @org.springframework.beans.factory.annotation.Value("${app.seeder.limpiar_bd}")
+    private boolean limpiar_bd;
 
     @Override
     public void init() {
 
-        Fuente fuente = new Fuente(TipoFuente.ESTATICA, "C:/Users/manuy/2025-tpa-mi-no-grupo-07/ServicioEstatico/ArchivosFuentesEstaticas/desastres_naturales_argentina.csv");
-        fuenteRepository.save(fuente);
+        if (limpiar_bd) {
+            System.out.println(">>> SEEDER: Limpiando base de datos...");
+
+            coleccionesRepository.deleteAll();
+            hechoRepository.deleteAll();
+            fuenteRepository.deleteAll();
+            criterioDePertenenciaRepository.deleteAll();
+            categoriaRepository.deleteAll();
+            System.out.println(">>> SEEDER: Base de datos limpiada");
+        }
+
+        Fuente fuente = new Fuente(TipoFuente.ESTATICA, "../ServicioEstatico/ArchivosFuentesEstaticas/desastres_naturales_argentina.csv");
         // COL1\
         LocalDateTime fecha_inicial = LocalDateTime.parse("2007-01-01T00:00:00");
         LocalDateTime fecha_final = LocalDateTime.parse("2007-12-31T23:59:59");
@@ -61,13 +72,8 @@ public class SeederServiceParaTesteo implements ISeederParaTesteo, CommandLineRu
         Coleccion coleccionCuatro = new Coleccion("Rafagas en 2007.", "Contiene Vendavales ocurridos en el anio 2010", criterioCompuesto);
         coleccionCuatro.agregarFuente(fuente);
 
-        criterioDePertenenciaRepository.save(criterioCategoria);
-        criterioDePertenenciaRepository.save(criterioFecha);
-        criterioDePertenenciaRepository.save(criterioCompuesto);
-        coleccionesRepository.save(coleccionUno);
-        coleccionesRepository.save(coleccionDos);
-        coleccionesRepository.save(coleccionTres);
-        coleccionesRepository.save(coleccionCuatro);
+        criterioDePertenenciaRepository.saveAll(List.of(criterioCategoria, criterioFecha, criterioCompuesto));
+        coleccionesRepository.saveAll(List.of(coleccionUno, coleccionDos, coleccionTres, coleccionCuatro));
     }
 
     @Override

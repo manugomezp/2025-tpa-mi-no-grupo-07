@@ -1,7 +1,4 @@
 package org.ServicioEstadisticas.services.impl;
-import org.ServicioEstadisticas.models.entities.Provincia;
-import org.ServicioEstadisticas.models.repository.IProvinciaRepository;
-import org.ServicioEstadisticas.services.IGeoLocalizacionService;
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.GeometryFactory;
 import org.locationtech.jts.geom.Point;

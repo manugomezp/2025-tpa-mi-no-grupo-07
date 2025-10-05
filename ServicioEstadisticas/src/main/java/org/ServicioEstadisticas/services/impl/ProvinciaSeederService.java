@@ -2,9 +2,6 @@ package org.ServicioEstadisticas.services.impl;
 
 
 
-import org.ServicioEstadisticas.models.entities.Provincia;
-import org.ServicioEstadisticas.models.repository.IProvinciaRepository;
-import org.ServicioEstadisticas.services.IProvinciaSeederService;
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.geom.MultiPolygon;
 import org.locationtech.jts.io.WKTReader;

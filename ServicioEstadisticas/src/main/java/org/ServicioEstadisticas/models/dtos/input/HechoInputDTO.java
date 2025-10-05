@@ -12,9 +12,8 @@ public class HechoInputDTO {
     private Long idInterno;
     private String titulo;
     private String descripcion;
+    private String Provincia;
     private String categoria;
-    private Double latitud;
-    private Double longitud;
     private LocalDateTime fechaDelHecho;
     private LocalDateTime fechaDeCarga;
     private LocalDateTime fechaDeActualizacion;

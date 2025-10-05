@@ -21,13 +21,13 @@ public class Hecho {
     @Column(name = "coleccion")
     Long coleccion;
     @ManyToOne(cascade = CascadeType.ALL)
-    Provincia provincia;
+    String provincia;
     @Column(name = "categoria")
     String categoria;
     @Column(name="fecha_del_hecho")
     LocalDateTime fechaDelHecho;
 
-    public Hecho(Long coleccion, Provincia provincia, String categoria, LocalDateTime fechaDelHecho) {
+    public Hecho(Long coleccion, String provincia, String categoria, LocalDateTime fechaDelHecho) {
         this.coleccion = coleccion;
         this.provincia = provincia;
         this.categoria = categoria;

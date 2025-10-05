@@ -10,7 +10,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Service;
 
 @Service
-public class SeederTesteo implements ISeederTesteo {
+public class SeederTesteo implements ISeederTesteo,CommandLineRunner {
     @Autowired
     IFuenteService fuenteService;
     @Autowired
@@ -20,15 +20,17 @@ public class SeederTesteo implements ISeederTesteo {
 
     @Override
     public void init() {
-        String ruta = "C:/Users/manuy/2025-tpa-mi-no-grupo-07/ServicioEstatico/ArchivosFuentesEstaticas/desastres_naturales_argentina.csv";
+
+        String ruta = "./ArchivosFuentesEstaticas/desastres_naturales_argentina.csv";
         fuenteService.cargarFuente("Desastres Naturales- CSV", ruta );
         Fuente desastresNaturalesCSV = fuenteRepository.findFuenteByRuta(ruta);
         System.out.println("EL ID DE ESTA FUENTE ES: " +  desastresNaturalesCSV.getId());
         adapterImportadorCSV.importarFuente(desastresNaturalesCSV);
     }
 
-    //@Override
+    @Override
     public void run(String... args) throws Exception {
+
         this.init();
     }
 }

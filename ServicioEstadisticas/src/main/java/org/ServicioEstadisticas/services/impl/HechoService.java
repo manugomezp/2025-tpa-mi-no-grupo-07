@@ -2,9 +2,7 @@ package org.ServicioEstadisticas.services.impl;
 
 import org.ServicioEstadisticas.models.dtos.input.ColeccionInputDTO;
 import org.ServicioEstadisticas.models.entities.Hecho;
-import org.ServicioEstadisticas.models.entities.Provincia;
 import org.ServicioEstadisticas.models.repository.IHechoRepository;
-import org.ServicioEstadisticas.services.IGeoLocalizacionService;
 import org.ServicioEstadisticas.services.IHechoService;
 
 import java.time.LocalDateTime;
