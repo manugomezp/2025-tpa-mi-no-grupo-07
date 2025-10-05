@@ -44,7 +44,7 @@ public class FuenteService implements IFuenteService{
         fuente.setImportadorAdapter(new AdapterImportadorProxyCatedra(new ImportadorProxyCatedra(fuente.getRuta())));
         var hechos = fuente.getImportadorAdapter().importarFuente(fuente, this.webClient);
         hechoRepository.guardar(hechos);
-        fuenteRepository.save(fuente);
+        fuenteRepository.guardar(fuente);
         return fuente.getId();
     }
 
