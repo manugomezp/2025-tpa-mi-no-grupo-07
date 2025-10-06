@@ -14,6 +14,7 @@ import org.ServicioDinamico.services.IHechoService;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -127,14 +128,15 @@ public class HechoService implements IHechoService {
             dto.setId(hecho.getId());
             dto.setTitulo(hecho.getTitulo());
             dto.setDescripcion(hecho.getDescripcion());
-//            dto.setId(hecho.getId());
-//            dto.setCategoria(hecho.getCategoria().getTipo());
-//            dto.setLatitud(hecho.getLatitud());
-//            dto.setLongitud(hecho.getLongitud());
-//            dto.setFechaDelHecho(hecho.getFechaDelHecho().toString());
-//            dto.setFechaDeCarga(hecho.getFechaDeCarga().toString());
-//            dto.setFechaDeActualizacion(hecho.getFechaActualizacion().toString());
-//            dto.setContenidoMultimedia(hecho.getContenidosMultimedia().stream().map(this::mappearCMDTO).collect(Collectors.toList()));
+
+            dto.setCategoria(hecho.getCategoria().getTipo());
+            dto.setLatitud(hecho.getUbicacion().getLatitud());
+            dto.setLongitud(hecho.getUbicacion().getLongitud());
+            dto.setReferencia(hecho.getUbicacion().getReferencia());
+            dto.setFechaDelHecho(hecho.getFechaDelHecho().toString());
+            dto.setFechaDeCarga(hecho.getFechaDeCarga().toString());
+            dto.setFechaDeActualizacion(hecho.getFechaActualizacion().toString());
+            dto.setContenidoMultimedia(hecho.getContenidosMultimedia().stream().map(this::mappearCMDTO).collect(Collectors.toList()));
 
             return dto;
         }

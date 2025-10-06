@@ -46,7 +46,7 @@ public class SeederServiceParaTesteo implements ISeederParaTesteo, CommandLineRu
             System.out.println(">>> SEEDER: Base de datos limpiada");
         }
 
-        Fuente fuente = new Fuente(TipoFuente.ESTATICA, "../ServicioEstatico/ArchivosFuentesEstaticas/desastres_naturales_argentina.csv");
+        Fuente fuente = new Fuente(TipoFuente.ESTATICA, "ArchivosFuentesEstaticas/desastres_naturales_argentina.csv");
         // COL1\
         LocalDateTime fecha_inicial = LocalDateTime.parse("2007-01-01T00:00:00");
         LocalDateTime fecha_final = LocalDateTime.parse("2007-12-31T23:59:59");
