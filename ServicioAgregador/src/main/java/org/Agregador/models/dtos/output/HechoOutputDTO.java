@@ -10,8 +10,10 @@ import java.util.List;
 public class HechoOutputDTO {
 
     private Long idInterno;
+    private String coleccion;
     private String titulo;
     private String descripcion;
+    private String provincia;
     private String categoria;
     private Double latitud;
     private Double longitud;

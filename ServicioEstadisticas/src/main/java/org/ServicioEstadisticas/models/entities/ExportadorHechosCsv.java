@@ -10,20 +10,18 @@ public class ExportadorHechosCsv {
     public String escribir(List<Hecho> hechos) {
         StringBuilder sb = new StringBuilder();
 
-        sb.append("id,coleccion,provincia_id,provincia_nombre,categoria,fecha_del_hecho\n");
+        sb.append("id,coleccion,provincia,categoria,fecha_del_hecho\n");
 
         for (Hecho h : hechos) {
             String id = safe(h.getId());
             String coleccion = safe(h.getColeccion());
-            String provId = h.getProvincia() != null ? safe(h.getProvincia().getId()) : "";
-            String provNombre = h.getProvincia() != null ? safe(h.getProvincia().getNombre()) : "";
+            String provincia = safe(h.getProvincia());
             String categoria = safe(h.getCategoria());
             String fecha = h.getFechaDelHecho() != null ? quote(h.getFechaDelHecho().format(TS_FMT)) : "";
 
             sb.append(id).append(",")
                     .append(coleccion).append(",")
-                    .append(provId).append(",")
-                    .append(provNombre).append(",")
+                    .append(provincia).append(",")
                     .append(categoria).append(",")
                     .append(fecha).append("\n");
         }

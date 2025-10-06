@@ -1,12 +1,12 @@
 package org.Agregador.services.impl;
 
-import org.Agregador.helpers.NormalizadorStrings;
+
 import org.Agregador.models.dtos.ContenidoMultimediaDTO;
-import org.Agregador.models.dtos.output.ColeccionHechosDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.models.entities.Coleccion.*;
 import org.Agregador.models.repository.IColeccionesRepository;
 import org.Agregador.models.repository.IHechoRepository;
+import org.Agregador.services.IAServiceEstadisticas;
 import org.springframework.stereotype.Service;
 
 import java.time.format.DateTimeFormatter;
@@ -15,31 +15,30 @@ import java.util.Optional;
 
 
 @Service
-public class AServiceEstadisticas {
+public class AServiceEstadisticas implements IAServiceEstadisticas {
 
     private final IColeccionesRepository coleccionesRepository;
+    private final IHechoRepository hechoRepository;
 
-    public AServiceEstadisticas( IColeccionesRepository coleccionesRepository){
+    public AServiceEstadisticas(IColeccionesRepository coleccionesRepository, IHechoRepository hechoRepository){
         this.coleccionesRepository = coleccionesRepository;
+        this.hechoRepository = hechoRepository;
     }
 
-    public List<ColeccionHechosDTO> devolerColeccionesConHechos(){
-        return coleccionesRepository.findAll().stream().map(this::ColeccionToDTO).toList();
+
+
+    public List<HechoOutputDTO> obtenerTodosLosHechos() {
+        List<Hecho> hechos = hechoRepository.findAll();
+        return hechos.stream()
+                .map(this::hechoToDTO)
+                .toList();
     }
 
-    public ColeccionHechosDTO ColeccionToDTO(Coleccion coleccion){
-        Long id =  coleccion.getId();
-        String titulo = coleccion.getTitulo();
-        String descripcion = coleccion.getDescripcion();
-        String criterio = coleccion.getCriterioDePertenencia().toString();
 
-        List<HechoOutputDTO> hechos = coleccion.getHechos().stream().map(this::hechoToDTO).toList();
-
-        return new ColeccionHechosDTO(id, hechos, titulo, descripcion, criterio);
-    }
 
     public HechoOutputDTO hechoToDTO(Hecho hecho) {
         HechoOutputDTO dto = new HechoOutputDTO();
+
         Optional.ofNullable(hecho.getId())
                 .ifPresent(dto::setIdInterno);
 
@@ -49,9 +48,10 @@ public class AServiceEstadisticas {
         Optional.ofNullable(hecho.getDescripcion())
                 .ifPresent(dto::setDescripcion);
 
-        Optional.ofNullable(hecho.getCategoria())
-                .map(Categoria::getTipo)
-                .ifPresent(dto::setCategoria);
+        // Usar métodos que llaman a repository
+        dto.setCategoria(obtenerCategoria(hecho));
+        dto.setProvincia(obtenerProvincia(hecho));
+        dto.setColeccion(obtenerColeccion(hecho));
 
         Optional.ofNullable(hecho.getUbicacion())
                 .map(Ubicacion::getLatitud)
@@ -89,6 +89,28 @@ public class AServiceEstadisticas {
         cmDTO.setTipo(contenidoMultimedia.getTipo().toString());
 
         return cmDTO;
+    }
+
+    // Métodos para obtener datos específicos de cada hecho
+    private String obtenerCategoria(Hecho hecho) {
+        return Optional.ofNullable(hecho.getCategoria())
+                .map(Categoria::getTipo)
+                .orElse(null);
+    }
+
+    private String obtenerProvincia(Hecho hecho) {
+        return Optional.ofNullable(hecho.getUbicacion())
+                .map(Ubicacion::getProvincia)
+                .orElse(null);
+    }
+
+    private String obtenerColeccion(Hecho hecho) {
+        List<Coleccion> colecciones = coleccionesRepository.findAll();
+        return colecciones.stream()
+                .filter(col -> col.getHechos().stream().anyMatch(h -> h.getId().equals(hecho.getId())))
+                .map(Coleccion::getTitulo)
+                .findFirst()
+                .orElse(null);
     }
 
 }

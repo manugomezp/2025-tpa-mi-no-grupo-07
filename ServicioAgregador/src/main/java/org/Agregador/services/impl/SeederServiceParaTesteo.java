@@ -46,34 +46,55 @@ public class SeederServiceParaTesteo implements ISeederParaTesteo, CommandLineRu
             System.out.println(">>> SEEDER: Base de datos limpiada");
         }
 
-        Fuente fuente = new Fuente(TipoFuente.ESTATICA, "ArchivosFuentesEstaticas/desastres_naturales_argentina.csv");
-        // COL1\
+        // 1. Guardar categorías primero
+        Categoria incendio = new Categoria("INCENDIO");
+        Categoria rafagas = new Categoria("RAFAGAS DE MAS DE 100 KM/H");
+        categoriaRepository.saveAll(List.of(incendio, rafagas));
+        System.out.println("EL ID DE LA CATEGORÍA RAFAGAS ES: " + rafagas.getId());
+
+        // 2. Crear fuentes (se guardarán automáticamente por cascade al guardar las colecciones)
+        Fuente fuente_estatica = new Fuente(TipoFuente.ESTATICA, "ArchivosFuentesEstaticas/desastres_naturales_argentina.csv");
+        Fuente fuente_dinamica = new Fuente(TipoFuente.DINAMICA);
+
+        // 3. Crear criterios
+        LocalDateTime fecha_inicial_2 = LocalDateTime.parse("2025-01-01T00:00:00");
+        LocalDateTime fecha_final_2 = LocalDateTime.parse("2025-12-31T23:59:59");
+        CriterioFecha criterioFecha_2 = new CriterioFecha(fecha_inicial_2, fecha_final_2);
+
         LocalDateTime fecha_inicial = LocalDateTime.parse("2007-01-01T00:00:00");
         LocalDateTime fecha_final = LocalDateTime.parse("2007-12-31T23:59:59");
         CriterioFecha criterioFecha = new CriterioFecha(fecha_inicial, fecha_final);
 
-        Coleccion coleccionUno = new Coleccion("Hechos- 2007", "Contiene todo tipo de hechos ocurridos en 2007 a nivel nacional", criterioFecha);
-        coleccionUno.agregarFuente(fuente);
-        // COL2
-        Categoria rafagas =  new Categoria("RAFAGAS DE MAS DE 100 KM/H");
-        categoriaRepository.save(rafagas);
-        System.out.println("EL ID DE LA CATEGORÍA ES: " + rafagas.getId());
-
+        CriterioCategoria criterioCategoria_incendio = new CriterioCategoria(incendio);
         CriterioCategoria criterioCategoria = new CriterioCategoria(rafagas);
-        Coleccion coleccionDos = new Coleccion("RAFAGAS", "Contiene hechos historicos catalogados bajo la categoria 'RAFAGAS...'", criterioCategoria);
-        coleccionDos.agregarFuente(fuente);
-        // OTRAS COL LUEGO...
-        Coleccion coleccionTres = new Coleccion("RAFAGAS 2", "Contiene hechos historicos catalogados bajo la categoria 'RAFAGAS...'", criterioCategoria);
-        // Como no se agregó la fuente esta colección debería terminar vacía
-        // OTRAS COL LUEGO..
+
         CriterioCompuesto criterioCompuesto = new CriterioCompuesto();
         criterioCompuesto.addCriterio(criterioCategoria);
         criterioCompuesto.addCriterio(criterioFecha);
-        Coleccion coleccionCuatro = new Coleccion("Rafagas en 2007.", "Contiene Vendavales ocurridos en el anio 2010", criterioCompuesto);
-        coleccionCuatro.agregarFuente(fuente);
 
-        criterioDePertenenciaRepository.saveAll(List.of(criterioCategoria, criterioFecha, criterioCompuesto));
-        coleccionesRepository.saveAll(List.of(coleccionUno, coleccionDos, coleccionTres, coleccionCuatro));
+        criterioDePertenenciaRepository.saveAll(List.of(criterioCategoria, criterioFecha, criterioFecha_2, criterioCategoria_incendio, criterioCompuesto));
+
+        // 4. Crear colecciones y agregar fuentes
+        Coleccion coleccionUno = new Coleccion("Hechos- 2007", "Contiene todo tipo de hechos ocurridos en 2007 a nivel nacional", criterioFecha);
+        coleccionUno.agregarFuente(fuente_estatica);
+
+        Coleccion coleccionDos = new Coleccion("RAFAGAS", "Contiene hechos historicos catalogados bajo la categoria 'RAFAGAS...'", criterioCategoria);
+        coleccionDos.agregarFuente(fuente_estatica);
+
+        Coleccion coleccionTres = new Coleccion("RAFAGAS 2", "Contiene hechos historicos catalogados bajo la categoria 'RAFAGAS...'", criterioCategoria);
+        // Como no se agregó la fuente esta colección debería terminar vacía
+
+        Coleccion coleccionCuatro = new Coleccion("Rafagas en 2007.", "Contiene Vendavales ocurridos en el anio 2010", criterioCompuesto);
+        coleccionCuatro.agregarFuente(fuente_estatica);
+
+        Coleccion coleccionCinco = new Coleccion("Hechos- 2025", "Contiene todo tipo de hechos ocurridos en 2025 a nivel nacional", criterioFecha_2);
+        coleccionCinco.agregarFuente(fuente_dinamica);
+
+        Coleccion coleccionSeis = new Coleccion("Incendio - 2025", "Contiene todo tipo de hechos ocurridos en 2025 a nivel nacional", criterioCategoria_incendio);
+        coleccionSeis.agregarFuente(fuente_dinamica);
+
+        // 5. Guardar colecciones
+        coleccionesRepository.saveAll(List.of(coleccionUno, coleccionDos, coleccionTres, coleccionCuatro, coleccionCinco, coleccionSeis));
     }
 
     @Override

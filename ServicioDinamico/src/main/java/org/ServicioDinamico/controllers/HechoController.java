@@ -19,22 +19,22 @@ public class HechoController {
 
     @PostMapping("/hecho")
     public void crearHecho(@RequestBody CreacionHechoInputDTO creacionHechoInputDTO) {
-        hechoService.crearHecho(creacionHechoInputDTO);
+        this.hechoService.crearHecho(creacionHechoInputDTO);
     }
 
     @PutMapping("/hecho")
     public void editarHecho(@RequestBody EdicionHechoInputDTO edicionHechoInputDTO) {
-        hechoService.editarHecho(edicionHechoInputDTO);  // Este endpoint ya sirve para aceptar un hecho. Del front cuando se haga click en aceptar, viene el boolean aceptado. Del lado del back validaremos que solo se haya editado ese campo si es perfil Administrador
+        this.hechoService.editarHecho(edicionHechoInputDTO);  // Este endpoint ya sirve para aceptar un hecho. Del front cuando se haga click en aceptar, viene el boolean aceptado. Del lado del back validaremos que solo se haya editado ese campo si es perfil Administrador
     }
 
     @PatchMapping("/hecho/{id}/aprobar")
     public void aprobarHecho(@PathVariable Long id) {
-        hechoService.aprobarHecho(id);
+        this.hechoService.aprobarHecho(id);
     }
 
     @DeleteMapping("/hechos")
     public boolean eliminarHecho(@RequestBody Long hecho_id) {
-        hechoService.eliminarHecho(hecho_id);
+        this.hechoService.eliminarHecho(hecho_id);
         return true;
     }
 
@@ -42,7 +42,7 @@ public class HechoController {
     @GetMapping("/hechos/dinamica")
     public List<HechoOutputDTO> devolverHechos() {
 
-        return hechoService.devolverHechos();
+        return this.hechoService.devolverHechos();
     }
 
     @GetMapping("/hechos/pendiente_validacion")

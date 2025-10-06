@@ -113,11 +113,6 @@ public class AgregadorControllerAdministrativo {
         serviceSolicitudEliminacion.rechazarSolicitud(Long.valueOf(idSolicitud));
     }
 
-    // ENDPOINT PARA EL SERVICIO DE ESTADÍSTICAS
-    @GetMapping("/estadisticas/colecciones")
-    public List<ColeccionHechosDTO> enviarColeccionesYHechos(){
-       return aServiceEstadisticas.devolerColeccionesConHechos();
-    }
 
 
 
