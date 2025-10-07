@@ -32,7 +32,7 @@ public class GestionUsuariosApiService {
     public GestionUsuariosApiService(
             WebApiCallerService webApiCallerService,
             @Value("${auth.service.url}") String authServiceUrl,
-            @Value("${hechos.service.url}") String hechosServiceUrl) {
+            @Value("${hechos.service.url}") String hechosServiceUrl) {//AGREGADOR o DINAMICO, capaz necesitamos dos url
         this.webClient = WebClient.builder().build();
         this.webApiCallerService = webApiCallerService;
         this.authServiceUrl = authServiceUrl;
@@ -78,10 +78,6 @@ public class GestionUsuariosApiService {
             throw new RuntimeException("Error al obtener roles y permisos: " + e.getMessage(), e);
         }
     }
-
-
-
-
 
 
 }

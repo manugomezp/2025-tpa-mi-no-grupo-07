@@ -5,4 +5,6 @@ public enum Permiso {
     ELIMINAR_HECHO,
     CREAR_HECHO,
     APROBAR_HECHO,
+    CREAR_COLECCION,
+    CARGAR_FUENTE_ESTATICA,
 }

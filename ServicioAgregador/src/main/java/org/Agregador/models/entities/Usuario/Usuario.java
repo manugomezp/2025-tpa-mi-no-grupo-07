@@ -19,8 +19,12 @@ public class Usuario {
     @Column(nullable = false, unique = true)
     private String nombreUsuario;
 
-    @Column(nullable = false)
-    private String contrasenia;
+    @Column(nullable = false, unique = true)
+    private String rutaProfilePic;
+
+
+//    @Column(nullable = false)  ESTO YA ES RESPONSABILIDAD DE OTRO MODULO
+//    private String contrasenia;
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(nullable = false)

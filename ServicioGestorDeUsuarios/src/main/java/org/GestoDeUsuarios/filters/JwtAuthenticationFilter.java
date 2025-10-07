@@ -29,7 +29,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 var auth = new UsernamePasswordAuthenticationToken(
                         username,
                         null,
-                        Collections.singletonList(new SimpleGrantedAuthority("ROLE_USER"))
+                        Collections.singletonList(new SimpleGrantedAuthority("ROLE_USER")) //TODO Deberia ver los roles en BDD o en
                 );
                 SecurityContextHolder.getContext().setAuthentication(auth);
             } catch (Exception e) {
