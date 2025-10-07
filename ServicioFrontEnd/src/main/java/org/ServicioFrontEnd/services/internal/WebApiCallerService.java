@@ -1,9 +1,9 @@
 package org.ServicioFrontEnd.services.internal;
 
-
 import jakarta.servlet.http.HttpServletRequest;
 import org.ServicioFrontEnd.dto.AuthResponseDTO;
 import org.ServicioFrontEnd.dto.RefreshTokenDTO;
+import org.ServicioFrontEnd.exceptions.NotFoundException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -11,8 +11,6 @@ import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
-
-import javax.security.auth.login.CredentialNotFoundException;
 
 /**
  * Servicio genérico para hacer llamadas HTTP con manejo automático de tokens
@@ -33,7 +31,7 @@ public class WebApiCallerService {
      * @param apiCall función que ejecuta la llamada al API
      * @return resultado de la llamada al API
      */
-    public <T> T executeWithTokenRetry(ApiCall<T> apiCall) throws CredentialNotFoundException {
+    public <T> T executeWithTokenRetry(ApiCall<T> apiCall) {
         String accessToken = getAccessTokenFromSession();
         String refreshToken = getRefreshTokenFromSession();
 
@@ -57,7 +55,7 @@ public class WebApiCallerService {
                 }
             }
             if(e.getStatusCode() == HttpStatus.NOT_FOUND){
-                throw new CredentialNotFoundException(e.getMessage());
+                throw new NotFoundException(e.getMessage());
             }
             throw new RuntimeException("Error en llamada al API: " + e.getMessage(), e);
         } catch (Exception e) {
@@ -68,7 +66,7 @@ public class WebApiCallerService {
     /**
      * Ejecuta una llamada HTTP GET
      */
-    public <T> T get(String url, Class<T> responseType) throws CredentialNotFoundException {
+    public <T> T get(String url, Class<T> responseType) {
         return executeWithTokenRetry(accessToken ->
                 webClient
                         .get()
@@ -83,7 +81,7 @@ public class WebApiCallerService {
     /**
      * Ejecuta una llamada HTTP GET que retorna una lista
      */
-    public <T> java.util.List<T> getList(String url, Class<T> responseType) throws CredentialNotFoundException {
+    public <T> java.util.List<T> getList(String url, Class<T> responseType) {
         return executeWithTokenRetry(accessToken ->
                 webClient
                         .get()
@@ -116,7 +114,7 @@ public class WebApiCallerService {
     /**
      * Ejecuta una llamada HTTP POST
      */
-    public <T> T post(String url, Object body, Class<T> responseType) throws CredentialNotFoundException {
+    public <T> T post(String url, Object body, Class<T> responseType) {
         return executeWithTokenRetry(accessToken ->
                 webClient
                         .post()
@@ -132,7 +130,7 @@ public class WebApiCallerService {
     /**
      * Ejecuta una llamada HTTP PUT
      */
-    public <T> T put(String url, Object body, Class<T> responseType) throws CredentialNotFoundException {
+    public <T> T put(String url, Object body, Class<T> responseType) {
         return executeWithTokenRetry(accessToken ->
                 webClient
                         .put()
@@ -148,7 +146,7 @@ public class WebApiCallerService {
     /**
      * Ejecuta una llamada HTTP DELETE
      */
-    public void delete(String url) throws CredentialNotFoundException {
+    public void delete(String url) {
         executeWithTokenRetry(accessToken -> {
             webClient
                     .delete()
@@ -179,7 +177,6 @@ public class WebApiCallerService {
                     .block();
 
             // Actualizar tokens en sesión
-            assert response != null;
             updateTokensInSession(response.getAccessToken(), response.getRefreshToken());
             return response;
         } catch (Exception e) {
