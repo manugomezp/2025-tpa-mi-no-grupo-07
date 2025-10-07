@@ -27,7 +27,10 @@
 		<module>ServicioDinamico</module>
 		<module>ServicioProxy</module>
 		<module>ServicioEstadisticas</module>
-	</modules>
+        <module>ServicioFrontEnd</module>
+        <module>ServicioFrontEnd</module>
+
+    </modules>
     <scm>
 		<connection/>
 		<developerConnection/>
