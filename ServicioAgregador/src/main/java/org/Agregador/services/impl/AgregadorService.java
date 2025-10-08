@@ -86,6 +86,7 @@ public class AgregadorService implements IAgregadorService {
           //System.out.println("ESTOY A PUNTO DE ROMPER EN ESTATICA" );
 
           Ubicacion ubicacion = new Ubicacion(dto.getLatitud(), dto.getLongitud());
+          ubicacion.calcularProvincia();
 
           LocalDateTime fechaDelHecho = Optional.ofNullable(dto.getFecha_hecho())
                   .map(LocalDateTime::parse)
