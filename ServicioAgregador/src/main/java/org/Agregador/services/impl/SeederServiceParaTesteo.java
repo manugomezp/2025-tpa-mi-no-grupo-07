@@ -54,6 +54,7 @@ public class SeederServiceParaTesteo implements ISeederParaTesteo, CommandLineRu
 
         // 2. Crear fuentes (se guardarán automáticamente por cascade al guardar las colecciones)
         Fuente fuente_estatica = new Fuente(TipoFuente.ESTATICA, "ArchivosFuentesEstaticas/desastres_naturales_argentina.csv");
+        fuente_estatica.setIdExterno(1L);
         Fuente fuente_dinamica = new Fuente(TipoFuente.DINAMICA);
 
         // 3. Crear criterios

@@ -99,7 +99,7 @@ public class FuenteService implements IFuenteService{
         hechoDTO.setTitulo(hecho.getTitulo());
         hechoDTO.setCreated_at(hecho.getFechaDeCarga().toString());
         hechoDTO.setUpdated_at(hecho.getFechaActualizacion().toString());
-        hechoDTO.setRuta_fuente(hecho.getFuente().getRuta());
+        hechoDTO.setFuente_id(hecho.getFuente().getId());
         hechoDTO.setId(hecho.getId());
         hechoDTO.setDescripcion(hecho.getDescripcion());
         return hechoDTO;
@@ -113,6 +113,6 @@ public class FuenteService implements IFuenteService{
 
     @Override
     public List<Long> buscarFuentes() {
-        return fuenteRepository.findAll().stream().map(fuente -> fuente.getId()).toList();
+        return fuenteRepository.findAll().stream().map(Fuente::getId).toList();
     }
 }

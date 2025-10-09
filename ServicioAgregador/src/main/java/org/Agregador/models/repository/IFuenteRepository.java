@@ -3,6 +3,7 @@ package org.Agregador.models.repository;
 import org.Agregador.models.entities.Coleccion.Fuente;
 import org.Agregador.models.entities.Coleccion.TipoFuente;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -14,6 +15,9 @@ public interface IFuenteRepository extends JpaRepository<Fuente, Long> {
     Optional<Fuente> findByRuta(String ruta);
 
     boolean existsByRuta(String ruta);
+
+    @Query("SELECT f FROM Fuente f WHERE f.id = :id AND f.tipoFuente = :tipoFuente")
+    Fuente findFuenteById(Long id, TipoFuente tipoFuente);
 
     List<Fuente> findByIdIn(List<Long> ids);
 

@@ -99,11 +99,7 @@ public class AgregadorService implements IAgregadorService {
           LocalDateTime fechaActualizacion = Optional.ofNullable(dto.getUpdated_at())
                   .map(LocalDateTime::parse)
                   .orElse(null);
-          Fuente fuente = fuenteRepository.findByRuta(dto.getRuta_fuente())
-                  .orElseGet(() -> {
-                      Fuente nuevaFuente = new Fuente(TipoFuente.ESTATICA, dto.getRuta_fuente());
-                      return fuenteRepository.save(nuevaFuente);
-                  });
+          Fuente fuente = fuenteRepository.findFuenteById(dto.getFuente_id(), TipoFuente.ESTATICA);
 
 
           //System.out.println("NO ROMPO PORQUE ACEPTO NULLS, GIL" );

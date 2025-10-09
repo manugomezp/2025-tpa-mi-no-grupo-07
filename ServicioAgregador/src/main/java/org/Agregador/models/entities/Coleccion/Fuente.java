@@ -27,9 +27,6 @@ public class Fuente {
     @Column(name="nombre")
     private String nombre;
 
-    @Column(name="id_interno")
-    private Long idInterno;
-
     @Column(name="id_externo")
     private Long idExterno;
 
