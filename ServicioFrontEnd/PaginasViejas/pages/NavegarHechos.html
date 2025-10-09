@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Mapa - Navegar Hechos</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #E8E6F2;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #35327D;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            flex-wrap: nowrap;
+        }
+
+        .header-left h1 {
+            color: white;
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .header-left h2 {
+            color: white;
+            margin: 0;
+            font-size: 16px;
+            font-weight: normal;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .user-profile-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+        }
+
+        .profile-pic-small {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .logout-btn {
+            padding: 8px 15px;
+            background-color: transparent;
+            color: white;
+            border: 1px solid white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .logout-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* ESTILOS PARA NAVEGAR HECHOS */
+
+        .action-btn {
+            padding: 12px 30px;
+            background: #35327D;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            width: 80%;
+        }
+
+        .action-btn:hover {
+            background: #2a2764;
+        }
+
+        .facts-container {
+            flex: 1;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .facts-content {
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .facts-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .facts-title {
+            color: #35327D;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .facts-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .filters-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            align-items: end;
+            margin-top: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+            grid-column: 1 / -1;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            color: #666;
+            z-index: 1;
+        }
+
+        .search-input {
+            padding: 12px 15px 12px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 1rem;
+            width: 100%;
+            transition: border-color 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: #35327D;
+            outline: none;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .filter-group label {
+            font-weight: bold;
+            color: #35327D;
+            font-size: 0.9rem;
+        }
+
+        .filter-select {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+            width: 100%;
+        }
+
+        .filter-date {
+            padding: 11px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            width: 100%;
+        }
+
+        .filter-select:focus, .filter-date:focus {
+            border-color: #35327D;
+            outline: none;
+        }
+
+        .clear-filters-btn {
+            padding: 12px 20px;
+            background: transparent;
+            color: #e74c3c;
+            border: 2px solid #e74c3c;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            height: fit-content;
+        }
+
+        .clear-filters-btn:hover {
+            background: #e74c3c;
+            color: white;
+        }
+
+        /* NUEVO BOTÓN VER EN MAPA - Misma altura que filtros */
+        .view-map-btn {
+            padding: 12px 20px;
+            background: #35327D;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            height: 44px; /* Misma altura que los inputs de filtro */
+        }
+
+        .view-map-btn:hover {
+            background: #2a2764;
+        }
+
+        .facts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .fact-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .fact-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .fact-title {
+            color: #35327D;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .fact-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .status-pendiente {
+            background-color: #ffe6cc;
+            color: #e67e22;
+        }
+
+        .status-verificado {
+            background-color: #d4edda;
+            color: #28a745;
+        }
+
+        .status-resuelto {
+            background-color: #d1ecf1;
+            color: #17a2b8;
+        }
+
+        .fact-details {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .fact-location, .fact-date {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .fact-location i, .fact-date i {
+            color: #35327D;
+        }
+
+        .fact-description {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .fact-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .request-deletion-btn, .view-more-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .request-deletion-btn {
+            background: transparent;
+            color: #e74c3c;
+            border: 2px solid #e74c3c;
+        }
+
+        .request-deletion-btn:hover {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .view-more-btn {
+            background: #35327D;
+            color: white;
+        }
+
+        .view-more-btn:hover {
+            background: #2a2764;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .page-btn {
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .page-btn:hover {
+            border-color: #35327D;
+            color: #35327D;
+        }
+
+        .page-btn.active {
+            background: #35327D;
+            color: white;
+            border-color: #35327D;
+        }
+
+        .page-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        footer {
+            background-color: #35327D;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .filters-section {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .search-box {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .facts-title {
+                font-size: 1.8rem;
+            }
+            
+            .filters-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .fact-details {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .fact-actions {
+                flex-direction: column;
+            }
+            
+            .user-profile-header span {
+                display: none;
+            }
+            
+            header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .header-right {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .facts-title {
+                font-size: 1.6rem;
+            }
+            
+            .facts-subtitle {
+                font-size: 1rem;
+            }
+            
+            .fact-title {
+                font-size: 1.1rem;
+            }
+            
+            .fact-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .request-deletion-btn, .view-more-btn {
+                padding: 8px 15px;
+                font-size: 0.8rem;
+            }
+            
+            .pagination {
+                flex-wrap: wrap;
+            }
+            
+            .filters-section {
+                padding: 20px;
+            }
+            .action-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-left">
+            <h1>Meta Mapa</h1>
+            <h2>Sistema de gestión de mapeos colaborativos</h2>
+        </div>
+        <div class="header-right">
+            <div class="user-profile-header" onclick="location.href='PerfilContribuyente.html'" style="cursor:pointer;">
+                <img src="../../src/main/resources/static/assets/images/Attack-on-Titan-in-real-life-4.png" alt="Foto de perfil" class="profile-pic-small">
+                <span>Usuario</span>
+            </div>
+            <button class="logout-btn" onclick="location.href='InicioSesion.html'"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</button>
+        </div>
+    </header>
+    
+    <div class="facts-container">
+        <div class="facts-content">
+            <div class="facts-header">
+                <h2 class="facts-title">Hechos Registrados</h2>
+                <p class="facts-subtitle">Explora y gestiona todos los hechos del sistema</p>
+                
+                <div class="filters-section">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Buscar hechos..." class="search-input">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="categoria-filter">Categoría:</label>
+                        <select id="categoria-filter" class="filter-select">
+                            <option value="">Todas las categorías</option>
+                            <option value="infraestructura">Infraestructura</option>
+                            <option value="cultura">Cultura y Arte</option>
+                            <option value="transporte">Transporte</option>
+                            <option value="educacion">Educación</option>
+                            <option value="salud">Salud</option>
+                            <option value="medioambiente">Medio Ambiente</option>
+                            <option value="deportes">Deportes</option>
+                            <option value="comercio">Comercio</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="fecha-filter">Filtro fecha ej:</label>
+                        <input type="date" id="fecha-filter" class="filter-date">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="estado-filter">Filtro 3:</label>
+                        <select id="estado-filter" class="filter-select">
+                            <option value="">Todos los estados</option>
+                            <option value="pendiente">Pendiente</option>
+                            <option value="verificado">Verificado</option>
+                            <option value="resuelto">Resuelto</option>
+                        </select>
+                    </div>
+                    
+                    <button class="clear-filters-btn">
+                        <i class="fas fa-times"></i> Limpiar
+                    </button>
+                    <!-- Botón actualizado con nueva clase -->
+                    <button class="view-map-btn" onclick="location.href='HechosEnMapa.html'">
+                        <i class="fas fa-eye"></i> Ver en Mapa
+                    </button>
+                </div>
+            </div>
+            
+            <div class="facts-list">
+                <!-- Hecho 1 -->
+                <div class="fact-card" data-categoria="infraestructura" data-estado="pendiente" data-fecha="2023-10-15">
+                    <div class="fact-header">
+                        <h3 class="fact-title">Bache en Avenida Principal</h3>
+                        <span class="fact-status status-pendiente">Pendiente</span>
+                    </div>
+                    <div class="fact-details">
+                        <div class="fact-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Avenida Principal 123, Ciudad</span>
+                        </div>
+                        <div class="fact-date">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>15 de Octubre, 2023</span>
+                        </div>
+                    </div>
+                    <p class="fact-description">Bache de considerables dimensiones en el carril derecho de la Avenida Principal, a la altura del número 123. Representa un peligro para los vehículos.</p>
+                    <div class="fact-actions">
+                        <button class="request-deletion-btn">
+                            <i class="fas fa-trash-alt"></i> Solicitar eliminación
+                        </button>
+                        <button class="view-more-btn" onclick="location.href='HechoDetallado.html'">
+                            <i class="fas fa-eye"></i> Ver más
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Hecho 2 -->
+                <div class="fact-card" data-categoria="cultura" data-estado="verificado" data-fecha="2023-10-10">
+                    <div class="fact-header">
+                        <h3 class="fact-title">Festival de Arte Callejero</h3>
+                        <span class="fact-status status-verificado">Verificado</span>
+                    </div>
+                    <div class="fact-details">
+                        <div class="fact-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Plaza Central, Ciudad</span>
+                        </div>
+                        <div class="fact-date">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>10 de Octubre, 2023</span>
+                        </div>
+                    </div>
+                    <p class="fact-description">Festival anual de arte callejero con participación de artistas locales e internacionales. Incluye murales, performances y talleres abiertos a la comunidad.</p>
+                    <div class="fact-actions">
+                        <button class="request-deletion-btn">
+                            <i class="fas fa-trash-alt"></i> Solicitar eliminación
+                        </button>
+                        <button class="view-more-btn" onclick="location.href='HechoDetallado.html'">
+                            <i class="fas fa-eye"></i> Ver más
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Hecho 3 -->
+                <div class="fact-card" data-categoria="transporte" data-estado="resuelto" data-fecha="2023-10-05">
+                    <div class="fact-header">
+                        <h3 class="fact-title">Semáforo fuera de servicio</h3>
+                        <span class="fact-status status-resuelto">Resuelto</span>
+                    </div>
+                    <div class="fact-details">
+                        <div class="fact-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Esquina Calles 5 y 10, Ciudad</span>
+                        </div>
+                        <div class="fact-date">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>5 de Octubre, 2023</span>
+                        </div>
+                    </div>
+                    <p class="fact-description">Semáforo completamente apagado en intersección de alto tráfico. Ya fue reparado por el departamento de tránsito municipal.</p>
+                    <div class="fact-actions">
+                        <button class="request-deletion-btn">
+                            <i class="fas fa-trash-alt"></i> Solicitar eliminación
+                        </button>
+                        <button class="view-more-btn" onclick="location.href='HechoDetallado.html'">
+                            <i class="fas fa-eye"></i> Ver más
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Hecho 4 -->
+                <div class="fact-card" data-categoria="educacion" data-estado="verificado" data-fecha="2023-09-28">
+                    <div class="fact-header">
+                        <h3 class="fact-title">Biblioteca móvil en barrio Norte</h3>
+                        <span class="fact-status status-verificado">Verificado</span>
+                    </div>
+                    <div class="fact-details">
+                        <div class="fact-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Plaza del Sol, Barrio Norte</span>
+                        </div>
+                        <div class="fact-date">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>28 de Septiembre, 2023</span>
+                        </div>
+                    </div>
+                    <p class="fact-description">Servicio de biblioteca móvil que visita el barrio los últimos viernes de cada mes. Ofrece préstamo de libros y actividades de promoción de la lectura.</p>
+                    <div class="fact-actions">
+                        <button class="request-deletion-btn">
+                            <i class="fas fa-trash-alt"></i> Solicitar eliminación
+                        </button>
+                        <button class="view-more-btn" onclick="location.href='HechoDetallado.html'">
+                            <i class="fas fa-eye"></i> Ver más
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Hecho 5 -->
+                <div class="fact-card" data-categoria="salud" data-estado="pendiente" data-fecha="2023-09-20">
+                    <div class="fact-header">
+                        <h3 class="fact-title">Campamento de vacunación antirrábica</h3>
+                        <span class="fact-status status-pendiente">Pendiente</span>
+                    </div>
+                    <div class="fact-details">
+                        <div class="fact-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Centro de Salud N° 5, Ciudad</span>
+                        </div>
+                        <div class="fact-date">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>20 de Septiembre, 2023</span>
+                        </div>
+                    </div>
+                    <p class="fact-description">Jornada de vacunación antirrábica para mascotas. Se requiere confirmación de fecha y horario definitivos.</p>
+                    <div class="fact-actions">
+                        <button class="request-deletion-btn">
+                            <i class="fas fa-trash-alt"></i> Solicitar eliminación
+                        </button>
+                        <button class="view-more-btn" onclick="location.href='HechoDetallado.html'">
+                            <i class="fas fa-eye"></i> Ver más
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Hecho 6 -->
+                <div class="fact-card" data-categoria="medioambiente" data-estado="verificado" data-fecha="2023-09-15">
+                    <div class="fact-header">
+                        <h3 class="fact-title">Nuevos puntos de reciclaje</h3>
+                        <span class="fact-status status-verificado">Verificado</span>
+                    </div>
+                    <div class="fact-details">
+                        <div class="fact-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Varios puntos de la ciudad</span>
+                        </div>
+                        <div class="fact-date">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>15 de Septiembre, 2023</span>
+                        </div>
+                    </div>
+                    <p class="fact-description">Instalación de 15 nuevos puntos de reciclaje en diferentes barrios de la ciudad. Aceptan papel, cartón, plástico y vidrio.</p>
+                    <div class="fact-actions">
+                        <button class="request-deletion-btn">
+                            <i class="fas fa-trash-alt"></i> Solicitar eliminación
+                        </button>
+                        <button class="view-more-btn" onclick="location.href='HechoDetallado.html'">
+                            <i class="fas fa-eye"></i> Ver más
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pagination">
+                <button class="page-btn disabled">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <p class="footer-title">¿Tenés dudas? Contactate con nosotros.</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>contacto@metamapa.org</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+54 11 1234 5678</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos del DOM
+            const searchInput = document.querySelector('.search-input');
+            const categoriaFilter = document.getElementById('categoria-filter');
+            const estadoFilter = document.getElementById('estado-filter');
+            const fechaFilter = document.getElementById('fecha-filter');
+            const clearFiltersBtn = document.querySelector('.clear-filters-btn');
+            const factCards = document.querySelectorAll('.fact-card');
+            const deletionButtons = document.querySelectorAll('.request-deletion-btn');
+
+            // Función para aplicar filtros
+            function applyFilters() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const selectedCategoria = categoriaFilter.value;
+                const selectedEstado = estadoFilter.value;
+                const selectedFecha = fechaFilter.value;
+
+                factCards.forEach(card => {
+                    const matchesSearch = card.querySelector('.fact-title').textContent.toLowerCase().includes(searchTerm) ||
+                                         card.querySelector('.fact-description').textContent.toLowerCase().includes(searchTerm);
+                    
+                    const matchesCategoria = !selectedCategoria || card.getAttribute('data-categoria') === selectedCategoria;
+                    const matchesEstado = !selectedEstado || card.getAttribute('data-estado') === selectedEstado;
+                    const matchesFecha = !selectedFecha || card.getAttribute('data-fecha') === selectedFecha;
+
+                    if (matchesSearch && matchesCategoria && matchesEstado && matchesFecha) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+
+            // Event listeners para filtros
+            searchInput.addEventListener('input', applyFilters);
+            categoriaFilter.addEventListener('change', applyFilters);
+            estadoFilter.addEventListener('change', applyFilters);
+            fechaFilter.addEventListener('change', applyFilters);
+
+            // Limpiar filtros
+            clearFiltersBtn.addEventListener('click', function() {
+                searchInput.value = '';
+                categoriaFilter.value = '';
+                estadoFilter.value = '';
+                fechaFilter.value = '';
+                applyFilters();
+            });
+
+            // Botones Solicitar eliminación
+            deletionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const factTitle = this.closest('.fact-card').querySelector('.fact-title').textContent;
+                    if (confirm(`¿Estás seguro de que deseas solicitar la eliminación del hecho: "${factTitle}"?`)) {
+                        alert(`Se ha enviado una solicitud de eliminación para: ${factTitle}`);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
