@@ -83,8 +83,8 @@ public class FuenteService implements IFuenteService {
     public FuenteDTO fuenteToDTO(Fuente fuente){
         FuenteDTO dto = new FuenteDTO();
 
-        dto.setNombre(fuente.getNombre());
-        dto.setId(fuente.getIdInterno());
+       // dto.setNombre(fuente.getNombre());
+        dto.setId(fuente.getId());
         dto.setRuta(fuente.getRuta());
         return dto;
     }

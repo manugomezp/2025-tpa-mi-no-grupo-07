@@ -23,9 +23,9 @@ public class Fuente {
 
     @Column(name="ruta")
     private String ruta;
-
-    @Column(name="nombre")
-    private String nombre;
+//
+//    @Column(name="nombre")
+//    private String nombre;
 
     @Column(name="id_externo")
     private Long idExterno;

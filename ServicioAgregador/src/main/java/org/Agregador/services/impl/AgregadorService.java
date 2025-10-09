@@ -72,7 +72,7 @@ public class AgregadorService implements IAgregadorService {
         //  System.out.println("LA CATEGORIA DE " + dto.getTitulo() + " TIENE ESTE NOMBRE " + dto.getCategoria());
           // vamos a aceptar hechos con categoría nula pero los vamos a ocultar con el flag eliminado, dando la posibilidad de que el admin los categorice.
           if(tipoCategoria == null){
-              System.out.println("El hecho no será admitido hasta no ser categorizado. El titulo del hecho es: " + dto.getTitulo());
+              System.out.println("El hecho será catalogado como SIN CATEGORIA. El titulo del hecho es: " + dto.getTitulo());
               if(!categoriaRepository.existsByTipo("SIN CATEGORIA")) {
                   nula = new Categoria("SIN CATEGORIA");
                   categoriaRepository.save(nula);
@@ -123,7 +123,7 @@ public class AgregadorService implements IAgregadorService {
                 .orElse(null);
 
         if(tipoCategoria == null){
-            System.out.println("El hecho no será admitido hasta no ser categorizado. El titulo del hecho es: " + dto.getTitulo());
+            System.out.println("El hecho será catalogado como SIN CATEGORIA. El titulo del hecho es: " + dto.getTitulo());
             if(!categoriaRepository.existsByTipo("SIN CATEGORIA")) {
                 nula = new Categoria("SIN CATEGORIA");
                 categoriaRepository.save(nula);
@@ -136,6 +136,8 @@ public class AgregadorService implements IAgregadorService {
         }
 
         Ubicacion ubicacion = new Ubicacion(dto.getLatitud(), dto.getLongitud(), dto.getReferencia());
+        ubicacion.calcularProvincia();
+
         LocalDateTime fechaDelHecho = Optional.ofNullable(dto.getFechaDelHecho())
                 .map(LocalDateTime::parse)
                 .orElse(LocalDateTime.now());
@@ -152,10 +154,10 @@ public class AgregadorService implements IAgregadorService {
                 .toList();
 
         Fuente fuenteDinamica = fuenteRepository.obtenerFuenteDinamica();
-        if (fuenteDinamica == null) {
-            fuenteDinamica = new Fuente(TipoFuente.DINAMICA);
-            fuenteDinamica = fuenteRepository.save(fuenteDinamica);
-        }
+//        if (fuenteDinamica == null) {
+//            fuenteDinamica = new Fuente(TipoFuente.DINAMICA);
+//            fuenteDinamica = fuenteRepository.save(fuenteDinamica);
+//        }
 
         return new Hecho(dto.getId(), titulo, descr, categoriaRepository.findByTipo(tipoCategoria).get(), ubicacion ,tipoOrigen, fechaDelHecho, fechaDeCarga,  fechaActualizacion,  contenidosMultimedia, fuenteDinamica);
 
