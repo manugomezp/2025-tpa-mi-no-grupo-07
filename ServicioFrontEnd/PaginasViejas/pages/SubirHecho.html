@@ -1,114 +1,105 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::link}, ~{::script}, ~{::section})}">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meta Mapa - Subir Hecho</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../styles/subirHecho.css">
+    <title>Subir Hecho - Meta Mapa</title>
+    <link rel="stylesheet" href="../../static/css/subirHecho.css">
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
-    <!-- Leaflet JS -->
-    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 </head>
 
 <body>
-    <header>
-        <div class="header-left">
-            <h1>Meta Mapa</h1>
-            <h2>Sistema de gestión de mapeos colaborativos</h2>
-        </div>
-        <div class="header-right">
-            <div class="user-profile-header">
-                <img src="../../src/main/resources/static/assets/images/Attack-on-Titan-in-real-life-4.png" alt="Foto de perfil" class="profile-pic-small">
-                <span>Usuario</span>
+<script>
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"><\/script>
+</script>
+
+<section>
+    <div class="main-container">
+        <div class="content-wrapper">
+            <div class="upload-content">
+                <div class="page-header">
+                    <h2 class="page-title">Cargar Información</h2>
+                    <p class="page-subtitle">Comparte un nuevo hecho con la comunidad</p>
+                </div>
+
+                <form class="upload-form" id="uploadForm">
+                    <div class="form-section">
+                        <div class="form-group">
+                            <label for="fact-title">Título <span class="required">(*)</span></label>
+                            <input type="text" id="fact-title" placeholder="Ingresa un título descriptivo" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fact-description">Descripción <span class="required">(*)</span></label>
+                            <textarea id="fact-description" placeholder="Describe el hecho en detalle..." rows="4" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="form-group">
+                            <label for="fact-category">Categoría <span class="required">(*)</span></label>
+                            <select id="fact-category" required>
+                                <option value="">Selecciona una categoría</option>
+                                <option value="infraestructura">Infraestructura</option>
+                                <option value="cultura">Cultura y Arte</option>
+                                <option value="transporte">Transporte</option>
+                                <option value="educacion">Educación</option>
+                                <option value="salud">Salud</option>
+                                <option value="medioambiente">Medio Ambiente</option>
+                                <option value="deportes">Deportes</option>
+                                <option value="comercio">Comercio</option>
+                                <option value="seguridad">Seguridad</option>
+                                <option value="eventos">Eventos</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fact-date">Fecha del acontecimiento</label>
+                            <input type="date" id="fact-date">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="form-group">
+                            <label for="fact-location">Ubicación <span class="required">(*)</span></label>
+                            <div class="location-input">
+                                <input type="text" id="fact-location" placeholder="Selecciona la ubicación en el mapa" required readonly>
+                                <button type="button" class="map-btn" id="openMapBtn" onclick="document.getElementById('mapModal').style.display='block'; document.getElementById('mapModal').dispatchEvent(new Event('show'));">
+                                    <i class="fas fa-map-marker-alt"></i> Seleccionar en mapa
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="form-section">
+                        <div class="form-group">
+                            <label>Contenido Multimedia (Fotos y videos)</label>
+                            <div class="multimedia-upload" id="multimediaUpload">
+                                <i class="fas fa-images"></i>
+                                <p>Arrastra tus archivos aquí o <span class="browse-link">examínalos</span></p>
+                                <p class="upload-hint">Máximo 10 archivos. Formatos permitidos: JPG, PNG, MP4, MOV</p>
+                                <input type="file" id="multimediaInput" multiple accept="image/*,video/*" style="display: none;">
+                            </div>
+
+                            <div class="uploaded-files" id="uploadedFiles">
+                                <!-- Los archivos subidos aparecerán aquí -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" onclick="history.back()">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-upload"></i> Publicar Hecho
+                        </button>
+                    </div>
+                </form>
             </div>
-            <button class="logout-btn" onclick="location.href='InicioSesion.html'"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</button>
-        </div>
-    </header>
-    
-    <div class="upload-container">
-        <div class="upload-content">
-            <div class="upload-header">
-                <h2 class="upload-title">Cargar Información</h2>
-                <p class="upload-subtitle">Comparte un nuevo hecho con la comunidad</p>
-            </div>
-            
-            <form class="upload-form" id="uploadForm">
-                <div class="form-section">
-                    <div class="form-group">
-                        <label for="fact-title">Título <span class="required">(*)</span></label>
-                        <input type="text" id="fact-title" placeholder="Ingresa un título descriptivo" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="fact-description">Descripción <span class="required">(*)</span></label>
-                        <textarea id="fact-description" placeholder="Describe el hecho en detalle..." rows="4" required></textarea>
-                    </div>
-                </div>
-                
-                <div class="form-section">
-                    <div class="form-group">
-                        <label for="fact-category">Categoría <span class="required">(*)</span></label>
-                        <select id="fact-category" required>
-                            <option value="">Selecciona una categoría</option>
-                            <option value="infraestructura">Infraestructura</option>
-                            <option value="cultura">Cultura y Arte</option>
-                            <option value="transporte">Transporte</option>
-                            <option value="educacion">Educación</option>
-                            <option value="salud">Salud</option>
-                            <option value="medioambiente">Medio Ambiente</option>
-                            <option value="deportes">Deportes</option>
-                            <option value="comercio">Comercio</option>
-                            <option value="seguridad">Seguridad</option>
-                            <option value="eventos">Eventos</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="fact-date">Fecha del acontecimiento</label>
-                        <input type="date" id="fact-date">
-                    </div>
-                </div>
-                
-                <div class="form-section">
-                    <div class="form-group">
-                        <label for="fact-location">Ubicación <span class="required">(*)</span></label>
-                        <div class="location-input">
-                            <input type="text" id="fact-location" placeholder="Selecciona la ubicación en el mapa" required readonly>
-                            <button type="button" class="map-btn" id="openMapBtn" onclick="document.getElementById('mapModal').style.display='block'; document.getElementById('mapModal').dispatchEvent(new Event('show'));">
-                                <i class="fas fa-map-marker-alt"></i> Seleccionar en mapa
-                            </button>
-                        </div>
-                    </div>
-                </div>
-               
-                
-                <div class="form-section">
-                    <div class="form-group">
-                        <label>Contenido Multimedia (Fotos y videos)</label>
-                        <div class="multimedia-upload" id="multimediaUpload">
-                            <i class="fas fa-images"></i>
-                            <p>Arrastra tus archivos aquí o <span class="browse-link">examínalos</span></p>
-                            <p class="upload-hint">Máximo 10 archivos. Formatos permitidos: JPG, PNG, MP4, MOV</p>
-                            <input type="file" id="multimediaInput" multiple accept="image/*,video/*" style="display: none;">
-                        </div>
-                        
-                        <div class="uploaded-files" id="uploadedFiles">
-                            <!-- Los archivos subidos aparecerán aquí -->
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="form-actions">
-                    <button type="button" class="cancel-btn">
-                        <i class="fas fa-times"></i> Cancelar
-                    </button>
-                    <button type="submit" class="submit-btn">
-                        <i class="fas fa-upload"></i> Publicar Hecho
-                    </button>
-                </div>
-            </form>
         </div>
     </div>
 
@@ -130,25 +121,8 @@
             </div>
         </div>
     </div>
-    
-    <footer>
-        <div class="footer-content">
-            <p class="footer-title">¿Tenés dudas? Contactate con nosotros.</p>
-            <div class="contact-info">
-                <div class="contact-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>contacto@metamapa.org</span>
-                </div>
-                <div class="contact-item">
-                    <i class="fas fa-phone"></i>
-                    <span>+54 11 1234 5678</span>
-                </div>
-            </div>
-        </div>
-    </footer>
+</section>
 
-    
+<script src="../../static/js/subirHecho.js"></script>
 </body>
-
-<script src="../scripts/subirHecho.js"></script>
 </html>
