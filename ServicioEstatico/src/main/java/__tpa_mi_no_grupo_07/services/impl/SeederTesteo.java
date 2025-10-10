@@ -21,7 +21,7 @@ public class SeederTesteo implements ISeederTesteo,CommandLineRunner {
     @Override
     public void init() {
 
-        String ruta = "C:\\Users\\manuy\\2025-tpa-mi-no-grupo-07\\ServicioEstatico\\ArchivosFuentesEstaticas\\desastres_naturales_argentina.csv";
+        String ruta = "src/main/resources/ArchivosFuentesEstaticas/desastres_naturales.csv";
         fuenteService.cargarFuente("Desastres Naturales- CSV", ruta );
         Fuente desastresNaturalesCSV = fuenteRepository.findFuenteByRuta(ruta);
         System.out.println("EL ID DE ESTA FUENTE ES: " +  desastresNaturalesCSV.getId());
