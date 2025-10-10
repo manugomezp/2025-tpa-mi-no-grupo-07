@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="base :: layout(~{::title}, ~{::link}, ~{::section})">
+<head>
+    <title th:text="${titulo} + ' - Meta Mapa'">Meta Mapa</title>
+    <link rel="stylesheet" href="../../static/css/PaginaPrincipal.css"> <!-- CAMBIAR A DINAMICO CUANDO PROBEMOS CON SPRINGBOOT -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+<section>
+    <div class="main-container">
+        <div class="main-header">
+            <h2>Panel Principal</h2>
+            <p>Bienvenido al sistema</p>
+        </div>
+
+        <div class="actions-grid">
+            <!-- PARA TODOS -->
+            <div class="action-card">
+                <div class="action-icon"><i class="fas fa-folder-open"></i></div>
+                <h3>Navegar Colecciones</h3>
+                <p>Explora todas las colecciones disponibles</p>
+                <a th:href="@{/colecciones}" class="action-btn">Ver Colecciones</a>
+            </div>
+
+            <div class="action-card">
+                <div class="action-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <h3>Navegar Hechos</h3>
+                <p>Explora todos los hechos registrados</p>
+                <a th:href="@{/hechos}" class="action-btn">Ver Hechos</a>
+            </div>
+
+
+            <div class="action-card">
+                <div class="action-icon"><i class="fas fa-upload"></i></div>
+                <h3>Subir Hecho</h3>
+                <p>Agrega nuevos hechos al sistema colaborativo</p>
+                <a th:href="@{/hechos/nuevo}" class="action-btn">Subir</a>
+            </div>
+
+            <!-- SOLO CONTRIBUYENTE -->
+            <div class="action-card" sec:authorize="hasRole('CONTRIBUYENTE')">
+                <div class="action-icon"><i class="fas fa-edit"></i></div>
+                <h3>Editar Hechos</h3>
+                <p>Actualiza tus Hechos recientemente publicados</p>
+                <a th:href="@{/hechos/mios}" class="action-btn">Editar</a>
+            </div>
+
+            <!-- SOLO ADMIN -->
+            <div class="action-card" sec:authorize="hasRole('ADMIN')">
+                <div class="action-icon"><i class="fas fa-clipboard-list"></i></div>
+                <h3>Ver Solicitudes</h3>
+                <p>Revisa y gestiona solicitudes de usuarios</p>
+                <a th:href="@{/solicitudes}" class="action-btn">Revisar</a>
+            </div>
+
+            <div class="action-card" sec:authorize="hasRole('ADMIN')">
+                <div class="action-icon"><i class="fas fa-plus-circle"></i></div>
+                <h3>Crear Colección</h3>
+                <p>Crea una nueva colección para organizar contenido</p>
+                <a th:href="@{/colecciones/nueva}" class="action-btn">Crear</a>
+            </div>
+
+            <div class="action-card" sec:authorize="hasRole('ADMIN')">
+                <div class="action-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                <h3>Agregar Fuente Estática</h3>
+                <p>Sube un archivo como nueva Fuente</p>
+                <a th:href="@{/fuentes/nueva}" class="action-btn">Subir</a>
+            </div>
+
+            <div class="action-card" sec:authorize="hasRole('ADMIN')">
+                <div class="action-icon"><i class="fas fa-users-cog"></i></div>
+                <h3>Panel de Administración</h3>
+                <p>Gestiona usuarios y colecciones</p>
+                <a th:href="@{/admin}" class="action-btn">Ir al Panel</a>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

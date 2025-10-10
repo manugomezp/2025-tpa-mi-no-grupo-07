@@ -40,8 +40,10 @@ header {
 .header-right {
     display: flex;
     gap: 15px;
+    align-items: center;
 }
 
+/* Estilos para botones de login/register */
 .login-btn, .register-btn {
     padding: 10px 20px;
     border: none;
@@ -67,6 +69,46 @@ header {
 
 .register-btn:hover {
     background-color: #2980b9;
+}
+
+/* Estilos para perfil de usuario */
+.user-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.user-profile-header:hover {
+    opacity: 0.8;
+}
+
+.profile-pic-small {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.logout-btn {
+    padding: 8px 15px;
+    background-color: transparent;
+    color: white;
+    border: 1px solid white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logout-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
 }
 
 .main-container {
@@ -117,7 +159,7 @@ header {
 }
 
 .ingresar-btn:hover {
-    background-color: #35327D;
+    background-color: #2a2764;
 }
 
 .registrarse-btn {
@@ -176,26 +218,47 @@ footer {
         text-align: center;
         gap: 15px;
     }
-    
+
     .header-right {
         justify-content: center;
+        flex-wrap: wrap;
     }
-    
+
+    .user-profile-header span {
+        display: none;
+    }
+
     .auth-buttons {
         flex-direction: column;
         gap: 15px;
     }
-    
+
     .contact-info {
         flex-direction: column;
         gap: 10px;
     }
-    
+
     .welcome-title {
         font-size: 2rem;
     }
-    
+
     .welcome-subtitle {
         font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-right {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .login-btn, .register-btn, .logout-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .user-profile-header {
+        justify-content: center;
     }
 }
