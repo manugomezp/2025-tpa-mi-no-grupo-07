@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:fragment="layout (titulo, recursos, contenido)"
       th:replace="~{layout/base :: html}">
 <head>
-    <title th:text="'404 - Página no encontrada' + ' - Meta Mapa'">404 - Meta Mapa</title>
-
+    <title ><span th:text="${titulo} + ' - Meta Mapa'">No encontrado</span></title>
     <!-- CSS específico para la página 404 -->
     <link rel="stylesheet" th:href="@{/css/404.css}">
 </head>
@@ -17,17 +17,17 @@
             <i class="fas fa-map-marked-alt"></i>
         </div>
 
-        <h1 class="error-title">¡Página no encontrada!</h1>
+        <h1 class="error-title" th:text="${titulo}">¡Página no encontrada!</h1>
 
         <h2 class="error-subtitle">¡Parece que te has perdido!</h2>
 
-        <p class="error-message">
+        <p class="error-message" th:text="${descripcion}">
             La página que estás buscando no existe o ha sido movida a otra ubicación.
             Puede que hayas seguido un enlace incorrecto o que la página haya sido eliminada.
         </p>
 
         <div class="error-actions">
-            <button class="error-btn primary-btn" th:onclick="'location.href=\'/index\''">
+            <button class="error-btn primary-btn" th:if="${showHomeBtn}" th:onclick="'location.href=\'/\''">
                 <i class="fas fa-home"></i> Volver al Inicio
             </button>
 
