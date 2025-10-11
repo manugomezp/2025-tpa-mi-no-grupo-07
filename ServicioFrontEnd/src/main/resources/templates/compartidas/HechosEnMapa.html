@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: html}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Mapa - Mapa Interactivo</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <!--    <link th:href="@{/css/HechosEnMapa.css}" rel="stylesheet">-->
+    <link rel="stylesheet" href="../../static/css/HechosEnMapa.css"> <!-- CAMBIAR A DINAMICO CUANDO PROBEMOS CON SPRINGBOOT -->
+</head>
+
+<body>
+<main class="main-container">
+    <div th:fragment="contenido">
+        <!--    DEJO COSAS HARDCODEADAS PARA Q APAREZCA EL MAPA-->
+        <div class="map-container">
+            <div class="map-content">
+                <div class="map-header">
+                    <h2 class="map-title">Mapa Interactivo de Hechos</h2>
+                    <p class="map-subtitle">Explora y visualiza los hechos geolocalizados en el mapa</p>
+
+                    <div class="map-controls">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Buscar hechos..." class="search-input">
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="categoria-filter">Filtrar por categoría:</label>
+                            <select id="categoria-filter" class="filter-select">
+                                <option value="">Todas las categorías</option>
+                                <!-- Categorías dinámicas -->
+                                <option th:each="categoria : ${categorias}"
+                                        th:value="${categoria.clave}"
+                                        th:text="${categoria.nombre}">
+                                    Categoría
+                                </option>
+                            </select>
+                        </div>
+
+                        <button class="current-location-btn">
+                            <i class="fas fa-location-arrow"></i> Mi ubicación
+                        </button>
+                    </div>
+                </div>
+
+                <div id="map" class="map"></div>
+
+                <div class="map-sidebar" id="sidebar">
+                    <div class="sidebar-header">
+                        <h3>Detalles del Hecho</h3>
+                        <button class="close-sidebar" id="closeSidebar">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar-content" id="sidebarContent">
+                        <p class="placeholder-text">Selecciona un marcador en el mapa para ver los detalles del hecho</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+<script>
+    // Datos hardcodeados para que el mapa SIEMPRE funcione
+    const hechos = [
+        {
+            id: 1,
+            titulo: "Nuevo semáforo peatonal",
+            descripcion: "Instalación de semáforo peatonal en intersección con alto flujo de transeúntes.",
+            categoria: "infraestructura",
+            coordenadas: [-34.6037, -58.3816],
+            fecha: "2023-11-15",
+            usuario: "JuanPerez",
+            estado: "Completado",
+            fotos: []
+        },
+        {
+            id: 2,
+            titulo: "Festival cultural barrial",
+            descripcion: "Festival anual de cultura con música en vivo, food trucks y exposiciones.",
+            categoria: "cultura",
+            coordenadas: [-34.6083, -58.3712],
+            fecha: "2023-12-05",
+            usuario: "MariaGarcia",
+            estado: "Planificado",
+            fotos: []
+        }
+    ];
+
+    // Categorías hardcodeadas
+    const categorias = {
+        infraestructura: { color: '#3498db', icon: 'fas fa-road' },
+        cultura: { color: '#e74c3c', icon: 'fas fa-palette' },
+        transporte: { color: '#f39c12', icon: 'fas fa-bus' },
+        educacion: { color: '#27ae60', icon: 'fas fa-graduation-cap' },
+        salud: { color: '#9b59b6', icon: 'fas fa-heartbeat' }
+    };
+
+    // Inicializar el mapa de forma SEGURA
+    function initMap() {
+        console.log('Inicializando mapa...');
+
+        // Verificar que el elemento del mapa existe
+        const mapElement = document.getElementById('map');
+        if (!mapElement) {
+            console.error('No se encontró el elemento del mapa');
+            return;
+        }
+
+        // Crear el mapa
+        const map = L.map('map').setView([-34.6037, -58.3816], 13);
+
+        // Añadir capa de OpenStreetMap
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        // Grupo de marcadores
+        const markers = L.layerGroup().addTo(map);
+
+        // Añadir marcadores para cada hecho
+        hechos.forEach(hecho => {
+            const categoriaInfo = categorias[hecho.categoria];
+            if (!categoriaInfo) return;
+
+            const customIcon = L.divIcon({
+                html: `<div class="custom-marker" style="background-color: ${categoriaInfo.color}">
+                         <i class="${categoriaInfo.icon}"></i>
+                       </div>`,
+                className: 'custom-div-icon',
+                iconSize: [40, 40],
+                iconAnchor: [20, 40]
+            });
+
+            const marker = L.marker(hecho.coordenadas, { icon: customIcon })
+                .addTo(markers)
+                .bindPopup(hecho.titulo, { className: 'map-popup' });
+
+            marker.on('click', function() {
+                showHechoDetails(hecho);
+            });
+
+            marker.hecho = hecho;
+        });
+
+        // Configurar controles
+        setupControls(map, markers);
+
+        console.log('Mapa inicializado correctamente');
+        return map;
+    }
+
+    function setupControls(map, markers) {
+        const sidebar = document.getElementById('sidebar');
+        const sidebarContent = document.getElementById('sidebarContent');
+        const closeSidebar = document.getElementById('closeSidebar');
+        const searchInput = document.getElementById('searchInput');
+        const categoriaFilter = document.getElementById('categoria-filter');
+        const currentLocationBtn = document.querySelector('.current-location-btn');
+
+        // Función para mostrar detalles del hecho
+        window.showHechoDetails = function(hecho) {
+            const categoriaInfo = categorias[hecho.categoria];
+
+            sidebarContent.innerHTML = `
+                <div class="hecho-header">
+                    <div class="categoria-badge" style="background-color: ${categoriaInfo.color}">
+                        <i class="${categoriaInfo.icon}"></i>
+                        ${hecho.categoria.charAt(0).toUpperCase() + hecho.categoria.slice(1)}
+                    </div>
+                    <h3>${hecho.titulo}</h3>
+                </div>
+                
+                <div class="hecho-details">
+                    <p>${hecho.descripcion}</p>
+                    
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Fecha: ${hecho.fecha}</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-user"></i>
+                            <span>Usuario: ${hecho.usuario}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Coordenadas: ${hecho.coordenadas[0].toFixed(4)}, ${hecho.coordenadas[1].toFixed(4)}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="status-badge status-${hecho.estado.toLowerCase().replace(' ', '-')}">
+                        ${hecho.estado}
+                    </div>
+                </div>
+                
+                <div class="hecho-actions">
+                    <button class="action-btn">
+                        <i class="fas fa-edit"></i> Editar
+                    </button>
+                    <button class="action-btn">
+                        <i class="fas fa-share"></i> Compartir
+                    </button>
+                </div>
+            `;
+
+            sidebar.classList.add('active');
+        };
+
+        // Cerrar sidebar
+        closeSidebar.addEventListener('click', function() {
+            sidebar.classList.remove('active');
+        });
+
+        // Filtrar hechos por categoría
+        categoriaFilter.addEventListener('change', function() {
+            const categoria = this.value;
+            markers.eachLayer(function(marker) {
+                if (!categoria || marker.hecho.categoria === categoria) {
+                    marker.addTo(map);
+                } else {
+                    map.removeLayer(marker);
+                }
+            });
+        });
+
+        // Buscar hechos
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            markers.eachLayer(function(marker) {
+                const hecho = marker.hecho;
+                if (hecho.titulo.toLowerCase().includes(searchTerm) ||
+                    hecho.descripcion.toLowerCase().includes(searchTerm)) {
+                    marker.addTo(map);
+                } else {
+                    map.removeLayer(marker);
+                }
+            });
+        });
+
+        // Ubicación actual
+        currentLocationBtn.addEventListener('click', function() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    map.setView([position.coords.latitude, position.coords.longitude], 15);
+                });
+            } else {
+                alert('La geolocalización no es soportada por este navegador.');
+            }
+        });
+
+        // Ajustar tamaño del mapa cuando se redimensiona la ventana
+        window.addEventListener('resize', function() {
+            setTimeout(() => {
+                map.invalidateSize();
+            }, 100);
+        });
+    }
+
+    // Inicializar cuando el DOM esté listo
+    document.addEventListener('DOMContentLoaded', function() {
+        const map = initMap();
+
+        // Re-renderizar después de un breve delay
+        setTimeout(() => {
+            if (map) {
+                map.invalidateSize();
+                console.log('Mapa re-renderizado');
+            }
+        }, 500);
+    });
+
+    // Si la página ya está cargada, inicializar inmediatamente
+    if (document.readyState === 'complete') {
+        setTimeout(() => {
+            const map = initMap();
+            setTimeout(() => {
+                if (map) map.invalidateSize();
+            }, 100);
+        }, 100);
+    }
+</script>
+</body>
+</html>
