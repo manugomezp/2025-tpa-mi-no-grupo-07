@@ -17,10 +17,10 @@ public class HomeController {
     @GetMapping("/")
     public String home() {
         // TODO: populate model with data needed by the home layout when implemented
-        return "Index"; // Return the Index template (templates/compartidas/Index.html)
+        return "compartidas/Index"; // Return the Index template (templates/compartidas/Index.html)
     }
 
-    @GetMapping("compartidas/404")
+    @GetMapping("/error")
     public String notFound(Model model) {
         // Provide values that the 404 template (which replaces ::contenido in base.html)
         // may use. These are safe defaults and can be extended later.
