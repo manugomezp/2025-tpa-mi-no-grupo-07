@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: html}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="'Hechos Registrados - Meta Mapa'">Hechos Registrados - Meta Mapa</title>
+    <!--    <link th:href="@{/css/Registrarse.css}" rel="stylesheet">    DINAMICO-->
+    <link rel="stylesheet" href="../../static/css/NavegarHechos.css"> <!-- CAMBIAR A DINAMICO CUANDO PROBEMOS CON SPRINGBOOT -->
+</head>
+
+<body>
+<main class="main-container">
+    <div th:fragment="contenido">
+        <div class="facts-container">
+            <div class="facts-content">
+                <div class="facts-header">
+                    <h2 class="facts-title">Hechos Registrados</h2>
+                    <p class="facts-subtitle">Explora y gestiona todos los hechos del sistema</p>
+
+                    <div class="filters-section">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Buscar hechos..." class="search-input">
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="categoria-filter">Categoría:</label>
+                            <select id="categoria-filter" class="filter-select">
+                                <option value="">Todas las categorías</option>
+                                <option th:each="categoria : ${categorias}"
+                                        th:value="${categoria.clave}"
+                                        th:text="${categoria.nombre}">
+                                    Categoría
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="fecha-filter">Fecha:</label>
+                            <input type="date" id="fecha-filter" class="filter-date">
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="estado-filter">Estado:</label>
+                            <select id="estado-filter" class="filter-select">
+                                <option value="">Todos los estados</option>
+                                <option th:each="estado : ${estados}"
+                                        th:value="${estado.clave}"
+                                        th:text="${estado.nombre}">
+                                    Estado
+                                </option>
+                            </select>
+                        </div>
+
+                        <button class="clear-filters-btn" id="clearFiltersBtn">
+                            <i class="fas fa-times"></i> Limpiar
+                        </button>
+
+                        <button class="view-map-btn" th:onclick="'location.href=\'/mapa\''">
+                            <i class="fas fa-map-marked-alt"></i> Ver en Mapa
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Estadísticas rápidas -->
+                <div th:if="${estadisticas != null}" class="stats-overview">
+                    <div class="stat-card">
+                        <div class="stat-icon total">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-number" th:text="${estadisticas.totalHechos}">0</span>
+                            <span class="stat-label">Total Hechos</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon verified">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-number" th:text="${estadisticas.verificados}">0</span>
+                            <span class="stat-label">Verificados</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon pending">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-number" th:text="${estadisticas.pendientes}">0</span>
+                            <span class="stat-label">Pendientes</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon resolved">
+                            <i class="fas fa-flag-checkered"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-number" th:text="${estadisticas.resueltos}">0</span>
+                            <span class="stat-label">Resueltos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mensaje cuando no hay hechos -->
+                <div th:if="${#lists.isEmpty(hechos)}" class="no-facts-message">
+                    <i class="fas fa-inbox"></i>
+                    <h3>No hay hechos registrados</h3>
+                    <p>No se encontraron hechos que coincidan con los criterios de búsqueda.</p>
+                    <button class="btn-primary" th:onclick="'location.href=\'/hechos/nuevo\''">
+                        <i class="fas fa-plus"></i> Crear Primer Hecho
+                    </button>
+                </div>
+
+                <!-- Lista de hechos dinámicos -->
+                <div th:unless="${#lists.isEmpty(hechos)}" class="facts-list" id="factsList">
+                    <div th:each="hecho : ${hechos}"
+                         class="fact-card"
+                         th:attr="data-categoria=${hecho.categoria.clave},
+                                 data-estado=${hecho.estado},
+                                 data-fecha=${#temporals.format(hecho.fechaCreacion, 'yyyy-MM-dd')}">
+
+                        <div class="fact-header">
+                            <h3 class="fact-title" th:text="${hecho.titulo}">Título del hecho</h3>
+                            <span th:classappend="'fact-status status-' + ${hecho.estado.toLowerCase()}"
+                                  th:text="${hecho.estado}">Estado</span>
+                        </div>
+
+                        <div class="fact-details">
+                            <div class="fact-location" th:if="${hecho.ubicacion}">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span th:text="${hecho.ubicacion}">Ubicación</span>
+                            </div>
+                            <div class="fact-date">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span th:text="${#temporals.format(hecho.fechaCreacion, 'dd MMMM, yyyy')}">Fecha</span>
+                            </div>
+                            <div class="fact-category">
+                                <i class="fas fa-tag"></i>
+                                <span th:text="${hecho.categoria.nombre}">Categoría</span>
+                            </div>
+                        </div>
+
+                        <p class="fact-description" th:text="${#strings.abbreviate(hecho.descripcion, 200)}">
+                            Descripción del hecho...
+                        </p>
+
+                        <div class="fact-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-user"></i>
+                                <span th:text="${hecho.usuario.nombreCompleto}">Usuario</span>
+                            </div>
+                            <div class="meta-item" th:if="${hecho.contadorVisualizaciones > 0}">
+                                <i class="fas fa-eye"></i>
+                                <span th:text="${hecho.contadorVisualizaciones} + ' vistas'">0 vistas</span>
+                            </div>
+                            <div class="meta-item" th:if="${hecho.archivos != null && !hecho.archivos.empty}">
+                                <i class="fas fa-paperclip"></i>
+                                <span th:text="${#lists.size(hecho.archivos)} + ' archivos'">0 archivos</span>
+                            </div>
+                        </div>
+
+                        <div class="fact-actions">
+                            <button class="request-deletion-btn"
+                                    th:onclick="'solicitarEliminacion(' + ${hecho.id} + ')'">
+                                <i class="fas fa-trash-alt"></i> Solicitar eliminación
+                            </button>
+                            <button class="view-more-btn"
+                                    th:onclick="'location.href=\'/hechos/' + ${hecho.id} + '\''">
+                                <i class="fas fa-eye"></i> Ver más
+                            </button>
+                            <button th:if="${usuarioActual != null && (usuarioActual.id == hecho.usuario.id || usuarioActual.rol == 'ADMIN')}"
+                                    class="edit-btn"
+                                    th:onclick="'location.href=\'/hechos/' + ${hecho.id} + '/editar\''">
+                                <i class="fas fa-edit"></i> Editar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paginación dinámica -->
+                <div th:if="${totalPaginas > 1}" class="pagination">
+                    <button class="page-btn"
+                            th:classappend="${paginaActual == 1} ? 'disabled' : ''"
+                            th:onclick="${paginaActual > 1} ? 'cambiarPagina(' + (${paginaActual} - 1) + ')' : ''">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+
+                    <th:block th:each="i : ${#numbers.sequence(1, totalPaginas)}">
+                        <button class="page-btn"
+                                th:classappend="${i == paginaActual} ? 'active' : ''"
+                                th:onclick="'cambiarPagina(' + ${i} + ')'"
+                                th:text="${i}">1</button>
+                    </th:block>
+
+                    <button class="page-btn"
+                            th:classappend="${paginaActual == totalPaginas} ? 'disabled' : ''"
+                            th:onclick="${paginaActual < totalPaginas} ? 'cambiarPagina(' + (${paginaActual} + 1) + ')' : ''">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Botón para crear nuevo hecho -->
+                <div th:if="${usuarioActual != null}" class="create-fact-section">
+                    <button class="create-fact-btn" th:onclick="'location.href=\'/hechos/nuevo\''">
+                        <i class="fas fa-plus"></i> Crear Nuevo Hecho
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script th:inline="javascript">
+    /*<![CDATA[*/
+
+    // Función para aplicar filtros
+    function aplicarFiltros() {
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        const selectedCategoria = document.getElementById('categoria-filter').value;
+        const selectedEstado = document.getElementById('estado-filter').value;
+        const selectedFecha = document.getElementById('fecha-filter').value;
+
+        const factCards = document.querySelectorAll('.fact-card');
+        let visibleCount = 0;
+
+        factCards.forEach(card => {
+            const titulo = card.querySelector('.fact-title').textContent.toLowerCase();
+            const descripcion = card.querySelector('.fact-description').textContent.toLowerCase();
+
+            const matchesSearch = titulo.includes(searchTerm) || descripcion.includes(searchTerm);
+            const matchesCategoria = !selectedCategoria || card.getAttribute('data-categoria') === selectedCategoria;
+            const matchesEstado = !selectedEstado || card.getAttribute('data-estado') === selectedEstado;
+            const matchesFecha = !selectedFecha || card.getAttribute('data-fecha') === selectedFecha;
+
+            if (matchesSearch && matchesCategoria && matchesEstado && matchesFecha) {
+                card.style.display = 'block';
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        // Mostrar mensaje si no hay resultados
+        const noResultsMessage = document.querySelector('.no-facts-message');
+        const factsList = document.getElementById('factsList');
+
+        if (visibleCount === 0 && factsList) {
+            if (!noResultsMessage) {
+                const message = document.createElement('div');
+                message.className = 'no-facts-message';
+                message.innerHTML = `
+                    <i class="fas fa-search"></i>
+                    <h3>No se encontraron hechos</h3>
+                    <p>No hay hechos que coincidan con los filtros aplicados.</p>
+                `;
+                factsList.parentNode.insertBefore(message, factsList);
+            }
+            factsList.style.display = 'none';
+        } else {
+            if (noResultsMessage && noResultsMessage.parentNode) {
+                noResultsMessage.remove();
+            }
+            if (factsList) {
+                factsList.style.display = 'block';
+            }
+        }
+    }
+
+    // Cambiar página
+    function cambiarPagina(pagina) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('pagina', pagina);
+        window.location.href = url.toString();
+    }
+
+    // Solicitar eliminación
+    function solicitarEliminacion(hechoId) {
+        const hechoCard = document.querySelector(`[onclick*="${hechoId}"]`).closest('.fact-card');
+        const titulo = hechoCard.querySelector('.fact-title').textContent;
+
+        if (confirm(`¿Estás seguro de que deseas solicitar la eliminación del hecho: "${titulo}"?`)) {
+            // Redirigir al formulario de solicitud de eliminación
+            window.location.href = '/solicitudes/eliminacion/' + hechoId;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // Event listeners para filtros
+        document.getElementById('searchInput').addEventListener('input', aplicarFiltros);
+        document.getElementById('categoria-filter').addEventListener('change', aplicarFiltros);
+        document.getElementById('estado-filter').addEventListener('change', aplicarFiltros);
+        document.getElementById('fecha-filter').addEventListener('change', aplicarFiltros);
+
+        // Limpiar filtros
+        document.getElementById('clearFiltersBtn').addEventListener('click', function() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('categoria-filter').value = '';
+            document.getElementById('estado-filter').value = '';
+            document.getElementById('fecha-filter').value = '';
+            aplicarFiltros();
+        });
+
+        // Aplicar filtros iniciales si hay parámetros en la URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const categoriaParam = urlParams.get('categoria');
+        const estadoParam = urlParams.get('estado');
+
+        if (categoriaParam) {
+            document.getElementById('categoria-filter').value = categoriaParam;
+        }
+        if (estadoParam) {
+            document.getElementById('estado-filter').value = estadoParam;
+        }
+
+        // Aplicar filtros después de cargar los parámetros
+        setTimeout(aplicarFiltros, 100);
+
+        // Configurar fecha máxima como hoy
+        const fechaFilter = document.getElementById('fecha-filter');
+        const today = new Date().toISOString().split('T')[0];
+        fechaFilter.max = today;
+    });
+    /*]]>*/
+</script>
+</body>
+</html>

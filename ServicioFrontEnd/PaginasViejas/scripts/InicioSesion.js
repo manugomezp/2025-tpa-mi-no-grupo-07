@@ -29,7 +29,7 @@ document.querySelector('.login-form').addEventListener('submit', function (e) {
                 alert('Inicio de sesión exitoso');
 
                 // Redirigir a la página principal o dashboard
-                window.location.href = '../pages/NavegarHechos.html';
+                window.location.href = '../paginas_hechas/NavegarHechos.html';
             } else {
                 const error = await response.text();
                 alert('Error al iniciar sesión: ' + error);
