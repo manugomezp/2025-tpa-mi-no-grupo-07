@@ -80,10 +80,10 @@ public class ColeccionService implements IColeccionService {
     }
 
     @Override
-    public void agregarFuente(Long idCole, String ruta) {
+    public void agregarFuente(Long idCole, Long idInterno) {
         try {
             Coleccion coleccionRepos = coleccionesRepository.findById(idCole).get();
-            coleccionRepos.agregarFuente(fuenteRepository.findByRuta(ruta).get());
+            coleccionRepos.agregarFuente(fuenteRepository.findyByIdInterno(idInterno));
             coleccionesRepository.save(coleccionRepos);
         }
         catch (Exception e){
@@ -92,10 +92,10 @@ public class ColeccionService implements IColeccionService {
     }
 
     @Override
-    public void eliminarFuente(Long idCole, String ruta) {
+    public void eliminarFuente(Long idCole, Long idInterno) {
         try {
             Coleccion coleccionRepos = coleccionesRepository.findById(idCole).get();
-            coleccionRepos.eliminarFuente(fuenteRepository.findByRuta(ruta).get());
+            coleccionRepos.eliminarFuente(fuenteRepository.findyByIdInterno(idInterno));
             coleccionesRepository.save(coleccionRepos);
         }
         catch(Exception e){

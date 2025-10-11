@@ -4,7 +4,7 @@ package org.Agregador.services.impl;
 import org.Agregador.helpers.NormalizadorStrings;
 import org.Agregador.models.dtos.input.HechoProxyDTO;
 import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
-import org.Agregador.models.dtos.output.RutaFuenteODTO;
+import org.Agregador.models.dtos.output.NombreFuenteODTO;
 import org.Agregador.models.entities.Coleccion.*;
 import org.Agregador.models.repository.ICategoriaRepository;
 import org.Agregador.models.repository.IFuenteRepository;
@@ -60,7 +60,7 @@ public class AServiceProxy implements IAServiceProxy {
     }
 
     @Override
-    public Mono<Void> enviarFuentes(List<RutaFuenteODTO> rutas) {
+    public Mono<Void> enviarFuentes(List<NombreFuenteODTO> rutas) {
         return proxyWebClient
                 .post()
                 .uri("http://localhost:8040/fuentes")
@@ -93,7 +93,7 @@ public class AServiceProxy implements IAServiceProxy {
         LocalDateTime fechaActualizacion = Optional.ofNullable(dto.getUpdated_at())
                 .map(LocalDateTime::parse)
                 .orElse(null);
-        Fuente fuente = fuenteRepository.findByRuta(dto.getRutaFuente()).get();
+        Fuente fuente = fuenteRepository.findFuenteById(dto.getId(), TipoFuente.PROXY);
 
         return new Hecho(id, titulo, descr, categoriaRepository.findByTipo(tipoCategoria).get(), ubicacion, fechaDelHecho, fechaDeCarga, fechaActualizacion, fuente);
 

@@ -1,5 +1,6 @@
 package org.Agregador.services.impl;
 
+import org.Agregador.models.dtos.input.NombreFuenteDTO;
 import org.Agregador.models.entities.Coleccion.Categoria;
 import org.Agregador.models.entities.Coleccion.Coleccion;
 import org.Agregador.models.entities.Coleccion.Fuente;
@@ -7,8 +8,8 @@ import org.Agregador.models.entities.Coleccion.TipoFuente;
 import org.Agregador.models.entities.CriteriosPertenencia.CriterioCategoria;
 import org.Agregador.models.entities.CriteriosPertenencia.CriterioCompuesto;
 import org.Agregador.models.entities.CriteriosPertenencia.CriterioFecha;
-import org.Agregador.models.entities.CriteriosPertenencia.CriterioPertenencia;
 import org.Agregador.models.repository.*;
+import org.Agregador.services.IFuenteService;
 import org.Agregador.services.ISeederParaTesteo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
@@ -29,22 +30,24 @@ public class SeederServiceParaTesteo implements ISeederParaTesteo, CommandLineRu
     private ICriterioDePertenenciaRepository criterioDePertenenciaRepository;
     @Autowired
     private ICategoriaRepository categoriaRepository;
-    @org.springframework.beans.factory.annotation.Value("${app.seeder.limpiar_bd}")
-    private boolean limpiar_bd;
+    @Autowired
+    private IFuenteService fuenteService;
+//    @org.springframework.beans.factory.annotation.Value("${app.seeder.limpiar_bd}")
+//    private boolean limpiar_bd;
 
     @Override
     public void init() {
 
-        if (limpiar_bd) {
-            System.out.println(">>> SEEDER: Limpiando base de datos...");
-
-            coleccionesRepository.deleteAll();
-            hechoRepository.deleteAll();
-            fuenteRepository.deleteAll();
-            criterioDePertenenciaRepository.deleteAll();
-            categoriaRepository.deleteAll();
-            System.out.println(">>> SEEDER: Base de datos limpiada");
-        }
+//        if (limpiar_bd) {
+//            System.out.println(">>> SEEDER: Limpiando base de datos...");
+//
+//            coleccionesRepository.deleteAll();
+//            hechoRepository.deleteAll();
+//            fuenteRepository.deleteAll();
+//            criterioDePertenenciaRepository.deleteAll();
+//            categoriaRepository.deleteAll();
+//            System.out.println(">>> SEEDER: Base de datos limpiada");
+//        }
 
         // 1. Guardar categorías primero
         Categoria incendio = new Categoria("INCENDIO");
@@ -53,8 +56,8 @@ public class SeederServiceParaTesteo implements ISeederParaTesteo, CommandLineRu
         System.out.println("EL ID DE LA CATEGORÍA RAFAGAS ES: " + rafagas.getId());
 
         // 2. Crear fuentes (se guardarán automáticamente por cascade al guardar las colecciones)
-        Fuente fuente_estatica = new Fuente(TipoFuente.ESTATICA, "ArchivosFuentesEstaticas/desastres_naturales_argentina.csv");
-        fuente_estatica.setIdExterno(1L);
+        Fuente desastres_naturales_csv = new Fuente(TipoFuente.ESTATICA, "desastres_naturales_argentina.csv");
+        Fuente desastres_sanitarios_csv = new Fuente(TipoFuente.ESTATICA, "desastres_sanitarios_contaminacion_argentina.csv");
         Fuente fuente_dinamica = new Fuente(TipoFuente.DINAMICA);
 
         // 3. Crear criterios
@@ -77,16 +80,18 @@ public class SeederServiceParaTesteo implements ISeederParaTesteo, CommandLineRu
 
         // 4. Crear colecciones y agregar fuentes
         Coleccion coleccionUno = new Coleccion("Hechos- 2007", "Contiene todo tipo de hechos ocurridos en 2007 a nivel nacional", criterioFecha);
-        coleccionUno.agregarFuente(fuente_estatica);
+        coleccionUno.agregarFuente(desastres_naturales_csv);
+        coleccionUno.agregarFuente(desastres_sanitarios_csv);
 
         Coleccion coleccionDos = new Coleccion("RAFAGAS", "Contiene hechos historicos catalogados bajo la categoria 'RAFAGAS...'", criterioCategoria);
-        coleccionDos.agregarFuente(fuente_estatica);
+        coleccionDos.agregarFuente(desastres_naturales_csv);
 
         Coleccion coleccionTres = new Coleccion("RAFAGAS 2", "Contiene hechos historicos catalogados bajo la categoria 'RAFAGAS...'", criterioCategoria);
         // Como no se agregó la fuente esta colección debería terminar vacía
+        coleccionUno.agregarFuente(desastres_sanitarios_csv);
 
         Coleccion coleccionCuatro = new Coleccion("Rafagas en 2007.", "Contiene Vendavales ocurridos en el anio 2010", criterioCompuesto);
-        coleccionCuatro.agregarFuente(fuente_estatica);
+        coleccionCuatro.agregarFuente(desastres_naturales_csv);
 
         Coleccion coleccionCinco = new Coleccion("Hechos- 2025", "Contiene todo tipo de hechos ocurridos en 2025 a nivel nacional", criterioFecha_2);
         coleccionCinco.agregarFuente(fuente_dinamica);
@@ -96,6 +101,12 @@ public class SeederServiceParaTesteo implements ISeederParaTesteo, CommandLineRu
 
         // 5. Guardar colecciones
         coleccionesRepository.saveAll(List.of(coleccionUno, coleccionDos, coleccionTres, coleccionCuatro, coleccionCinco, coleccionSeis));
+
+        NombreFuenteDTO desastre_nat_csv = new NombreFuenteDTO("desastres_naturales_argentina.csv", "ESTATICA");
+        NombreFuenteDTO desastre_proxy_csv = new NombreFuenteDTO("este_titulo_no_deberia_llegar.csv", "PROXY");
+        NombreFuenteDTO desastre_sanitario_csv = new NombreFuenteDTO("desastres_sanitarios_contaminacion_argentina.csv", "ESTATICA");
+        fuenteService.enviarFuentes(List.of(desastre_nat_csv, desastre_proxy_csv, desastre_sanitario_csv));
+
     }
 
     @Override

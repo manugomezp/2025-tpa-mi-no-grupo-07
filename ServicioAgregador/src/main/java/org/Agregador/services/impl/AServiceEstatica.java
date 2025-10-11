@@ -2,8 +2,9 @@ package org.Agregador.services.impl;
 
 
 import org.Agregador.models.dtos.input.HechoEstaticoDTO;
-import org.Agregador.models.dtos.output.RutaFuenteODTO;
+import org.Agregador.models.dtos.output.NombreFuenteODTO;
 import org.Agregador.models.entities.Coleccion.Fuente;
+import org.Agregador.models.entities.Coleccion.TipoFuente;
 import org.Agregador.models.repository.IFuenteRepository;
 import org.Agregador.services.IAServiceEstatica;
 import org.springframework.http.HttpMethod;
@@ -21,9 +22,10 @@ public class AServiceEstatica implements IAServiceEstatica {
     private final WebClient estaticaWebClient;
     IFuenteRepository fuenteRepository;
 
-    public AServiceEstatica(WebClient.Builder webClientBuilder){
+    public AServiceEstatica(WebClient.Builder webClientBuilder, IFuenteRepository fuenteRepository){
         System.out.println(">>> Spring está creando AServiceEstatica con WebClientBuilder: " + webClientBuilder);
         this.estaticaWebClient = webClientBuilder.baseUrl("http://localhost:8020").build();
+        this.fuenteRepository = fuenteRepository;
     }
 
 
@@ -39,7 +41,7 @@ public class AServiceEstatica implements IAServiceEstatica {
     }
 
     @Override
-    public Mono<Void> enviarFuentes(List<RutaFuenteODTO> nombres_fuentes) {
+    public Mono<Void> enviarFuentes(List<NombreFuenteODTO> nombres_fuentes) {
         return estaticaWebClient
                 .post()
                 .uri("http://localhost:8020/fuentes")
@@ -51,15 +53,15 @@ public class AServiceEstatica implements IAServiceEstatica {
     }
 
 
-    private Mono<Void> asignarIdExterno(List<Long> ids, List<RutaFuenteODTO> nombres) {
+    private Mono<Void> asignarIdExterno(List<Long> ids, List<NombreFuenteODTO> nombres) {
         System.out.println("IDs recibidos: " + ids);
         return Flux.fromIterable(ids)
                 .flatMap(id -> Mono.fromRunnable(() -> guardarPorIdExterno(id, nombres.get(ids.indexOf(id)))))
                 .then(); // devuelve Mono<Void>
     }
 
-    public void guardarPorIdExterno(Long id, RutaFuenteODTO  nombre) {
-       Fuente fuente = fuenteRepository.findByRuta(nombre.getRuta()).orElse(null);
+    public void guardarPorIdExterno(Long id, NombreFuenteODTO  nombre) {
+       Fuente fuente = fuenteRepository.findFuenteById(id, TipoFuente.ESTATICA);
        if(fuente != null){
            fuente.setIdExterno(id);
            fuenteRepository.save(fuente);

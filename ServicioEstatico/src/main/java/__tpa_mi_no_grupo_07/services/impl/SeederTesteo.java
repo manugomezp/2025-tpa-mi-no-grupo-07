@@ -10,7 +10,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Service;
 
 @Service
-public class SeederTesteo implements ISeederTesteo,CommandLineRunner {
+public class SeederTesteo implements ISeederTesteo {
     @Autowired
     IFuenteService fuenteService;
     @Autowired
@@ -28,7 +28,7 @@ public class SeederTesteo implements ISeederTesteo,CommandLineRunner {
         adapterImportadorCSV.importarFuente(desastresNaturalesCSV);
     }
 
-    @Override
+    //@Override
     public void run(String... args) throws Exception {
 
         this.init();

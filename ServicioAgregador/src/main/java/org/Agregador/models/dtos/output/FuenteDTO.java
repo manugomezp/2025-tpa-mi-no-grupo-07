@@ -7,6 +7,6 @@ import lombok.Data;
 public class FuenteDTO {
     private Long id;
    // private String nombre;
-    private String ruta;
+    private String nombre;
 
 }

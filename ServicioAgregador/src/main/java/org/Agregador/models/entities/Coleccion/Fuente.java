@@ -21,18 +21,18 @@ public class Fuente {
     @Column(nullable=false)
     private TipoFuente tipoFuente;
 
-    @Column(name="ruta")
-    private String ruta;
+    @Column(name="nombre")
+    private String nombre;
 //
-//    @Column(name="nombre")
-//    private String nombre;
+//    @Column(name="ruta")
+//    private String ruta;
 
     @Column(name="id_externo")
     private Long idExterno;
 
-    public Fuente(TipoFuente tipoFuente, String ruta){
+    public Fuente(TipoFuente tipoFuente, String nombre){
         this.tipoFuente = tipoFuente;
-        this.ruta = ruta;
+        this.nombre = nombre;
     }
 
     public Fuente(TipoFuente tipoFuente, Long idExterno){

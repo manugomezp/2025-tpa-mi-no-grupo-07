@@ -2,7 +2,6 @@ package org.Agregador.services.impl;
 
 import org.Agregador.DetectorSpam.IDetectorDeSpam;
 import org.Agregador.models.dtos.input.SolicitudInputDTO;
-import org.Agregador.models.dtos.output.RutaFuenteODTO;
 import org.Agregador.models.entities.Coleccion.Hecho;
 import org.Agregador.models.entities.Coleccion.TipoFuente;
 import org.Agregador.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
@@ -13,7 +12,6 @@ import org.Agregador.models.repository.IHechoRepository;
 import org.Agregador.models.repository.ISolicitudEliminacionRepository;
 import org.Agregador.models.repository.IUsuarioRepository;
 import org.Agregador.services.IAServiceSolicitudEliminacion;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
 
@@ -80,7 +78,7 @@ public class AServiceSolicitudEliminacion implements IAServiceSolicitudEliminaci
     }
 
     public void eliminarHechoEnFuente(Hecho hecho){
-        String ruta = hecho.getFuente().getRuta();
+        String ruta = hecho.getFuente().getNombre();
         TipoFuente tipo = hecho.getFuente().getTipoFuente();
         switch (tipo) {
             case ESTATICA -> aServiceEstatica.eliminarHecho(hecho.getIdExterno()).block();

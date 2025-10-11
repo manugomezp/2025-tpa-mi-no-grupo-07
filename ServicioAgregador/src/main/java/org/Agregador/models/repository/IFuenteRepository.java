@@ -12,15 +12,17 @@ import java.util.Optional;
 @Repository
 public interface IFuenteRepository extends JpaRepository<Fuente, Long> {
 
-    Optional<Fuente> findByRuta(String ruta);
+   // Optional<Fuente> findByRuta(String ruta);
 
-    boolean existsByRuta(String ruta);
+    boolean existsByNombre(String nombre);
 
     @Query("SELECT f FROM Fuente f WHERE f.id = :id AND f.tipoFuente = :tipoFuente")
     Fuente findFuenteById(Long id, TipoFuente tipoFuente);
 
     List<Fuente> findByIdIn(List<Long> ids);
 
+    @Query("SELECT f FROM Fuente f WHERE f.id = :idInterno")
+    Fuente findyByIdInterno(Long id);
     Optional<Fuente> findFirstByTipoFuente(TipoFuente tipoFuente);
 
     // Obtener la fuente dinámica directamente
