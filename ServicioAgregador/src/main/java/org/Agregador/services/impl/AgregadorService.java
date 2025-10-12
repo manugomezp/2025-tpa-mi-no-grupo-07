@@ -36,8 +36,6 @@ public class AgregadorService implements IAgregadorService {
 
       public IAServiceEstatica serviceEstatica;
 
-      public IUbicacionRepository ubicacionRepository;
-
       //@Autowired
       public NormalizadorStrings normalizador;
       public IFuenteRepository fuenteRepository;
@@ -45,7 +43,7 @@ public class AgregadorService implements IAgregadorService {
 
       // Dependencias inmutables; Mejor testeabilidad; Trata el warning 'field injection not recommended'
       public AgregadorService(IHechoRepository hechoRepository, IColeccionesRepository coleccionesRepository, IAServiceEstatica serviceEstatica,
-                             IAServiceDinamica serviceDinamica, ICategoriaRepository categoriaRepository, NormalizadorStrings normalizador, IFuenteRepository fuente, IUbicacionRepository ubicacionRepository) {
+                             IAServiceDinamica serviceDinamica, ICategoriaRepository categoriaRepository, NormalizadorStrings normalizador, IFuenteRepository fuente) {
         this.hechoRepository = hechoRepository;
         this.coleccionesRepository = coleccionesRepository;
         this.categoriaRepository = categoriaRepository;
@@ -53,7 +51,6 @@ public class AgregadorService implements IAgregadorService {
         this.serviceDinamica = serviceDinamica;
         this.serviceEstatica = serviceEstatica;
         this.fuenteRepository = fuente;
-        this.ubicacionRepository = ubicacionRepository;
 
       }
 
@@ -75,7 +72,7 @@ public class AgregadorService implements IAgregadorService {
         //  System.out.println("LA CATEGORIA DE " + dto.getTitulo() + " TIENE ESTE NOMBRE " + dto.getCategoria());
           // vamos a aceptar hechos con categoría nula pero los vamos a ocultar con el flag eliminado, dando la posibilidad de que el admin los categorice.
           if(tipoCategoria == null){
-              System.out.println("El hecho no será admitido hasta no ser categorizado. El titulo del hecho es: " + dto.getTitulo());
+              System.out.println("El hecho será catalogado como SIN CATEGORIA. El titulo del hecho es: " + dto.getTitulo());
               if(!categoriaRepository.existsByTipo("SIN CATEGORIA")) {
                   nula = new Categoria("SIN CATEGORIA");
                   categoriaRepository.save(nula);
@@ -89,30 +86,31 @@ public class AgregadorService implements IAgregadorService {
           //System.out.println("ESTOY A PUNTO DE ROMPER EN ESTATICA" );
 
           Ubicacion ubicacion = new Ubicacion(dto.getLatitud(), dto.getLongitud());
-          ubicacionRepository.save(ubicacion);
+          ubicacion.calcularProvincia();
 
           LocalDateTime fechaDelHecho = Optional.ofNullable(dto.getFecha_hecho())
                   .map(LocalDateTime::parse)
-                  .orElse(null);
+                  .orElse(LocalDateTime.now());
         //  System.out.println("LA FECHA DE " + dto.getTitulo() + " ES ESTA " + dto.getFecha_hecho());
 
           LocalDateTime fechaDeCarga = Optional.ofNullable(dto.getCreated_at())
                   .map(LocalDateTime::parse)
-                  .orElse(null);
+                  .orElse(LocalDateTime.now());
           LocalDateTime fechaActualizacion = Optional.ofNullable(dto.getUpdated_at())
                   .map(LocalDateTime::parse)
                   .orElse(null);
-          Optional<Fuente> fuente = fuenteRepository.findByRuta(dto.getRuta_fuente());
+          Fuente fuente = fuenteRepository.findFuenteById(dto.getFuente_id(), TipoFuente.ESTATICA);
 
 
           //System.out.println("NO ROMPO PORQUE ACEPTO NULLS, GIL" );
-          return new Hecho(dto.getId(),titulo, descr, categoriaRepository.findByTipo(tipoCategoria).get(), ubicacion, tipoOrigen, fechaDelHecho, fechaDeCarga, fechaActualizacion, fuente.get());
+          return new Hecho(dto.getId(),titulo, descr, categoriaRepository.findByTipo(tipoCategoria).get(), ubicacion, tipoOrigen, fechaDelHecho, fechaDeCarga, fechaActualizacion, fuente);
 
       }
 
 
     public Hecho InputDinamicaToHecho(HechoDinamicoDTO dto, TipoOrigen tipoOrigen) {
         Categoria categoria = null;
+        Categoria nula;
         if(hechoRepository.obtenerIdHechoDinamico(dto.getId()) != null){
             // Si entra acá, significa que el hecho que llega es una nueva versión de uno que YA FUE cargado.
             Long idHechoDinamico = hechoRepository.obtenerIdHechoDinamico(dto.getId());
@@ -123,19 +121,29 @@ public class AgregadorService implements IAgregadorService {
         String tipoCategoria = Optional.ofNullable(dto.getCategoria())
                 .map(normalizador::normalizar)
                 .orElse(null);
-        if(tipoCategoria != null && !categoriaRepository.existsByTipo(tipoCategoria)) {
+
+        if(tipoCategoria == null){
+            System.out.println("El hecho será catalogado como SIN CATEGORIA. El titulo del hecho es: " + dto.getTitulo());
+            if(!categoriaRepository.existsByTipo("SIN CATEGORIA")) {
+                nula = new Categoria("SIN CATEGORIA");
+                categoriaRepository.save(nula);
+            }
+            tipoCategoria = "SIN CATEGORIA";
+        }
+        else if(!categoriaRepository.existsByTipo(tipoCategoria)) {
             categoria = new Categoria(tipoCategoria);
             categoriaRepository.save(categoria);
-            // TODO REVISAR CUANDO SE TESTEE LA RECOLECCIÓN DE HECHOS DE DINÁMICA
         }
 
         Ubicacion ubicacion = new Ubicacion(dto.getLatitud(), dto.getLongitud(), dto.getReferencia());
+        ubicacion.calcularProvincia();
+
         LocalDateTime fechaDelHecho = Optional.ofNullable(dto.getFechaDelHecho())
                 .map(LocalDateTime::parse)
-                .orElse(null);
+                .orElse(LocalDateTime.now());
         LocalDateTime fechaDeCarga = Optional.ofNullable(dto.getFechaDeCarga())
                 .map(LocalDateTime::parse)
-                .orElse(null);
+                .orElse(LocalDateTime.now());
         LocalDateTime fechaActualizacion = Optional.ofNullable(dto.getFechaDeActualizacion())
                 .map(LocalDateTime::parse)
                 .orElse(null);
@@ -145,7 +153,13 @@ public class AgregadorService implements IAgregadorService {
                 .map(this::mapperContenidoMultimedia)
                 .toList();
 
-        return new Hecho(dto.getId(), titulo, descr, categoria, ubicacion ,tipoOrigen, fechaDelHecho, fechaDeCarga,  fechaActualizacion,  contenidosMultimedia, fuenteRepository.obtenerFuenteDinamica());
+        Fuente fuenteDinamica = fuenteRepository.obtenerFuenteDinamica();
+//        if (fuenteDinamica == null) {
+//            fuenteDinamica = new Fuente(TipoFuente.DINAMICA);
+//            fuenteDinamica = fuenteRepository.save(fuenteDinamica);
+//        }
+
+        return new Hecho(dto.getId(), titulo, descr, categoriaRepository.findByTipo(tipoCategoria).get(), ubicacion ,tipoOrigen, fechaDelHecho, fechaDeCarga,  fechaActualizacion,  contenidosMultimedia, fuenteDinamica);
 
 
     }
@@ -201,10 +215,10 @@ public class AgregadorService implements IAgregadorService {
                     System.out.println("ID DEL HECHO: " + hechoPersistido.getId());
                     System.out.println("FUENTE DEL HECHO: " + hechoPersistido.getFuente().getId());
                     List<Coleccion> colecciones = coleccionesRepository.findAll();
-                    System.out.println("FUENTE DE COLECCION: " + colecciones.get(0).getFuentes().get(0).getId());
+                    //System.out.println("FUENTE DE COLECCION: " + colecciones.get(0).getFuentes().get(0).getId());
                     colecciones.forEach(coleccion -> coleccion.agregarHecho(hechoPersistido));
                     coleccionesRepository.saveAll(colecciones);
-                    System.out.println("Guardado: " + coleccionesRepository.findAll().get(0).getHechos().size());
+                    //System.out.println("Guardado: " + coleccionesRepository.findAll().get(0).getHechos().size());
                     hechoPersistido.setProcesado(true);
 //                    System.out.println("SIZE HECHOS EN REPO: " + hechoRepository.buscarATodos().size());
 //                    System.out.println("Repo en GuardarHechos: " + hechoRepository.hashCode());

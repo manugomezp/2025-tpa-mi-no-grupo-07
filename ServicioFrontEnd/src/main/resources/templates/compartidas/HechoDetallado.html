@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: html}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${hecho.titulo} + ' - Meta Mapa'">Detalle del Hecho - Meta Mapa</title>
+    <!--    <link th:href="@{/css/HechoDetallado.css}" rel="stylesheet">    DINAMICO-->
+    <link rel="stylesheet" href="../../static/css/HechoDetallado.css"> <!-- CAMBIAR A DINAMICO CUANDO PROBEMOS CON SPRINGBOOT -->
+</head>
+
+<body>
+<main class="main-container">
+    <div th:fragment="contenido">
+        <div class="detail-container">
+            <div class="detail-content">
+                <div class="back-nav">
+                    <button class="back-btn" onclick="history.back()">
+                        <i class="fas fa-arrow-left"></i> Volver atrás
+                    </button>
+                </div>
+
+                <div class="fact-detail-card">
+                    <div class="fact-detail-header">
+                        <div class="fact-title-section">
+                            <h2 class="fact-detail-title" th:text="${hecho.titulo}">Título del hecho</h2>
+                            <span th:classappend="'fact-status status-' + ${hecho.estado.toLowerCase()}"
+                                  th:text="${hecho.estado}">Estado</span>
+                        </div>
+                        <div class="fact-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-user"></i>
+                                <span>Publicado por: <strong th:text="${hecho.usuario.nombreCompleto}">Usuario</strong></span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Publicado el: <strong th:text="${#temporals.format(hecho.fechaCreacion, 'dd MMMM, yyyy')}">Fecha</strong></span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-eye"></i>
+                                <span><strong th:text="${hecho.contadorVisualizaciones}">0</strong> visualizaciones</span>
+                            </div>
+                            <div class="meta-item" th:if="${hecho.fechaActualizacion != null}">
+                                <i class="fas fa-sync-alt"></i>
+                                <span>Actualizado: <strong th:text="${#temporals.format(hecho.fechaActualizacion, 'dd/MM/yyyy HH:mm')}">Fecha</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fact-detail-body">
+                        <div class="detail-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-map-marker-alt"></i> Ubicación
+                            </h3>
+                            <div class="location-details">
+                                <p class="location-address" th:text="${hecho.ubicacion ?: 'Ubicación no especificada'}">Dirección</p>
+                                <div class="map-container" th:if="${hecho.latitud != null && hecho.longitud != null}">
+                                    <div id="miniMap" class="mini-map"></div>
+                                </div>
+                                <div class="map-placeholder" th:unless="${hecho.latitud != null && hecho.longitud != null}">
+                                    <i class="fas fa-map-marked-alt"></i>
+                                    <p>Ubicación no disponible en el mapa</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-align-left"></i> Descripción completa
+                            </h3>
+                            <div class="description-content">
+                                <p th:text="${hecho.descripcion}">Descripción del hecho...</p>
+                            </div>
+                        </div>
+
+                        <!-- Galería Multimedia Dinámica -->
+                        <div class="detail-section" th:if="${hecho.archivos != null && !hecho.archivos.empty}">
+                            <h3 class="section-title">
+                                <i class="fas fa-images"></i> Contenido Multimedia
+                                <span class="media-count" th:text="'(' + ${#lists.size(hecho.archivos)} + ')'"></span>
+                            </h3>
+                            <div class="multimedia-gallery">
+                                <div th:each="archivo : ${hecho.archivos}" class="gallery-item">
+                                    <!-- Imágenes -->
+                                    <div th:if="${archivo.tipo.startsWith('image')}" class="image-item">
+                                        <img th:src="@{/api/archivos/{id}(id=${archivo.id})}"
+                                             th:alt="${archivo.nombreOriginal}"
+                                             class="gallery-image">
+                                        <div class="gallery-overlay">
+                                            <button class="gallery-btn"
+                                                    th:onclick="'openLightbox(\'' + @{/api/archivos/{id}(id=${archivo.id})} + '\')'">
+                                                <i class="fas fa-expand"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Videos -->
+                                    <div th:if="${archivo.tipo.startsWith('video')}" class="video-item">
+                                        <i class="fas fa-play-circle"></i>
+                                        <span th:text="${archivo.nombreOriginal}">video.mp4</span>
+                                        <button class="play-btn"
+                                                th:onclick="'playVideo(\'' + @{/api/archivos/{id}(id=${archivo.id})} + '\')'">
+                                            <i class="fas fa-play"></i> Reproducir
+                                        </button>
+                                    </div>
+
+                                    <!-- Documentos -->
+                                    <div th:if="${!archivo.tipo.startsWith('image') && !archivo.tipo.startsWith('video')}" class="doc-item">
+                                        <i class="fas fa-file"></i>
+                                        <span th:text="${archivo.nombreOriginal}">documento.pdf</span>
+                                        <a th:href="@{/api/archivos/{id}(id=${archivo.id})}"
+                                           class="download-btn"
+                                           target="_blank"
+                                           th:download="${archivo.nombreOriginal}">
+                                            <i class="fas fa-download"></i> Descargar
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-info-circle"></i> Información adicional
+                            </h3>
+                            <div class="additional-info">
+                                <div class="info-grid">
+                                    <div class="info-item">
+                                        <span class="info-label">Categoría:</span>
+                                        <span class="info-value" th:text="${hecho.categoria.nombre}">Categoría</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Fecha del hecho:</span>
+                                        <span class="info-value" th:text="${#temporals.format(hecho.fechaHecho, 'dd MMMM, yyyy')}">Fecha</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Estado actual:</span>
+                                        <span th:classappend="'info-value status-' + ${hecho.estado.toLowerCase()}"
+                                              th:text="${hecho.estado}">Estado</span>
+                                    </div>
+                                    <div class="info-item" th:if="${hecho.fechaActualizacion != null}">
+                                        <span class="info-label">Última actualización:</span>
+                                        <span class="info-value" th:text="${#temporals.format(hecho.fechaActualizacion, 'dd/MM/yyyy HH:mm')}">Fecha</span>
+                                    </div>
+                                    <div class="info-item" th:if="${hecho.prioridad != null}">
+                                        <span class="info-label">Prioridad:</span>
+                                        <span th:classappend="'info-value priority-' + ${hecho.prioridad.toLowerCase()}"
+                                              th:text="${hecho.prioridad}">Prioridad</span>
+                                    </div>
+                                    <div class="info-item" th:if="${hecho.visibilidad != null}">
+                                        <span class="info-label">Visibilidad:</span>
+                                        <span class="info-value" th:text="${hecho.visibilidad}">Visibilidad</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Comentarios y Reacciones -->
+                        <div class="detail-section" th:if="${hecho.comentariosHabilitados}">
+                            <h3 class="section-title">
+                                <i class="fas fa-comments"></i> Comentarios
+                                <span class="comments-count" th:text="'(' + ${#lists.size(hecho.comentarios)} + ')'"></span>
+                            </h3>
+                            <div class="comments-section">
+                                <!-- Lista de comentarios -->
+                                <div th:each="comentario : ${hecho.comentarios}" class="comment-item">
+                                    <div class="comment-header">
+                                        <strong th:text="${comentario.usuario.nombreCompleto}">Usuario</strong>
+                                        <span class="comment-date" th:text="${#temporals.format(comentario.fechaCreacion, 'dd/MM/yyyy HH:mm')}">Fecha</span>
+                                    </div>
+                                    <p class="comment-text" th:text="${comentario.contenido}">Comentario</p>
+                                </div>
+
+                                <!-- Formulario para nuevo comentario -->
+                                <div class="add-comment" th:if="${usuarioActual != null}">
+                                    <form th:action="@{/hechos/{id}/comentarios(id=${hecho.id})}" method="post">
+                                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                                        <textarea name="contenido" placeholder="Escribe tu comentario..." rows="3" required></textarea>
+                                        <button type="submit" class="submit-comment-btn">
+                                            <i class="fas fa-paper-plane"></i> Publicar comentario
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fact-detail-actions">
+                        <button th:if="${usuarioActual != null && (usuarioActual.id == hecho.usuario.id || usuarioActual.rol == 'ADMIN')}"
+                                class="action-btn edit-btn"
+                                th:onclick="'location.href=\'/hechos/' + ${hecho.id} + '/editar\''">
+                            <i class="fas fa-edit"></i> Editar Hecho
+                        </button>
+                        <button class="action-btn report-btn" onclick="reportarProblema()">
+                            <i class="fas fa-flag"></i> Reportar Problema
+                        </button>
+                        <button class="action-btn share-btn" id="shareBtn">
+                            <i class="fas fa-share-alt"></i> Compartir
+                        </button>
+                        <button th:if="${usuarioActual != null && usuarioActual.rol == 'ADMIN'}"
+                                class="action-btn delete-btn"
+                                th:onclick="'location.href=\'/admin/hechos/' + ${hecho.id} + '/eliminar\''">
+                            <i class="fas fa-trash"></i> Eliminar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Lightbox para imágenes -->
+<div class="lightbox" id="imageLightbox">
+    <div class="lightbox-content">
+        <button class="lightbox-close" onclick="closeLightbox()">
+            <i class="fas fa-times"></i>
+        </button>
+        <img src="" alt="" class="lightbox-image" id="lightboxImage">
+    </div>
+</div>
+
+<!-- Modal para video -->
+<div class="modal" id="videoModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Reproduciendo video</h3>
+            <button class="close-modal" onclick="closeVideo()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <video controls id="videoPlayer" class="video-player">
+                Tu navegador no soporta la reproducción de videos.
+            </video>
+        </div>
+    </div>
+</div>
+
+<!-- Leaflet para el mapa mini -->
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+<script th:inline="javascript">
+    /*<![CDATA[*/
+
+    // Inicializar mapa mini si hay coordenadas
+    function initMiniMap() {
+        const latitud = /*[[${hecho.latitud}]]*/ null;
+        const longitud = /*[[${hecho.longitud}]]*/ null;
+
+        if (latitud && longitud) {
+            const map = L.map('miniMap').setView([latitud, longitud], 15);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            L.marker([latitud, longitud]).addTo(map)
+                .bindPopup(/*[[${hecho.titulo}]]*/ 'Hecho')
+                .openPopup();
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        initMiniMap();
+
+        // Compartir hecho
+        const shareBtn = document.getElementById('shareBtn');
+        const shareUrl = window.location.href;
+        const shareTitle = /*[[${hecho.titulo}]]*/ 'Hecho en Meta Mapa';
+
+        shareBtn.addEventListener('click', function() {
+            if (navigator.share) {
+                navigator.share({
+                    title: shareTitle + ' - Meta Mapa',
+                    text: 'Mira este hecho reportado en Meta Mapa',
+                    url: shareUrl
+                }).catch(error => {
+                    console.log('Error al compartir:', error);
+                    fallbackShare(shareUrl);
+                });
+            } else {
+                fallbackShare(shareUrl);
+            }
+        });
+
+        function fallbackShare(url) {
+            navigator.clipboard.writeText(url).then(() => {
+                alert('URL copiada al portapapeles: ' + url);
+            }).catch(() => {
+                prompt('Copia esta URL para compartir:', url);
+            });
+        }
+    });
+
+    // Lightbox para imágenes
+    function openLightbox(imageSrc) {
+        const lightbox = document.getElementById('imageLightbox');
+        const lightboxImage = document.getElementById('lightboxImage');
+
+        lightboxImage.src = imageSrc;
+        lightbox.style.display = 'flex';
+    }
+
+    function closeLightbox() {
+        document.getElementById('imageLightbox').style.display = 'none';
+    }
+
+    // Modal para video
+    function playVideo(videoSrc) {
+        const modal = document.getElementById('videoModal');
+        const videoPlayer = document.getElementById('videoPlayer');
+
+        videoPlayer.src = videoSrc;
+        modal.style.display = 'flex';
+        videoPlayer.play();
+    }
+
+    function closeVideo() {
+        const modal = document.getElementById('videoModal');
+        const videoPlayer = document.getElementById('videoPlayer');
+
+        videoPlayer.pause();
+        modal.style.display = 'none';
+    }
+
+    // Reportar problema
+    function reportarProblema() {
+        const hechoId = /*[[${hecho.id}]]*/ null;
+        if (hechoId) {
+            window.location.href = '/solicitudes/reporte/' + hechoId;
+        } else {
+            alert('Función de reportar problema en desarrollo.');
+        }
+    }
+
+    // Cerrar modales al hacer clic fuera del contenido
+    window.addEventListener('click', function(e) {
+        const lightbox = document.getElementById('imageLightbox');
+        const modal = document.getElementById('videoModal');
+
+        if (e.target === lightbox) {
+            closeLightbox();
+        }
+
+        if (e.target === modal) {
+            closeVideo();
+        }
+    });
+    /*]]>*/
+</script>
+</body>
+</html>

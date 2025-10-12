@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: html(~{::title}, ~{::main})}">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear Colección - Meta Mapa</title>
+<!--    <link th:href="@{/css/crear-coleccion.css}" rel="stylesheet">  DINAMICO-->
+    <link rel="stylesheet" href="../../static/css/CrearColeccion.css"> <!-- CAMBIAR A DINAMICO CUANDO PROBEMOS CON SPRINGBOOT -->
+</head>
+
+<body>
+<main th:fragment="contenido">
+    <div class="create-collection-container">
+        <div class="create-collection-content">
+            <div class="create-collection-header">
+                <h2 class="create-collection-title">Crear Nueva Colección</h2>
+                <p class="create-collection-subtitle">Completa los datos para crear una nueva colección</p>
+            </div>
+
+            <form class="collection-form">
+                <div class="form-group">
+                    <label for="titulo">Título</label>
+                    <input type="text" id="titulo" name="titulo" placeholder="Ingresa el título de la colección" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="descripcion">Descripción</label>
+                    <textarea id="descripcion" name="descripcion" placeholder="Describe el propósito y contenido de la colección" rows="4" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="criterio">Criterio de pertenencia</label>
+                    <textarea id="criterio" name="criterio" placeholder="Define los criterios para que los hechos pertenezcan a esta colección" rows="3" required></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn">Cancelar</button>
+                    <button type="submit" class="create-btn">
+                        <i class="fas fa-plus-circle"></i> Crear
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>

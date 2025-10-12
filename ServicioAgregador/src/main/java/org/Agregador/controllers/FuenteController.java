@@ -1,6 +1,6 @@
 package org.Agregador.controllers;
 
-import org.Agregador.models.dtos.input.RutaFuenteDTO;
+import org.Agregador.models.dtos.input.NombreFuenteDTO;
 import org.Agregador.models.dtos.output.FuenteDTO;
 import org.Agregador.services.IFuenteService;
 import org.springframework.web.bind.annotation.*;
@@ -20,8 +20,8 @@ public class FuenteController {
     // OBTENER LAS FUENTES DE LOS SERVICIOS ESTÁTICO Y PROXY
     // LAS CARGA EL ADMIN
     @PostMapping("/fuentes")
-    public void cargarFuentes(@RequestBody List<RutaFuenteDTO> rutas){
-        fuenteService.cargarFuentes(rutas);
+    public void cargarFuentes(@RequestBody List<NombreFuenteDTO> nombres){
+        fuenteService.cargarFuentes(nombres);
     }
 
     @DeleteMapping("/fuente/{id}")

@@ -31,6 +31,10 @@ public class CriterioFecha extends CriterioPertenencia {
   }
 
   @Override
+  public void aniadirDescripcion(){
+      this.descripcion = "Desde: " + fecha_inicial.toString() + " || " + " hasta: " + fecha_final.toString();
+  }
+  @Override
   public List<Hecho> cumpleCriterio(List<Hecho> hechos) {
     return hechos.stream().filter(hecho -> hecho.getFechaDelHecho().isBefore(fecha_final) &&
             hecho.getFechaDelHecho().isAfter(fecha_inicial)).toList();

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: html}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="'Colecciones - Meta Mapa'">Colecciones - Meta Mapa</title>
+    <!--    <link th:href="@{/css/NavegarColecciones.css}" rel="stylesheet">    DINAMICO-->
+    <link rel="stylesheet" href="../../static/css/NavegarColecciones.css"> <!-- CAMBIAR A DINAMICO CUANDO PROBEMOS CON SPRINGBOOT -->
+</head>
+
+<body>
+<main class="main-container">
+    <div th:fragment="contenido">
+        <div class="collections-container">
+            <div class="collections-content">
+                <div class="collections-header">
+                    <h2 class="collections-title">Colecciones Disponibles</h2>
+                    <p class="collections-subtitle">Explora y descubre todas las colecciones del sistema</p>
+
+                    <div class="filters-section">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Buscar colecciones..." class="search-input">
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="categoria-filter">Categoría:</label>
+                            <select id="categoria-filter" class="filter-select">
+                                <option value="">Todas las categorías</option>
+                                <option th:each="categoria : ${categorias}"
+                                        th:value="${categoria.clave}"
+                                        th:text="${categoria.nombre}">
+                                    Categoría
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="estado-filter">Estado:</label>
+                            <select id="estado-filter" class="filter-select">
+                                <option value="">Todos los estados</option>
+                                <option th:each="estado : ${estados}"
+                                        th:value="${estado.clave}"
+                                        th:text="${estado.nombre}">
+                                    Estado
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="frecuencia-filter">Frecuencia:</label>
+                            <select id="frecuencia-filter" class="filter-select">
+                                <option value="">Todas las frecuencias</option>
+                                <option th:each="frecuencia : ${frecuencias}"
+                                        th:value="${frecuencia.clave}"
+                                        th:text="${frecuencia.nombre}">
+                                    Frecuencia
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="popularidad-filter">Popularidad:</label>
+                            <select id="popularidad-filter" class="filter-select">
+                                <option value="">Todas</option>
+                                <option th:each="nivel : ${nivelesPopularidad}"
+                                        th:value="${nivel.clave}"
+                                        th:text="${nivel.nombre}">
+                                    Popularidad
+                                </option>
+                            </select>
+                        </div>
+
+                        <button class="clear-filters-btn" id="clearFiltersBtn">
+                            <i class="fas fa-times"></i> Limpiar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mensaje cuando no hay colecciones -->
+                <div th:if="${#lists.isEmpty(colecciones)}" class="no-collections-message">
+                    <i class="fas fa-inbox"></i>
+                    <h3>No hay colecciones disponibles</h3>
+                    <p>Actualmente no hay colecciones para mostrar. Intenta con otros filtros o crea una nueva colección.</p>
+                </div>
+
+                <!-- Grid de colecciones dinámicas -->
+                <div th:unless="${#lists.isEmpty(colecciones)}" class="collections-grid" id="collectionsGrid">
+                    <div th:each="coleccion : ${colecciones}"
+                         class="collection-card"
+                         th:attr="data-categoria=${coleccion.categoria.clave},
+                                 data-estado=${coleccion.estado},
+                                 data-frecuencia=${coleccion.frecuenciaActualizacion},
+                                 data-popularidad=${coleccion.nivelPopularidad}">
+
+                        <div class="collection-icon">
+                            <img th:src="@{/assets/icons/}+${coleccion.categoria.icono}+'.svg'"
+                                 th:alt="${coleccion.categoria.nombre}"
+                                 class="icon-img"
+                                 onerror="this.src='/assets/icons/default.svg'">
+                        </div>
+
+                        <h3 class="collection-name" th:text="${coleccion.nombre}">Nombre colección</h3>
+
+                        <p class="collection-description" th:text="${coleccion.descripcion}">
+                            Descripción de la colección...
+                        </p>
+
+                        <div class="collection-stats">
+                            <div class="stat">
+                                <i class="fas fa-bolt"></i>
+                                <span>Actualización:
+                                    <span th:text="${coleccion.frecuenciaActualizacion}">frecuencia</span>
+                                </span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span th:text="${coleccion.totalHechos} + ' hechos'">0 hechos</span>
+                            </div>
+                            <div class="stat" th:if="${coleccion.ultimaActualizacion}">
+                                <i class="fas fa-clock"></i>
+                                <span th:text="'Última: ' + ${#temporals.format(coleccion.ultimaActualizacion, 'dd/MM/yyyy')}">
+                                    Última actualización
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="collection-meta">
+                            <span th:classappend="'badge badge-' + ${coleccion.estado}"
+                                  th:text="${coleccion.estado}">Estado</span>
+
+                            <span th:classappend="'badge popularity-' + ${coleccion.nivelPopularidad}"
+                                  th:text="${coleccion.nivelPopularidad}">Popularidad</span>
+                        </div>
+
+                        <button class="view-facts-btn"
+                                th:onclick="'location.href=\'/colecciones/' + ${coleccion.id} + '/hechos\''">
+                            <i class="fas fa-eye"></i> Ver Hechos
+                        </button>
+
+                        <div class="collection-actions" th:if="${usuarioActual != null && usuarioActual.rol == 'ADMIN'}">
+                            <button class="action-btn edit-btn"
+                                    th:onclick="'location.href=\'/admin/colecciones/' + ${coleccion.id} + '/editar\''">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn delete-btn"
+                                    th:onclick="'confirmarEliminacion(' + ${coleccion.id} + ')'">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paginación dinámica -->
+                <div th:if="${totalPaginas > 1}" class="pagination">
+                    <button class="page-btn"
+                            th:classappend="${paginaActual == 1} ? 'disabled' : ''"
+                            th:onclick="${paginaActual > 1} ? 'cambiarPagina(' + (${paginaActual} - 1) + ')' : ''">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+
+                    <th:block th:each="i : ${#numbers.sequence(1, totalPaginas)}">
+                        <button class="page-btn"
+                                th:classappend="${i == paginaActual} ? 'active' : ''"
+                                th:onclick="'cambiarPagina(' + ${i} + ')'"
+                                th:text="${i}">1</button>
+                    </th:block>
+
+                    <button class="page-btn"
+                            th:classappend="${paginaActual == totalPaginas} ? 'disabled' : ''"
+                            th:onclick="${paginaActual < totalPaginas} ? 'cambiarPagina(' + (${paginaActual} + 1) + ')' : ''">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Botón para crear nueva colección (solo administradores) -->
+                <div th:if="${usuarioActual != null && usuarioActual.rol == 'ADMIN'}" class="create-collection-section">
+                    <button class="create-collection-btn" onclick="location.href='/admin/colecciones/nueva'">
+                        <i class="fas fa-plus"></i> Crear Nueva Colección
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<!-- 
+<script th:inline="javascript">
+    /*<![CDATA[*/
+
+    // Función para aplicar filtros
+    function aplicarFiltros() {
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        const selectedCategoria = document.getElementById('categoria-filter').value;
+        const selectedEstado = document.getElementById('estado-filter').value;
+        const selectedFrecuencia = document.getElementById('frecuencia-filter').value;
+        const selectedPopularidad = document.getElementById('popularidad-filter').value;
+
+        const collectionCards = document.querySelectorAll('.collection-card');
+        let visibleCount = 0;
+
+        collectionCards.forEach(card => {
+            const nombre = card.querySelector('.collection-name').textContent.toLowerCase();
+            const descripcion = card.querySelector('.collection-description').textContent.toLowerCase();
+
+            const matchesSearch = nombre.includes(searchTerm) || descripcion.includes(searchTerm);
+            const matchesCategoria = !selectedCategoria || card.getAttribute('data-categoria') === selectedCategoria;
+            const matchesEstado = !selectedEstado || card.getAttribute('data-estado') === selectedEstado;
+            const matchesFrecuencia = !selectedFrecuencia || card.getAttribute('data-frecuencia') === selectedFrecuencia;
+            const matchesPopularidad = !selectedPopularidad || card.getAttribute('data-popularidad') === selectedPopularidad;
+
+            if (matchesSearch && matchesCategoria && matchesEstado && matchesFrecuencia && matchesPopularidad) {
+                card.style.display = 'block';
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        // Mostrar mensaje si no hay resultados
+        const noResultsMessage = document.querySelector('.no-collections-message');
+        const grid = document.getElementById('collectionsGrid');
+
+        if (visibleCount === 0 && grid) {
+            if (!noResultsMessage) {
+                const message = document.createElement('div');
+                message.className = 'no-collections-message';
+                message.innerHTML = `
+                    <i class="fas fa-search"></i>
+                    <h3>No se encontraron colecciones</h3>
+                    <p>No hay colecciones que coincidan con los filtros aplicados.</p>
+                `;
+                grid.parentNode.insertBefore(message, grid);
+            }
+            grid.style.display = 'none';
+        } else {
+            if (noResultsMessage) {
+                noResultsMessage.remove();
+            }
+            if (grid) {
+                grid.style.display = 'grid';
+            }
+        }
+    }
+
+    // Cambiar página
+    function cambiarPagina(pagina) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('pagina', pagina);
+        window.location.href = url.toString();
+    }
+
+    // Confirmar eliminación
+    function confirmarEliminacion(coleccionId) {
+        if (confirm('¿Estás seguro de que deseas eliminar esta colección? Esta acción no se puede deshacer.')) {
+            fetch('/admin/colecciones/' + coleccionId + '/eliminar', {
+                method: 'DELETE',
+                headers: {
+                    'X-CSRF-TOKEN': /*[[${_csrf.token}]]*/ ''
+                }
+            })
+                .then(response => {
+                    if (response.ok) {
+                        location.reload();
+                    } else {
+                        alert('Error al eliminar la colección');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error al eliminar la colección');
+                });
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // Event listeners para filtros
+        document.getElementById('searchInput').addEventListener('input', aplicarFiltros);
+        document.getElementById('categoria-filter').addEventListener('change', aplicarFiltros);
+        document.getElementById('estado-filter').addEventListener('change', aplicarFiltros);
+        document.getElementById('frecuencia-filter').addEventListener('change', aplicarFiltros);
+        document.getElementById('popularidad-filter').addEventListener('change', aplicarFiltros);
+
+        // Limpiar filtros
+        document.getElementById('clearFiltersBtn').addEventListener('click', function() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('categoria-filter').value = '';
+            document.getElementById('estado-filter').value = '';
+            document.getElementById('frecuencia-filter').value = '';
+            document.getElementById('popularidad-filter').value = '';
+            aplicarFiltros();
+        });
+
+        // Aplicar filtros iniciales si hay parámetros en la URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const categoriaParam = urlParams.get('categoria');
+        if (categoriaParam) {
+            document.getElementById('categoria-filter').value = categoriaParam;
+            aplicarFiltros();
+        }
+    });
+    /*]]>*/
+</script> -->
+</body>
+</html>

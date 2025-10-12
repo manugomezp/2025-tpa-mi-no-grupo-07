@@ -9,7 +9,6 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-@Repository
 public interface IFuenteRepository {
   public void guardar(Fuente fuente);
   public void borrar(Fuente fuente);

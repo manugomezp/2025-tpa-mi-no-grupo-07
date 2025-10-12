@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Mapa - Solicitudes Pendientes</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/solicitudesPendientes.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-left">
+            <h1>Meta Mapa</h1>
+            <h2>Sistema de gestión de mapeos colaborativos</h2>
+        </div>
+        <div class="header-right">
+            <div class="user-profile-header" onclick="location.href='PerfilAdmin.html'" style="cursor:pointer;">
+                <img src="../../src/main/resources/static/assets/images/Attack-on-Titan-in-real-life-4.png" alt="Foto de perfil" class="profile-pic-small">
+                <span>Hajime Isayama</span>
+            </div>
+            <button class="logout-btn"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</button>
+        </div>
+    </header>
+    
+    <div class="requests-container">
+        <div class="requests-content">
+            <div class="requests-header">
+                <h2 class="requests-title">Solicitudes Pendientes</h2>
+                <p class="requests-subtitle">Gestiona las solicitudes de contribución pendientes de revisión</p>
+            </div>
+            
+            <div class="separator"></div>
+            
+            <div class="requests-list">
+                <div class="request-card">
+                    <div class="request-info">
+                        <h3 class="request-title">Solicitud 1 - Usuario 1</h3>
+                        <p class="request-detail">Hecho: Reporte de infraestructura urbana en zona centro</p>
+                    </div>
+                    <button class="manage-btn" onclick="location.href='GestionarSolicitud.html'">
+                        <i class="fas fa-cog"></i> Gestionar Solicitud
+                    </button>
+                </div>
+                
+                <div class="request-card">
+                    <div class="request-info">
+                        <h3 class="request-title">Solicitud 2 - Usuario 1</h3>
+                        <p class="request-detail">Hecho: Actualización de datos demográficos barrio norte</p>
+                    </div>
+                    <button class="manage-btn" onclick="location.href='GestionarSolicitud.html'">
+                        <i class="fas fa-cog"></i> Gestionar Solicitud
+                    </button>
+                </div>
+                
+                <div class="request-card">
+                    <div class="request-info">
+                        <h3 class="request-title">Solicitud 3 - Usuario 2</h3>
+                        <p class="request-detail">Hecho: Nuevo punto de interés cultural registrado</p>
+                    </div>
+                    <button class="manage-btn" onclick="location.href='GestionarSolicitud.html'">
+                        <i class="fas fa-cog"></i> Gestionar Solicitud
+                    </button>
+                </div>
+                
+                <div class="request-card">
+                    <div class="request-info">
+                        <h3 class="request-title">Solicitud 4 - Usuario 3</h3>
+                        <p class="request-detail">Hecho: Corrección de ubicación de servicio público</p>
+                    </div>
+                    <button class="manage-btn" onclick="location.href='GestionarSolicitud.html'">
+                        <i class="fas fa-cog"></i> Gestionar Solicitud
+                    </button>
+                </div>
+                
+                <div class="request-card">
+                    <div class="request-info">
+                        <h3 class="request-title">Solicitud 5 - Usuario 4</h3>
+                        <p class="request-detail">Hecho: Adición de nueva ruta de transporte</p>
+                    </div>
+                    <button class="manage-btn" onclick="location.href='GestionarSolicitud.html'">
+                        <i class="fas fa-cog"></i> Gestionar Solicitud
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <p class="footer-title">¿Tenés dudas? Contactate con nosotros.</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>contacto@metamapa.org</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+54 11 1234 5678</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

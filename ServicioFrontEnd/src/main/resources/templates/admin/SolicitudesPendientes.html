@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: html}">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Solicitudes Pendientes - Meta Mapa'">Solicitudes Pendientes - Meta Mapa</title>
+    <!--    <link rel="stylesheet" th:href="@{/css/SolicitudesPendientes.css}">-->
+    <link rel="stylesheet" href="../../static/css/SolicitudesPendientes.css"> <!-- CAMBIAR A DINAMICO CUANDO PROBEMOS CON SPRINGBOOT -->
+</head>
+
+<body>
+<main class="main-container">
+    <div th:fragment="contenido">
+        <div class="requests-container">
+            <div class="requests-content">
+                <div class="requests-header">
+                    <h2 class="requests-title">Solicitudes Pendientes</h2>
+                    <p class="requests-subtitle">Gestiona las solicitudes de contribución pendientes de revisión</p>
+                </div>
+
+                <div class="separator"></div>
+
+                <!-- Mensaje cuando no hay solicitudes -->
+                <div th:if="${#lists.isEmpty(solicitudes)}" class="no-requests-message">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>No hay solicitudes pendientes</h3>
+                    <p>Todas las solicitudes han sido revisadas. ¡Buen trabajo!</p>
+                </div>
+
+                <!-- Lista de solicitudes (solo se muestra si hay solicitudes) -->
+                <div th:unless="${#lists.isEmpty(solicitudes)}" class="requests-list">
+                    <div th:each="solicitud : ${solicitudes}" class="request-card">
+                        <div class="request-info">
+                            <h3 class="request-title">
+                                Solicitud <span th:text="${solicitud.id}">ID</span> -
+                                <span th:text="${solicitud.usuario.nombre}">Usuario</span>
+                            </h3>
+                            <p class="request-detail" th:text="${solicitud.descripcion}">Descripción de la solicitud</p>
+                            <div class="request-meta">
+                                <span class="request-date" th:text="${#temporals.format(solicitud.fechaCreacion, 'dd/MM/yyyy HH:mm')}">Fecha</span>
+                                <span class="request-type" th:text="${solicitud.tipo}">Tipo</span>
+                                <span class="request-priority" th:classappend="${solicitud.prioridad == 'ALTA'} ? 'priority-high' :
+                                                                              ${solicitud.prioridad == 'MEDIA'} ? 'priority-medium' :
+                                                                              'priority-low'"
+                                      th:text="${solicitud.prioridad}">Prioridad</span>
+                            </div>
+                        </div>
+                        <button class="manage-btn" th:onclick="'location.href=\'/gestionar-solicitud/' + ${solicitud.id} + '\''">
+                            <i class="fas fa-cog"></i> Gestionar Solicitud
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

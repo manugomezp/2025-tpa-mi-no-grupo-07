@@ -29,7 +29,7 @@ public interface IHechoRepository extends JpaRepository<Hecho, Long> {
 
 
      // Methodo nuevo para replicar el viejo
-     @Query("SELECT h.id FROM Hecho h WHERE h.idExterno = :idExterno AND h.fuente.tipoFuente = org.Agregador.models.entities.Coleccion.TipoFuente.DINAMICA")
+     @Query("SELECT h.id FROM Hecho h WHERE h.idExterno = :idExterno AND h.fuente.tipoFuente = org.Agregador.models.entities.Coleccion.TipoFuente.DINAMICA AND (h.eliminado = false OR h.eliminado IS NULL)")
      Long obtenerIdHechoDinamico(Long idExterno);
 
      // Borrar un hecho dinámico por idExterno (soft delete)

@@ -37,7 +37,7 @@ public class Coleccion {
     private String titulo;
     @Column(name = "descripcion")
     private String descripcion;
-    @ManyToMany(fetch = FetchType.EAGER )
+    @ManyToMany(fetch = FetchType.EAGER, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinTable(
             name = "coleccion_fuente",
             joinColumns = @JoinColumn(name = "coleccion_id"),

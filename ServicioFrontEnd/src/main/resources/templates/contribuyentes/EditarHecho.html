@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: html(~{::title}, ~{::main})}">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Hecho - Meta Mapa</title>
+<!--    <link th:href="@{/css/EditarHecho.css}" rel="stylesheet">-->
+    <link rel="stylesheet" href="../../static/css/EditarHecho.css"> <!-- CAMBIAR A DINAMICO CUANDO PROBEMOS CON SPRINGBOOT -->
+</head>
+
+<body>
+<main th:fragment="contenido">
+    <div class="edit-container">
+        <div class="edit-content">
+            <div class="edit-header">
+                <h2 class="edit-title">Editar Hecho</h2>
+                <p class="edit-subtitle">Modifica la información del hecho existente</p>
+            </div>
+
+            <form class="edit-form" id="editForm">
+                <div class="form-section">
+                    <div class="form-group">
+                        <label for="fact-title">Título <span class="required">(*)</span></label>
+                        <input type="text" id="fact-title" value="Incidente en zona céntrica" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fact-description">Descripción <span class="required">(*)</span></label>
+                        <textarea id="fact-description" rows="4" required>En horas de la tarde, se registró un hecho que llamó la atención de vecinos y transeúntes de la zona. Según los primeros reportes, el incidente involucró a varias personas y generó un despliegue inmediato de personal de seguridad. Testigos relataron que la situación se desarrolló de forma repentina y provoco momentos de tensión. Las autoridades trabajan para esclarecer lo ocurrido y determinar las circunstancias exactas.</textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-group">
+                        <label for="fact-category">Categoría <span class="required">(*)</span></label>
+                        <select id="fact-category" required>
+                            <option value="seguridad" selected>Seguridad</option>
+                            <option value="infraestructura">Infraestructura</option>
+                            <option value="cultura">Cultura y Arte</option>
+                            <option value="transporte">Transporte</option>
+                            <option value="educacion">Educación</option>
+                            <option value="salud">Salud</option>
+                            <option value="medioambiente">Medio Ambiente</option>
+                            <option value="deportes">Deportes</option>
+                            <option value="comercio">Comercio</option>
+                            <option value="eventos">Eventos</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fact-date">Fecha del acontecimiento</label>
+                        <input type="date" id="fact-date" value="2023-10-20">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-group">
+                        <label for="fact-location">Ubicación <span class="required">(*)</span></label>
+                        <div class="location-input">
+                            <input type="text" id="fact-location" value="Avenida Central 456, Ciudad" required readonly>
+                            <button type="button" class="map-btn" id="openMapBtn">
+                                <i class="fas fa-map-marker-alt"></i> Cambiar ubicación
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-group">
+                        <label>Contenido Multimedia (Fotos y videos)</label>
+                        <div class="current-media">
+                            <p>Archivos actuales:</p>
+                            <div class="media-grid">
+                                <div class="media-item">
+                                    <img th:src="@{/assets/images/photo1.jpg}" alt="Foto del hecho">
+                                    <button type="button" class="remove-media">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                                <div class="media-item">
+                                    <img th:src="@{/assets/images/photo2.jpg}" alt="Foto del hecho">
+                                    <button type="button" class="remove-media">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                                <div class="media-item">
+                                    <div class="video-placeholder">
+                                        <i class="fas fa-video"></i>
+                                        <span>video_incidente.mp4</span>
+                                    </div>
+                                    <button type="button" class="remove-media">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="multimedia-upload" id="multimediaUpload">
+                            <i class="fas fa-plus-circle"></i>
+                            <p>Agregar más archivos o <span class="browse-link">examínalos</span></p>
+                            <p class="upload-hint">Máximo 10 archivos. Formatos permitidos: JPG, PNG, MP4, MOV</p>
+                            <input type="file" id="multimediaInput" multiple accept="image/*,video/*" style="display: none;">
+                        </div>
+
+                        <div class="uploaded-files" id="uploadedFiles">
+                            <!-- Los nuevos archivos subidos aparecerán aquí -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-group">
+                        <label for="fact-status">Estado del hecho</label>
+                        <select id="fact-status">
+                            <option value="pendiente" selected>Pendiente</option>
+                            <option value="verificado">Verificado</option>
+                            <option value="resuelto">Resuelto</option>
+                            <option value="archivado">Archivado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                    <button type="button" class="delete-btn">
+                        <i class="fas fa-trash-alt"></i> Eliminar Hecho
+                    </button>
+                    <button type="submit" class="save-btn">
+                        <i class="fas fa-save"></i> Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para selección de mapa -->
+    <div class="modal" id="mapModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Seleccionar nueva ubicación</h3>
+                <button class="close-modal" id="closeMapModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <p>Aquí iría el mapa interactivo para seleccionar la nueva ubicación</p>
+                </div>
+                <div class="map-actions">
+                    <button type="button" class="confirm-location-btn" id="confirmLocationBtn">
+                        <i class="fas fa-check"></i> Confirmar ubicación
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de confirmación de eliminación -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirmar eliminación</h3>
+                <button class="close-modal" id="closeDeleteModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>¿Estás seguro de que deseas eliminar este hecho? Esta acción no se puede deshacer.</p>
+                <div class="modal-actions">
+                    <button type="button" class="cancel-modal-btn" id="cancelDeleteBtn">
+                        Cancelar
+                    </button>
+                    <button type="button" class="confirm-delete-btn" id="confirmDeleteBtn">
+                        <i class="fas fa-trash-alt"></i> Eliminar definitivamente
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos del DOM
+            const editForm = document.getElementById('editForm');
+            const multimediaUpload = document.getElementById('multimediaUpload');
+            const multimediaInput = document.getElementById('multimediaInput');
+            const uploadedFiles = document.getElementById('uploadedFiles');
+            const browseLink = document.querySelector('.browse-link');
+            const openMapBtn = document.getElementById('openMapBtn');
+            const mapModal = document.getElementById('mapModal');
+            const closeMapModal = document.getElementById('closeMapModal');
+            const confirmLocationBtn = document.getElementById('confirmLocationBtn');
+            const locationInput = document.getElementById('fact-location');
+            const deleteBtn = document.querySelector('.delete-btn');
+            const deleteModal = document.getElementById('deleteModal');
+            const closeDeleteModal = document.getElementById('closeDeleteModal');
+            const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+            const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+            const removeMediaButtons = document.querySelectorAll('.remove-media');
+
+            // Cargar multimedia adicional
+            multimediaUpload.addEventListener('click', function(e) {
+                if (!e.target.classList.contains('browse-link')) {
+                    multimediaInput.click();
+                }
+            });
+
+            browseLink.addEventListener('click', function(e) {
+                e.stopPropagation();
+                multimediaInput.click();
+            });
+
+            multimediaInput.addEventListener('change', function() {
+                handleFiles(this.files);
+            });
+
+            // Permitir arrastrar y soltar archivos
+            multimediaUpload.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                multimediaUpload.classList.add('dragover');
+            });
+
+            multimediaUpload.addEventListener('dragleave', function() {
+                multimediaUpload.classList.remove('dragover');
+            });
+
+            multimediaUpload.addEventListener('drop', function(e) {
+                e.preventDefault();
+                multimediaUpload.classList.remove('dragover');
+
+                if (e.dataTransfer.files.length) {
+                    handleFiles(e.dataTransfer.files);
+                }
+            });
+
+            // Función para manejar los archivos seleccionados
+            function handleFiles(files) {
+                const currentFiles = document.querySelectorAll('.media-item').length + uploadedFiles.querySelectorAll('.uploaded-file').length;
+
+                if (currentFiles + files.length > 10) {
+                    alert('Solo puedes tener un máximo de 10 archivos.');
+                    return;
+                }
+
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+
+                    // Validar tipo de archivo
+                    if (!file.type.startsWith('image/') && !file.type.startsWith('video/')) {
+                        alert(`El archivo "${file.name}" no es una imagen o video válido.`);
+                        continue;
+                    }
+
+                    const fileElement = createFileElement(file);
+                    uploadedFiles.appendChild(fileElement);
+                }
+            }
+
+            // Función para crear un elemento de archivo
+            function createFileElement(file) {
+                const fileElement = document.createElement('div');
+                fileElement.className = 'uploaded-file';
+
+                const fileIcon = document.createElement('i');
+                fileIcon.className = 'fas fa-file';
+
+                // Determinar el icono según el tipo de archivo
+                if (file.type.startsWith('image/')) {
+                    fileIcon.className = 'fas fa-file-image';
+                } else if (file.type.startsWith('video/')) {
+                    fileIcon.className = 'fas fa-file-video';
+                }
+
+                const fileName = document.createElement('span');
+                fileName.className = 'file-name';
+                fileName.textContent = file.name;
+
+                const fileSize = document.createElement('span');
+                fileSize.className = 'file-size';
+                fileSize.textContent = formatFileSize(file.size);
+
+                const removeBtn = document.createElement('button');
+                removeBtn.className = 'remove-file';
+                removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+                removeBtn.addEventListener('click', function() {
+                    fileElement.remove();
+                });
+
+                fileElement.appendChild(fileIcon);
+                fileElement.appendChild(fileName);
+                fileElement.appendChild(fileSize);
+                fileElement.appendChild(removeBtn);
+
+                return fileElement;
+            }
+
+            // Función para formatear el tamaño del archivo
+            function formatFileSize(bytes) {
+                if (bytes === 0) return '0 Bytes';
+
+                const k = 1024;
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            }
+
+            // Eliminar archivos multimedia existentes
+            removeMediaButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const mediaItem = this.closest('.media-item');
+                    if (confirm('¿Estás seguro de que deseas eliminar este archivo?')) {
+                        mediaItem.remove();
+                    }
+                });
+            });
+
+            // Mapa modal
+            openMapBtn.addEventListener('click', function() {
+                mapModal.style.display = 'flex';
+            });
+
+            closeMapModal.addEventListener('click', function() {
+                mapModal.style.display = 'none';
+            });
+
+            confirmLocationBtn.addEventListener('click', function() {
+                // Simular la selección de una nueva ubicación
+                locationInput.value = 'Avenida Principal 789, Ciudad';
+                mapModal.style.display = 'none';
+            });
+
+            // Cerrar modal al hacer clic fuera del contenido
+            window.addEventListener('click', function(e) {
+                if (e.target === mapModal) {
+                    mapModal.style.display = 'none';
+                }
+                if (e.target === deleteModal) {
+                    deleteModal.style.display = 'none';
+                }
+            });
+
+            // Modal de eliminación
+            deleteBtn.addEventListener('click', function() {
+                deleteModal.style.display = 'flex';
+            });
+
+            closeDeleteModal.addEventListener('click', function() {
+                deleteModal.style.display = 'none';
+            });
+
+            cancelDeleteBtn.addEventListener('click', function() {
+                deleteModal.style.display = 'none';
+            });
+
+            confirmDeleteBtn.addEventListener('click', function() {
+                // Simular eliminación
+                alert('El hecho ha sido eliminado correctamente.');
+                setTimeout(function() {
+                    window.location.href = '/hechos';
+                }, 1500);
+            });
+
+            // Manejar el envío del formulario
+            editForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Validaciones básicas
+                if (!locationInput.value) {
+                    alert('Por favor, selecciona una ubicación en el mapa.');
+                    return;
+                }
+
+                // Simular guardado exitoso
+                alert('¡Cambios guardados correctamente!');
+
+                // Redirigir después de guardar (simulado)
+                setTimeout(function() {
+                    window.location.href = '/hechos';
+                }, 1500);
+            });
+
+            // Manejar cancelación
+            const cancelBtn = document.querySelector('.cancel-btn');
+            cancelBtn.addEventListener('click', function() {
+                if (confirm('¿Estás seguro de que deseas cancelar? Los cambios no guardados se perderán.')) {
+                    window.location.href = '/hechos';
+                }
+            });
+        });
+    </script>
+</main>
+</body>
+</html>

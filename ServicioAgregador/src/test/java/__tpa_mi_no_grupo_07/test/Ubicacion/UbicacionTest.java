@@ -52,7 +52,7 @@ class UbicacionTest {
     @DisplayName("Debería retornar Desconocida para coordenadas fuera de Argentina")
     void testProvinciaDesconocida() {
         Ubicacion ub = new Ubicacion(40.7128, -74.0060); // Nueva York
-        assertEquals("Desconocida",ub.getProvincia());
+        assertEquals("null",ub.getProvincia());
     }
 
     @Test

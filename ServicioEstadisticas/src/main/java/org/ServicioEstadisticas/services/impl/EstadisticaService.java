@@ -1,39 +1,44 @@
 package org.ServicioEstadisticas.services.impl;
 
 
-import org.ServicioEstadisticas.models.dtos.output.CategoriaDTO;
-import org.ServicioEstadisticas.models.dtos.output.ProvinciaDTO;
-import org.ServicioEstadisticas.models.entities.Provincia;
+import org.ServicioEstadisticas.models.dtos.output.EstadisticasDTO;
 import org.ServicioEstadisticas.models.repository.IHechoRepository;
-import org.ServicioEstadisticas.models.repository.IProvinciaRepository;
 import org.ServicioEstadisticas.services.IEstadisticaService;
-import org.ServicioEstadisticas.services.IHechoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-import java.time.LocalDateTime;
 
 @Service
 public class EstadisticaService implements IEstadisticaService {
     @Autowired
     IHechoRepository hechoRepository;
-    @Autowired
-    IProvinciaRepository provinciaRepository;
 
     @Override
-    public ProvinciaDTO obtenerProvinciaConMasHechos(Long coleccionID) {
-        Provincia provincia = hechoRepository.obtenerProvinciaConMasHechos(coleccionID);
-        return new ProvinciaDTO(provincia.getNombre());
+    public EstadisticasDTO obtenerEstadisticas(String coleccion, String categoria) {
+
+       String provinciaMayorColeccion = obtenerProvinciaConMasHechos(coleccion);
+        String provinciaMayorCategoria = obtenerProvinciaConMasHechosPorCategoria(categoria);
+        Integer horaMayorCategoria = obtenerHoraConMasHechosPorCategoria(categoria);
+
+        return EstadisticasDTO.builder()
+                .provinciaMayorHechosColeccion(provinciaMayorColeccion)
+                .categoriaMayorHechos(categoria)
+                .provinciaMayorHechosCategoria(provinciaMayorCategoria)
+                .horaMayorHechosCategoria(horaMayorCategoria)
+                .solicitudesEliminacionSpam(null)
+                .build();
+    }
+
+    @Override
+    public String obtenerProvinciaConMasHechos(String coleccion) {
+        return hechoRepository.obtenerProvinciaConMasHechos(coleccion);
     }
     @Override
-    public CategoriaDTO obtenerCategoriaConMasHechos(){
-        String categoria = hechoRepository.obtenerCategoriaConMasHechos();
-        return new CategoriaDTO(categoria);
+    public String obtenerCategoriaConMasHechos(){
+        return hechoRepository.obtenerCategoriaConMasHechos();
     }
     @Override
-    public ProvinciaDTO obtenerProvinciaConMasHechosPorCategoria(String categoria){
-        Provincia provincia = hechoRepository.obtenerProvinciaConMasHechosPorCategoria(categoria);
-        return new ProvinciaDTO(provincia.getNombre());
+    public String obtenerProvinciaConMasHechosPorCategoria(String categoria){
+        return hechoRepository.obtenerProvinciaConMasHechosPorCategoria(categoria);
     }
 
     @Override

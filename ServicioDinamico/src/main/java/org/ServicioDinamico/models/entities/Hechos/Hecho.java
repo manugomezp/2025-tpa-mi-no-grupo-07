@@ -42,8 +42,7 @@ public class Hecho {
     @Column(nullable=false)
     private LocalDateTime fechaDeCarga;
 
-    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-    @JoinColumn(name="ubicacion_id", nullable = false)
+    @Embedded
     private Ubicacion ubicacion;
 
     @Enumerated(EnumType.STRING)

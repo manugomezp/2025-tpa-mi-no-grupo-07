@@ -20,10 +20,11 @@ public interface IHechoHistorialRepository extends JpaRepository<HechoHistorial,
     List<HechoHistorial> buscarPorHechoDesc(Long hechoId);
 
     // --- Buscar historial de modificaciones hechas por un usuario ---
-    @Query("SELECT hh FROM HechoHistorial hh WHERE hh.usuario.id = :usuarioId ORDER BY hh.fechaActualizacion DESC")
-    List<HechoHistorial> buscarPorUsuario(Long usuarioId);
+    // TODO: Descomentar cuando se agregue el campo usuario a HechoHistorial
+    // @Query("SELECT hh FROM HechoHistorial hh WHERE hh.usuario.id = :usuarioId ORDER BY hh.fechaActualizacion DESC")
+    // List<HechoHistorial> buscarPorUsuario(Long usuarioId);
 
     // --- Buscar todos los historiales dentro de los últimos X días (útil para ventana de 7 días) ---
-    @Query("SELECT hh FROM HechoHistorial hh WHERE hh.fechaActualizacion >= CURRENT_DATE - :dias ORDER BY hh.fechaActualizacion DESC")
+    @Query("SELECT hh FROM HechoHistorial hh WHERE hh.fechaActualizacion >= CURRENT_TIMESTAMP - :dias DAY ORDER BY hh.fechaActualizacion DESC")
     List<HechoHistorial> buscarUltimosDias(int dias);
 }

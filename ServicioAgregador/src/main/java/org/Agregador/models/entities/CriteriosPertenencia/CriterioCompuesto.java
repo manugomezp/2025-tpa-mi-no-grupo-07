@@ -6,6 +6,7 @@ import org.Agregador.models.entities.Coleccion.Hecho;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Entity
 @Getter
@@ -28,10 +29,18 @@ public class CriterioCompuesto extends CriterioPertenencia {
         return hechos;
     }
 
+
     @Override
     public Boolean cumpleCriterio(Hecho hecho) {
         System.out.println("Por verificar el criterio compuesto");
         return criterios.stream().allMatch(criterio -> criterio.cumpleCriterio(hecho));
+    }
+
+    @Override
+    public void aniadirDescripcion() {
+        this.descripcion = criterios.stream()
+                .map(CriterioPertenencia::getDescripcion)
+                .collect(Collectors.joining(", "));
     }
 
     public void addCriterio(CriterioPertenencia criterio) {

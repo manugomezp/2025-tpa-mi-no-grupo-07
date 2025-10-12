@@ -35,4 +35,9 @@ public class CriterioCategoria extends CriterioPertenencia {
   public Boolean cumpleCriterio(Hecho hecho) {
     return hecho.getCategoria().getId().equals(this.categoria.getId());
   }
+
+    @Override
+    public void aniadirDescripcion() {
+        this.descripcion = "Tipo: " + categoria.getTipo();
+    }
 }

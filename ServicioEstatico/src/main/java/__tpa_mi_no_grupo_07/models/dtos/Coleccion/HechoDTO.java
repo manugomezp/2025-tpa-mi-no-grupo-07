@@ -20,7 +20,7 @@ public class HechoDTO {
     private String fecha_hecho;
     private String created_at;
     private String updated_at;
-    private String ruta_fuente;
+    private Long fuente_id;
 
 //    public HechoDTO(Long id, String titulo, String descripcion, String categoria, Double latitud, Double longitud, String fecha_hecho, String created_at, String updated_at, String ruta_fuente) {
 //        this.id = id;

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: html}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="'Solicitar Eliminación - Meta Mapa'">Solicitar Eliminación - Meta Mapa</title>
+    <!--    <link th:href="@{/css/SolicitarEliminacion.css}" rel="stylesheet">    DINAMICO-->
+    <link rel="stylesheet" href="../../static/css/SolicitarEliminacion.css"> <!-- CAMBIAR A DINAMICO CUANDO PROBEMOS CON SPRINGBOOT -->
+</head>
+
+<body>
+<main class="main-container">
+    <div th:fragment="contenido">
+        <div class="deletion-container">
+            <div class="deletion-content">
+                <div class="deletion-header">
+                    <h2 class="deletion-title">Solicitar Eliminación</h2>
+                    <p class="deletion-subtitle">Solicita la eliminación de un hecho del sistema</p>
+                </div>
+
+                <form th:action="@{/solicitudes/eliminacion/{id}(id=${hecho.id})}" method="post" class="deletion-form" enctype="multipart/form-data">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+                    <div class="fact-preview">
+                        <h3 class="fact-title">Hecho a eliminar</h3>
+                        <div class="fact-card">
+                            <div class="fact-header">
+                                <h4 class="fact-name" th:text="${hecho.titulo}">Título del hecho</h4>
+                                <span th:classappend="'fact-status status-' + ${hecho.estado.toLowerCase()}"
+                                      th:text="${hecho.estado}">Estado</span>
+                            </div>
+                            <div class="fact-details">
+                                <div class="fact-location" th:if="${hecho.ubicacion}">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span th:text="${hecho.ubicacion}">Ubicación</span>
+                                </div>
+                                <div class="fact-date">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span th:text="${#temporals.format(hecho.fechaCreacion, 'dd MMMM, yyyy')}">Fecha</span>
+                                </div>
+                                <div class="fact-category">
+                                    <i class="fas fa-tag"></i>
+                                    <span th:text="${hecho.categoria.nombre}">Categoría</span>
+                                </div>
+                            </div>
+                            <p class="fact-description" th:text="${hecho.descripcion}">
+                                Descripción del hecho...
+                            </p>
+
+                            <!-- Multimedia existente del hecho -->
+                            <div th:if="${hecho.archivos != null && !hecho.archivos.empty}" class="existing-media">
+                                <h5>Contenido multimedia actual:</h5>
+                                <div class="media-grid">
+                                    <div th:each="archivo : ${hecho.archivos}" class="media-item">
+                                        <i th:if="${archivo.tipo.startsWith('image')}" class="fas fa-file-image"></i>
+                                        <i th:if="${archivo.tipo.startsWith('video')}" class="fas fa-file-video"></i>
+                                        <i th:if="${!archivo.tipo.startsWith('image') && !archivo.tipo.startsWith('video')}" class="fas fa-file"></i>
+                                        <span th:text="${archivo.nombreOriginal}">archivo.jpg</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="deletion-reason">
+                        <h3 class="reason-title">Motivo de eliminación *</h3>
+                        <div class="reason-options">
+                            <div class="reason-option" th:each="motivo : ${motivosEliminacion}">
+                                <input type="checkbox"
+                                       th:id="'reason' + ${motivo.id}"
+                                       th:name="motivos"
+                                       th:value="${motivo.clave}"
+                                       th:checked="${#lists.contains(solicitudForm.motivos, motivo.clave)}">
+                                <label th:for="'reason' + ${motivo.id}" th:text="${motivo.descripcion}">
+                                    Descripción del motivo
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="reason-description">
+                            <label for="deletion-details">Explicación adicional (opcional)</label>
+                            <textarea id="deletion-details"
+                                      th:field="*{explicacionAdicional}"
+                                      placeholder="Proporciona más detalles sobre por qué solicitas la eliminación de este hecho..."
+                                      rows="4"></textarea>
+                            <div th:if="${#fields.hasErrors('explicacionAdicional')}" class="error-message">
+                                <span th:errors="*{explicacionAdicional}">Error en la explicación</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="multimedia-section">
+                        <h3 class="multimedia-title">Evidencia de apoyo (opcional)</h3>
+                        <p class="multimedia-subtitle">Si dispones de material que respalde tu solicitud, puedes adjuntarlo aquí</p>
+
+                        <div class="multimedia-upload">
+                            <div class="upload-area" id="uploadArea">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Arrastra tus archivos aquí o <span class="browse-link">examínalos</span></p>
+                                <input type="file" id="fileInput" multiple
+                                       accept="image/*,video/*,.pdf,.doc,.docx"
+                                       th:name="archivos"
+                                       style="display: none;">
+                                <small class="help-text">
+                                    Formatos permitidos: imágenes (JPG, PNG, GIF), videos (MP4, AVI), documentos (PDF, DOC). Máx. 10MB por archivo.
+                                </small>
+                            </div>
+
+                            <div class="uploaded-files" id="uploadedFiles">
+                                <!-- Los archivos seleccionados aparecerán aquí dinámicamente -->
+                            </div>
+
+                            <div th:if="${#fields.hasErrors('archivos')}" class="error-message">
+                                <span th:errors="*{archivos}">Error en archivos</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="user-info" th:if="${usuarioActual != null}">
+                        <h4>Información del solicitante</h4>
+                        <div class="user-details">
+                            <p><strong>Nombre:</strong> <span th:text="${usuarioActual.nombreCompleto}">Usuario</span></p>
+                            <p><strong>Email:</strong> <span th:text="${usuarioActual.email}">usuario@ejemplo.com</span></p>
+                            <p><strong>Fecha de solicitud:</strong> <span th:text="${#temporals.format(#dates.createNow(), 'dd/MM/yyyy HH:mm')}">fecha actual</span></p>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" th:onclick="'location.href=\'/hechos/' + ${hecho.id} + '\''">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                        <button type="submit" class="submit-deletion-btn">
+                            <i class="fas fa-paper-plane"></i> Enviar solicitud
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script th:inline="javascript">
+    /*<![CDATA[*/
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const uploadedFiles = document.getElementById('uploadedFiles');
+        const browseLink = document.querySelector('.browse-link');
+        const form = document.querySelector('.deletion-form');
+
+        // Abrir el selector de archivos
+        uploadArea.addEventListener('click', function(e) {
+            if (!e.target.classList.contains('browse-link')) {
+                fileInput.click();
+            }
+        });
+
+        browseLink.addEventListener('click', function(e) {
+            e.stopPropagation();
+            fileInput.click();
+        });
+
+        // Manejar selección de archivos
+        fileInput.addEventListener('change', function() {
+            handleFiles(this.files);
+        });
+
+        // Drag and drop
+        uploadArea.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', function() {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', function(e) {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+
+            if (e.dataTransfer.files.length) {
+                handleFiles(e.dataTransfer.files);
+                // Actualizar el file input
+                fileInput.files = e.dataTransfer.files;
+            }
+        });
+
+        // Función para manejar archivos
+        function handleFiles(files) {
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+
+                // Validar tamaño (10MB máximo)
+                if (file.size > 10 * 1024 * 1024) {
+                    alert('El archivo "' + file.name + '" excede el tamaño máximo de 10MB.');
+                    continue;
+                }
+
+                // Validar tipo
+                const validTypes = ['image/jpeg', 'image/png', 'image/gif', 'video/mp4', 'video/avi', 'application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+                if (!validTypes.includes(file.type)) {
+                    alert('El archivo "' + file.name + '" tiene un formato no permitido.');
+                    continue;
+                }
+
+                const fileElement = createFileElement(file);
+                uploadedFiles.appendChild(fileElement);
+            }
+        }
+
+        // Crear elemento de archivo
+        function createFileElement(file) {
+            const fileElement = document.createElement('div');
+            fileElement.className = 'uploaded-file';
+            fileElement.dataset.filename = file.name;
+
+            const fileIcon = document.createElement('i');
+            if (file.type.startsWith('image/')) {
+                fileIcon.className = 'fas fa-file-image';
+            } else if (file.type.startsWith('video/')) {
+                fileIcon.className = 'fas fa-file-video';
+            } else if (file.type === 'application/pdf') {
+                fileIcon.className = 'fas fa-file-pdf';
+            } else {
+                fileIcon.className = 'fas fa-file';
+            }
+
+            const fileName = document.createElement('span');
+            fileName.className = 'file-name';
+            fileName.textContent = file.name;
+
+            const fileSize = document.createElement('span');
+            fileSize.className = 'file-size';
+            fileSize.textContent = formatFileSize(file.size);
+
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'remove-file';
+            removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+            removeBtn.addEventListener('click', function() {
+                fileElement.remove();
+                removeFileFromInput(file.name);
+            });
+
+            fileElement.appendChild(fileIcon);
+            fileElement.appendChild(fileName);
+            fileElement.appendChild(fileSize);
+            fileElement.appendChild(removeBtn);
+
+            return fileElement;
+        }
+
+        // Remover archivo del input
+        function removeFileFromInput(filename) {
+            const dt = new DataTransfer();
+            const files = fileInput.files;
+
+            for (let i = 0; i < files.length; i++) {
+                if (files[i].name !== filename) {
+                    dt.items.add(files[i]);
+                }
+            }
+
+            fileInput.files = dt.files;
+        }
+
+        // Formatear tamaño
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Validación antes de enviar
+        form.addEventListener('submit', function(e) {
+            const selectedReasons = document.querySelectorAll('input[name="motivos"]:checked');
+
+            if (selectedReasons.length === 0) {
+                e.preventDefault();
+                alert('Por favor, selecciona al menos un motivo para la eliminación.');
+                return;
+            }
+
+            // Validar archivos
+            const totalFiles = fileInput.files.length;
+            if (totalFiles > 5) {
+                e.preventDefault();
+                alert('Máximo 5 archivos permitidos.');
+                return;
+            }
+
+            // Confirmación final
+            if (!confirm('¿Estás seguro de que deseas enviar la solicitud de eliminación?')) {
+                e.preventDefault();
+            }
+        });
+    });
+    /*]]>*/
+</script>
+</body>
+</html>

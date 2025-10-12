@@ -1,11 +1,12 @@
 package org.ServicioDinamico.services.impl;
 
 import jakarta.transaction.Transactional;
+import lombok.extern.slf4j.Slf4j;
 import org.ServicioDinamico.models.dtos.input.ContenidoMultimediaDTO;
-import org.ServicioDinamico.models.dtos.input.HechoInputDTO;
+import org.ServicioDinamico.models.dtos.input.CreacionHechoInputDTO;
+import org.ServicioDinamico.models.dtos.input.EdicionHechoInputDTO;
 import org.ServicioDinamico.models.dtos.output.HechoOutputDTO;
 import org.ServicioDinamico.models.entities.Hechos.*;
-import org.ServicioDinamico.models.entities.Usuario.Usuario;
 import org.ServicioDinamico.models.repository.ICategoriaRepository;
 import org.ServicioDinamico.models.repository.IHechoHistorialRepository;
 import org.ServicioDinamico.models.repository.IHechoRepository;
@@ -19,6 +20,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 
+@Slf4j
 @Service
 public class HechoService implements IHechoService {
     @Autowired
@@ -28,14 +30,20 @@ public class HechoService implements IHechoService {
     @Autowired
     private IHechoHistorialRepository hechoHistorialRepository;
 
-    public void subirHecho(HechoInputDTO hechoInputDTO) {
-        String titulo = hechoInputDTO.getTitulo();
-        String descrp = hechoInputDTO.getDescripcion();
-        Ubicacion ubicacion = new Ubicacion(hechoInputDTO.getLatitud(), hechoInputDTO.getLongitud());
-        LocalDateTime fecha_del_hecho = null;//TODO ARREGLAR ESTO LocalDateTime.parse(hechoInputDTO.getFechaDelHecho());
-        Categoria categoria = categoriaRepository.findById(hechoInputDTO.getCategoriaId()).get();
+    public void crearHecho(CreacionHechoInputDTO creacionHechoInputDTO) {
+        System.out.println(">>> HechoInputDto recibido: " + creacionHechoInputDTO);
+        System.out.println(">>> Titulo: " + creacionHechoInputDTO.getTitulo());
+        System.out.println(">>> CategoriaId: " + creacionHechoInputDTO.getCategoriaId());
 
-        List<ContenidoMultimedia> contenidosMultimedia = hechoInputDTO.getContenidosMultimedia()
+        String titulo = creacionHechoInputDTO.getTitulo();
+        String descrp = creacionHechoInputDTO.getDescripcion();
+        Ubicacion ubicacion = new Ubicacion(creacionHechoInputDTO.getLatitud(), creacionHechoInputDTO.getLongitud());
+        LocalDateTime fecha_del_hecho =creacionHechoInputDTO.getFechaDelHecho();
+
+        Categoria categoria = categoriaRepository.findById(creacionHechoInputDTO.getCategoriaId())
+                .orElseThrow(() -> new RuntimeException("Categoría no encontrada"));
+
+        List<ContenidoMultimedia> contenidosMultimedia = creacionHechoInputDTO.getContenidosMultimedia()
                 .stream()
                 .map(this::mapperContenidoMultimedia)
                 .toList();
@@ -46,9 +54,9 @@ public class HechoService implements IHechoService {
 
     @Transactional
     //public void editarHecho(HechoInputDTO hechoInputDTO, Usuario usuario)
-    public void editarHecho(HechoInputDTO hechoInputDTO){
+    public void editarHecho(EdicionHechoInputDTO edicionHechoInputDTO){
         int limite_dias_para_editar = 7;
-        var hecho = hechosRepository.findById(hechoInputDTO.getId())
+        var hecho = hechosRepository.findById(edicionHechoInputDTO.getId())
                 .orElseThrow(() -> new RuntimeException("Hecho no encontrado"));
 
         // Validar ventana de 7 días
@@ -64,17 +72,17 @@ public class HechoService implements IHechoService {
             hechoHistorialRepository.save(historial);
 
             // --- Actualizar el hecho ---
-            hecho.setTitulo(hechoInputDTO.getTitulo());
-            hecho.setDescripcion(hechoInputDTO.getDescripcion());
+            hecho.setTitulo(edicionHechoInputDTO.getTitulo());
+            hecho.setDescripcion(edicionHechoInputDTO.getDescripcion());
 
-            Categoria categoria = categoriaRepository.findById(hechoInputDTO.getCategoriaId())
+            Categoria categoria = categoriaRepository.findById(edicionHechoInputDTO.getCategoriaId())
                     .orElseThrow(() -> new RuntimeException("Categoría no encontrada"));
             hecho.setCategoria(categoria);
 
-            Ubicacion ubicacion = new Ubicacion(hechoInputDTO.getLatitud(), hechoInputDTO.getLongitud());
+            Ubicacion ubicacion = new Ubicacion(edicionHechoInputDTO.getLatitud(), edicionHechoInputDTO.getLongitud());
             hecho.setUbicacion(ubicacion);
 
-            List<ContenidoMultimedia> contenidosMultimedia = hechoInputDTO.getContenidosMultimedia()
+            List<ContenidoMultimedia> contenidosMultimedia = edicionHechoInputDTO.getContenidosMultimedia()
                     .stream()
                     .map(this::mapperContenidoMultimedia)
                     .toList();
@@ -87,7 +95,15 @@ public class HechoService implements IHechoService {
         }
     }
 
-        private ContenidoMultimedia mapperContenidoMultimedia (ContenidoMultimediaDTO dto){
+    @Override
+    public void aprobarHecho(long hecho_id) {
+        Hecho hecho = hechosRepository.findById(hecho_id)
+                .orElseThrow(() -> new RuntimeException("Hecho no encontrado"));
+        hecho.setValidado(true);
+        hechosRepository.save(hecho);
+    }
+
+    private ContenidoMultimedia mapperContenidoMultimedia (ContenidoMultimediaDTO dto){
             ContenidoMultimedia contenidoMultimedia= new ContenidoMultimedia();
 
             contenidoMultimedia.setRuta(dto.getRuta());
@@ -112,14 +128,15 @@ public class HechoService implements IHechoService {
             dto.setId(hecho.getId());
             dto.setTitulo(hecho.getTitulo());
             dto.setDescripcion(hecho.getDescripcion());
-//            dto.setId(hecho.getId());
-//            dto.setCategoria(hecho.getCategoria().getTipo());
-//            dto.setLatitud(hecho.getLatitud());
-//            dto.setLongitud(hecho.getLongitud());
-//            dto.setFechaDelHecho(hecho.getFechaDelHecho().toString());
-//            dto.setFechaDeCarga(hecho.getFechaDeCarga().toString());
-//            dto.setFechaDeActualizacion(hecho.getFechaActualizacion().toString());
-//            dto.setContenidoMultimedia(hecho.getContenidosMultimedia().stream().map(this::mappearCMDTO).collect(Collectors.toList()));
+
+            dto.setCategoria(hecho.getCategoria().getTipo());
+            dto.setLatitud(hecho.getUbicacion().getLatitud());
+            dto.setLongitud(hecho.getUbicacion().getLongitud());
+            dto.setReferencia(hecho.getUbicacion().getReferencia());
+            dto.setFechaDelHecho(hecho.getFechaDelHecho().toString());
+            dto.setFechaDeCarga(hecho.getFechaDeCarga().toString());
+            dto.setFechaDeActualizacion(hecho.getFechaActualizacion().toString());
+            dto.setContenidoMultimedia(hecho.getContenidosMultimedia().stream().map(this::mappearCMDTO).collect(Collectors.toList()));
 
             return dto;
         }

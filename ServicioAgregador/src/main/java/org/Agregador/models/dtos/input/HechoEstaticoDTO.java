@@ -20,7 +20,7 @@ public class HechoEstaticoDTO {
     private String created_at;
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private String updated_at;
-    private String ruta_fuente;
+    private Long fuente_id;
 
 
 }

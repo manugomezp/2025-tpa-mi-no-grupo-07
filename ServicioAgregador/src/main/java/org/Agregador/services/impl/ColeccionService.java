@@ -23,7 +23,7 @@ import java.util.Optional;
 @Service
 public class ColeccionService implements IColeccionService {
     private final IColeccionesRepository coleccionesRepository;
-  //  private final ICriterioDePertenenciaRepository criterioDePertenenciaRepository;
+    private final ICriterioDePertenenciaRepository criterioDePertenenciaRepository;
     private final ICategoriaRepository categoriaRepository;
     private final IHechoRepository hechoRepository;
     public NormalizadorStrings normalizador;
@@ -31,13 +31,14 @@ public class ColeccionService implements IColeccionService {
     public IFuenteRepository fuenteRepository;
 
     public ColeccionService(IHechoRepository hechoRepository, IColeccionesRepository coleccionesRepository,
-                            ICategoriaRepository categoriaRepository, NormalizadorStrings normalizador, IFuenteRepository fuenteRepository){
+                            ICategoriaRepository categoriaRepository, NormalizadorStrings normalizador, IFuenteRepository fuenteRepository,
+                            ICriterioDePertenenciaRepository criterioDePertenenciaRepository){
         this.hechoRepository = hechoRepository;
         this.coleccionesRepository = coleccionesRepository;
         this.categoriaRepository = categoriaRepository;
         this.normalizador = normalizador;
         this.fuenteRepository = fuenteRepository;
-       // this.criterioDePertenenciaRepository = criterioDePertenenciaRepository;
+        this.criterioDePertenenciaRepository = criterioDePertenenciaRepository;
     }
     @Override
     public void crearColeccion(ColeccionInputDTO coleccionInputDTO){
@@ -80,10 +81,10 @@ public class ColeccionService implements IColeccionService {
     }
 
     @Override
-    public void agregarFuente(Long idCole, String ruta) {
+    public void agregarFuente(Long idCole, Long idInterno) {
         try {
             Coleccion coleccionRepos = coleccionesRepository.findById(idCole).get();
-            coleccionRepos.agregarFuente(fuenteRepository.findByRuta(ruta).get());
+            coleccionRepos.agregarFuente(fuenteRepository.findyByIdInterno(idInterno));
             coleccionesRepository.save(coleccionRepos);
         }
         catch (Exception e){
@@ -92,10 +93,10 @@ public class ColeccionService implements IColeccionService {
     }
 
     @Override
-    public void eliminarFuente(Long idCole, String ruta) {
+    public void eliminarFuente(Long idCole, Long idInterno) {
         try {
             Coleccion coleccionRepos = coleccionesRepository.findById(idCole).get();
-            coleccionRepos.eliminarFuente(fuenteRepository.findByRuta(ruta).get());
+            coleccionRepos.eliminarFuente(fuenteRepository.findyByIdInterno(idInterno));
             coleccionesRepository.save(coleccionRepos);
         }
         catch(Exception e){
@@ -170,7 +171,17 @@ public class ColeccionService implements IColeccionService {
     }
 
     public ColeccionOutputDTO coleccionToDTO(Coleccion coleccion){
-        return new ColeccionOutputDTO(coleccion.getId(),coleccion.getHechos().stream().map(Hecho::getTitulo).toList(), coleccion.getTitulo(), coleccion.getDescripcion(), String.valueOf(coleccion.getCriterioDePertenencia().getId()));
+        if(criterioDePertenenciaRepository.esCompuesto(coleccion.getCriterioDePertenencia().getId())) {
+            CriterioCompuesto compuesto = criterioDePertenenciaRepository.obtenerCriterioCompuesto(coleccion.getCriterioDePertenencia().getId());
+            return new ColeccionOutputDTO(coleccion.getId(), coleccion.getTitulo(), coleccion.getHechos().stream().map(Hecho::getTitulo).toList(), coleccion.getDescripcion(),
+                    compuesto.getCriterios().stream().map(CriterioPertenencia::getDescripcion).toList());
+        }
+        else
+            return new ColeccionOutputDTO(coleccion.getId(), coleccion.getTitulo(),
+                    coleccion.getHechos().stream().map(Hecho::getTitulo).toList(), coleccion.getDescripcion(),
+                    Optional.ofNullable(coleccion.getCriterioDePertenencia().getDescripcion())
+                            .map(List::of)
+                            .orElseGet(List::of));
     }
 
     @Override

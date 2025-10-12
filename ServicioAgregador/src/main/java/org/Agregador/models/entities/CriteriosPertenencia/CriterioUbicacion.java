@@ -14,7 +14,7 @@ import java.util.List;
 @DiscriminatorValue("ubicacion")
 public class CriterioUbicacion extends CriterioPertenencia {
 
-  @OneToOne
+  @Embedded
   private Ubicacion ubicacion;
 
   @Column
@@ -40,4 +40,9 @@ public class CriterioUbicacion extends CriterioPertenencia {
     return hecho.getUbicacion()
             .estaCerca(this.ubicacion.getLatitud(), this.ubicacion.getLongitud(), this.distanciaMaximaKm);
   }
+
+    @Override
+    public void aniadirDescripcion() {
+        this.descripcion = "Lugar: " + ubicacion.getProvincia();
+    }
 }

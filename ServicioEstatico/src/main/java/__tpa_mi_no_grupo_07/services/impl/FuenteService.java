@@ -4,6 +4,7 @@ import __tpa_mi_no_grupo_07.models.entities.Coleccion.Hecho;
 import __tpa_mi_no_grupo_07.models.repository.IFuenteRepository;
 import __tpa_mi_no_grupo_07.models.repository.IHechoRepository;
 import __tpa_mi_no_grupo_07.services.IFuenteService;
+import lombok.Value;
 import __tpa_mi_no_grupo_07.models.dtos.Coleccion.HechoDTO;
 import __tpa_mi_no_grupo_07.models.dtos.Fuente.FuenteDTO;
 import __tpa_mi_no_grupo_07.models.dtos.Fuente.RutaDTO;
@@ -12,8 +13,10 @@ import __tpa_mi_no_grupo_07.models.entities.Fuentes.Fuente;
 
 
 import java.util.List;
+import java.util.Properties;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
@@ -27,7 +30,7 @@ public class FuenteService implements IFuenteService{
     @Autowired
     IFuenteRepository fuenteRepository;
 
-    
+
     WebClient webClient;
 
     @Override
@@ -37,8 +40,8 @@ public class FuenteService implements IFuenteService{
     }
 
     @Override
-    public Long cargarFuente(String nombre, String ruta){
-        Fuente fuente = new Fuente(nombre, ruta);
+    public Long cargarFuente(String nombre){
+        Fuente fuente = new Fuente(nombre, nombre);
         fuente.setImportadorAdapter(new AdapterImportadorCSV());
         Long fuente_id = fuenteRepository.save(fuente).getId();
         hechoRepository.saveAll(fuente.importarFuente());
@@ -47,7 +50,10 @@ public class FuenteService implements IFuenteService{
 
     @Override
     public List<Long> cargarFuentes(List<RutaDTO> rutas) {
-        return rutas.stream().map(ruta -> this.cargarFuente(ruta.getNombre(), ruta.getRuta())).toList();
+        String baseCsvDir = System.getProperty("user.dir") + "/ServicioEstatico/src/main/resources/csv/";
+        return rutas.stream()
+            .map(ruta -> this.cargarFuente(baseCsvDir + ruta.getNombre()))
+            .toList();
     }
 
     @Override
@@ -99,7 +105,7 @@ public class FuenteService implements IFuenteService{
         hechoDTO.setTitulo(hecho.getTitulo());
         hechoDTO.setCreated_at(hecho.getFechaDeCarga().toString());
         hechoDTO.setUpdated_at(hecho.getFechaActualizacion().toString());
-        hechoDTO.setRuta_fuente(hecho.getFuente().getRuta());
+        hechoDTO.setFuente_id(hecho.getFuente().getId());
         hechoDTO.setId(hecho.getId());
         hechoDTO.setDescripcion(hecho.getDescripcion());
         return hechoDTO;
@@ -113,6 +119,6 @@ public class FuenteService implements IFuenteService{
 
     @Override
     public List<Long> buscarFuentes() {
-        return fuenteRepository.findAll().stream().map(fuente -> fuente.getId()).toList();
+        return fuenteRepository.findAll().stream().map(Fuente::getId).toList();
     }
 }

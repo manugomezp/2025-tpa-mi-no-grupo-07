@@ -1,0 +1,51 @@
+package org.ServicioFrontEnd.services;
+
+import org.ServicioFrontEnd.dto.DomainDTO.ColeccionDTO;
+import org.ServicioFrontEnd.dto.DomainDTO.HechoDTO;
+import org.springframework.stereotype.Service;
+import org.springframework.web.reactive.function.client.WebClient;
+import reactor.core.publisher.Mono;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class HechoService {
+
+    private final WebClient hechoWebClient;
+
+    public HechoService(WebClient.Builder webClientBuilder) {
+        this.hechoWebClient = webClientBuilder.baseUrl("http://localhost:8001").build();
+    }
+    public Mono<List<HechoDTO>> obtenerHechosDeColeccion(
+            Long idColeccion,
+            String categoria,
+            String fechaReporteDesde,
+            String fechaReporteHasta,
+            String fechaAcontecimientoDesde,
+            String fechaAcontecimientoHasta,
+            String latitud,
+            String longitud
+    ) {
+        return hechoWebClient
+                .get()
+                .uri(uriBuilder -> uriBuilder
+                        .scheme("http")
+                        .host("localhost")
+                        .port(8001)
+                        .path("/colecciones/{identificador}/hechos")
+                        .queryParamIfPresent("categoria", Optional.ofNullable(categoria))
+                        .queryParamIfPresent("fecha_reporte_desde", Optional.ofNullable(fechaReporteDesde))
+                        .queryParamIfPresent("fecha_reporte_hasta", Optional.ofNullable(fechaReporteHasta))
+                        .queryParamIfPresent("fecha_acontecimiento_desde", Optional.ofNullable(fechaAcontecimientoDesde))
+                        .queryParamIfPresent("fecha_acontecimiento_hasta", Optional.ofNullable(fechaAcontecimientoHasta))
+                        .queryParamIfPresent("latitud", Optional.ofNullable(latitud))
+                        .queryParamIfPresent("longitud", Optional.ofNullable(longitud))
+                        .build(idColeccion)
+                )
+                .retrieve()
+                .bodyToFlux(HechoDTO.class)
+                .collectList();
+    }
+
+}

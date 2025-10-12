@@ -28,9 +28,6 @@ public class IHechoRepositoryTest {
     private IFuenteRepository fuenteRepository;
 
     @Autowired
-    private IUbicacionRepository ubicacionRepository;
-
-    @Autowired
     private IEtiquetaRepository etiquetaRepository;
 
     @Autowired
@@ -41,7 +38,6 @@ public class IHechoRepositoryTest {
             @Autowired IHechoRepository hechoRepo,
             @Autowired IEtiquetaRepository etiquetaRepo,
             @Autowired IContenidoMultimediaRepository contenidoRepo,
-            @Autowired IUbicacionRepository ubicacionRepo,
             @Autowired IFuenteRepository fuenteRepo,
             @Autowired ICategoriaRepository categoriaRepo) {
 
@@ -49,7 +45,6 @@ public class IHechoRepositoryTest {
         hechoRepo.deleteAll();
         etiquetaRepo.deleteAll();
         contenidoRepo.deleteAll();
-        ubicacionRepo.deleteAll();
         fuenteRepo.deleteAll();
         categoriaRepo.deleteAll();
     }
@@ -62,9 +57,9 @@ public class IHechoRepositoryTest {
         Fuente fuente = fuenteRepository.save(new Fuente(TipoFuente.DINAMICA, 1001L));
 
         // Ubicaciones DIFERENTES para cada hecho
-        Ubicacion ubicacion1 = ubicacionRepository.save(new Ubicacion(-34.6118, -58.4173, "Av. 9 de Julio 1"));
-        Ubicacion ubicacion2 = ubicacionRepository.save(new Ubicacion(-34.6119, -58.4174, "Av. 9 de Julio 2"));
-        Ubicacion ubicacion3 = ubicacionRepository.save(new Ubicacion(-34.6120, -58.4175, "Av. 9 de Julio 3"));
+        Ubicacion ubicacion1 = new Ubicacion(-34.6118, -58.4173, "Av. 9 de Julio 1");
+        Ubicacion ubicacion2 = new Ubicacion(-34.6119, -58.4174, "Av. 9 de Julio 2");
+        Ubicacion ubicacion3 = new Ubicacion(-34.6120, -58.4175, "Av. 9 de Julio 3");
 
         Hecho hecho1 = crearHecho(1001L, "Hecho 1", categoria, ubicacion1, fuente, false);
         Hecho hecho2 = crearHecho(1002L, "Hecho 2", categoria, ubicacion2, fuente, true);
@@ -89,7 +84,7 @@ public class IHechoRepositoryTest {
         // Given
         Categoria categoria = categoriaRepository.save(new Categoria("Accidente"));
         Fuente fuente = fuenteRepository.save(new Fuente(TipoFuente.ESTATICA, "dataset.csv"));
-        Ubicacion ubicacion = ubicacionRepository.save(new Ubicacion(-34.6000, -58.4000, "Microcentro Único"));
+        Ubicacion ubicacion = new Ubicacion(-34.6000, -58.4000, "Microcentro Único");
 
         Hecho hecho = crearHecho(2001L, "Hecho Activo", categoria, ubicacion, fuente, false);
         Hecho hechoGuardado = hechoRepository.save(hecho);

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<!-- Este template usa el layout base definido en templates/layout/base.html -->
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+    th:replace="~{layout/base :: html}">
+
+<!-- Contenido que se inyectará en el layout -->
+<div th:fragment="contenido">
+    <div class="welcome-section">
+        <h1 class="welcome-title">Bienvenido a Meta Mapa</h1>
+        <p class="welcome-subtitle">Sistema de gestión de mapeos colaborativos</p>
+    </div>
+
+    <div class="auth-buttons">
+        <button class="auth-btn ingresar-btn" onclick="location.href='/auth/login'">Ingresar</button>
+        <button class="auth-btn registrarse-btn" onclick="location.href='/auth/register'">Registrarse</button>
+    </div>
+
+    <!-- Use a real href so the browser navigates normally; also include Thymeleaf th:href for server-side rendering -->
+    <a class="continue-link" th:href="@{/visualizador/navegar-colecciones}">Si querés continuar sin iniciar sesión hace click acá</a>
+</div>
+
+</html>

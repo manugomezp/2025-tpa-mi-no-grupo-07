@@ -87,17 +87,18 @@ public class AgregadorControllerAdministrativo {
     // elija entre esos al momento de hacer la solicitud.
     @PostMapping("/colecciones/{identificador}/agregarFuente")
     public void agregarFuente(
-            @PathVariable("identificador") String idColeccion,
-            @RequestParam("idFuente") String rutaFuente){
-        Long idCole = Long.parseLong(idColeccion);
-        coleccionService.agregarFuente(idCole, rutaFuente);
+            @PathVariable("identificador") Long idColeccion,
+            @RequestParam("idFuente") Long idInterno){
+        //Long idCole = Long.parseLong(idColeccion);
+
+        coleccionService.agregarFuente(idColeccion, idInterno);
     }
     @PostMapping("/colecciones/{identificador}/eliminarFuente")
     public void eliminarFuente(
-            @PathVariable("identificador") String idColeccion,
-            @RequestParam("IdFuente") String rutaFuente){
-        Long idCole = Long.parseLong(idColeccion);
-        coleccionService.eliminarFuente(idCole, rutaFuente);
+            @PathVariable("identificador") Long idColeccion,
+            @RequestParam("IdFuente") Long idInterno){
+        //Long idCole = Long.parseLong(idColeccion);
+        coleccionService.eliminarFuente(idColeccion, idInterno);
     }
 
 
@@ -113,11 +114,6 @@ public class AgregadorControllerAdministrativo {
         serviceSolicitudEliminacion.rechazarSolicitud(Long.valueOf(idSolicitud));
     }
 
-    // ENDPOINT PARA EL SERVICIO DE ESTADÍSTICAS
-    @GetMapping("/estadisticas/colecciones")
-    public List<ColeccionHechosDTO> enviarColeccionesYHechos(){
-       return aServiceEstadisticas.devolerColeccionesConHechos();
-    }
 
 
 

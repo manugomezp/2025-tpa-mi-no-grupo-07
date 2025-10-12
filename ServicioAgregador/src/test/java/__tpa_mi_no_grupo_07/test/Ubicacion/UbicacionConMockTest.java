@@ -29,6 +29,15 @@ class UbicacionConMockTest {
         Ubicacion ub = new Ubicacion(40.7128, -74.0060); // Nueva York
         assertEquals("Desconocida",ub.getProvincia());
     }
+    @Test
+    @DisplayName("Debería manejar excepciones de la API correctamente")
+    void testManejoExcepcionesAPI() {
+        // Coordenadas que probablemente causen error en la API
+        Ubicacion ub = new Ubicacion(999.999, 999.999);
+
+        // Debería caer en el fallback y retornar "Desconocida"
+        assertEquals("Desconocida",ub.getProvincia());
+    }
 
 
 }

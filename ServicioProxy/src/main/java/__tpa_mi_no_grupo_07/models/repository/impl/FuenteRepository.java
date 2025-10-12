@@ -8,6 +8,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicLong;
 
+import org.springframework.stereotype.Repository;
+
+
+@Repository
 public class FuenteRepository implements IFuenteRepository {
 
   private List<Fuente> fuentes;

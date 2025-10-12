@@ -10,11 +10,11 @@ import java.util.List;
 public class HechoInputDTO {
 
     private Long idInterno;
+    private String coleccion;
     private String titulo;
     private String descripcion;
+    private String provincia;
     private String categoria;
-    private Double latitud;
-    private Double longitud;
     private LocalDateTime fechaDelHecho;
     private LocalDateTime fechaDeCarga;
     private LocalDateTime fechaDeActualizacion;
