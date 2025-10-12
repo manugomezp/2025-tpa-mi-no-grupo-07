@@ -16,8 +16,13 @@ public abstract class CriterioPertenencia {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column
+    protected String descripcion;
+
 
     abstract public List<Hecho> cumpleCriterio(List<Hecho> hechos);
 
     abstract public Boolean cumpleCriterio(Hecho hecho);
+
+    abstract public void aniadirDescripcion();
 }

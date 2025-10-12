@@ -10,10 +10,9 @@ public class ColeccionOutputDTO {
     private List<String> hechos; //LISTA DE TITULOS, SACAR DE NO SER NECESARIO
     private String titulo;
     private String descripcion;
-    //
-    private String criterioDePertenencia;
+    private List<String> criterioDePertenencia;
 
-    public ColeccionOutputDTO(Long id,List<String> hechos, String titulo, String descripcion, String criterioDePertenencia) {
+    public ColeccionOutputDTO(Long id, String titulo , List<String> hechos, String descripcion, List<String> criterioDePertenencia) {
         this.id = id;
         this.hechos = hechos;
         this.titulo = titulo;
