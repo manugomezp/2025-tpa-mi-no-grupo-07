@@ -37,7 +37,7 @@ public class LoginController {
         boolean loginExitoso = true; //webApiCallerService.login(usuario, contrasena);
 
         if (loginExitoso) {
-            return "compartidas/NavegarColecciones"; // Redirige a la página principal si el login es exitoso
+            return "compartidas/PaginaPrincipal"; // Redirige a la página principal si el login es exitoso
         } else {
             return "compartidas/InicioSesion"; // Vuelve a mostrar el login si falla
         }

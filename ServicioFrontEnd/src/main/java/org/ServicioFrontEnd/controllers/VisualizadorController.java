@@ -19,9 +19,6 @@ public class VisualizadorController {
 @Autowired
 ColeccionService coleccionService;
 
-    public VisualizadorController(WebApiCallerService webApiCallerService) {
-        this.webApiCallerService = webApiCallerService;
-    }
 
     @GetMapping("/navegar-colecciones")
     public String showMainPage() {
@@ -36,6 +33,12 @@ ColeccionService coleccionService;
 
         // model.addAttribute("colecciones", colecciones);
         throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+    @GetMapping("/hechos-en-mapa")
+    public String showHechosEnMapa() {
+        // Return the main page template (templates/compartidas/HechosEnMapa.html)
+        return "compartidas/HechosEnMapa";
     }
 
 }
