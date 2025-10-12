@@ -19,7 +19,8 @@ public class VisualizadorController {
 
     @GetMapping("/navegar-colecciones")
     public String showMainPage() {
-        return "/compartidas/NavegarColecciones"; // Return the main page template (templates/compartidas/NavegarColecciones.html)
+        // Return the main page template (templates/compartidas/NavegarColecciones.html)
+        return "compartidas/NavegarColecciones";
     }
 
     @GetMapping("/obtener-colecciones")
