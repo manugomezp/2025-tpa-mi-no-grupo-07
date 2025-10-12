@@ -25,14 +25,14 @@ public class Ubicacion {
     public Ubicacion(Double latitud, Double longitud) {
         this.latitud = latitud;
         this.longitud = longitud;
-        this.provincia = obtenerProvincia(latitud, longitud, true);
+        obtenerProvincia(latitud, longitud, true);
     }
 
     public Ubicacion(Double latitud, Double longitud, String referencia) {
         this.latitud = latitud;
         this.longitud = longitud;
         this.referencia = referencia;
-        this.provincia = obtenerProvincia(latitud, longitud, true);
+        obtenerProvincia(latitud, longitud, true);
     }
 
     // Y en el constructor que acepta provincia, asegurar que nunca sea null
@@ -43,22 +43,21 @@ public class Ubicacion {
         this.provincia = (provincia != null && !provincia.trim().isEmpty()) ? provincia : "Desconocida";
     }
 
-    private String obtenerProvincia(Double lat, Double lon, boolean usarAPI) {
+    private void obtenerProvincia(Double lat, Double lon, boolean usarAPI) {
         if (lat == null || lon == null) {
-            return "Desconocida";
+            this.provincia = "Desconocida";
         }
         if (usarAPI) {
             try {
                 String provinciaAPI = obtenerProvinciaDesdeCoordenadas(lat, lon);
                 if (provinciaAPI != null && !provinciaAPI.isEmpty()) {
-                    return provinciaAPI;
+                    this.provincia = provinciaAPI;
                 }
             } catch (Exception e) {
                 System.err.println("API no disponible, usando método aproximado");
+                this.provincia = obtenerProvinciaAproximada(lat, lon);
             }
         }
-
-        return obtenerProvinciaAproximada(lat, lon);
     }
 
     private String obtenerProvinciaDesdeCoordenadas(Double lat, Double lon) throws Exception {
@@ -87,7 +86,7 @@ public class Ubicacion {
         in.close();
         conn.disconnect();
 
-        JSONObject obj = new JSONObject(content.toString());
+        JSONObject obj = new JSONObject(content);
         JSONObject ubicacion = obj.optJSONObject("ubicacion");
         if (ubicacion != null) {
             JSONObject provinciaObj = ubicacion.optJSONObject("provincia");
