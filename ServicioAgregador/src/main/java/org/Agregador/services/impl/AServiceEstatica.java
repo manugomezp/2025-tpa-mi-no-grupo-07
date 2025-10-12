@@ -13,6 +13,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
+import java.util.Collections;
 import java.util.List;
 
 
@@ -30,17 +31,43 @@ public class AServiceEstatica implements IAServiceEstatica {
 
 
     @Override
+//    public Mono<List<HechoEstaticoDTO>> obtenerHechosEstatica() {
+//        return estaticaWebClient
+//                .get()
+//                .uri("http://localhost:8020/hechos/estatica")
+//                .retrieve()
+//                .bodyToFlux(HechoEstaticoDTO.class)
+//             //   .doOnNext(dto -> System.out.println("Recibido: " + dto.getId()))
+//                .collectList();
+//    }
+
     public Mono<List<HechoEstaticoDTO>> obtenerHechosEstatica() {
         return estaticaWebClient
                 .get()
                 .uri("http://localhost:8020/hechos/estatica")
                 .retrieve()
                 .bodyToFlux(HechoEstaticoDTO.class)
-             //   .doOnNext(dto -> System.out.println("Recibido: " + dto.getId()))
-                .collectList();
+                .collectList()
+//                .doOnSubscribe(sub -> System.out.println("Intentando conectar al servicio de hechos estáticos..."))
+//                doOnError(ex -> System.err.println("⚠️ Error al conectar con hechos estáticos: " + ex.getMessage()))
+                .onErrorResume(ex -> {
+                    // Manejo controlado del error: devuelvo lista vacía
+                    System.err.println("Servicio de hechos estáticos no disponible, devolviendo lista vacía.");
+                    return Mono.just(Collections.emptyList());
+                });
     }
 
     @Override
+//    public Mono<Void> enviarFuentes(List<NombreFuenteODTO> nombres_fuentes) {
+//        return estaticaWebClient
+//                .post()
+//                .uri("http://localhost:8020/fuentes")
+//                .bodyValue(nombres_fuentes)
+//                .retrieve()
+//                .bodyToFlux(Long.class)
+//                .collectList()
+//                .flatMap(listaDeIds ->asignarIdExterno(listaDeIds, nombres_fuentes));
+//    }
     public Mono<Void> enviarFuentes(List<NombreFuenteODTO> nombres_fuentes) {
         return estaticaWebClient
                 .post()
@@ -49,7 +76,13 @@ public class AServiceEstatica implements IAServiceEstatica {
                 .retrieve()
                 .bodyToFlux(Long.class)
                 .collectList()
-                .flatMap(listaDeIds ->asignarIdExterno(listaDeIds, nombres_fuentes));
+                .flatMap(listaDeIds -> asignarIdExterno(listaDeIds, nombres_fuentes))
+//                .doOnSubscribe(sub -> System.out.println("Intentando enviar fuentes al servicio externo..."))
+//                .doOnError(ex -> System.err.println("⚠️ Error al enviar fuentes: " + ex.getMessage()))
+                .onErrorResume(ex -> {
+                    System.err.println("No se pudo conectar con el servicio de fuentes. Se omite el envío.");
+                    return Mono.empty();
+                });
     }
 
 
@@ -61,7 +94,7 @@ public class AServiceEstatica implements IAServiceEstatica {
     }
 
     public void guardarPorIdExterno(Long id, NombreFuenteODTO  nombre) {
-       Fuente fuente = fuenteRepository.findFuenteById(id, TipoFuente.ESTATICA);
+       Fuente fuente = fuenteRepository.findFuenteByNombre(nombre.getNombre(), TipoFuente.ESTATICA);
        if(fuente != null){
            fuente.setIdExterno(id);
            fuenteRepository.save(fuente);

@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 
+import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -20,17 +21,31 @@ public class AServiceDinamica implements IAServiceDinamica {
 
 
     @Override
+//    public Mono<List<HechoDinamicoDTO>> obtenerHechosDinamica() {
+//        System.out.println(">>> Iniciando request a dinamica");
+//        return dinamicaWebClient
+//                .get()
+//                .uri("http://localhost:8030/hechos/dinamica")
+//                .retrieve()
+//                .bodyToFlux(HechoDinamicoDTO.class)
+//                .doOnSubscribe(sub -> System.out.println(">>> Suscripción iniciada"))
+//                .doOnError(err -> System.err.println(">>> ERROR al consumir dinamica: " + err.getMessage()))
+//                //.doOnNext(dto -> System.out.println("Recibido: " + dto.getId()))
+//                .collectList();
+//    }
     public Mono<List<HechoDinamicoDTO>> obtenerHechosDinamica() {
-        System.out.println(">>> Iniciando request a dinamica");
         return dinamicaWebClient
                 .get()
                 .uri("http://localhost:8030/hechos/dinamica")
                 .retrieve()
                 .bodyToFlux(HechoDinamicoDTO.class)
-                .doOnSubscribe(sub -> System.out.println(">>> Suscripción iniciada"))
-                .doOnError(err -> System.err.println(">>> ERROR al consumir dinamica: " + err.getMessage()))
-                //.doOnNext(dto -> System.out.println("Recibido: " + dto.getId()))
-                .collectList();
+                .collectList()
+//                .doOnSubscribe(sub -> System.out.println("Intentando conectar al servicio de hechos estáticos..."))
+//                .doOnError(ex -> System.err.println("⚠️ Error al conectar con hechos estáticos: " + ex.getMessage()))
+                .onErrorResume(ex -> {
+                    System.err.println("Servicio de hechos dinámicos no disponible, devolviendo lista vacía.");
+                    return Mono.just(Collections.emptyList());
+                });
     }
 
     @Override
