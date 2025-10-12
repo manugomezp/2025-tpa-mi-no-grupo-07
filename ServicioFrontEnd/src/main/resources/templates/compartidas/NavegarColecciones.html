@@ -94,12 +94,7 @@
                                  data-frecuencia=${coleccion.frecuenciaActualizacion},
                                  data-popularidad=${coleccion.nivelPopularidad}">
 
-                        <div class="collection-icon">
-                            <img th:src="@{/assets/icons/}+${coleccion.categoria.icono}+'.svg'"
-                                 th:alt="${coleccion.categoria.nombre}"
-                                 class="icon-img"
-                                 onerror="this.src='/assets/icons/default.svg'">
-                        </div>
+                        
 
                         <h3 class="collection-name" th:text="${coleccion.nombre}">Nombre colección</h3>
 
@@ -301,5 +296,7 @@
     });
     /*]]>*/
 </script> -->
+
 </body>
+
 </html>

@@ -9,6 +9,7 @@ import java.util.List;
 public class HechoOutputDTO {
 
     private Long id;
+    private Long idUsuario;
     private String titulo;
     private String descripcion;
     private String categoria;

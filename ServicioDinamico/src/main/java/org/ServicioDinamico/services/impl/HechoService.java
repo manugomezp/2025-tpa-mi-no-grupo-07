@@ -39,6 +39,7 @@ public class HechoService implements IHechoService {
         String descrp = creacionHechoInputDTO.getDescripcion();
         Ubicacion ubicacion = new Ubicacion(creacionHechoInputDTO.getLatitud(), creacionHechoInputDTO.getLongitud());
         LocalDateTime fecha_del_hecho =creacionHechoInputDTO.getFechaDelHecho();
+        Long idUsuario = creacionHechoInputDTO.getIdUsuario();
 
         Categoria categoria = categoriaRepository.findById(creacionHechoInputDTO.getCategoriaId())
                 .orElseThrow(() -> new RuntimeException("Categoría no encontrada"));
@@ -48,7 +49,7 @@ public class HechoService implements IHechoService {
                 .map(this::mapperContenidoMultimedia)
                 .toList();
 
-        Hecho hecho = new Hecho(titulo, descrp, categoria,contenidosMultimedia , ubicacion, TipoOrigen.CARGA_CONTRIBUYENTE, fecha_del_hecho);
+        Hecho hecho = new Hecho(titulo, descrp, categoria,contenidosMultimedia , ubicacion, TipoOrigen.CARGA_CONTRIBUYENTE, fecha_del_hecho, idUsuario);
         hechosRepository.save(hecho);
     }
 
@@ -126,6 +127,7 @@ public class HechoService implements IHechoService {
         public HechoOutputDTO hechoToDTO(Hecho hecho){
             HechoOutputDTO dto = new HechoOutputDTO();
             dto.setId(hecho.getId());
+            dto.setIdUsuario(hecho.getIdUsuario());
             dto.setTitulo(hecho.getTitulo());
             dto.setDescripcion(hecho.getDescripcion());
 
@@ -163,6 +165,10 @@ public class HechoService implements IHechoService {
             System.out.println(">>> CANTIDAD HECHO X OUTPUT DTO EN SERVICE " + hechosRepository.buscarATodos().stream().map(this::hechoToDTO).toList().size());
             System.out.println(">>> ID HECHO X OUTPUT DTO EN SERVICE " + hechosRepository.buscarATodos().stream().map(this::hechoToDTO).toList().get(0).getId());
             return hechosRepository.buscarATodos().stream().map(this::hechoToDTO).toList();
+        }
+        @Override
+        public List<HechoOutputDTO> devolverHechosEditables(Long idUsuario){
+            return hechosRepository.buscarPorUsuario(idUsuario).stream().map(this::hechoToDTO).toList();
         }
 
 

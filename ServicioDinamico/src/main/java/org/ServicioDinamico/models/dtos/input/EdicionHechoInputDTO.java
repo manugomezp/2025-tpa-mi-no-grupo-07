@@ -11,7 +11,7 @@ import java.util.List;
 public class EdicionHechoInputDTO {
     
     // ToDo completar cuando este el controller
-    private long id;
+    private Long id;
     private String titulo;
     private String descripcion;
     private Long categoriaId;

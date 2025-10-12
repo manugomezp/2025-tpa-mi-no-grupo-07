@@ -16,6 +16,7 @@ public interface IHechoService {
     List<HechoOutputDTO> devolverHechos();
     List<HechoOutputDTO> obtenerHechosPendientesDeValidacion();
     void eliminarHecho(Long hecho_id);
+    List<HechoOutputDTO> devolverHechosEditables(Long idUsuario);
 
 }
 

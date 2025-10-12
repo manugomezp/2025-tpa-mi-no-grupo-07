@@ -74,6 +74,7 @@ public class Hecho {
     @Enumerated(EnumType.STRING)
     @Column
     private Set<TipoConsenso> tipoConsensos; //SET DADO QUE UN MISMO CONSENSO NO PUEDE APARECER DOS VECES
+    // TODO el hecho debe conocer el id del usuario que lo cargó en el caso de que provenga de una fuente dinámica
 
 
     // CONSTRUCTOR PARA HECHO PROXY

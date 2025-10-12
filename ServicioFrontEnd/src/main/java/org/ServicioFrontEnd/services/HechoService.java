@@ -1,6 +1,5 @@
 package org.ServicioFrontEnd.services;
 
-import org.ServicioFrontEnd.dto.DomainDTO.ColeccionDTO;
 import org.ServicioFrontEnd.dto.DomainDTO.HechoDTO;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -19,6 +18,7 @@ public class HechoService {
     }
     public Mono<List<HechoDTO>> obtenerHechosDeColeccion(
             Long idColeccion,
+            String modoNavegacion,
             String categoria,
             String fechaReporteDesde,
             String fechaReporteHasta,
@@ -34,6 +34,7 @@ public class HechoService {
                         .host("localhost")
                         .port(8001)
                         .path("/colecciones/{identificador}/hechos")
+                        .queryParamIfPresent("modoNav", Optional.ofNullable(modoNavegacion))
                         .queryParamIfPresent("categoria", Optional.ofNullable(categoria))
                         .queryParamIfPresent("fecha_reporte_desde", Optional.ofNullable(fechaReporteDesde))
                         .queryParamIfPresent("fecha_reporte_hasta", Optional.ofNullable(fechaReporteHasta))

@@ -74,6 +74,11 @@ public class AgregadorControllerPublico {
         iaServiceSolicitudEliminacion.recibirSolicitud(solicitudInputDTO);
     }
 
+    @GetMapping("/hechos/{id}")
+    public HechoOutputDTO obtenerDetallesHecho(@PathVariable Long id){
+        return this.hechoService.mostrarHecho(id);
+    }
+
 
 
     

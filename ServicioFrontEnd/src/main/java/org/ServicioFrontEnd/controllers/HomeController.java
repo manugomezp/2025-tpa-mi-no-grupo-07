@@ -19,6 +19,10 @@ public class HomeController {
         // TODO: populate model with data needed by the home layout when implemented
         return "compartidas/Index"; // Return the Index template (templates/compartidas/Index.html)
     }
+    @GetMapping("/legal")
+    public String legal() {
+        return "compartidas/InfoLegalPrivacidad";
+    }
 
     @GetMapping("/error")
     public String notFound(Model model) {

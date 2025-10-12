@@ -21,6 +21,6 @@ public class CreacionHechoInputDTO {
     private LocalDateTime fechaDelHecho;
     private List<String> etiquetas;
 
-
+    private Long idUsuario;
 
 }

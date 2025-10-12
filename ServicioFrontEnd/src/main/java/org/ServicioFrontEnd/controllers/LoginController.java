@@ -1,23 +1,22 @@
 package org.ServicioFrontEnd.controllers;
 
+import org.ServicioFrontEnd.dto.LoginInputDTO;
+import org.ServicioFrontEnd.services.GestionUsuariosApiService;
 import org.ServicioFrontEnd.services.internal.WebApiCallerService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PostAuthorize;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/auth")
 public class LoginController {
 
-    private final WebApiCallerService webApiCallerService;
-
-    public LoginController(WebApiCallerService webApiCallerService) {
-        this.webApiCallerService = webApiCallerService;
-    }
+    @Autowired
+    GestionUsuariosApiService gestionUsuariosApiService;
 
     @GetMapping("/login")
     public String showLoginPage() {
@@ -31,13 +30,15 @@ public class LoginController {
 
     @PostMapping("/send-login")
     public String handleLogin(
-            @RequestParam("usuario") String usuario,
-            @RequestParam("contrasena") String contrasena) {
+            @ModelAttribute("loginRequest") LoginInputDTO loginRequest,
+            BindingResult bindingResult,
+            Model model,
+            RedirectAttributes redirectAttributes) {
         // Envía los datos de login al servicio de autenticación
         boolean loginExitoso = true; //webApiCallerService.login(usuario, contrasena);
 
         if (loginExitoso) {
-            return "compartidas/PaginaPrincipal"; // Redirige a la página principal si el login es exitoso
+            return "/compartidas/PaginaPrincipal"; // Redirige a la página principal si el login es exitoso
         } else {
             return "compartidas/InicioSesion"; // Vuelve a mostrar el login si falla
         }

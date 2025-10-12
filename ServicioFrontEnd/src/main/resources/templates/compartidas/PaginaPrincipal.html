@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      th:replace="base :: layout(~{::title}, ~{::link}, ~{::section})">
+      th:replace="~{layout/base :: html}">
 <head>
     <title th:text="${titulo} + ' - Meta Mapa'">Meta Mapa</title>
     <link rel="stylesheet" href="../../static/css/PaginaPrincipal.css"> <!-- CAMBIAR A DINAMICO CUANDO PROBEMOS CON SPRINGBOOT -->
@@ -9,6 +8,7 @@
 </head>
 
 <body>
+<div th:fragment="contenido">
 <section>
     <div class="main-container">
         <div class="main-header">
@@ -22,7 +22,7 @@
                 <div class="action-icon"><i class="fas fa-folder-open"></i></div>
                 <h3>Navegar Colecciones</h3>
                 <p>Explora todas las colecciones disponibles</p>
-                <a th:href="@{/colecciones}" class="action-btn">Ver Colecciones</a>
+                <a th:href="@{/visualizador/obtener-colecciones}" class="action-btn">Ver Colecciones</a>
             </div>
 
             <div class="action-card">
@@ -79,5 +79,6 @@
         </div>
     </div>
 </section>
+</div>
 </body>
 </html>

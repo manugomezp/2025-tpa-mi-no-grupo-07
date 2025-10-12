@@ -69,8 +69,10 @@ public class Hecho {
     @Column(name="procesado")
     private Boolean procesado;
 
+    @Column(name="idUsuario")
+    private Long idUsuario;
 
-    public Hecho(Long id, String titulo, String descripcion, Categoria categoria,List<ContenidoMultimedia> contenidosMultimedia, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga) {
+    public Hecho(Long id, String titulo, String descripcion, Categoria categoria,List<ContenidoMultimedia> contenidosMultimedia, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, Long idUsuario) {
         this.id = id;
         this.titulo = titulo;
         this.descripcion = descripcion;
@@ -85,9 +87,9 @@ public class Hecho {
         this.validado = false;
         this.eliminado = false;
         this.procesado = false;
-
+        this.idUsuario = idUsuario;
     }
-    public Hecho(Long id, String titulo, String descripcion, Categoria categoria, List<ContenidoMultimedia> contenidosMultimedia, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho) {
+    public Hecho(Long id, String titulo, String descripcion, Categoria categoria, List<ContenidoMultimedia> contenidosMultimedia, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, Long idUsuario) {
         this.id = id;
         this.titulo = titulo;
         this.descripcion = descripcion;
@@ -102,8 +104,9 @@ public class Hecho {
         this.validado = false;
         this.eliminado = false;
         this.procesado = false;
+        this.idUsuario = idUsuario;
     }
-    public Hecho(String titulo, String descripcion, Categoria categoria,List<ContenidoMultimedia> contenidosMultimedia,  Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho) {
+    public Hecho(String titulo, String descripcion, Categoria categoria,List<ContenidoMultimedia> contenidosMultimedia,  Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, Long idUsuario) {
         this.id = null;
         this.titulo = titulo;
         this.descripcion = descripcion;
@@ -118,6 +121,7 @@ public class Hecho {
         this.validado = false;
         this.eliminado = false;
         this.procesado = false;
+        this.idUsuario = idUsuario;
     }
 
     // CONSTRUCTOR PARA TESTEO CON AGREGADOR

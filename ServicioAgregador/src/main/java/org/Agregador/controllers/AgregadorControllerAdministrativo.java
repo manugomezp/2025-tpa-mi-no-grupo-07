@@ -50,28 +50,28 @@ public class AgregadorControllerAdministrativo {
     public void actualizarColeccion(@RequestBody ColeccionInputDTO coleccionInputDTO, @PathVariable String identificador) {
         coleccionService.actualizarColeccion(coleccionInputDTO);
     }
+//
+//    @GetMapping("/colecciones")
+//    public List<ColeccionOutputDTO> obtenerColeccion() {
+//       return coleccionService.devuelveColeccionesDisponibles();
+//    }
 
-    @GetMapping("/colecciones")
-    public List<ColeccionOutputDTO> obtenerColeccion() {
-       return coleccionService.devuelveColeccionesDisponibles();
-    }
 
-
-    @GetMapping("/colecciones/{identificador}/hechosAdmin")
-    public List<HechoOutputDTO> obtenerHechosDeColeccion(
-            @PathVariable("identificador") String idColeccion,
-            @RequestParam(required = false) String categoria,
-            @RequestParam(required = false) String fecha_reporte_desde,
-            @RequestParam(required = false) String fecha_reporte_hasta,
-            @RequestParam(required = false) String fecha_acontecimiento_desde,
-            @RequestParam(required = false) String fecha_acontecimiento_hasta,
-            @RequestParam(required = false) String latitud,
-            @RequestParam(required = false) String longitud
-    ) {
-        QueryParamsHechoInputDTO params = new QueryParamsHechoInputDTO(categoria, fecha_reporte_desde, fecha_reporte_hasta, fecha_acontecimiento_desde, fecha_acontecimiento_hasta, latitud, longitud);
-        long id = Long.parseLong(idColeccion);
-        return coleccionService.filtrarHechosDeColeccion(id, params);
-    }
+//    @GetMapping("/colecciones/{identificador}/hechosAdmin")
+//    public List<HechoOutputDTO> obtenerHechosDeColeccion(
+//            @PathVariable("identificador") String idColeccion,
+//            @RequestParam(required = false) String categoria,
+//            @RequestParam(required = false) String fecha_reporte_desde,
+//            @RequestParam(required = false) String fecha_reporte_hasta,
+//            @RequestParam(required = false) String fecha_acontecimiento_desde,
+//            @RequestParam(required = false) String fecha_acontecimiento_hasta,
+//            @RequestParam(required = false) String latitud,
+//            @RequestParam(required = false) String longitud
+//    ) {
+//        QueryParamsHechoInputDTO params = new QueryParamsHechoInputDTO(categoria, fecha_reporte_desde, fecha_reporte_hasta, fecha_acontecimiento_desde, fecha_acontecimiento_hasta, latitud, longitud);
+//        long id = Long.parseLong(idColeccion);
+//        return coleccionService.filtrarHechosDeColeccion(id, params);
+//    }
 
 
     @PostMapping("/colecciones/{identificador}/cambiarConsenso")

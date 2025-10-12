@@ -28,5 +28,8 @@ public interface IHechoRepository extends JpaRepository<Hecho, Long> {
     @Transactional
     @Query("UPDATE Hecho h SET h.eliminado = true WHERE h.id = :hecho_id")
     void borrarPorID(Long hecho_id);
+    // Buscar hechos por idUsuario con query personalizada
+    @Query("SELECT h FROM Hecho h WHERE h.idUsuario = :idUsuario AND h.eliminado = false")
+    List<Hecho> buscarPorUsuario(Long idUsuario);
 
 }

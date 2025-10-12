@@ -1,0 +1,29 @@
+package org.ServicioFrontEnd.services;
+
+import org.ServicioFrontEnd.dto.DomainDTO.ColeccionDTO;
+import org.ServicioFrontEnd.dto.DomainDTO.SolicitudEliminacionDTO;
+import org.springframework.stereotype.Service;
+import org.springframework.web.reactive.function.client.WebClient;
+import reactor.core.publisher.Mono;
+
+import java.util.List;
+
+@Service
+public class SolicitudEliminacionService {
+    private final WebClient solicitudWebClient;
+
+    public SolicitudEliminacionService(WebClient.Builder webClientBuilder) {
+        this.solicitudWebClient = webClientBuilder.baseUrl("http://localhost:8001").build();
+    }
+
+    public Mono<List<SolicitudEliminacionDTO>> obtenerSolicitudes(){
+        return solicitudWebClient
+                .get()
+                .uri("http://localhost:8001/solicitud")
+                .retrieve()
+                .bodyToFlux(SolicitudEliminacionDTO.class)
+                .collectList();
+    }
+
+
+}

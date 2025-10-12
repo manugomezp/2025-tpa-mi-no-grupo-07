@@ -20,7 +20,6 @@ public class CriterioTitulo extends CriterioPertenencia {
   private String titulo;
 
 
-
   public CriterioTitulo(String titulo) {
     this.titulo = titulo;
   }
@@ -36,4 +35,9 @@ public class CriterioTitulo extends CriterioPertenencia {
   public Boolean cumpleCriterio(Hecho hecho) {
     return hecho.getTitulo().equals(this.titulo);
   }
+
+    @Override
+    public void aniadirDescripcion() {
+        this.descripcion = "Titulo " +  this.titulo;
+    }
 }
