@@ -80,20 +80,23 @@ public class SeederService implements CommandLineRunner {
         // Crear usuario admin
         Usuario admin = new Usuario();
         admin.setNombre("Administrador");
+        admin.setApellido("Sistema");
         admin.setNombreDeUsuario("admin");
         admin.setContrasenia(passwordEncoder.encode("admin123"));
         admin.setRol(rolAdmin);
 
         // Crear primer contribuyente
         Usuario contrib1 = new Usuario();
-        contrib1.setNombre("Juan Pérez");
+        contrib1.setNombre("Juan");
+        contrib1.setApellido("Pérez");
         contrib1.setNombreDeUsuario("juan");
         contrib1.setContrasenia(passwordEncoder.encode("juan123"));
         contrib1.setRol(rolContribuyente);
 
         // Crear segundo contribuyente
         Usuario contrib2 = new Usuario();
-        contrib2.setNombre("María García");
+        contrib2.setNombre("María");
+        contrib2.setApellido("García");
         contrib2.setNombreDeUsuario("maria");
         contrib2.setContrasenia(passwordEncoder.encode("maria123"));
         contrib2.setRol(rolContribuyente);

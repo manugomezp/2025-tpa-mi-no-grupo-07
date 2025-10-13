@@ -5,9 +5,12 @@ import io.jsonwebtoken.Jwts;
 import lombok.RequiredArgsConstructor;
 import org.GestoDeUsuarios.dto.AuthResponseDTO;
 import org.GestoDeUsuarios.dto.RefreshRequest;
+import org.GestoDeUsuarios.dto.RegistroUsuarioDTO;
 import org.GestoDeUsuarios.dto.TokenResponse;
 import org.GestoDeUsuarios.dto.UserRolesPermissionsDTO;
+import org.GestoDeUsuarios.models.entities.Usuario;
 import org.GestoDeUsuarios.services.LoginService;
+import org.GestoDeUsuarios.services.SingUpService;
 import org.GestoDeUsuarios.utils.JwtUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,6 +29,22 @@ public class AuthController {
 
     private static final Logger log = LoggerFactory.getLogger(AuthController.class);
     private final LoginService loginService;
+    private final SingUpService singUpService;
+
+    @PostMapping("/registro")
+    public ResponseEntity<AuthResponseDTO> registroApi(@RequestBody RegistroUsuarioDTO registroDTO) {
+        try {
+            AuthResponseDTO response = singUpService.registrarUsuario(registroDTO);
+            log.info("Nuevo usuario registrado: {}", registroDTO.getUsername());
+            return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        } catch (IllegalArgumentException e) {
+            log.warn("Error de validación en registro: {}", e.getMessage());
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+        } catch (Exception e) {
+            log.error("Error al registrar usuario", e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
 
     @PostMapping
     public ResponseEntity<AuthResponseDTO> loginApi(@RequestBody Map<String, String> credentials) {

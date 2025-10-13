@@ -18,6 +18,12 @@ public class Usuario {
     @Column(nullable = false)
     private String nombre;
 
+    @Column(nullable = false)
+    private String apellido;
+
+    @Column(name = "fecha_nacimiento")
+    private String fechaNacimiento;
+
     @Column(nullable = false, unique = true)
     private String nombreDeUsuario;
 
