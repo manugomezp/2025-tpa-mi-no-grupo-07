@@ -81,9 +81,8 @@ public class HechoService {
                 .bodyToFlux(HechoDTO.class)
                 .collectList();
     }
-    public Flux<HechoDTO> obtenerDetalleHecho(
-            Long idHecho
-    ) {
+
+    public Mono<HechoDTO> obtenerDetalleHecho(Long idHecho) {
         return hechoWebClient
                 .get()
                 .uri(uriBuilder -> uriBuilder
@@ -91,10 +90,10 @@ public class HechoService {
                         .host("localhost")
                         .port(8001)
                         .path("/hechos/{identificador}")
-                        .build(idHecho) //TODO ESTO ESTA BIEN?
+                        .build(idHecho)
                 )
                 .retrieve()
-                .bodyToFlux(HechoDTO.class);
+                .bodyToMono(HechoDTO.class);
     }
 
 }
