@@ -9,6 +9,7 @@
     <link rel="stylesheet" th:href="@{/css/base.css}">
     <link rel="stylesheet" th:href="@{/css/PaginaPrincipal.css}">
     <link rel="stylesheet" th:href="@{/css/InicioSesion.css}">
+    <link rel="stylesheet" th:href="@{/css/Registrarse.css}">
     <link rel="stylesheet" th:href="@{/css/NavegarColecciones.css}">
     <link rel="stylesheet" th:href="@{/css/HechosEnMapa.css}">
     <link rel="stylesheet" th:href="@{/css/legal.css}">
@@ -25,10 +26,10 @@
     <div class="header-right">
             <!-- Usuarios NO autenticados (sin dialecto de seguridad) -->
             <div sec:authorize="!isAuthenticated()">
-                <button class="login-btn" onclick="location.href='/login'">
+                <button class="login-btn" th:onclick="|location.href='@{/auth/login}'|">
                     <i class="fas fa-user"></i> Iniciar Sesión
                 </button>
-                <button class="register-btn" onclick="location.href='/registro'">Registrarse</button>
+                <button class="register-btn" th:onclick="|location.href='@{/auth/register}'|">Registrarse</button>
             </div>
 
             <!-- Usuarios autenticados con rol CONTRIBUYENTE (usando isUserInRole) -->
