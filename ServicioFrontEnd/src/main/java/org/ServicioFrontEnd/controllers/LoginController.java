@@ -28,6 +28,7 @@ public class LoginController {
         return "compartidas/Registrarse"; // Return the register template (templates/compartidas/Registrarse.html)
     }
 
+
     @PostMapping("/send-login")
     public String handleLogin(
             @ModelAttribute("loginRequest") LoginInputDTO loginRequest,
