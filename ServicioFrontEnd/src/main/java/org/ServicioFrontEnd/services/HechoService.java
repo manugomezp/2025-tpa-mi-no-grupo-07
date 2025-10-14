@@ -51,7 +51,7 @@ public class HechoService {
                 .bodyToFlux(HechoDTO.class)
                 .collectList();
     }
-    //TODO REVISAR ESTO
+
     public Mono<List<HechoDTO>> obtenerHechos(
             String categoria,
             String fechaReporteDesde,
@@ -95,5 +95,4 @@ public class HechoService {
                 .retrieve()
                 .bodyToMono(HechoDTO.class);
     }
-
 }
