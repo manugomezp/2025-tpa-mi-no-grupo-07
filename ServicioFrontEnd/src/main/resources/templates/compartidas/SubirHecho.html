@@ -10,11 +10,6 @@
 </head>
 
 <body>
-<script>
-    <!-- Leaflet JS -->
-    <script src="https://unpkg.com/leaflet/dist/leaflet.js"><\/script>
-</script>
-
 <section>
     <div class="main-container">
         <div class="content-wrapper">
@@ -24,23 +19,37 @@
                     <p class="page-subtitle">Comparte un nuevo hecho con la comunidad</p>
                 </div>
 
-                <form class="upload-form" id="uploadForm">
+                <!-- Mostrar mensajes de éxito/error -->
+                <div th:if="${success}" class="alert alert-success">
+                    <i class="fas fa-check-circle"></i>
+                    <span th:text="${success}"></span>
+                </div>
+                <div th:if="${error}" class="alert alert-error">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span th:text="${error}"></span>
+                </div>
+
+                <form class="upload-form" th:action="@{/hechos}" th:object="${hechoDTO}" method="post" id="uploadForm">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
                     <div class="form-section">
                         <div class="form-group">
-                            <label for="fact-title">Título <span class="required">(*)</span></label>
-                            <input type="text" id="fact-title" placeholder="Ingresa un título descriptivo" required>
+                            <label for="titulo">Título <span class="required">(*)</span></label>
+                            <input type="text" id="titulo" th:field="*{titulo}"
+                                   placeholder="Ingresa un título descriptivo" required>
                         </div>
 
                         <div class="form-group">
-                            <label for="fact-description">Descripción <span class="required">(*)</span></label>
-                            <textarea id="fact-description" placeholder="Describe el hecho en detalle..." rows="4" required></textarea>
+                            <label for="descripcion">Descripción <span class="required">(*)</span></label>
+                            <textarea id="descripcion" th:field="*{descripcion}"
+                                      placeholder="Describe el hecho en detalle..." rows="4" required></textarea>
                         </div>
                     </div>
 
                     <div class="form-section">
                         <div class="form-group">
-                            <label for="fact-category">Categoría <span class="required">(*)</span></label>
-                            <select id="fact-category" required>
+                            <label for="categoria">Categoría <span class="required">(*)</span></label>
+                            <select id="categoria" th:field="*{categoria}" required>
                                 <option value="">Selecciona una categoría</option>
                                 <option value="infraestructura">Infraestructura</option>
                                 <option value="cultura">Cultura y Arte</option>
@@ -56,37 +65,65 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="fact-date">Fecha del acontecimiento</label>
-                            <input type="date" id="fact-date">
+                            <label for="fechaDelHecho">Fecha del acontecimiento</label>
+                            <input type="date" id="fechaDelHecho" th:field="*{fechaDelHecho}">
                         </div>
                     </div>
 
                     <div class="form-section">
                         <div class="form-group">
-                            <label for="fact-location">Ubicación <span class="required">(*)</span></label>
+                            <label for="provincia">Provincia <span class="required">(*)</span></label>
+                            <select id="provincia" th:field="*{provincia}" required>
+                                <option value="">Selecciona una provincia</option>
+                                <option value="Buenos Aires">Buenos Aires</option>
+                                <option value="CABA">Ciudad de Buenos Aires</option>
+                                <option value="Catamarca">Catamarca</option>
+                                <option value="Chaco">Chaco</option>
+                                <option value="Chubut">Chubut</option>
+                                <option value="Córdoba">Córdoba</option>
+                                <option value="Corrientes">Corrientes</option>
+                                <option value="Entre Ríos">Entre Ríos</option>
+                                <option value="Formosa">Formosa</option>
+                                <option value="Jujuy">Jujuy</option>
+                                <option value="La Pampa">La Pampa</option>
+                                <option value="La Rioja">La Rioja</option>
+                                <option value="Mendoza">Mendoza</option>
+                                <option value="Misiones">Misiones</option>
+                                <option value="Neuquén">Neuquén</option>
+                                <option value="Río Negro">Río Negro</option>
+                                <option value="Salta">Salta</option>
+                                <option value="San Juan">San Juan</option>
+                                <option value="San Luis">San Luis</option>
+                                <option value="Santa Cruz">Santa Cruz</option>
+                                <option value="Santa Fe">Santa Fe</option>
+                                <option value="Santiago del Estero">Santiago del Estero</option>
+                                <option value="Tierra del Fuego">Tierra del Fuego</option>
+                                <option value="Tucumán">Tucumán</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="form-group">
+                            <label>Ubicación en Mapa (Coordenadas)</label>
                             <div class="location-input">
-                                <input type="text" id="fact-location" placeholder="Selecciona la ubicación en el mapa" required readonly>
-                                <button type="button" class="map-btn" id="openMapBtn" onclick="document.getElementById('mapModal').style.display='block'; document.getElementById('mapModal').dispatchEvent(new Event('show'));">
+                                <input type="text" id="latitud" th:field="*{latitud}"
+                                       placeholder="Latitud" class="coordinate-input">
+                                <input type="text" id="longitud" th:field="*{longitud}"
+                                       placeholder="Longitud" class="coordinate-input">
+                                <button type="button" class="map-btn" id="openMapBtn">
                                     <i class="fas fa-map-marker-alt"></i> Seleccionar en mapa
                                 </button>
                             </div>
+                            <small class="help-text">Opcional: puedes seleccionar la ubicación exacta en el mapa</small>
                         </div>
                     </div>
 
-
                     <div class="form-section">
                         <div class="form-group">
-                            <label>Contenido Multimedia (Fotos y videos)</label>
-                            <div class="multimedia-upload" id="multimediaUpload">
-                                <i class="fas fa-images"></i>
-                                <p>Arrastra tus archivos aquí o <span class="browse-link">examínalos</span></p>
-                                <p class="upload-hint">Máximo 10 archivos. Formatos permitidos: JPG, PNG, MP4, MOV</p>
-                                <input type="file" id="multimediaInput" multiple accept="image/*,video/*" style="display: none;">
-                            </div>
-
-                            <div class="uploaded-files" id="uploadedFiles">
-                                <!-- Los archivos subidos aparecerán aquí -->
-                            </div>
+                            <label for="coleccion">Colección (Opcional)</label>
+                            <input type="text" id="coleccion" th:field="*{coleccion}"
+                                   placeholder="Nombre de la colección si pertenece a una">
                         </div>
                     </div>
 
@@ -111,7 +148,11 @@
                 <button class="close-modal" id="closeMapModal">&times;</button>
             </div>
             <div class="modal-body">
-                <div id="map" style="height: 400px; width: 100%;">
+                <div id="map" style="height: 400px; width: 100%;"></div>
+                <div class="map-info">
+                    <p>Coordenadas seleccionadas:
+                        <span id="selectedCoords">Ninguna</span>
+                    </p>
                 </div>
                 <div class="map-actions">
                     <button type="button" class="confirm-location-btn" id="confirmLocationBtn">
@@ -123,6 +164,112 @@
     </div>
 </section>
 
-<script src="../../static/js/subirHecho.js"></script>
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script th:inline="javascript">
+    document.addEventListener('DOMContentLoaded', function() {
+        let map;
+        let marker;
+        let selectedLat = null;
+        let selectedLng = null;
+
+        // Modal functionality
+        const mapModal = document.getElementById('mapModal');
+        const openMapBtn = document.getElementById('openMapBtn');
+        const closeMapModal = document.getElementById('closeMapModal');
+        const confirmLocationBtn = document.getElementById('confirmLocationBtn');
+        const selectedCoords = document.getElementById('selectedCoords');
+
+        // Open modal
+        openMapBtn.addEventListener('click', function() {
+            mapModal.style.display = 'block';
+            initMap();
+        });
+
+        // Close modal
+        closeMapModal.addEventListener('click', function() {
+            mapModal.style.display = 'none';
+        });
+
+        // Confirm location
+        confirmLocationBtn.addEventListener('click', function() {
+            if (selectedLat && selectedLng) {
+                document.getElementById('latitud').value = selectedLat;
+                document.getElementById('longitud').value = selectedLng;
+                mapModal.style.display = 'none';
+            } else {
+                alert('Por favor, selecciona una ubicación en el mapa');
+            }
+        });
+
+        // Initialize map
+        function initMap() {
+            if (map) {
+                map.remove();
+            }
+
+            // Default to Argentina center
+            map = L.map('map').setView([-34.6037, -58.3816], 5);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            // Add click event to map
+            map.on('click', function(e) {
+                if (marker) {
+                    map.removeLayer(marker);
+                }
+
+                selectedLat = e.latlng.lat.toFixed(6);
+                selectedLng = e.latlng.lng.toFixed(6);
+
+                marker = L.marker([selectedLat, selectedLng]).addTo(map)
+                    .bindPopup('Ubicación seleccionada')
+                    .openPopup();
+
+                selectedCoords.textContent = `${selectedLat}, ${selectedLng}`;
+            });
+
+            // Try to use current location
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+
+                    map.setView([lat, lng], 13);
+
+                    // Add marker for current location
+                    L.marker([lat, lng])
+                        .addTo(map)
+                        .bindPopup('Tu ubicación actual')
+                        .openPopup();
+                });
+            }
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === mapModal) {
+                mapModal.style.display = 'none';
+            }
+        });
+
+        // Form validation
+        const form = document.getElementById('uploadForm');
+        form.addEventListener('submit', function(e) {
+            const titulo = document.getElementById('titulo').value;
+            const descripcion = document.getElementById('descripcion').value;
+            const categoria = document.getElementById('categoria').value;
+            const provincia = document.getElementById('provincia').value;
+
+            if (!titulo || !descripcion || !categoria || !provincia) {
+                e.preventDefault();
+                alert('Por favor, completa todos los campos obligatorios (*)');
+                return false;
+            }
+        });
+    });
+</script>
 </body>
 </html>

@@ -14,6 +14,31 @@
             <div class="facts-content">
                 <div class="facts-header">
                     <h2 class="facts-title">Hechos Registrados</h2>
+
+                    <!-- Indicador del modo de navegación -->
+                    <div th:if="${coleccionId != null}" class="navigation-mode">
+                        <span th:if="${modoNav == 'CURADA'}" class="mode-badge curated">
+                            <i class="fas fa-filter"></i> Vista Curada
+                        </span>
+                        <span th:if="${modoNav == 'IRRESTRICTA'}" class="mode-badge unrestricted">
+                            <i class="fas fa-globe"></i> Vista Completa
+                        </span>
+
+                        <!-- Switch entre modos -->
+                        <div class="mode-switcher">
+                            <a th:if="${modoNav == 'CURADA'}"
+                               th:href="@{/hechos/coleccion/{id}(id=${coleccionId}, modoNav='IRRESTRICTA')}"
+                               class="switch-link">
+                                Cambiar a vista completa
+                            </a>
+                            <a th:if="${modoNav == 'IRRESTRICTA'}"
+                               th:href="@{/hechos/coleccion/{id}(id=${coleccionId}, modoNav='CURADA')}"
+                               class="switch-link">
+                                Cambiar a vista curada
+                            </a>
+                        </div>
+                    </div>
+
                     <p class="facts-subtitle" th:if="${coleccionId != null}">
                         Hechos de la colección ID: <span th:text="${coleccionId}"></span>
                     </p>
@@ -126,6 +151,10 @@
                     </div>
 
                     <div class="fact-actions">
+                        <button class="view-detail-btn"
+                                th:onclick="'location.href=\'/hechos/' + ${hecho.idInterno} + '\''">
+                            <i class="fas fa-info-circle"></i> Ver Detalle
+                        </button>
                         <button class="view-map-btn-small"
                                 th:onclick="'verEnMapaIndividual(' + ${hecho.idInterno} + ')'">
                             <i class="fas fa-map-marker-alt"></i> Ver en Mapa
@@ -173,12 +202,13 @@
             const categoria = document.getElementById('categoria-filter').value;
             const fecha = document.getElementById('fecha-filter').value;
             const coleccionId = /*[[${coleccionId}]]*/ null;
+            const modoNav = /*[[${modoNav}]]*/ 'IRRESTRICTA';
 
             let url = '';
             if (coleccionId) {
-                url = '/visualizador/navegar-hechos-coleccion?coleccionId=' + coleccionId;
+                url = '/hechos/coleccion/' + coleccionId + '?modoNav=' + modoNav;
             } else {
-                url = '/visualizador/navegar-hechos';
+                url = '/hechos/navegar-hechos';
             }
 
             if (categoria) url += '&categoria=' + categoria;
@@ -192,12 +222,13 @@
             const categoria = document.getElementById('categoria-filter').value;
             const fecha = document.getElementById('fecha-filter').value;
             const coleccionId = /*[[${coleccionId}]]*/ null;
+            const modoNav = /*[[${modoNav}]]*/ 'IRRESTRICTA';
 
             let url = '';
             if (coleccionId) {
-                url = '/visualizador/hechos-coleccion-mapa?coleccionId=' + coleccionId;
+                url = '/hechos/coleccion/' + coleccionId + '/mapa?modoNav=' + modoNav;
             } else {
-                url = '/visualizador/hechos-en-mapa';
+                url = '/hechos/hechos-en-mapa';
             }
 
             if (categoria) url += '&categoria=' + categoria;
@@ -209,7 +240,7 @@
         // Ver hecho individual en mapa
         window.verEnMapaIndividual = function(hechoId) {
             // Redirigir al mapa con el hecho específico
-            window.location.href = '/visualizador/hechos-en-mapa?hechoId=' + hechoId;
+            window.location.href = '/hechos/hechos-en-mapa?hechoId=' + hechoId;
         };
 
         // Limpiar filtros

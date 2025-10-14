@@ -5,7 +5,7 @@ import lombok.Data;
 import java.util.List;
 
 @Data
-public class ColeccionInputDTO {
+public class ColeccionAdminDTO {
     Long id;
     String titulo;
     String descripcion;

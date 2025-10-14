@@ -39,16 +39,19 @@ public class AgregadorControllerAdministrativo {
          coleccionService.crearColeccion(coleccionInputDTO);
     }
 
-    @DeleteMapping("/coleccion/:{identificador}")
-    public void eliminarColeccion(@PathVariable("identificador") String id)
-    {
-        Long idColeccion = Long.parseLong(id);
-        coleccionService.eliminarColeccion(idColeccion);
+    @DeleteMapping("/coleccion/{identificador}")
+    public void eliminarColeccion(@PathVariable("identificador") Long id) {
+        coleccionService.eliminarColeccion(id);
     }
 
-    @PatchMapping("/coleccion/:{identificador}")
-    public void actualizarColeccion(@RequestBody ColeccionInputDTO coleccionInputDTO, @PathVariable String identificador) {
+    @PatchMapping("/coleccion")
+    public void actualizarColeccion(@RequestBody ColeccionInputDTO coleccionInputDTO) {
         coleccionService.actualizarColeccion(coleccionInputDTO);
+    }
+
+    @GetMapping("/coleccion/{idColeccion}")
+    public ColeccionOutputDTO obtenerColeccion(@PathVariable Long idColeccion){
+        return coleccionService.obtenerColeccion(idColeccion);
     }
 //
 //    @GetMapping("/colecciones")

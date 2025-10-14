@@ -11,6 +11,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import lombok.RequiredArgsConstructor;
 import reactor.core.publisher.Mono;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Controller
@@ -19,18 +20,8 @@ import java.util.List;
 public class HechoController {
 
     HechoService hechoService;
-    @PostMapping
-    @PreAuthorize("hasAnyRole('CONTRIBUYENTE')")
-    public String crearHecho(@RequestBody HechoDTO hechoDTO, RedirectAttributes redirectAttributes) {
-        //TODO
-        return null;
-    }
 
-    @GetMapping
-    public String obtenerTodosLosHechos(Model model) {
-        //TODO
-        return null;
-    }
+
 
     @PutMapping
     public String editarHecho(@RequestBody HechoDTO hechoDTO, RedirectAttributes redirectAttributes) {
@@ -38,18 +29,16 @@ public class HechoController {
         return null;
     }
 
-
-    // Navegar hechos de una colección específica
-    @GetMapping("/navegar-hechos-coleccion")
-    public String navegarHechosColeccion(
-            @RequestParam Long coleccionId,
+    // Navegar hechos
+    @GetMapping("/navegar-hechos")
+    public String navegarHechos(
             @RequestParam(required = false) String categoria,
             @RequestParam(required = false) String fechaAcontecimientoDesde,
             @RequestParam(required = false) String fechaAcontecimientoHasta,
             Model model) {
 
         Mono<List<HechoDTO>> hechos = hechoService.obtenerHechosDeColeccion(
-                coleccionId,
+                null,
                 "lista", // modoNavegacion
                 categoria,
                 null, // fechaReporteDesde
@@ -60,7 +49,35 @@ public class HechoController {
                 null  // longitud
         );
         model.addAttribute("hechos", hechos.block());
+        return "compartidas/NavegarHechos";
+    }
+
+
+
+    // Navegar hechos de una colección específica
+    @GetMapping("/coleccion/{coleccionId}")
+    public String navegarHechosColeccion(
+            @PathVariable Long coleccionId,
+            @RequestParam(defaultValue = "IRRESTRICTA") String modoNav, // CURADA o IRRESTRICTA
+            @RequestParam(required = false) String categoria,
+            @RequestParam(required = false) String fechaAcontecimientoDesde,
+            @RequestParam(required = false) String fechaAcontecimientoHasta,
+            Model model) {
+
+        Mono<List<HechoDTO>> hechos = hechoService.obtenerHechosDeColeccion(
+                coleccionId,
+                modoNav, // modoNavegacion: CURADA o IRRESTRICTA
+                categoria,
+                null, // fechaReporteDesde
+                null, // fechaReporteHasta
+                fechaAcontecimientoDesde,
+                fechaAcontecimientoHasta,
+                null, // latitud
+                null  // longitud
+        );
+        model.addAttribute("hechos", hechos.block());
         model.addAttribute("coleccionId", coleccionId);
+        model.addAttribute("modoNav", modoNav);
         return "compartidas/NavegarHechos";
     }
 
@@ -85,11 +102,11 @@ public class HechoController {
         return "compartidas/HechosEnMapa";
     }
 
-
     // Ver hechos de colección en mapa
-    @GetMapping("/hechos-coleccion-mapa")
+    @GetMapping("/coleccion/{coleccionId}/mapa")
     public String showHechosColeccionMapa(
-            @RequestParam Long coleccionId,
+            @PathVariable Long coleccionId,
+            @RequestParam(defaultValue = "IRRESTRICTA") String modoNav, // CURADA o IRRESTRICTA
             @RequestParam(required = false) String categoria,
             @RequestParam(required = false) String fechaAcontecimientoDesde,
             @RequestParam(required = false) String fechaAcontecimientoHasta,
@@ -97,7 +114,7 @@ public class HechoController {
 
         Mono<List<HechoDTO>> hechos = hechoService.obtenerHechosDeColeccion(
                 coleccionId,
-                "mapa", // modoNavegacion
+                modoNav, // modoNavegacion: CURADA o IRRESTRICTA
                 categoria,
                 null, // fechaReporteDesde
                 null, // fechaReporteHasta
@@ -108,6 +125,45 @@ public class HechoController {
         );
         model.addAttribute("hechos", hechos.block());
         model.addAttribute("coleccionId", coleccionId);
+        model.addAttribute("modoNav", modoNav);
         return "compartidas/HechosEnMapa";
     }
+
+
+
+    // Visualizar detalle de un hecho
+    @GetMapping("/{idHecho}")
+    public String visualizarDetalleHecho(@PathVariable Long idHecho, Model model) {
+        Mono<HechoDTO> hechoMono = hechoService.obtenerDetalleHecho(idHecho);
+        HechoDTO hecho = hechoMono.block();
+        model.addAttribute("hecho", hecho);
+        return "compartidas/HechoDetallado";
+    }
+
+
+
+
+    @GetMapping("/nuevo")
+    // @PreAuthorize("hasAnyRole('CONTRIBUYENTE')") los hechos los pueden subir tmb visualizadores
+    public String mostrarFormulario() {
+        return "compartidas/SubirHecho";
+    }
+
+    @PostMapping
+    // @PreAuthorize("hasAnyRole('CONTRIBUYENTE')") los hechos los pueden subir tmb visualizadores
+    public String crearHecho(@ModelAttribute HechoDTO hechoDTO,
+                             RedirectAttributes redirectAttributes) {
+        try {
+            hechoService.crearHecho(hechoDTO).block();
+            redirectAttributes.addFlashAttribute("success", "Hecho creado exitosamente");
+            return "redirect:/hechos/navegar-hechos";
+
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("error", "Error: " + e.getMessage());
+            return "redirect:/hechos/nuevo";
+        }
+    }
+
+    
+    // TODO carga de CSVs
 }

@@ -1,6 +1,7 @@
 package org.ServicioFrontEnd.services;
 
 import org.ServicioFrontEnd.dto.DomainDTO.HechoDTO;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Flux;
@@ -12,13 +13,26 @@ import java.util.Optional;
 @Service
 public class HechoService {
 
-    private final WebClient hechoWebClient;
+    private final WebClient agregadorWebClient;  // Para obtener hechos (8001)
+    private final WebClient dinamicoWebClient;   // Para crear hechos (8030)
 
     public HechoService(WebClient.Builder webClientBuilder) {
-        this.hechoWebClient = webClientBuilder.baseUrl("http://localhost:8001").build();
+        this.agregadorWebClient = webClientBuilder.baseUrl("http://localhost:8001").build();
+        this.dinamicoWebClient = webClientBuilder.baseUrl("http://localhost:8030").build();
     }
 
+    // Crear hecho - usa DINAMICO (8030)
+    public Mono<Void> crearHecho(HechoDTO hechoDTO) {
+        return dinamicoWebClient
+                .post()
+                .uri("/hecho")  // Endpoint del dinámico
+                .contentType(MediaType.APPLICATION_JSON)
+                .bodyValue(hechoDTO)
+                .retrieve()
+                .bodyToMono(Void.class);
+    }
 
+    // Obtener hechos - usa AGREGADOR (8001)
     public Mono<List<HechoDTO>> obtenerHechosDeColeccion(
             Long idColeccion,
             String modoNavegacion,
@@ -30,12 +44,9 @@ public class HechoService {
             String latitud,
             String longitud
     ) {
-        return hechoWebClient
+        return agregadorWebClient
                 .get()
                 .uri(uriBuilder -> uriBuilder
-                        .scheme("http")
-                        .host("localhost")
-                        .port(8001)
                         .path("/colecciones/{identificador}/hechos")
                         .queryParamIfPresent("modoNav", Optional.ofNullable(modoNavegacion))
                         .queryParamIfPresent("categoria", Optional.ofNullable(categoria))
@@ -61,12 +72,9 @@ public class HechoService {
             String latitud,
             String longitud
     ) {
-        return hechoWebClient
+        return agregadorWebClient
                 .get()
                 .uri(uriBuilder -> uriBuilder
-                        .scheme("http")
-                        .host("localhost")
-                        .port(8001)
                         .path("/hechos")
                         .queryParamIfPresent("categoria", Optional.ofNullable(categoria))
                         .queryParamIfPresent("fecha_reporte_desde", Optional.ofNullable(fechaReporteDesde))
@@ -75,7 +83,7 @@ public class HechoService {
                         .queryParamIfPresent("fecha_acontecimiento_hasta", Optional.ofNullable(fechaAcontecimientoHasta))
                         .queryParamIfPresent("latitud", Optional.ofNullable(latitud))
                         .queryParamIfPresent("longitud", Optional.ofNullable(longitud))
-                        .build()//ACA EN EL BUILD NO VA NADA?
+                        .build()
                 )
                 .retrieve()
                 .bodyToFlux(HechoDTO.class)
@@ -83,12 +91,9 @@ public class HechoService {
     }
 
     public Mono<HechoDTO> obtenerDetalleHecho(Long idHecho) {
-        return hechoWebClient
+        return agregadorWebClient
                 .get()
                 .uri(uriBuilder -> uriBuilder
-                        .scheme("http")
-                        .host("localhost")
-                        .port(8001)
                         .path("/hechos/{identificador}")
                         .build(idHecho)
                 )

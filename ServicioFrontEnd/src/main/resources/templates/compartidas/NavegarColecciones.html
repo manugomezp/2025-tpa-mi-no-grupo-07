@@ -56,10 +56,18 @@
                             </span>
                         </div>
 
-                        <button class="view-facts-btn"
-                                th:onclick="'location.href=\'/visualizador/navegar-hechos?coleccionId=' + ${coleccion.id} + '\''">
-                            <i class="fas fa-eye"></i> Ver Hechos
-                        </button>
+                        <!-- Botones de navegación con modos -->
+                        <div class="collection-navigation">
+                            <button class="view-facts-btn unrestricted-btn"
+                                    th:onclick="'location.href=\'/hechos/coleccion/' + ${coleccion.id} + '?modoNav=IRRESTRICTA\''">
+                                <i class="fas fa-globe"></i> Ver Colección Completa
+                            </button>
+
+                            <button class="view-facts-btn curated-btn"
+                                    th:onclick="'location.href=\'/hechos/coleccion/' + ${coleccion.id} + '?modoNav=CURADA\''">
+                                <i class="fas fa-filter"></i> Ver Colección Curada
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>

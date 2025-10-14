@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: html(~{::title}, ~{::main})}">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Editar ' + ${coleccion.titulo} + ' - Meta Mapa'">Editar Colección - Meta Mapa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #E8E6F2;
+            color: #333;
+        }
+
+        .edit-collection-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .edit-collection-content {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .edit-collection-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .edit-collection-title {
+            color: #35327D;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .edit-collection-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .collection-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            color: #35327D;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #35327D;
+            outline: none;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .location-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .location-input input {
+            flex: 1;
+        }
+
+        .map-btn {
+            padding: 12px 15px;
+            background: #35327D;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .map-btn:hover {
+            background: #2a2764;
+        }
+
+        .help-text {
+            background: #f8f9fa;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #35327D;
+        }
+
+        .help-text p {
+            margin: 0;
+            color: #495057;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .section-title {
+            color: #35327D;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .section-title i {
+            font-size: 1.1rem;
+        }
+
+        .back-nav {
+            margin-bottom: 20px;
+        }
+
+        .back-btn {
+            background: transparent;
+            color: #35327D;
+            border: 2px solid #35327D;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            background: #35327D;
+            color: white;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .cancel-btn, .save-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cancel-btn {
+            background: transparent;
+            color: #666;
+            border: 2px solid #ccc;
+        }
+
+        .cancel-btn:hover {
+            background: #f0f0f0;
+        }
+
+        .save-btn {
+            background: #35327D;
+            color: white;
+        }
+
+        .save-btn:hover {
+            background: #2a2764;
+        }
+
+        /* Radio Button Styles */
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .radio-item:hover {
+            background: #e9ecef;
+        }
+
+        .radio-item.selected {
+            background: #e8f4fd;
+            border-color: #35327D;
+        }
+
+        .radio-item input {
+            width: auto;
+            margin: 0;
+        }
+
+        .radio-item label {
+            margin: 0;
+            font-weight: normal;
+            color: #333;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .radio-description {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 4px;
+            line-height: 1.3;
+        }
+
+        /* Checkbox Styles */
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+
+        .checkbox-item:hover {
+            background: #e9ecef;
+        }
+
+        .checkbox-item input {
+            width: auto;
+            margin: 0;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            font-weight: normal;
+            color: #333;
+            cursor: pointer;
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 5px solid;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left-color: #28a745;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left-color: #dc3545;
+        }
+
+        .alert i {
+            font-size: 1.2rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow: hidden;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: #35327D;
+            color: white;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 1.3rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        #map {
+            height: 400px;
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .map-info {
+            background: #f8f9fa;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .map-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .confirm-location-btn {
+            padding: 10px 20px;
+            background: #35327D;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .confirm-location-btn:hover {
+            background: #2a2764;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .edit-collection-container {
+                padding: 20px 15px;
+            }
+
+            .edit-collection-content {
+                padding: 30px 20px;
+            }
+
+            .edit-collection-title {
+                font-size: 1.8rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .location-input {
+                flex-direction: column;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .section-title {
+                font-size: 1.1rem;
+            }
+
+            .modal-content {
+                width: 95%;
+            }
+
+            #map {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .edit-collection-title {
+                font-size: 1.6rem;
+            }
+
+            .edit-collection-subtitle {
+                font-size: 1rem;
+            }
+
+            .cancel-btn, .save-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .form-actions {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<main th:fragment="contenido">
+    <div class="edit-collection-container">
+        <div class="edit-collection-content">
+            <div class="back-nav">
+                <button class="back-btn" onclick="history.back()">
+                    <i class="fas fa-arrow-left"></i> Volver a Colecciones
+                </button>
+            </div>
+
+            <div class="edit-collection-header">
+                <h2 class="edit-collection-title">Editar Colección</h2>
+                <p class="edit-collection-subtitle">Modifica los detalles de la colección</p>
+            </div>
+
+            <!-- Mensajes -->
+            <div th:if="${success}" class="alert alert-success">
+                <i class="fas fa-check-circle"></i>
+                <span th:text="${success}"></span>
+            </div>
+            <div th:if="${error}" class="alert alert-error">
+                <i class="fas fa-exclamation-circle"></i>
+                <span th:text="${error}"></span>
+            </div>
+
+            <form class="collection-form" th:action="@{/admin/colecciones/editar-coleccion/{id}(id=${coleccion.id})}"
+                  th:object="${coleccion}" method="post" id="collectionForm">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                <input type="hidden" name="_method" value="patch" />
+
+                <!-- Información Básica -->
+                <div class="form-group">
+                    <h3 class="section-title">
+                        <i class="fas fa-info-circle"></i> Información Básica
+                    </h3>
+
+                    <div class="form-group">
+                        <label for="titulo">Título de la Colección <span class="required">(*)</span></label>
+                        <input type="text" id="titulo" th:field="*{titulo}"
+                               placeholder="Ingresa el título de la colección" required maxlength="255">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descripcion">Descripción <span class="required">(*)</span></label>
+                        <textarea id="descripcion" th:field="*{descripcion}"
+                                  placeholder="Describe el propósito y contenido de esta colección..."
+                                  rows="4" required></textarea>
+                    </div>
+                </div>
+
+                <!-- Tipo de Consenso -->
+                <div class="form-group">
+                    <h3 class="section-title">
+                        <i class="fas fa-handshake"></i> Tipo de Consenso (Opcional)
+                    </h3>
+                    <div class="help-text">
+                        <p>Selecciona el tipo de consenso requerido para validar hechos en esta colección.</p>
+                    </div>
+
+                    <div class="radio-group" id="consensoGroup">
+                        <div class="radio-item" data-value="mayoria_simple">
+                            <input type="radio" id="consenso_simple" name="tipoConsenso" value="mayoria_simple"
+                                   th:checked="${coleccion.tipoConsenso == 'mayoria_simple'}">
+                            <label for="consenso_simple">
+                                Mayoría Simple
+                                <div class="radio-description">
+                                    El hecho se considera válido cuando más de la mitad de las fuentes coinciden.
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="radio-item" data-value="mayoria_absoluta">
+                            <input type="radio" id="consenso_absoluta" name="tipoConsenso" value="mayoria_absoluta"
+                                   th:checked="${coleccion.tipoConsenso == 'mayoria_absoluta'}">
+                            <label for="consenso_absoluta">
+                                Mayoría Absoluta
+                                <div class="radio-description">
+                                    El hecho se considera válido cuando al menos dos tercios de las fuentes coinciden.
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="radio-item" data-value="multiples_menciones">
+                            <input type="radio" id="consenso_menciones" name="tipoConsenso" value="multiples_menciones"
+                                   th:checked="${coleccion.tipoConsenso == 'multiples_menciones'}">
+                            <label for="consenso_menciones">
+                                Múltiples Menciones
+                                <div class="radio-description">
+                                    El hecho se considera válido cuando es mencionado por al menos 3 fuentes diferentes.
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filtros por Fecha -->
+                <div class="form-group">
+                    <h3 class="section-title">
+                        <i class="fas fa-calendar-alt"></i> Filtros por Fecha
+                    </h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fecha_inicio">Fecha de Inicio</label>
+                            <input type="date" id="fecha_inicio" th:field="*{fecha_inicio}">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fecha_fin">Fecha de Fin</label>
+                            <input type="date" id="fecha_fin" th:field="*{fecha_fin}">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filtros por Ubicación -->
+                <div class="form-group">
+                    <h3 class="section-title">
+                        <i class="fas fa-map-marker-alt"></i> Filtros por Ubicación
+                    </h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="latitud">Latitud</label>
+                            <input type="text" id="latitud" th:field="*{latitud}"
+                                   placeholder="Ej: -34.603722">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="longitud">Longitud</label>
+                            <input type="text" id="longitud" th:field="*{longitud}"
+                                   placeholder="Ej: -58.381592">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="distanciaMaximaEnKm">Distancia Máxima (km)</label>
+                            <input type="number" id="distanciaMaximaEnKm" th:field="*{distanciaMaximaEnKm}"
+                                   placeholder="Ej: 10" min="0" step="0.1">
+                        </div>
+                    </div>
+
+                    <div class="location-input">
+                        <button type="button" class="map-btn" id="openMapBtn">
+                            <i class="fas fa-map-marker-alt"></i> Seleccionar en Mapa
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Criterios de Pertenencia -->
+                <div class="form-group" th:if="${criterios != null and !criterios.isEmpty()}">
+                    <h3 class="section-title">
+                        <i class="fas fa-filter"></i> Criterios de Pertenencia
+                    </h3>
+                    <div class="help-text">
+                        <p>Selecciona los criterios que definen qué hechos pertenecen a esta colección.</p>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <div th:each="criterio : ${criterios}" class="checkbox-item">
+                            <input type="checkbox"
+                                   th:id="'criterio_' + ${criterio.id}"
+                                   th:name="criterioDePertenenciaId"
+                                   th:value="${criterio.id}"
+                                   th:checked="${coleccion.criterioDePertenenciaId != null and coleccion.criterioDePertenenciaId.contains(criterio.id)}">
+                            <label th:for="'criterio_' + ${criterio.id}" th:text="${criterio.nombre}"></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fuentes Disponibles -->
+                <div class="form-group" th:if="${fuentes != null and !fuentes.isEmpty()}">
+                    <h3 class="section-title">
+                        <i class="fas fa-database"></i> Fuentes de Información
+                    </h3>
+                    <div class="help-text">
+                        <p>Selecciona las fuentes de información permitidas para esta colección.</p>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <div th:each="fuente : ${fuentes}" class="checkbox-item">
+                            <input type="checkbox"
+                                   th:id="'fuente_' + ${fuente.id}"
+                                   th:name="fuentesId"
+                                   th:value="${fuente.id}"
+                                   th:checked="${coleccion.fuentesId != null and coleccion.fuentesId.contains(fuente.id)}">
+                            <label th:for="'fuente_' + ${fuente.id}" th:text="${fuente.nombre}"></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" onclick="history.back()">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                    <button type="submit" class="save-btn">
+                        <i class="fas fa-save"></i> Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para selección de mapa -->
+    <div class="modal" id="mapModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Seleccionar ubicación en el mapa</h3>
+                <button class="close-modal" id="closeMapModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="map"></div>
+                <div class="map-info">
+                    <p>Coordenadas seleccionadas: <span id="selectedCoords">Ninguna</span></p>
+                </div>
+                <div class="map-actions">
+                    <button type="button" class="confirm-location-btn" id="confirmLocationBtn">
+                        <i class="fas fa-check"></i> Confirmar ubicación
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script th:inline="javascript">
+    document.addEventListener('DOMContentLoaded', function() {
+        let map, marker;
+        let selectedLat = null;
+        let selectedLng = null;
+
+        // Modal functionality
+        const mapModal = document.getElementById('mapModal');
+        const openMapBtn = document.getElementById('openMapBtn');
+        const closeMapModal = document.getElementById('closeMapModal');
+        const confirmLocationBtn = document.getElementById('confirmLocationBtn');
+        const selectedCoords = document.getElementById('selectedCoords');
+
+        // Open modal
+        openMapBtn.addEventListener('click', function() {
+            mapModal.style.display = 'flex';
+            initMap();
+        });
+
+        // Close modal
+        closeMapModal.addEventListener('click', function() {
+            mapModal.style.display = 'none';
+        });
+
+        // Confirm location
+        confirmLocationBtn.addEventListener('click', function() {
+            if (selectedLat && selectedLng) {
+                document.getElementById('latitud').value = selectedLat;
+                document.getElementById('longitud').value = selectedLng;
+                mapModal.style.display = 'none';
+            } else {
+                alert('Por favor, selecciona una ubicación en el mapa');
+            }
+        });
+
+        // Initialize map
+        function initMap() {
+            if (map) {
+                map.remove();
+            }
+
+            // Default to Argentina center
+            map = L.map('map').setView([-34.6037, -58.3816], 5);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            // Add click event to map
+            map.on('click', function(e) {
+                if (marker) {
+                    map.removeLayer(marker);
+                }
+
+                selectedLat = e.latlng.lat.toFixed(6);
+                selectedLng = e.latlng.lng.toFixed(6);
+
+                marker = L.marker([selectedLat, selectedLng]).addTo(map)
+                    .bindPopup('Ubicación seleccionada')
+                    .openPopup();
+
+                selectedCoords.textContent = `${selectedLat}, ${selectedLng}`;
+            });
+
+            // Try to use current location
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+
+                    map.setView([lat, lng], 13);
+
+                    // Add marker for current location
+                    L.marker([lat, lng])
+                        .addTo(map)
+                        .bindPopup('Tu ubicación actual')
+                        .openPopup();
+                });
+            }
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === mapModal) {
+                mapModal.style.display = 'none';
+            }
+        });
+
+        // Form validation
+        const form = document.getElementById('collectionForm');
+        form.addEventListener('submit', function(e) {
+            const titulo = document.getElementById('titulo').value;
+            const descripcion = document.getElementById('descripcion').value;
+
+            if (!titulo || !descripcion) {
+                e.preventDefault();
+                alert('Por favor, completa los campos obligatorios: Título y Descripción');
+                return false;
+            }
+        });
+
+        // Radio button selection styling
+        const radioItems = document.querySelectorAll('.radio-item');
+        radioItems.forEach(item => {
+            const radioInput = item.querySelector('input[type="radio"]');
+
+            // Set initial selected state
+            if (radioInput.checked) {
+                item.classList.add('selected');
+            }
+
+            radioInput.addEventListener('change', function() {
+                // Remove selected class from all items
+                radioItems.forEach(i => i.classList.remove('selected'));
+                // Add selected class to current item
+                if (this.checked) {
+                    item.classList.add('selected');
+                }
+            });
+
+            // Also trigger change on label click for better UX
+            const label = item.querySelector('label');
+            label.addEventListener('click', function() {
+                radioInput.checked = true;
+                radioInput.dispatchEvent(new Event('change'));
+            });
+        });
+    });
+</script>
+</body>
+</html>
