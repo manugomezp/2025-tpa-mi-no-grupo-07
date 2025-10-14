@@ -36,6 +36,8 @@ public class AgregadorService implements IAgregadorService {
 
       public IAServiceEstatica serviceEstatica;
 
+      public IUsuarioRepository usuarioRepository;
+
       //@Autowired
       public NormalizadorStrings normalizador;
       public IFuenteRepository fuenteRepository;
@@ -43,7 +45,7 @@ public class AgregadorService implements IAgregadorService {
 
       // Dependencias inmutables; Mejor testeabilidad; Trata el warning 'field injection not recommended'
       public AgregadorService(IHechoRepository hechoRepository, IColeccionesRepository coleccionesRepository, IAServiceEstatica serviceEstatica,
-                             IAServiceDinamica serviceDinamica, ICategoriaRepository categoriaRepository, NormalizadorStrings normalizador, IFuenteRepository fuente) {
+                             IAServiceDinamica serviceDinamica, ICategoriaRepository categoriaRepository, NormalizadorStrings normalizador, IFuenteRepository fuente, IUsuarioRepository usuarioRepository) {
         this.hechoRepository = hechoRepository;
         this.coleccionesRepository = coleccionesRepository;
         this.categoriaRepository = categoriaRepository;
@@ -51,6 +53,7 @@ public class AgregadorService implements IAgregadorService {
         this.serviceDinamica = serviceDinamica;
         this.serviceEstatica = serviceEstatica;
         this.fuenteRepository = fuente;
+        this.usuarioRepository = usuarioRepository;
 
       }
 
@@ -159,7 +162,7 @@ public class AgregadorService implements IAgregadorService {
 //            fuenteDinamica = fuenteRepository.save(fuenteDinamica);
 //        }
 
-        return new Hecho(dto.getId(), titulo, descr, categoriaRepository.findByTipo(tipoCategoria).get(), ubicacion ,tipoOrigen, fechaDelHecho, fechaDeCarga,  fechaActualizacion,  contenidosMultimedia, fuenteDinamica);
+        return new Hecho(dto.getId(), titulo, descr, categoriaRepository.findByTipo(tipoCategoria).get(), ubicacion ,tipoOrigen, fechaDelHecho, fechaDeCarga,  fechaActualizacion,  contenidosMultimedia, fuenteDinamica, usuarioRepository.findById(dto.getId()).get());
 
 
     }

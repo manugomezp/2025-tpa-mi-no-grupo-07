@@ -124,4 +124,9 @@ public class HechoService implements IHechoService {
 
         return cmDTO;
     }
+
+    @Override
+    public HechoOutputDTO mostrarHecho(Long id){
+        return this.hechoToDTO(this.hechoRepository.findById(id).get());
+    }
 }

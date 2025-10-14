@@ -3,7 +3,7 @@ package org.GestoDeUsuarios.services;
 import org.GestoDeUsuarios.dto.UserRolesPermissionsDTO;
 import org.GestoDeUsuarios.exceptions.NotFoundException;
 import org.GestoDeUsuarios.models.entities.Usuario;
-import org.GestoDeUsuarios.models.repositories.UsuariosRepository;
+import org.GestoDeUsuarios.models.repository.IUsuarioRepository;
 import org.GestoDeUsuarios.utils.JwtUtil;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -13,10 +13,10 @@ import java.util.Optional;
 @Service
 public class LoginService {
 
-    private final UsuariosRepository usuariosRepository;
+    private final IUsuarioRepository usuariosRepository;
     private final BCryptPasswordEncoder passwordEncoder;
 
-    public LoginService(UsuariosRepository usuariosRepository) {
+    public LoginService(IUsuarioRepository usuariosRepository) {
         this.usuariosRepository = usuariosRepository;
         this.passwordEncoder = new BCryptPasswordEncoder();
     }

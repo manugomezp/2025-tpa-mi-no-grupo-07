@@ -2,6 +2,7 @@ package org.ServicioFrontEnd.services;
 
 
 import org.ServicioFrontEnd.dto.AuthResponseDTO;
+import org.ServicioFrontEnd.dto.RegistroInputDTO;
 import org.ServicioFrontEnd.dto.RolesPermisosDTO;
 import org.ServicioFrontEnd.services.internal.WebApiCallerService;
 import org.slf4j.Logger;
@@ -79,5 +80,25 @@ public class GestionUsuariosApiService {
         }
     }
 
+    public AuthResponseDTO registro(RegistroInputDTO registroDTO) {
+        try {
+            AuthResponseDTO response = webClient
+                    .post()
+                    .uri(authServiceUrl + "/auth/registro")
+                    .bodyValue(registroDTO)
+                    .retrieve()
+                    .bodyToMono(AuthResponseDTO.class)
+                    .block();
+            return response;
+        } catch (WebClientResponseException e) {
+            log.error("Error en el registro: {}", e.getMessage());
+            if (e.getStatusCode() == HttpStatus.CONFLICT) {
+                throw new RuntimeException("El usuario ya existe");
+            }
+            throw new RuntimeException("Error en el servicio de registro: " + e.getResponseBodyAsString(), e);
+        } catch (Exception e) {
+            throw new RuntimeException("Error de conexión con el servicio de registro: " + e.getMessage(), e);
+        }
+    }
 
 }

@@ -15,8 +15,12 @@
         <button class="auth-btn registrarse-btn" onclick="location.href='/auth/register'">Registrarse</button>
     </div>
 
-    <!-- Use a real href so the browser navigates normally; also include Thymeleaf th:href for server-side rendering -->
-    <a class="continue-link" th:href="@{/visualizador/navegar-colecciones}">Si querés continuar sin iniciar sesión hace click acá</a>
+    <div class="guest-links-simple">
+        <a class="continue-link-simple" th:href="@{/visualizador/navegar-colecciones}">Si querés continuar sin iniciar sesión hace click acá</a>
+       </div>
+    <div class="guest-links-simple">
+        <a class="continue-link-simple" th:href="@{/legal}">Información legal y de privacidad</a>
+    </div>
 </div>
 
 </html>

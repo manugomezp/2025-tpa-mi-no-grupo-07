@@ -6,6 +6,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.Agregador.models.entities.Usuario.Usuario;
+
 import java.time.LocalDateTime;
 import java.util.*;
 
@@ -75,6 +77,10 @@ public class Hecho {
     @Column
     private Set<TipoConsenso> tipoConsensos; //SET DADO QUE UN MISMO CONSENSO NO PUEDE APARECER DOS VECES
 
+    @ManyToOne(fetch=FetchType.EAGER)
+    @JoinColumn(name = "usuario_id")
+    private Usuario usuario;
+
 
     // CONSTRUCTOR PARA HECHO PROXY
     public Hecho(Long idExterno, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, LocalDateTime fechaActualizacion, Fuente fuente) {
@@ -95,7 +101,7 @@ public class Hecho {
     }
 
     // CONSTRUCTOR PARA HECHO DINAMICO
-    public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, LocalDateTime fechaActualizacion, List<ContenidoMultimedia> contenidosMultimedia, Fuente fuente) {
+    public Hecho(Long id, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, LocalDateTime fechaActualizacion, List<ContenidoMultimedia> contenidosMultimedia, Fuente fuente, Usuario usuario) {
         this.idExterno = id;
         this.titulo = titulo;
         this.descripcion = descripcion;
@@ -110,6 +116,7 @@ public class Hecho {
         this.tipoConsensos = new HashSet<>();
         this.contenidosMultimedia = contenidosMultimedia;
         this.fuente = fuente;
+        this.usuario = usuario;
     }
 
     // CONSTRUCTOR PARA HECHO ESTATICO

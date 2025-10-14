@@ -27,6 +27,11 @@ public class HechoController {
         this.hechoService.editarHecho(edicionHechoInputDTO);  // Este endpoint ya sirve para aceptar un hecho. Del front cuando se haga click en aceptar, viene el boolean aceptado. Del lado del back validaremos que solo se haya editado ese campo si es perfil Administrador
     }
 
+    @GetMapping("/hechos/{id}")
+    public List<HechoOutputDTO> hechosEditables(@PathVariable Long id){
+        return this.hechoService.devolverHechosEditables(id);
+    }
+
     @PatchMapping("/hecho/{id}/aprobar")
     public void aprobarHecho(@PathVariable Long id) {
         this.hechoService.aprobarHecho(id);

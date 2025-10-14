@@ -261,4 +261,24 @@ footer {
     .user-profile-header {
         justify-content: center;
     }
+    .guest-links-simple {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .continue-link-simple {
+        color: #35327D;
+        text-decoration: none;
+        padding: 8px 0;
+        border-bottom: 1px solid transparent;
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+
+    .continue-link-simple:hover {
+        color: #2a2764;
+        border-bottom-color: #35327D;
+    }
 }
