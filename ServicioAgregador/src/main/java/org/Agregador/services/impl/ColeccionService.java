@@ -176,7 +176,7 @@ public class ColeccionService implements IColeccionService {
     }
 
     public ColeccionOutputDTO coleccionToDTO(Coleccion coleccion){
-        if(criterioDePertenenciaRepository.esCompuesto(coleccion.getCriterioDePertenencia().getId())) {
+        if(!criterioDePertenenciaRepository.esCompuesto(coleccion.getCriterioDePertenencia().getId()).isEmpty()) {
             CriterioCompuesto compuesto = criterioDePertenenciaRepository.obtenerCriterioCompuesto(coleccion.getCriterioDePertenencia().getId());
             return new ColeccionOutputDTO(coleccion.getId(), coleccion.getTitulo(), coleccion.getHechos().stream().map(Hecho::getTitulo).toList(), coleccion.getDescripcion(),
                     compuesto.getCriterios().stream().map(CriterioPertenencia::getDescripcion).toList());
