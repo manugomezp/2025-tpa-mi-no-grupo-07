@@ -18,5 +18,6 @@ public interface IColeccionService {
      void actualizarColeccion(ColeccionInputDTO coleccionInputDTO);
      void agregarFuente(Long idCole, Long idInterno);
      void eliminarFuente(Long idCole, Long idInterno);
+     ColeccionOutputDTO obtenerColeccion(Long id);
 
 }

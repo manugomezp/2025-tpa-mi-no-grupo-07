@@ -49,6 +49,11 @@ public class ColeccionService implements IColeccionService {
     }
 
     @Override
+    public ColeccionOutputDTO obtenerColeccion(Long id){
+        return coleccionToDTO(coleccionesRepository.findById(id).get());
+    }
+
+    @Override
     public void eliminarColeccion(Long id){
         Coleccion coleccion = coleccionesRepository.findById(id).get();
         coleccionesRepository.delete(coleccion);

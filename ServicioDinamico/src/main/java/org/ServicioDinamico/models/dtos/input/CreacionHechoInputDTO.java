@@ -10,7 +10,7 @@ import java.util.List;
 @Getter
 public class CreacionHechoInputDTO {
     
-    // ToDo completar cuando este el controller
+
 
     private String titulo;
     private String descripcion;

@@ -1,26 +1,115 @@
 package org.ServicioFrontEnd.controllers;
 
-import org.ServicioFrontEnd.dto.DomainDTO.ColeccionInputDTO;
+import org.ServicioFrontEnd.dto.DomainDTO.ColeccionDTO;
+import org.ServicioFrontEnd.dto.DomainDTO.ColeccionAdminDTO;
+import org.ServicioFrontEnd.dto.DomainDTO.CriterioDTO;
+import org.ServicioFrontEnd.dto.DomainDTO.FuenteDTO;
+import org.ServicioFrontEnd.services.AuxService;
 import org.ServicioFrontEnd.services.ColeccionService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import lombok.RequiredArgsConstructor;
+
+import java.util.Collections;
+import java.util.List;
 
 @Controller
 @RequestMapping("/coleccion")
 @RequiredArgsConstructor
 public class ColeccionController {
 
-    private final ColeccionService coleccionService;
+    ColeccionService coleccionService;
+    AuxService auxService;
+
+    public ColeccionController(ColeccionService coleccionService, AuxService auxService) {
+        this.coleccionService = coleccionService;
+        this.auxService = auxService;
+    }
 
     @PostMapping
-    @PreAuthorize("hasRole('ADMIN') and hasAuthority('CREAR_COLECCION')")
-    public String crearColeccion(@RequestBody ColeccionInputDTO coleccionInputDTO, RedirectAttributes redirectAttributes) {
-        coleccionService.crearColeccion(coleccionInputDTO).block();
+   // @PreAuthorize("hasRole('ADMIN') and hasAuthority('CREAR_COLECCION')")
+    public String crearColeccion(@RequestBody ColeccionAdminDTO coleccionAdminDTO, RedirectAttributes redirectAttributes) {
+        coleccionService.crearColeccion(coleccionAdminDTO).block();
         redirectAttributes.addFlashAttribute("mensaje", "Colección creada exitosamente");
         return "redirect:/colecciones";
     }
+
+
+    @GetMapping("/obtener-colecciones")
+    public String fetchCollections(Model model){
+        List<ColeccionDTO> colecciones = coleccionService.obtenerColecciones()
+                .onErrorReturn(Collections.emptyList()) // Si hay algún error devuelve la lista vacía
+                .block();
+        model.addAttribute("colecciones", colecciones);
+        return "compartidas/NavegarColecciones";
+    }
+
+    @GetMapping("/obtener-coleccion/{id}")
+   // @PreAuthorize("hasRole('ADMIN') and hasAuthority('OBTENER_COLECCION')")
+    public String obtenerColeccion(@PathVariable Long id, Model model){
+        ColeccionAdminDTO coleccion = coleccionService.obtenerColeccion(id).block();
+
+        // Obtener datos dinámicos
+        List<String> consensos = List.of("MAYORIA_SIMPLE", "MULTIPLES_MENCIONES", "MAYORIA_ABSOLUTA");
+        List<FuenteDTO> fuentes = auxService.obtenerFuentes().block();
+        List<CriterioDTO> criterios = auxService.obtenerCriterios().block();
+
+        model.addAttribute("coleccion", coleccion);
+        model.addAttribute("consenso", consensos);
+        model.addAttribute("fuentes", fuentes);
+        model.addAttribute("criterios", criterios);
+
+        return "admin/EditarColeccion";
+    }
+
+    @PatchMapping("/editar-coleccion/{id}")
+   // @PreAuthorize("hasRole('ADMIN') and hasAuthority('EDITAR_COLECCION')")
+    public String editarColeccion(@PathVariable Long id,
+                                  @ModelAttribute ColeccionAdminDTO coleccionAdminDTO,
+                                  RedirectAttributes redirectAttributes) {
+        try {
+            coleccionAdminDTO.setId(id);
+            coleccionService.editarColeccion(coleccionAdminDTO).block();
+            redirectAttributes.addFlashAttribute("success", "Colección actualizada exitosamente");
+            return "redirect:/visualizador/navegar-colecciones";
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("error", "Error al actualizar: " + e.getMessage());
+            return "redirect:/admin/colecciones/editar-coleccion/" + id;
+        }
+    }
+
+
+    @DeleteMapping("/eliminar-coleccion/{id}")
+   // @PreAuthorize("hasRole('ADMIN') and hasAuthority('ELIMINAR_COLECCION')")
+    public String eliminarColeccion(@PathVariable Long id){
+        coleccionService.eliminarColeccion(id).block();
+        return "redirect:/coleccion/obtener-colecciones"; //REDIRECT ver colecciones
+    }
+
+
+    @PostMapping("/coleccion/{idColeccion}/eliminar-fuente/{id_interno_fuente}")
+   // @PreAuthorize("hasRole('ADMIN') and hasAuthority('ELIMINAR_FUENTE_COLECCION')")
+    public String eliminarFuente(@PathVariable Long idColeccion, @PathVariable Long id_interno_fuente){
+        coleccionService.eliminarFuente(idColeccion, id_interno_fuente).block();
+        return "redirect:/coleccion/obtener-colecciones"; //REDIRECT ver colecciones
+    }
+
+    @PostMapping("/coleccion/{idColeccion}/agregar-fuente/{id_interno_fuente}")
+   // @PreAuthorize("hasRole('ADMIN') and hasAuthority('AGREGAR_FUENTE_COLECCION')")
+    public String agregarFuente(@PathVariable Long idColeccion, @PathVariable Long id_interno_fuente){
+        coleccionService.agregarFuente(idColeccion, id_interno_fuente).block();
+        return "redirect:/coleccion/obtener-colecciones";
+    }
+
+    @PostMapping("/coleccion/{idColeccion}/consenso/{algoritmo_consenso}")
+   // @PreAuthorize("hasRole('ADMIN') and hasAuthority('AGREGAR_CONSENSO_COLECCION')")
+    public String cambiarConsenso(@PathVariable Long idColeccion, @PathVariable String algoritmo_consenso){
+        coleccionService.cambiarConsenso(idColeccion, algoritmo_consenso).block();
+        return "redirect:/coleccion/obtener-colecciones";
+    }
+
 }
