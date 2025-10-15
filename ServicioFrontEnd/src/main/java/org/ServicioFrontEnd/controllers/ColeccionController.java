@@ -6,7 +6,6 @@ import org.ServicioFrontEnd.dto.DomainDTO.CriterioDTO;
 import org.ServicioFrontEnd.dto.DomainDTO.FuenteDTO;
 import org.ServicioFrontEnd.services.AuxService;
 import org.ServicioFrontEnd.services.ColeccionService;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -19,12 +18,12 @@ import java.util.List;
 
 @Controller
 @RequestMapping("/coleccion")
-@RequiredArgsConstructor
+//@RequiredArgsConstructor
 @CrossOrigin(origins = "http://localhost:8001")
 public class ColeccionController {
 
-    ColeccionService coleccionService;
-    AuxService auxService;
+    private final ColeccionService coleccionService;
+    private final AuxService auxService;
 
     public ColeccionController(ColeccionService coleccionService, AuxService auxService) {
         this.coleccionService = coleccionService;
