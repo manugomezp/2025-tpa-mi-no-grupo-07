@@ -37,9 +37,13 @@ public class AgregadorControllerPublico {
             @RequestParam(required = false) String fecha_acontecimiento_hasta,
             @RequestParam(required = false) String latitud,
             @RequestParam(required = false) String longitud
+            //,
+            //@RequestParam(required = false) Integer pagina,
+           // @RequestParam(required = false) Integer hechosPorPag //TODO REVISAR ESTO
     )
     {
         QueryParamsHechoInputDTO params = new QueryParamsHechoInputDTO(categoria, fecha_reporte_desde, fecha_reporte_hasta, fecha_acontecimiento_desde, fecha_acontecimiento_hasta, latitud, longitud);
+        //return hechoService.FiltrarPorParametros(params,pagina,hechosPorPag);
         return hechoService.FiltrarPorParametros(params);
     }
 

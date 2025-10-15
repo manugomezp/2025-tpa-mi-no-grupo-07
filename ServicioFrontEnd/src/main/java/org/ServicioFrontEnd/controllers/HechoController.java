@@ -12,6 +12,9 @@ import lombok.RequiredArgsConstructor;
 import reactor.core.publisher.Mono;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/hechos")
@@ -34,12 +37,10 @@ public class HechoController {
             @RequestParam(required = false) String fechaAcontecimientoHasta,
             Model model) {
 
-        Mono<List<HechoDTO>> hechos = hechoService.obtenerHechosDeColeccion(
+        Mono<List<HechoDTO>> hechos = hechoService.obtenerHechos(
                 null,
-                "lista", // modoNavegacion
-                categoria,
-                null, // fechaReporteDesde
-                null, // fechaReporteHasta
+                null,
+                null,
                 fechaAcontecimientoDesde,
                 fechaAcontecimientoHasta,
                 null, // latitud
@@ -86,16 +87,25 @@ public class HechoController {
             @RequestParam(required = false) String fechaAcontecimientoHasta,
             Model model){
 
-        Mono<List<HechoDTO>> hechos = hechoService.obtenerHechos(
+        Mono<List<HechoDTO>> hechosMono = hechoService.obtenerHechos(
                 categoria,
-                null, // fechaReporteDesde
-                null, // fechaReporteHasta
+                null, null,
                 fechaAcontecimientoDesde,
                 fechaAcontecimientoHasta,
-                null, // latitud
-                null  // longitud
+                null, null
         );
-        model.addAttribute("hechos", hechos.block());
+        List<HechoDTO> hechos = hechosMono.block();
+        model.addAttribute("hechos", hechos);
+
+        // 💡 FIX 1: Extraer categorías únicas de los hechos
+        Set<String> categoriasUnicas = hechos.stream()
+                .map(HechoDTO::getCategoria)
+                .filter(c -> c != null && !c.trim().isEmpty())
+                .collect(Collectors.toSet());
+
+        model.addAttribute("categorias", categoriasUnicas); // Lista para el SELECT
+        model.addAttribute("categoriasInfo", Map.of()); // Se pasa vacío para evitar errores de inyección
+
         return "compartidas/HechosEnMapa";
     }
 
@@ -103,26 +113,35 @@ public class HechoController {
     @GetMapping("/coleccion/{coleccionId}/mapa")
     public String showHechosColeccionMapa(
             @PathVariable Long coleccionId,
-            @RequestParam(defaultValue = "IRRESTRICTA") String modoNav, // CURADA o IRRESTRICTA
+            @RequestParam(defaultValue = "IRRESTRICTA") String modoNav,
             @RequestParam(required = false) String categoria,
             @RequestParam(required = false) String fechaAcontecimientoDesde,
             @RequestParam(required = false) String fechaAcontecimientoHasta,
             Model model) {
 
-        Mono<List<HechoDTO>> hechos = hechoService.obtenerHechosDeColeccion(
+        Mono<List<HechoDTO>> hechosMono = hechoService.obtenerHechosDeColeccion(
                 coleccionId,
-                modoNav, // modoNavegacion: CURADA o IRRESTRICTA
+                modoNav,
                 categoria,
-                null, // fechaReporteDesde
-                null, // fechaReporteHasta
+                null, null,
                 fechaAcontecimientoDesde,
                 fechaAcontecimientoHasta,
-                null, // latitud
-                null  // longitud
+                null, null
         );
-        model.addAttribute("hechos", hechos.block());
+        List<HechoDTO> hechos = hechosMono.block();
+        model.addAttribute("hechos", hechos);
         model.addAttribute("coleccionId", coleccionId);
         model.addAttribute("modoNav", modoNav);
+
+        // 💡 FIX 2: Extraer categorías únicas de los hechos
+        Set<String> categoriasUnicas = hechos.stream()
+                .map(HechoDTO::getCategoria)
+                .filter(c -> c != null && !c.trim().isEmpty())
+                .collect(Collectors.toSet());
+
+        model.addAttribute("categorias", categoriasUnicas); // Lista para el SELECT
+        model.addAttribute("categoriasInfo", Map.of()); // Se pasa vacío para evitar errores de inyección
+
         return "compartidas/HechosEnMapa";
     }
 

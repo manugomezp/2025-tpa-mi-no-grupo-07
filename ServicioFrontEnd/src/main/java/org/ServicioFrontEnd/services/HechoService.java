@@ -77,10 +77,18 @@ public class HechoService {
             String latitud,
             String longitud
     ) {
+        // Definimos la paginación fija para la primera página y un tamaño máximo.
+        final int PAGE_NUMBER = 0;
+        final int PAGE_SIZE = 500; // Limite a 500 hechos para reducir la carga inicial
+
         return agregadorWebClient
                 .get()
                 .uri(uriBuilder -> uriBuilder
                         .path("/hechos")
+                        // Implementación de Paginación para limitar la carga
+                        .queryParam("page", PAGE_NUMBER)
+                        .queryParam("size", PAGE_SIZE)
+                        // Filtros existentes
                         .queryParamIfPresent("categoria", Optional.ofNullable(categoria))
                         .queryParamIfPresent("fecha_reporte_desde", Optional.ofNullable(fechaReporteDesde))
                         .queryParamIfPresent("fecha_reporte_hasta", Optional.ofNullable(fechaReporteHasta))

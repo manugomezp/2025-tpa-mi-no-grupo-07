@@ -85,9 +85,12 @@
                             <i class="fas fa-times"></i> Limpiar
                         </button>
 
-                        <button class="view-map-btn" id="viewMapBtn">
+                        <button th:if="${modoNav == 'IRRESTRICTA'}"
+                                class="view-map-btn" id="viewMapBtn"
+                                th:onclick="|window.location.href='@{/hechos/coleccion/{id}/mapa(id=${coleccionId})}'|">
                             <i class="fas fa-map-marked-alt"></i> Ver en Mapa
                         </button>
+
                     </div>
                 </div>
 
@@ -153,10 +156,6 @@
                         <button class="view-detail-btn"
                                 th:onclick="'location.href=\'/hechos/' + ${hecho.idInterno} + '\''">
                             <i class="fas fa-info-circle"></i> Ver Detalle
-                        </button>
-                        <button class="view-map-btn-small"
-                                th:onclick="'verEnMapaIndividual(' + ${hecho.idInterno} + ')'">
-                            <i class="fas fa-map-marker-alt"></i> Ver en Mapa
                         </button>
                     </div>
                 </div>

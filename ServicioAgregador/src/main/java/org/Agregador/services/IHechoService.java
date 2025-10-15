@@ -10,6 +10,8 @@ import java.util.List;
 
 public interface IHechoService {
 
+    //public List<HechoOutputDTO> FiltrarPorParametros(QueryParamsHechoInputDTO paramsHechoInputDTO, int page, int size);
     public List<HechoOutputDTO> FiltrarPorParametros(QueryParamsHechoInputDTO paramsHechoInputDTO);
+
     public HechoOutputDTO mostrarHecho(Long id);
 }
