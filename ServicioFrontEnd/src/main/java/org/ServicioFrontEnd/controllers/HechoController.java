@@ -160,8 +160,9 @@ public class HechoController {
 
 
     @GetMapping("/nuevo")
-    // @PreAuthorize("hasAnyRole('CONTRIBUYENTE')") los hechos los pueden subir tmb visualizadores
-    public String mostrarFormulario() {
+    public String mostrarFormulario(Model model) {
+        model.addAttribute("hechoDTO", new HechoDTO());
+        model.addAttribute("titulo", "Subir Hecho - Meta Mapa");
         return "compartidas/SubirHecho";
     }
 
