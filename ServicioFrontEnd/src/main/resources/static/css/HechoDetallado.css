@@ -1,79 +1,4 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    background-color: #E8E6F2;
-    color: #333;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-}
-
-header {
-    background-color: #35327D;
-    color: white;
-    padding: 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    flex-wrap: nowrap;
-}
-
-.header-left h1 {
-    color: white;
-    margin: 0;
-    font-size: 24px;
-}
-
-.header-left h2 {
-    color: white;
-    margin: 0;
-    font-size: 16px;
-    font-weight: normal;
-}
-
-.header-right {
-    display: flex;
-    gap: 15px;
-    align-items: center;
-}
-
-.user-profile-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: white;
-}
-
-.profile-pic-small {
-    width: 35px;
-    height: 35px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-}
-
-.logout-btn {
-    padding: 8px 15px;
-    background-color: transparent;
-    color: white;
-    border: 1px solid white;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: background-color 0.3s;
-}
-
-.logout-btn:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-}
-
-/* ESTILOS PARA DETALLE DE HECHO */
+/* ESTILOS ESPECÍFICOS PARA DETALLE DE HECHO */
 .detail-container {
     flex: 1;
     padding: 30px 20px;
@@ -212,6 +137,11 @@ header {
     background: #f0f0f0;
     border-radius: 10px;
     overflow: hidden;
+    margin-bottom: 10px; /* Added margin for coordinates text */
+}
+
+.mini-map {
+    height: 100%;
 }
 
 .map-placeholder {
@@ -251,10 +181,16 @@ header {
     height: 200px;
 }
 
+.image-item {
+    width: 100%;
+    height: 100%;
+}
+
 .gallery-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block; /* Ensures no extra space below the image */
 }
 
 .gallery-overlay {
@@ -291,7 +227,7 @@ header {
     color: #35327D;
 }
 
-.video-item {
+.doc-item {
     height: 100%;
     background: #f0f0f0;
     display: flex;
@@ -303,28 +239,33 @@ header {
     text-align: center;
 }
 
-.video-item i {
+.doc-item i {
     font-size: 2rem;
     margin-bottom: 10px;
     color: #35327D;
 }
 
-.play-btn {
+.download-btn {
     margin-top: 15px;
     padding: 8px 15px;
     background: #35327D;
     color: white;
-    border: none;
+    text-decoration: none;
     border-radius: 20px;
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 5px;
+    transition: background 0.3s;
 }
 
-.play-btn:hover {
+.download-btn:hover {
     background: #2a2764;
 }
+
+
+/* video-item and modal styles removed for brevity as they are commented out/not used in the provided HTML */
+
 
 .info-grid {
     display: grid;
@@ -370,27 +311,7 @@ header {
     gap: 8px;
 }
 
-.edit-btn {
-    background: transparent;
-    color: #35327D;
-    border: 2px solid #35327D;
-}
-
-.edit-btn:hover {
-    background: #35327D;
-    color: white;
-}
-
-.report-btn {
-    background: transparent;
-    color: #e74c3c;
-    border: 2px solid #e74c3c;
-}
-
-.report-btn:hover {
-    background: #e74c3c;
-    color: white;
-}
+/* edit-btn and report-btn removed for brevity as they are not in the provided HTML */
 
 .share-btn {
     background: #35327D;
@@ -401,101 +322,18 @@ header {
     background: #2a2764;
 }
 
-.comments-section {
-    background: white;
-    border-radius: 15px;
-    padding: 30px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-}
-
-.comment-list {
-    margin-bottom: 30px;
-}
-
-.comment-item {
-    padding: 20px;
-    border: 1px solid #eee;
-    border-radius: 10px;
-    margin-bottom: 15px;
-}
-
-.comment-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 15px;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.comment-author {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.comment-avatar {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    object-fit: cover;
-}
-
-.comment-name {
-    font-weight: bold;
+.view-map-btn {
+    background: transparent;
     color: #35327D;
+    border: 2px solid #35327D;
 }
 
-.comment-date {
-    color: #666;
-    font-size: 0.9rem;
-}
-
-.comment-content {
-    color: #333;
-    line-height: 1.5;
-}
-
-.add-comment {
-    margin-top: 30px;
-}
-
-.add-comment h4 {
-    color: #35327D;
-    margin-bottom: 15px;
-}
-
-.add-comment textarea {
-    width: 100%;
-    padding: 15px;
-    border: 2px solid #e0e0e0;
-    border-radius: 8px;
-    font-size: 1rem;
-    resize: vertical;
-    min-height: 100px;
-    margin-bottom: 15px;
-}
-
-.add-comment textarea:focus {
-    border-color: #35327D;
-    outline: none;
-}
-
-.submit-comment-btn {
-    padding: 12px 25px;
+.view-map-btn:hover {
     background: #35327D;
     color: white;
-    border: none;
-    border-radius: 25px;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.3s;
 }
 
-.submit-comment-btn:hover {
-    background: #2a2764;
-}
+/* Comments section styles removed for brevity as they are not in the provided HTML */
 
 /* Lightbox */
 .lightbox {
@@ -534,170 +372,66 @@ header {
     object-fit: contain;
 }
 
-/* Modal de video */
-.modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.8);
-    z-index: 1000;
-    align-items: center;
-    justify-content: center;
-}
-
-.modal-content {
-    background: white;
-    border-radius: 15px;
-    width: 90%;
-    max-width: 800px;
-    overflow: hidden;
-}
-
-.modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px;
-    background: #35327D;
-    color: white;
-}
-
-.modal-header h3 {
-    margin: 0;
-    font-size: 1.3rem;
-}
-
-.close-modal {
-    background: none;
-    border: none;
-    color: white;
-    font-size: 1.5rem;
-    cursor: pointer;
-}
-
-.modal-body {
-    padding: 20px;
-}
-
-.video-player {
-    width: 100%;
-    border-radius: 8px;
-}
-
-footer {
-    background-color: #35327D;
-    color: white;
-    padding: 20px;
-    text-align: center;
-    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.footer-content {
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.footer-title {
-    font-size: 1.2rem;
-    margin-bottom: 15px;
-}
-
-.contact-info {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    margin-top: 15px;
-}
-
-.contact-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
 /* RESPONSIVE */
 @media (max-width: 768px) {
     .fact-detail-title {
         font-size: 1.6rem;
     }
-    
+
     .fact-title-section {
         flex-direction: column;
         align-items: flex-start;
     }
-    
+
     .fact-meta {
         flex-direction: column;
         gap: 10px;
     }
-    
+
     .multimedia-gallery {
         grid-template-columns: 1fr;
     }
-    
+
     .info-grid {
         grid-template-columns: 1fr;
     }
-    
+
     .fact-detail-actions {
         flex-direction: column;
     }
-    
+
     .action-btn {
         justify-content: center;
     }
-    
-    .comment-header {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    
-    .user-profile-header span {
-        display: none;
-    }
-    
-    header {
-        flex-direction: column;
-        text-align: center;
-        gap: 15px;
-    }
-    
-    .header-right {
-        justify-content: center;
-    }
+
+    /* Styles related to header/footer removed */
 }
 
 @media (max-width: 480px) {
     .detail-container {
         padding: 20px 15px;
     }
-    
-    .fact-detail-card,
-    .comments-section {
+
+    .fact-detail-card {
         padding: 20px;
     }
-    
+
     .fact-detail-title {
         font-size: 1.4rem;
     }
-    
+
     .map-container {
         height: 200px;
     }
-    
+
     .gallery-item {
         height: 150px;
     }
-    
+
     .action-btn {
         padding: 10px 20px;
         font-size: 0.9rem;
     }
-    
-    .modal-content {
-        width: 95%;
-    }
+
+    /* Styles related to modal/header/footer removed */
 }

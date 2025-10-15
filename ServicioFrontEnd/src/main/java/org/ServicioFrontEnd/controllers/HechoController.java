@@ -2,7 +2,6 @@ package org.ServicioFrontEnd.controllers;
 
 import org.ServicioFrontEnd.dto.DomainDTO.HechoDTO;
 import org.ServicioFrontEnd.services.HechoService;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -12,7 +11,6 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import lombok.RequiredArgsConstructor;
 import reactor.core.publisher.Mono;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Controller
@@ -20,9 +18,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class HechoController {
 
-    HechoService hechoService;
-
-
+    private final HechoService hechoService;
 
     @PutMapping
     public String editarHecho(@RequestBody HechoDTO hechoDTO, RedirectAttributes redirectAttributes) {

@@ -1,24 +1,19 @@
-/* HechosEnMapa.css - VERSIÓN CORREGIDA PARA THYMELEAF */
-
 /* ESTILOS PARA MAPA INTERACTIVO */
-.map-container {
-    flex: 1;
-    padding: 0;
-    display: flex;
-    height: 100vh; /* ALTURA COMPLETA - CLAVE */
-}
+/* Nota: Se asume que este fragmento se inserta en un contenedor que permite flex: 1 */
 
-.map-content {
+.map-page-wrapper { /* RENOMBRE ESTE CLASE PARA EVITAR CONFLICTOS CON .main-container DE base.css */
+    /* Este contenedor debería ser flex: 1 en el layout base para llenar el espacio */
     width: 100%;
     display: flex;
     flex-direction: column;
-    height: 100%; /* ALTURA COMPLETA */
+    /* Eliminar altura fija aquí si es posible y dejar que el layout base lo maneje */
 }
 
 .map-header {
     background: white;
     padding: 20px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    /* Mantener fijo en la parte superior del contenido del mapa */
 }
 
 .map-title {
@@ -112,15 +107,16 @@
     background: #2a2764;
 }
 
-/* Contenedor del mapa - CORREGIDO PARA THYMELEAF */
+/* Contenedor del mapa - DEBE TENER flex: 1 si está dentro de un contenedor flex-direction: column */
 .map {
-    height: calc(100vh - 160px) !important; /* AJUSTADO para Thymeleaf sin header/footer */
+    height: 100%; /* Permitir que ocupe todo el espacio restante en .map-content */
     width: 100% !important;
     z-index: 1;
     flex: 1;
 }
 
 /* Sidebar de detalles */
+/* Nota: Estos estilos son correctos ya que usan posición fija */
 .map-sidebar {
     position: fixed;
     right: -400px;
@@ -394,7 +390,5 @@
         justify-content: center;
     }
 
-    .map {
-        height: calc(100vh - 200px) !important; /* Ajuste para móviles */
-    }
+    /* Nota: Se eliminó el ajuste de altura para móviles con 'calc' ya que el CSS base debe manejarlo */
 }

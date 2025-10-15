@@ -13,6 +13,9 @@
     <link rel="stylesheet" th:href="@{/css/NavegarColecciones.css}">
     <link rel="stylesheet" th:href="@{/css/HechosEnMapa.css}">
     <link rel="stylesheet" th:href="@{/css/legal.css}">
+    <link rel="stylesheet" th:href="@{/css/NavegarHechos.css}">
+    <link rel="stylesheet" th:href="@{/css/InfoLegalPrivacidad.css}">
+    <link rel="stylesheet" th:href="@{/css/HechoDetallado.css}">
     <!-- Incluir recursos adicionales sólo si se provee el fragmento 'recursos' -->
     <!-- <th:block th:if="${recursos != null}" th:replace="${recursos}"/> -->
 </head>
@@ -59,7 +62,7 @@
 </header>
 
 <main class="main-container">
-    <div th:replace="${contenido} :: contenido"></div>
+    <div th:replace="~{${contenido} :: contenido}"></div>
 </main>
 
 <footer>

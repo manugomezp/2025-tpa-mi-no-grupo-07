@@ -51,7 +51,7 @@ public class AgregadorControllerPublico {
 
     @GetMapping("/colecciones/{identificador}/hechos")
     public List<HechoOutputDTO> obtenerHechosDeColeccionConNavegacion(
-            @PathVariable("identificador") String idColeccion,
+            @PathVariable("identificador") Long idColeccion,
             @RequestParam(required = false) String modoNav,
             @RequestParam(required = false) String categoria,
             @RequestParam(required = false) String fecha_reporte_desde,
@@ -62,11 +62,11 @@ public class AgregadorControllerPublico {
             @RequestParam(required = false) String longitud
     ) {
         QueryParamsHechoInputDTO params = new QueryParamsHechoInputDTO(categoria, fecha_reporte_desde, fecha_reporte_hasta, fecha_acontecimiento_desde, fecha_acontecimiento_hasta, latitud, longitud);
-        Long id = Long.parseLong(idColeccion);
+        //Long id = Long.parseLong(idColeccion);
         if(!Objects.equals(modoNav, "CURADA"))
-            return coleccionService.filtrarHechosDeColeccion(id, params);
+            return coleccionService.filtrarHechosDeColeccion(idColeccion, params);
         else
-            return coleccionService.navegacionCurada(id, params);
+            return coleccionService.navegacionCurada(idColeccion, params);
     }
 
     @PostMapping("/solicitud")
