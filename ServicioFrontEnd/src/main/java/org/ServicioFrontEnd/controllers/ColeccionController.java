@@ -20,6 +20,7 @@ import java.util.List;
 @Controller
 @RequestMapping("/coleccion")
 @RequiredArgsConstructor
+@CrossOrigin(origins = "http://localhost:8001")
 public class ColeccionController {
 
     ColeccionService coleccionService;
