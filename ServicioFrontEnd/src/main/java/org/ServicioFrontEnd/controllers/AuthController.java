@@ -39,13 +39,34 @@ public class AuthController {
             BindingResult bindingResult,
             Model model,
             RedirectAttributes redirectAttributes) {
-        // Envía los datos de login al servicio de autenticación
-        boolean loginExitoso = true; //webApiCallerService.login(usuario, contrasena);
+        log.info("Iniciando proceso de login para usuario: {}", loginRequest.getUsername());
 
-        if (loginExitoso) {
-            return "/compartidas/PaginaPrincipal"; // Redirige a la página principal si el login es exitoso
-        } else {
-            return "compartidas/InicioSesion"; // Vuelve a mostrar el login si falla
+        try {
+            log.info("Llamando al servicio de login para usuario: {}", loginRequest.getUsername());
+            // Llamar al servicio de login
+            AuthResponseDTO response = gestionUsuariosApiService.login(
+                    loginRequest.getUsername(),
+                    loginRequest.getPassword()
+            );
+
+            if (response == null) {
+                log.warn("Login fallido para usuario: {}. Credenciales incorrectas", loginRequest.getUsername());
+                model.addAttribute("error", "Usuario o contraseña incorrectos");
+                return "compartidas/InicioSesion";
+            }
+
+            log.info("Login exitoso para usuario: {}. AccessToken: {}", loginRequest.getUsername(),
+                    response.getAccessToken().substring(0, Math.min(20, response.getAccessToken().length())) + "...");
+
+            // TODO: Guardar tokens en cookies
+
+            log.info("Redirigiendo a PaginaPrincipal");
+            // Redirigir a la página principal
+            return "compartidas/PaginaPrincipal";
+        } catch (RuntimeException e) {
+            log.error("Error en el login para usuario: {}. Error: {}", loginRequest.getUsername(), e.getMessage(), e);
+            model.addAttribute("error", e.getMessage());
+            return "compartidas/InicioSesion";
         }
     }
 
