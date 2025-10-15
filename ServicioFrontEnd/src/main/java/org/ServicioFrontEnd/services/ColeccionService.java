@@ -61,27 +61,51 @@ public class ColeccionService {
                 .retrieve()
                 .bodyToMono(Void.class);
     }
-
-        //DEEPSEEK
-    public Mono<ColeccionAdminDTO> obtenerColeccionAdminPorId(Long id) {
+    public Mono<Void> agregarFuente(Long idCol, Long idIntFuente){
         return coleccionWebClient
-                .get()
-                .uri("/admin/colecciones/{id}", id)
+                .post()
+                .uri("http://localhost:8001/colecciones/{idCol}/agregarFuente/{idIntFuente}", idCol, idIntFuente)
                 .retrieve()
-                .bodyToMono(ColeccionAdminDTO.class);
+                .bodyToMono(Void.class);
+    }
+    public Mono<Void> eliminarFuente(Long idCol, Long idIntFuente){
+        return coleccionWebClient
+                .post()
+                .uri("http://localhost:8001/colecciones/{idCol}/eliminarFuente/{idIntFuente}", idCol, idIntFuente)
+                .retrieve()
+                .bodyToMono(Void.class);
+    }
+    public Mono<Void> cambiarConsenso(Long idCol, String algo_consenso){
+        return coleccionWebClient
+                .post()
+                .uri("http://localhost:8001/colecciones/{identificador}/cambiarConsenso/{algo_consenso}", idCol, algo_consenso)
+                .retrieve()
+                .bodyToMono(Void.class);
     }
 
-    /*
-    public Mono<ColeccionAdminDTO> actualizarColeccionAdmin(ColeccionAdminDTO coleccionDTO) {
-        return coleccionWebClient
-                .put()
-                .uri("/admin/colecciones/{id}", coleccionDTO.getId())
-                .contentType(MediaType.APPLICATION_JSON)
-                .bodyValue(coleccionDTO)
-                .retrieve()
-                .bodyToMono(ColeccionAdminDTO.class);
-    }
-    */
+
+
+
+//        //DEEPSEEK
+//    public Mono<ColeccionAdminDTO> obtenerColeccionAdminPorId(Long id) {
+//        return coleccionWebClient
+//                .get()
+//                .uri("/admin/colecciones/{id}", id)
+//                .retrieve()
+//                .bodyToMono(ColeccionAdminDTO.class);
+//    }
+//
+//    /*
+//    public Mono<ColeccionAdminDTO> actualizarColeccionAdmin(ColeccionAdminDTO coleccionDTO) {
+//        return coleccionWebClient
+//                .put()
+//                .uri("/admin/colecciones/{id}", coleccionDTO.getId())
+//                .contentType(MediaType.APPLICATION_JSON)
+//                .bodyValue(coleccionDTO)
+//                .retrieve()
+//                .bodyToMono(ColeccionAdminDTO.class);
+//    }
+//    */
 
 
 

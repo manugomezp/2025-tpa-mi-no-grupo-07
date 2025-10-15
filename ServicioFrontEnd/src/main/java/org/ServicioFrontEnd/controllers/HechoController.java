@@ -6,6 +6,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import lombok.RequiredArgsConstructor;
@@ -164,6 +165,60 @@ public class HechoController {
         }
     }
 
-    
-    // TODO carga de CSVs
+
+    // Mostrar formulario para carga CSV
+    @GetMapping("/cargar-csv")
+  //  @PreAuthorize("hasRole('ADMIN')")
+    public String mostrarFormularioCargaCSV() {
+        return "admin/SubirFuenteEstatica";
+    }
+
+    // Procesar carga de CSV
+    @PostMapping("/cargar-csv")
+    //@PreAuthorize("hasRole('ADMIN')")
+    public String cargarCSV(@RequestParam("nombreFuente") String nombreFuente,
+                            @RequestParam("archivoDataset") MultipartFile archivo,
+                            RedirectAttributes redirectAttributes) {
+        try {
+            // Validar que el archivo no esté vacío
+            if (archivo.isEmpty()) {
+                redirectAttributes.addFlashAttribute("error", "Por favor selecciona un archivo");
+                return "redirect:/hechos/cargar-csv";
+            }
+
+            // Validar tipo de archivo
+            String nombreArchivo = archivo.getOriginalFilename();
+            if (nombreArchivo != null &&
+                    !nombreArchivo.toLowerCase().endsWith(".csv") &&
+                    !nombreArchivo.toLowerCase().endsWith(".xlsx") &&
+                    !nombreArchivo.toLowerCase().endsWith(".json")) {
+                redirectAttributes.addFlashAttribute("error",
+                        "Formato de archivo no soportado. Use CSV, XLSX o JSON");
+                return "redirect:/hechos/cargar-csv";
+            }
+
+            // Validar tamaño del archivo (10MB máximo)
+            if (archivo.getSize() > 10 * 1024 * 1024) {
+                redirectAttributes.addFlashAttribute("error",
+                        "El archivo es demasiado grande. Máximo 10MB permitido");
+                return "redirect:/hechos/cargar-csv";
+            }
+
+            // Llamar al servicio para procesar el archivo
+            List<Long> fuentesCreadas = hechoService.cargarFuenteCSV(nombreFuente, archivo).block();
+
+            redirectAttributes.addFlashAttribute("success",
+                    "Fuente cargada exitosamente. IDs creados: " + fuentesCreadas);
+            return "redirect:/hechos/navegar-hechos";
+
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("error",
+                    "Error al cargar la fuente: " + e.getMessage());
+            return "redirect:/hechos/cargar-csv";
+        }
+    }
+    /// ADMIN
+    // Mostrar Solicitudes
+    // Mostrar 1 solicitud (Formulario para poder rechazar, aceptar o aceptar con cambios)
+    // Post Ese form
 }

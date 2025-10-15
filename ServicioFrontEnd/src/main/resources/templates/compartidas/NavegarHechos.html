@@ -99,12 +99,11 @@
                 </div>
 
                 <!-- Lista de hechos simplificada -->
-                <div th:unless="${#lists.isEmpty(hechos)}" class="facts-list" id="factsList">
-                    <div th:each="hecho : ${hechos}"
-                         class="fact-card"
-                         th:attr="data-categoria="${hecho.categoria}",
-                    data-provincia="${hecho.provincia}",
-                    data-fecha="${hecho.fechaDelHecho}">
+                <div th:each="hecho : ${hechos}"
+                     class="fact-card"
+                     th:attr="data-categoria=${hecho.categoria},
+                      data-provincia=${hecho.provincia},
+                      data-fecha=${hecho.fechaDelHecho}">
 
                     <div class="fact-header">
                         <h3 class="fact-title" th:text="${hecho.titulo}">Título del hecho</h3>

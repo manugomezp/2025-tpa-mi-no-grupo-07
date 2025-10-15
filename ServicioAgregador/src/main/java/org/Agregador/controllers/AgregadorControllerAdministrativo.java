@@ -77,29 +77,26 @@ public class AgregadorControllerAdministrativo {
 //    }
 
 
-    @PostMapping("/colecciones/{identificador}/cambiarConsenso")
+    @PostMapping("/colecciones/{identificador}/cambiarConsenso/{unConsenso}")
     public Boolean modificarConsensoDeColeccion(
             @PathVariable("identificador") String idColeccion,
-            @RequestParam("unConsenso") String nuevoConsenso){
+            @PathVariable("unConsenso") String nuevoConsenso){
         return coleccionService.cambiarConsenso(idColeccion,nuevoConsenso);
 
-        ///colecciones/1234/cambiarConsenso?consenso=unConsenso
     }
 
     // El FRONT debería guardar los ids de las fuentes y colecciones existentes para que el admin
     // elija entre esos al momento de hacer la solicitud.
-    @PostMapping("/colecciones/{identificador}/agregarFuente")
+    @PostMapping("/colecciones/{identificador}/agregarFuente/{idFuente}")
     public void agregarFuente(
             @PathVariable("identificador") Long idColeccion,
             @RequestParam("idFuente") Long idInterno){
-        //Long idCole = Long.parseLong(idColeccion);
-
         coleccionService.agregarFuente(idColeccion, idInterno);
     }
-    @PostMapping("/colecciones/{identificador}/eliminarFuente")
+    @PostMapping("/colecciones/{identificador}/eliminarFuente/{idFuente}")
     public void eliminarFuente(
             @PathVariable("identificador") Long idColeccion,
-            @RequestParam("IdFuente") Long idInterno){
+            @PathVariable("idFuente") Long idInterno){
         //Long idCole = Long.parseLong(idColeccion);
         coleccionService.eliminarFuente(idColeccion, idInterno);
     }

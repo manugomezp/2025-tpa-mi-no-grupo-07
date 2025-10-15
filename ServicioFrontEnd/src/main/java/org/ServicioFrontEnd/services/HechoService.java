@@ -1,8 +1,11 @@
 package org.ServicioFrontEnd.services;
 
 import org.ServicioFrontEnd.dto.DomainDTO.HechoDTO;
+import org.ServicioFrontEnd.dto.DomainDTO.RutaDTO;
+import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
@@ -15,10 +18,12 @@ public class HechoService {
 
     private final WebClient agregadorWebClient;  // Para obtener hechos (8001)
     private final WebClient dinamicoWebClient;   // Para crear hechos (8030)
+    private final WebClient estaticoWebClient;   // Nuevo: Para carga de fuentes (8020)
 
     public HechoService(WebClient.Builder webClientBuilder) {
         this.agregadorWebClient = webClientBuilder.baseUrl("http://localhost:8001").build();
         this.dinamicoWebClient = webClientBuilder.baseUrl("http://localhost:8030").build();
+        this.estaticoWebClient = webClientBuilder.baseUrl("http://localhost:8020").build();
     }
 
     // Crear hecho - usa DINAMICO (8030)
@@ -99,5 +104,21 @@ public class HechoService {
                 )
                 .retrieve()
                 .bodyToMono(HechoDTO.class);
+    }
+
+    // Cargar CSV al módulo estático
+    public Mono<List<Long>> cargarFuenteCSV(String nombreFuente, MultipartFile archivo) {
+        // Crear el RutaDTO con la información de la fuente
+        RutaDTO rutaDTO = new RutaDTO();
+        rutaDTO.setNombre(nombreFuente);
+        rutaDTO.setRuta(archivo.getOriginalFilename()); // O la ruta donde guardaste el archivo
+
+        return estaticoWebClient
+                .post()
+                .uri("/fuentes")
+                .contentType(MediaType.APPLICATION_JSON)
+                .bodyValue(List.of(rutaDTO))
+                .retrieve()
+                .bodyToMono(new ParameterizedTypeReference<List<Long>>() {});
     }
 }
