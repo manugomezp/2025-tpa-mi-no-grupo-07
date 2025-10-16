@@ -19,7 +19,7 @@ public class ProxyController{
     }
 
     @GetMapping("/hechos/proxy")
-    public Mono<PageResponse<HechoOutputDTO>> pedirHechos(@RequestBody QueryParamsHechoInputDTO queryParamsHechoInputDTO,
+    public Mono<PageResponse<Hecho>> pedirHechos(@RequestBody QueryParamsHechoInputDTO queryParamsHechoInputDTO,
                                                           @RequestParam(defaultValue = "0") Integer page,
                                                           @RequestParam(defaultValue = "50") Integer size){
         return aServiceProxy.obtenerHechosProxy(queryParamsHechoInputDTO, page, size);

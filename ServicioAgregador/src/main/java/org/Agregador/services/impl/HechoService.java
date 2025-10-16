@@ -58,9 +58,10 @@ public class HechoService implements IHechoService {
                 pageable
         );
 
-        PageResponse<HechoOutputDTO> hechosProxyPage = serviceProxy.obtenerHechosProxy(params, page, size/2)
+        PageResponse<Hecho> hechosProxyPage = serviceProxy.obtenerHechosProxy(params, page, size/2)
                 .filter(Objects::nonNull /*&& !hechosProxy.isEmpty()*/)
                 .block();
+
 
         List<HechoOutputDTO> hechosDTO = hechosPage.getContent().stream()
                 .map(this::hechoToDTO)
@@ -68,7 +69,7 @@ public class HechoService implements IHechoService {
 
         if(hechosProxyPage != null) {
             total = hechosProxyPage.getTotalElements() + hechosPage.getTotalElements();
-            List<HechoOutputDTO> hechosBDDMasProxy = hechosProxyPage.getContent();
+            List<HechoOutputDTO> hechosBDDMasProxy = hechosProxyPage.getContent().stream().map(this::hechoToDTO).collect(Collectors.toList());
             hechosBDDMasProxy.addAll(hechosDTO);
             return new PageResponse<>(hechosBDDMasProxy, page, size,total);
         }
@@ -79,6 +80,9 @@ public class HechoService implements IHechoService {
 
 
     }
+
+
+
 
 
 

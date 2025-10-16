@@ -38,8 +38,29 @@ public class AServiceProxy implements IAServiceProxy {
     }
 
     // Optional.ofNullable(...) -> Si el atributo es null no lo incluye en la peticion.
+//    @Override
+//    public Mono<PageResponse<Hecho>> obtenerHechosProxy(QueryParamsHechoInputDTO queryParamsHechoInputDTO, Integer page, Integer size) {
+//        return proxyWebClient
+//                .get()
+//                .uri(uriBuilder -> uriBuilder
+//                        .path("/hechos/proxy")
+//                        .queryParam("page", page)
+//                        .queryParam("size", size)
+//                        .queryParamIfPresent("categoria", Optional.ofNullable(queryParamsHechoInputDTO.categoria))
+//                        .queryParamIfPresent("fecha_reporte_desde", Optional.ofNullable(queryParamsHechoInputDTO.fecha_reporte_desde))
+//                        .queryParamIfPresent("fecha_reporte_hasta", Optional.ofNullable(queryParamsHechoInputDTO.fecha_reporte_hasta))
+//                        .queryParamIfPresent("fecha_acontecimiento_desde", Optional.ofNullable(queryParamsHechoInputDTO.fecha_acontecimiento_desde))
+//                        .queryParamIfPresent("fecha_acontecimiento_hasta", Optional.ofNullable(queryParamsHechoInputDTO.fecha_acontecimiento_hasta))
+//                        .queryParamIfPresent("lat", Optional.ofNullable(queryParamsHechoInputDTO.provincia))
+//                        .build())
+//                .retrieve()
+//                .bodyToFlux(HechoProxyDTO.class)
+//                .collectList();
+//                );
+//    }
+
     @Override
-    public Mono<PageResponse<HechoOutputDTO>> obtenerHechosProxy(QueryParamsHechoInputDTO queryParamsHechoInputDTO, Integer page, Integer size) {
+    public Mono<PageResponse<Hecho>> obtenerHechosProxy(QueryParamsHechoInputDTO queryParamsHechoInputDTO, Integer page, Integer size) {
         return proxyWebClient
                 .get()
                 .uri(uriBuilder -> uriBuilder
@@ -54,11 +75,20 @@ public class AServiceProxy implements IAServiceProxy {
                         .queryParamIfPresent("lat", Optional.ofNullable(queryParamsHechoInputDTO.provincia))
                         .build())
                 .retrieve()
-                .bodyToMono(new ParameterizedTypeReference<PageResponse<HechoOutputDTO>>() {
+                .bodyToFlux(HechoProxyDTO.class)
+                .map(this::DTOtoHecho)
+                .collectList()
+                .map(listaHechos -> {
+                    long total = listaHechos.size();
+                    return new PageResponse<>(
+                            listaHechos,
+                            page,
+                            size,
+                            total
+                    );
                 });
-        // TODO Desde Proxy va a llegar un DTO con determinados parámetros... la idea es recibirlo y mappearlo con el HechoOutputDTO.
-        // TODO o en realidad, podemos mappearlo al tipo Hecho y hacer la conversión después
     }
+
 
 
 

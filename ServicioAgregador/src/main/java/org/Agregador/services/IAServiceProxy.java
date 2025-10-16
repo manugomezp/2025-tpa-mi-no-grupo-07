@@ -10,7 +10,7 @@ import java.util.List;
 
 public interface IAServiceProxy {
 
-    Mono<PageResponse<HechoOutputDTO>> obtenerHechosProxy(QueryParamsHechoInputDTO queryParamsHechoInputDTO, Integer page, Integer size);
+    Mono<PageResponse<Hecho>> obtenerHechosProxy(QueryParamsHechoInputDTO queryParamsHechoInputDTO, Integer page, Integer size);
     Mono<Void> enviarFuentes(List<NombreFuenteODTO> nombres);
     Mono<Void> bajaFuente(String ruta);
     Mono<Void> eliminarHecho(Long id);
