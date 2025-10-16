@@ -1,10 +1,11 @@
 package org.Agregador.services.impl;
 
-import org.Agregador.helpers.HaversineUtil;
+
 import org.Agregador.helpers.NormalizadorStrings;
 import org.Agregador.models.dtos.ContenidoMultimediaDTO;
 import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
+import org.Agregador.models.dtos.output.PageResponse;
 import org.Agregador.models.entities.Coleccion.Categoria;
 import org.Agregador.models.entities.Coleccion.ContenidoMultimedia;
 import org.Agregador.models.entities.Coleccion.Hecho;
@@ -12,12 +13,18 @@ import org.Agregador.models.entities.Coleccion.Hecho;
 import org.Agregador.models.entities.Coleccion.Ubicacion;
 import org.Agregador.models.repository.IHechoRepository;
 import org.Agregador.services.IHechoService;
+
+import org.springframework.data.domain.Page;
+
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
 
 
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -27,7 +34,6 @@ public class HechoService implements IHechoService {
 
     private final IHechoRepository hechoRepository;
     public NormalizadorStrings normalizador;
-   // public HaversineUtil  haversine;
 
     public AServiceProxy serviceProxy;
 
@@ -37,91 +43,130 @@ public class HechoService implements IHechoService {
         this.normalizador = normalizador;
     }
 
-    @Override  // NO LIMITA A 500 HECHOS y hace OVERFLOW en el front
-    public List<HechoOutputDTO> FiltrarPorParametros(QueryParamsHechoInputDTO paramsHechoInputDTO){
-        List<Hecho> hechos = hechoRepository.findAll();
-        // Comentado para probar el test obtenerHechos en AgregadorPublicoTests
-//        Mono<List<Hecho>> hechosProxy = serviceProxy.obtenerHechosProxy(paramsHechoInputDTO);
-//        if(hechosProxy  > 0)
-//            hechos.addAll(hechosProxy);
-//        serviceProxy.obtenerHechosProxy(paramsHechoInputDTO)
-//
-//                .filter(hechosProxy -> hechosProxy != null && !hechosProxy.isEmpty()) // Verifica que no esté vacío o null
-//                .doOnNext(h -> System.out.println("CANTIDAD DE HECHOS OBTENIDOS " + h.size()))
-//                .doOnNext(hechos::addAll)         // Acumula los hechos
-//                .then()
-//                .block();
-        List<Hecho> hechosProxyList = serviceProxy.obtenerHechosProxy(paramsHechoInputDTO)
-                .filter(hechosProxy -> hechosProxy != null && !hechosProxy.isEmpty())
+    @Override
+    public PageResponse<HechoOutputDTO> FiltrarPorParamsPaginados(QueryParamsHechoInputDTO params, Integer page, Integer size){
+        Pageable pageable = PageRequest.of(page, size/2);
+        Long total;
+
+        Page<Hecho> hechosPage = hechoRepository.filtrarPorParametros(
+                params.getCategoria(),
+                params.getFecha_reporte_desde(),
+                params.getFecha_reporte_hasta(),
+                params.getFecha_acontecimiento_desde(),
+                params.getFecha_acontecimiento_hasta(),
+                params.getProvincia(),
+                pageable
+        );
+
+        PageResponse<HechoOutputDTO> hechosProxyPage = serviceProxy.obtenerHechosProxy(params, page, size/2)
+                .filter(Objects::nonNull /*&& !hechosProxy.isEmpty()*/)
                 .block();
 
-        if (hechosProxyList != null) {
-            System.out.println("Cantidad de hechos obtenidos: " + hechosProxyList.size());
-            hechos.addAll(hechosProxyList);
+        List<HechoOutputDTO> hechosDTO = hechosPage.getContent().stream()
+                .map(this::hechoToDTO)
+                .toList();
+
+        if(hechosProxyPage != null) {
+            total = hechosProxyPage.getTotalElements() + hechosPage.getTotalElements();
+            List<HechoOutputDTO> hechosBDDMasProxy = hechosProxyPage.getContent();
+            hechosBDDMasProxy.addAll(hechosDTO);
+            return new PageResponse<>(hechosBDDMasProxy, page, size,total);
         }
-        // A ver... hasta que obtenerHechosProxy no termine de pedir todos los hechos el código no puede seguir; por eso el block(),
-        // el hilo que ejecuta FiltrarPorParametros se queda esperando hasta que obtenerHechosProxy termine y luego sigue la línea 52.
-        hechos = ColeccionService.getHechos(paramsHechoInputDTO, hechos, this.normalizador);
-        if (paramsHechoInputDTO.getLon() != null && paramsHechoInputDTO.getLat() != null) {
-            double lat = Double.parseDouble(paramsHechoInputDTO.getLat());
-            double lon = Double.parseDouble(paramsHechoInputDTO.getLon());
-            hechos = hechos.stream()
-                    .filter(hecho -> hecho.getUbicacion().estaCerca(lat, lon, 10.0))
-                    .toList();
+        else {
+            total = hechosPage.getTotalElements();
+            return new PageResponse<>(hechosDTO, page, size,total);
         }
-        return hechos.stream().map(this::hechoToDTO).toList();
+
+
     }
-//       TODO HACERLO DE ESTA FORMA
-//        @Override
-//        public List<HechoOutputDTO> FiltrarPorParametros(
-//                QueryParamsHechoInputDTO paramsHechoInputDTO,
-//                int page,  // Parámetro de paginación (ej: 0, 1, 2)
-//                int size   // Parámetro de paginación (ej: 500)
-//        ) {
-//            // Cálculo del punto de inicio para la paginación
-//            final int OFFSET = page * size;
+
+
+
+//    @Override  // NO LIMITA A 500 HECHOS y hace OVERFLOW en el front
+//    public List<HechoOutputDTO> FiltrarPorParametros(QueryParamsHechoInputDTO paramsHechoInputDTO){
+//        List<Hecho> hechos = hechoRepository.findAll();
+//        // Comentado para probar el test obtenerHechos en AgregadorPublicoTests
+////        Mono<List<Hecho>> hechosProxy = serviceProxy.obtenerHechosProxy(paramsHechoInputDTO);
+////        if(hechosProxy  > 0)
+////            hechos.addAll(hechosProxy);
+////        serviceProxy.obtenerHechosProxy(paramsHechoInputDTO)
+////
+////                .filter(hechosProxy -> hechosProxy != null && !hechosProxy.isEmpty()) // Verifica que no esté vacío o null
+////                .doOnNext(h -> System.out.println("CANTIDAD DE HECHOS OBTENIDOS " + h.size()))
+////                .doOnNext(hechos::addAll)         // Acumula los hechos
+////                .then()
+////                .block();
+//        List<Hecho> hechosProxyList = serviceProxy.obtenerHechosProxy(paramsHechoInputDTO)
+//                .filter(hechosProxy -> hechosProxy != null && !hechosProxy.isEmpty())
+//                .block();
 //
-//            // 1. Obtener hechos de la BBDD local (sin paginación aquí, para luego combinar)
-//            // ADVERTENCIA: Este findAll() es el que puede causar problemas si la tabla es GIGANTE.
-//            // Si la tabla es grande, deberías limitar esta consulta con Pageable.
-//            List<Hecho> hechos = hechoRepository.findAll();
-//
-//            // 2. Obtener hechos del proxy
-//            List<Hecho> hechosProxyList = serviceProxy.obtenerHechosProxy(paramsHechoInputDTO)
-//                    .filter(h -> h != null && !h.isEmpty())
-//                    .block();
-//
-//            if (hechosProxyList != null) {
-//                System.out.println("Cantidad de hechos obtenidos: " + hechosProxyList.size());
-//                hechos.addAll(hechosProxyList);
-//            }
-//
-//            // 3. Aplicar filtros internos (ColecciónService.getHechos y filtrado por Lat/Lon)
-//            hechos = ColeccionService.getHechos(paramsHechoInputDTO, hechos, this.normalizador);
-//
-//            if (paramsHechoInputDTO.getLon() != null && paramsHechoInputDTO.getLat() != null) {
-//                double lat = Double.parseDouble(paramsHechoInputDTO.getLat());
-//                double lon = Double.parseDouble(paramsHechoInputDTO.getLon());
-//                hechos = hechos.stream()
-//                        .filter(hecho -> hecho.getUbicacion().estaCerca(lat, lon, 10.0))
-//                        .toList();
-//            }
-//
-//            // 4. Mapear y Aplicar Paginación (limitando la lista final)
-//            // Si el OFFSET es mayor que el tamaño de la lista, devolvemos una lista vacía.
-//            if (OFFSET >= hechos.size()) {
-//                return List.of();
-//            }
-//
-//            return hechos.stream()
-//                    // Aplica el salto (offset)
-//                    .skip(OFFSET)
-//                    // Aplica el límite (size)
-//                    .limit(size)
-//                    // Mapea los elementos restantes a DTO
-//                    .map(this::hechoToDTO)
+//        if (hechosProxyList != null) {
+//            System.out.println("Cantidad de hechos obtenidos: " + hechosProxyList.size());
+//            hechos.addAll(hechosProxyList);
+//        }
+//        // A ver... hasta que obtenerHechosProxy no termine de pedir todos los hechos el código no puede seguir; por eso el block(),
+//        // el hilo que ejecuta FiltrarPorParametros se queda esperando hasta que obtenerHechosProxy termine y luego sigue la línea 52.
+//        hechos = ColeccionService.getHechos(paramsHechoInputDTO, hechos, this.normalizador);
+//        if (paramsHechoInputDTO.getLon() != null && paramsHechoInputDTO.getLat() != null) {
+//            double lat = Double.parseDouble(paramsHechoInputDTO.getLat());
+//            double lon = Double.parseDouble(paramsHechoInputDTO.getLon());
+//            hechos = hechos.stream()
+//                    .filter(hecho -> hecho.getUbicacion().estaCerca(lat, lon, 10.0))
 //                    .toList();
 //        }
+//        return hechos.stream().map(this::hechoToDTO).toList();
+//    }
+////       TODO HACERLO DE ESTA FORMA
+////        @Override
+////        public List<HechoOutputDTO> FiltrarPorParametros(
+////                QueryParamsHechoInputDTO paramsHechoInputDTO,
+////                int page,  // Parámetro de paginación (ej: 0, 1, 2)
+////                int size   // Parámetro de paginación (ej: 500)
+////        ) {
+////            // Cálculo del punto de inicio para la paginación
+////            final int OFFSET = page * size;
+////
+////            // 1. Obtener hechos de la BBDD local (sin paginación aquí, para luego combinar)
+////            // ADVERTENCIA: Este findAll() es el que puede causar problemas si la tabla es GIGANTE.
+////            // Si la tabla es grande, deberías limitar esta consulta con Pageable.
+////            List<Hecho> hechos = hechoRepository.findAll();
+////
+////            // 2. Obtener hechos del proxy
+////            List<Hecho> hechosProxyList = serviceProxy.obtenerHechosProxy(paramsHechoInputDTO)
+////                    .filter(h -> h != null && !h.isEmpty())
+////                    .block();
+////
+////            if (hechosProxyList != null) {
+////                System.out.println("Cantidad de hechos obtenidos: " + hechosProxyList.size());
+////                hechos.addAll(hechosProxyList);
+////            }
+////
+////            // 3. Aplicar filtros internos (ColecciónService.getHechos y filtrado por Lat/Lon)
+////            hechos = ColeccionService.getHechos(paramsHechoInputDTO, hechos, this.normalizador);
+////
+////            if (paramsHechoInputDTO.getLon() != null && paramsHechoInputDTO.getLat() != null) {
+////                double lat = Double.parseDouble(paramsHechoInputDTO.getLat());
+////                double lon = Double.parseDouble(paramsHechoInputDTO.getLon());
+////                hechos = hechos.stream()
+////                        .filter(hecho -> hecho.getUbicacion().estaCerca(lat, lon, 10.0))
+////                        .toList();
+////            }
+////
+////            // 4. Mapear y Aplicar Paginación (limitando la lista final)
+////            // Si el OFFSET es mayor que el tamaño de la lista, devolvemos una lista vacía.
+////            if (OFFSET >= hechos.size()) {
+////                return List.of();
+////            }
+////
+////            return hechos.stream()
+////                    // Aplica el salto (offset)
+////                    .skip(OFFSET)
+////                    // Aplica el límite (size)
+////                    .limit(size)
+////                    // Mapea los elementos restantes a DTO
+////                    .map(this::hechoToDTO)
+////                    .toList();
+////        }
 
 
     public HechoOutputDTO hechoToDTO(Hecho hecho) {

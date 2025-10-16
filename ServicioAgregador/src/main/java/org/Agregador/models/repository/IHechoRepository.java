@@ -4,6 +4,8 @@ import jakarta.transaction.Transactional;
 import org.Agregador.models.entities.Coleccion.Fuente;
 import org.Agregador.models.entities.Coleccion.Hecho;
 import org.Agregador.models.entities.Coleccion.TipoFuente;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -37,6 +39,25 @@ public interface IHechoRepository extends JpaRepository<Hecho, Long> {
      @Transactional
      @Query("UPDATE Hecho h SET h.eliminado = true WHERE h.idExterno = :idExterno AND h.fuente.tipoFuente = org.Agregador.models.entities.Coleccion.TipoFuente.DINAMICA")
      void borrarPorIdDinamico(Long idExterno);
+
+    @Query("""
+        SELECT h FROM Hecho h
+        WHERE (:categoria IS NULL OR h.categoria = :categoria)
+          AND (:fechaReporteDesde IS NULL OR h.fechaDeCarga >= :fechaReporteDesde)
+          AND (:fechaReporteHasta IS NULL OR h.fechaDeCarga <= :fechaReporteHasta)
+          AND (:fechaAcontecimientoDesde IS NULL OR h.fechaDelHecho >= :fechaAcontecimientoDesde)
+          AND (:fechaAcontecimientoHasta IS NULL OR h.fechaDelHecho <= :fechaAcontecimientoHasta)
+          AND (:provincia IS NULL OR h.ubicacion.provincia = :provincia)
+    """)
+    Page<Hecho> filtrarPorParametros(
+            String categoria,
+            String fechaReporteDesde,
+            String fechaReporteHasta,
+            String fechaAcontecimientoDesde,
+            String fechaAcontecimientoHasta,
+            String provincia,
+            Pageable pageable
+    );
 
 
 

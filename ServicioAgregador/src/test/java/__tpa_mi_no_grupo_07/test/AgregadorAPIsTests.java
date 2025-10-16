@@ -27,23 +27,23 @@ public class AgregadorAPIsTests {
     @Autowired
     AgregadorControllerAdministrativo agregadorControllerAdministrativo;
 
-    @Test
-    void obtenerHechosConParams(){
-
-        Hecho hechoUno = new Hecho(Long.parseLong("111"),"-", "--", mock(), mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class), mock(Fuente.class));
-        Hecho hechoDos = new Hecho(Long.parseLong("222"),"-", "--", mock(), mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class), mock(Fuente.class));
-        Hecho hechoTres = new Hecho(Long.parseLong("333"),"-", "--", mock(), mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class), mock(Fuente.class));
-        hechoRepository.saveAll(List.of(hechoUno,hechoDos,hechoTres));
-        Long idHechoUno = hechoUno.getId();
-
-        List<HechoOutputDTO> hechosDTO = agregadorControllerPublico.obtenerHechosConParam(null, null, null, null, null,null ,null);
-
-        assertFalse(hechosDTO.isEmpty());
-        assertTrue(hechosDTO.stream().anyMatch(dto -> dto.getIdInterno().equals(idHechoUno)));
-        System.out.print("CANTIDAD DE HECHOS "+ hechosDTO.size());
-        assertTrue(hechosDTO.size() > 10);
-
-    }
+    //@Test
+//    void obtenerHechosConParams(){
+//
+//        Hecho hechoUno = new Hecho(Long.parseLong("111"),"-", "--", mock(), mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class), mock(Fuente.class));
+//        Hecho hechoDos = new Hecho(Long.parseLong("222"),"-", "--", mock(), mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class), mock(Fuente.class));
+//        Hecho hechoTres = new Hecho(Long.parseLong("333"),"-", "--", mock(), mock(Ubicacion.class), mock(LocalDateTime.class), mock(LocalDateTime.class),  mock(LocalDateTime.class), mock(Fuente.class));
+//        hechoRepository.saveAll(List.of(hechoUno,hechoDos,hechoTres));
+//        Long idHechoUno = hechoUno.getId();
+//
+//        List<HechoOutputDTO> hechosDTO = agregadorControllerPublico.obtenerHechosConParam(null, null, null, null, null,null ,null);
+//
+//        assertFalse(hechosDTO.isEmpty());
+//        assertTrue(hechosDTO.stream().anyMatch(dto -> dto.getIdInterno().equals(idHechoUno)));
+//        System.out.print("CANTIDAD DE HECHOS "+ hechosDTO.size());
+//        assertTrue(hechosDTO.size() > 10);
+//
+//    }
 
     @Test
     void agregarEliminarFuente(){

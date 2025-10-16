@@ -4,6 +4,7 @@ import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
 import org.Agregador.models.dtos.input.SolicitudInputDTO;
 import org.Agregador.models.dtos.output.ColeccionOutputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
+import org.Agregador.models.dtos.output.PageResponse;
 import org.Agregador.services.IAServiceSolicitudEliminacion;
 import org.Agregador.services.IColeccionService;
 import org.Agregador.services.IHechoService;
@@ -29,22 +30,19 @@ public class AgregadorControllerPublico {
 
 
     @GetMapping("/hechos")
-    public List<HechoOutputDTO> obtenerHechosConParam(
+    public PageResponse<HechoOutputDTO> obtenerHechosConParam(
             @RequestParam(required = false) String categoria,
             @RequestParam(required = false) String fecha_reporte_desde,
             @RequestParam(required = false) String fecha_reporte_hasta,
             @RequestParam(required = false) String fecha_acontecimiento_desde,
             @RequestParam(required = false) String fecha_acontecimiento_hasta,
-            @RequestParam(required = false) String latitud,
-            @RequestParam(required = false) String longitud
-            //,
-            //@RequestParam(required = false) Integer pagina,
-           // @RequestParam(required = false) Integer hechosPorPag //TODO REVISAR ESTO
+            @RequestParam(required = false) String provincia,
+            @RequestParam(defaultValue = "0") Integer page,
+            @RequestParam(defaultValue = "100") Integer size
     )
     {
-        QueryParamsHechoInputDTO params = new QueryParamsHechoInputDTO(categoria, fecha_reporte_desde, fecha_reporte_hasta, fecha_acontecimiento_desde, fecha_acontecimiento_hasta, latitud, longitud);
-        //return hechoService.FiltrarPorParametros(params,pagina,hechosPorPag);
-        return hechoService.FiltrarPorParametros(params);
+        QueryParamsHechoInputDTO params = new QueryParamsHechoInputDTO(categoria, fecha_reporte_desde, fecha_reporte_hasta, fecha_acontecimiento_desde, fecha_acontecimiento_hasta, provincia);
+        return hechoService.FiltrarPorParamsPaginados(params, page, size);
     }
 
     @GetMapping("/api/colecciones")
@@ -62,10 +60,9 @@ public class AgregadorControllerPublico {
             @RequestParam(required = false) String fecha_reporte_hasta,
             @RequestParam(required = false) String fecha_acontecimiento_desde,
             @RequestParam(required = false) String fecha_acontecimiento_hasta,
-            @RequestParam(required = false) String latitud,
-            @RequestParam(required = false) String longitud
+            @RequestParam(required = false) String provincia
     ) {
-        QueryParamsHechoInputDTO params = new QueryParamsHechoInputDTO(categoria, fecha_reporte_desde, fecha_reporte_hasta, fecha_acontecimiento_desde, fecha_acontecimiento_hasta, latitud, longitud);
+        QueryParamsHechoInputDTO params = new QueryParamsHechoInputDTO(categoria, fecha_reporte_desde, fecha_reporte_hasta, fecha_acontecimiento_desde, fecha_acontecimiento_hasta, provincia);
         //Long id = Long.parseLong(idColeccion);
         if(!Objects.equals(modoNav, "CURADA"))
             return coleccionService.filtrarHechosDeColeccion(idColeccion, params);
