@@ -14,19 +14,16 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 @Service
 public class HechoService {
 
     private final WebClient agregadorWebClient;  // Para obtener hechos (8001)
     private final WebClient dinamicoWebClient;   // Para crear hechos (8030)
-    private final WebClient estaticoWebClient;   // Nuevo: Para carga de fuentes (8020)
+    private final WebClient estaticoWebClient;   // Para carga de fuentes (8020)
 
     private final Set<String> categoriasGuardadas = Collections.synchronizedSet(new java.util.HashSet<>());
     private final Set<String> provinciasGuardadas = Collections.synchronizedSet(new java.util.HashSet<>());
-
-
 
     public HechoService(WebClient.Builder webClientBuilder) {
         this.agregadorWebClient = webClientBuilder.baseUrl("http://localhost:8001").build();
@@ -48,20 +45,15 @@ public class HechoService {
                 .forEach(provinciasGuardadas::add);
     }
 
-    /** Devuelve las categorías acumuladas hasta el momento */
     public Set<String> getCategoriasGuardadas() {
         return Set.copyOf(categoriasGuardadas);
     }
 
-    /** Devuelve las provincias acumuladas hasta el momento */
     public Set<String> getProvinciasGuardadas() {
         return Set.copyOf(provinciasGuardadas);
     }
 
-
-
-
-    // Crear hecho - usa DINAMICO (8030) (Sin cambios)
+    // Crear hecho - usa DINAMICO (8030)
     public Mono<Void> crearHecho(HechoDTO hechoDTO) {
         return dinamicoWebClient
                 .post()
@@ -71,7 +63,6 @@ public class HechoService {
                 .retrieve()
                 .bodyToMono(Void.class);
     }
-
 
     public Mono<HechoDTO> obtenerDetalleHecho(Long idHecho) {
         return agregadorWebClient
@@ -84,7 +75,6 @@ public class HechoService {
                 .bodyToMono(HechoDTO.class);
     }
 
-    // Cargar CSV al módulo estático (Sin cambios)
     public Mono<List<Long>> cargarFuenteCSV(String nombreFuente, MultipartFile archivo) {
         RutaDTO rutaDTO = new RutaDTO();
         rutaDTO.setNombre(nombreFuente);
@@ -98,7 +88,6 @@ public class HechoService {
                 .retrieve()
                 .bodyToMono(new ParameterizedTypeReference<List<Long>>() {});
     }
-
 
     public Mono<List<HechoDTO>> obtenerHechos(
             String categoria,
@@ -152,13 +141,14 @@ public class HechoService {
                         .queryParamIfPresent("fecha_reporte_hasta", Optional.ofNullable(fechaReporteHasta))
                         .queryParamIfPresent("fecha_acontecimiento_desde", Optional.ofNullable(fechaAcontecimientoDesde))
                         .queryParamIfPresent("fecha_acontecimiento_hasta", Optional.ofNullable(fechaAcontecimientoHasta))
-                        .queryParamIfPresent("latitud", Optional.ofNullable(provincia))
+                        // --> CORRECCIÓN: usar "provincia" (antes estaba "latitud")
+                        .queryParamIfPresent("provincia", Optional.ofNullable(provincia))
                         .build(idColeccion)
                 )
                 .retrieve()
                 .bodyToFlux(HechoDTO.class)
                 .collectList()
-                .doOnNext(this::actualizarListasLocales);
+                .doOnNext(this::actualizarListasLocales)
+                .onErrorReturn(Collections.emptyList());
     }
-
 }

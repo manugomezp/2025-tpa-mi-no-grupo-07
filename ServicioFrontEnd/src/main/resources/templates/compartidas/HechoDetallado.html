@@ -39,25 +39,7 @@
                         </div>
                     </div>
 
-                    <div class="fact-detail-body">
-                        <!-- Ubicación -->
-                        <div class="detail-section">
-                            <h3 class="section-title">
-                                <i class="fas fa-map-marker-alt"></i> Ubicación
-                            </h3>
-                            <div class="location-details">
-                                <p class="location-address" th:if="${hecho.provincia}" th:text="${hecho.provincia}">Provincia</p>
-                                <div class="map-container" th:if="${hecho.latitud != null && hecho.longitud != null}">
-                                    <div id="miniMap" class="mini-map"></div>
-                                    <p class="coordinates" th:text="'Coordenadas: ' + ${hecho.latitud} + ', ' + ${hecho.longitud}"></p>
-                                </div>
-                                <div class="map-placeholder" th:unless="${hecho.latitud != null && hecho.longitud != null}">
-                                    <i class="fas fa-map-marked-alt"></i>
-                                    <p>Ubicación no disponible en el mapa</p>
-                                </div>
-                            </div>
-                        </div>
-
+                    
                         <!-- Descripción -->
                         <div class="detail-section">
                             <h3 class="section-title">
