@@ -87,6 +87,46 @@ public class HechoController {
         return "compartidas/NavegarHechos";
     }
 
+//          EJEMPLO PAGINACION DE GEMINI
+//         * Maneja la vista de hechos, ya sea globalmente o para una colección específica.
+//         * Soporta paginación y filtrado.
+//         */
+//        @GetMapping({"/navegar-hechos", "/coleccion/{id}"})
+//        public String navegarHechos(
+//                @PathVariable(required = false) Long id, // coleccionId
+//                @RequestParam(required = false) String modoNav,
+//                @RequestParam(required = false) String categoria,
+//                @RequestParam(required = false) String fechaAcontecimientoDesde,
+//                Pageable pageable, // Manejo automático de page, size y sort
+//                Model model) {
+//
+//            // 1. Determinar la URL base para la paginación (clave para Thymeleaf)
+//            String paginaUrl;
+//            if (id != null) {
+//                paginaUrl = "/hechos/coleccion/" + id;
+//            } else {
+//                paginaUrl = "/hechos/navegar-hechos";
+//            }
+//
+//            // 2. Obtener los hechos paginados (Asumo que retorna un Page<HechoDTO>)
+//            Page<HechoDTO> hechosPage = hechoService.buscarHechos(id, modoNav, categoria, fechaAcontecimientoDesde, pageable);
+//
+//            // 3. Agregar los datos al modelo
+//            model.addAttribute("page", hechosPage); // El objeto Page<HechoDTO>
+//            model.addAttribute("hechos", hechosPage.getContent()); // Solo la lista (aunque ya está en page)
+//            model.addAttribute("paginaUrl", paginaUrl); // URL base para construir enlaces de paginación
+//
+//            // Mantener filtros y estado de navegación
+//            model.addAttribute("coleccionId", id);
+//            model.addAttribute("modoNav", modoNav);
+//            model.addAttribute("categoria", categoria);
+//            model.addAttribute("fechaDelHecho", fechaAcontecimientoDesde); // Uso este nombre para simplificar la URL
+//            // ... añadir categoriasUnicas y provinciasUnicas
+//
+//            return "hechos/listado";
+//        }
+
+
     // Ver hechos en mapa (todos)
     @GetMapping("/hechos-en-mapa")
     public String showHechosEnMapa(

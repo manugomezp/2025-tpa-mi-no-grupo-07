@@ -15,7 +15,6 @@
                 <div class="facts-header">
                     <h2 class="facts-title">Hechos Registrados</h2>
 
-                    <!-- Indicador del modo de navegación -->
                     <div th:if="${coleccionId != null}" class="navigation-mode">
                         <span th:if="${modoNav == 'CURADA'}" class="mode-badge curated">
                             <i class="fas fa-filter"></i> Vista Curada
@@ -24,7 +23,6 @@
                             <i class="fas fa-globe"></i> Vista Completa
                         </span>
 
-                        <!-- Switch entre modos -->
                         <div class="mode-switcher">
                             <a th:if="${modoNav == 'CURADA'}"
                                th:href="@{/hechos/coleccion/{id}(id=${coleccionId}, modoNav='IRRESTRICTA')}"
