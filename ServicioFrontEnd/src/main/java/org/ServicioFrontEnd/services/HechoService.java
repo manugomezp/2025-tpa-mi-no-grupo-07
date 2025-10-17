@@ -46,8 +46,7 @@ public class HechoService {
             String fechaReporteHasta,
             String fechaAcontecimientoDesde,
             String fechaAcontecimientoHasta,
-            String latitud,
-            String longitud
+            String provincia
     ) {
         return agregadorWebClient
                 .get()
@@ -59,8 +58,7 @@ public class HechoService {
                         .queryParamIfPresent("fecha_reporte_hasta", Optional.ofNullable(fechaReporteHasta))
                         .queryParamIfPresent("fecha_acontecimiento_desde", Optional.ofNullable(fechaAcontecimientoDesde))
                         .queryParamIfPresent("fecha_acontecimiento_hasta", Optional.ofNullable(fechaAcontecimientoHasta))
-                        .queryParamIfPresent("latitud", Optional.ofNullable(latitud))
-                        .queryParamIfPresent("longitud", Optional.ofNullable(longitud))
+                        .queryParamIfPresent("latitud", Optional.ofNullable(provincia))
                         .build(idColeccion)
                 )
                 .retrieve()
@@ -74,12 +72,11 @@ public class HechoService {
             String fechaReporteHasta,
             String fechaAcontecimientoDesde,
             String fechaAcontecimientoHasta,
-            String latitud,
-            String longitud
-    ) {
+            String provincia
+    ){
         // Definimos la paginación fija para la primera página y un tamaño máximo.
-        final int PAGE_NUMBER = 0;
-        final int PAGE_SIZE = 500; // Limite a 500 hechos para reducir la carga inicial
+        final Integer PAGE_NUMBER = 0;
+        final Integer PAGE_SIZE = 200; // Limite a 500 hechos para reducir la carga inicial
 
         return agregadorWebClient
                 .get()
@@ -94,8 +91,7 @@ public class HechoService {
                         .queryParamIfPresent("fecha_reporte_hasta", Optional.ofNullable(fechaReporteHasta))
                         .queryParamIfPresent("fecha_acontecimiento_desde", Optional.ofNullable(fechaAcontecimientoDesde))
                         .queryParamIfPresent("fecha_acontecimiento_hasta", Optional.ofNullable(fechaAcontecimientoHasta))
-                        .queryParamIfPresent("latitud", Optional.ofNullable(latitud))
-                        .queryParamIfPresent("longitud", Optional.ofNullable(longitud))
+                        .queryParamIfPresent("latitud", Optional.ofNullable(provincia))
                         .build()
                 )
                 .retrieve()

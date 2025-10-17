@@ -33,18 +33,20 @@ public class HechoController {
     @GetMapping("/navegar-hechos")
     public String navegarHechos(
             @RequestParam(required = false) String categoria,
-            @RequestParam(required = false) String fechaAcontecimientoDesde,
-            @RequestParam(required = false) String fechaAcontecimientoHasta,
+            @RequestParam(required = false) String fecha_reporte_desde,
+            @RequestParam(required = false) String fecha_reporte_hasta,
+            @RequestParam(required = false) String fecha_acontecimiento_desde,
+            @RequestParam(required = false) String fecha_acontecimiento_hasta,
+            @RequestParam(required = false) String provincia,
             Model model) {
 
         Mono<List<HechoDTO>> hechos = hechoService.obtenerHechos(
-                null,
-                null,
-                null,
-                fechaAcontecimientoDesde,
-                fechaAcontecimientoHasta,
-                null, // latitud
-                null  // longitud
+                categoria,
+                fecha_reporte_desde,
+                fecha_reporte_hasta,
+                fecha_acontecimiento_desde,
+                fecha_acontecimiento_hasta,
+                provincia
         );
         model.addAttribute("hechos", hechos.block());
         return "compartidas/NavegarHechos";
@@ -58,20 +60,22 @@ public class HechoController {
             @PathVariable Long coleccionId,
             @RequestParam(defaultValue = "IRRESTRICTA") String modoNav, // CURADA o IRRESTRICTA
             @RequestParam(required = false) String categoria,
-            @RequestParam(required = false) String fechaAcontecimientoDesde,
-            @RequestParam(required = false) String fechaAcontecimientoHasta,
+            @RequestParam(required = false) String fecha_reporte_desde,
+            @RequestParam(required = false) String fecha_reporte_hasta,
+            @RequestParam(required = false) String fecha_acontecimiento_desde,
+            @RequestParam(required = false) String fecha_acontecimiento_hasta,
+            @RequestParam(required = false) String provincia,
             Model model) {
 
         Mono<List<HechoDTO>> hechos = hechoService.obtenerHechosDeColeccion(
                 coleccionId,
                 modoNav, // modoNavegacion: CURADA o IRRESTRICTA
                 categoria,
-                null, // fechaReporteDesde
-                null, // fechaReporteHasta
-                fechaAcontecimientoDesde,
-                fechaAcontecimientoHasta,
-                null, // latitud
-                null  // longitud
+                fecha_reporte_desde, // fechaReporteDesde
+                fecha_reporte_hasta, // fechaReporteHasta
+                fecha_acontecimiento_desde,
+                fecha_acontecimiento_hasta,
+                provincia
         );
         model.addAttribute("hechos", hechos.block());
         model.addAttribute("coleccionId", coleccionId);
@@ -92,7 +96,7 @@ public class HechoController {
                 null, null,
                 fechaAcontecimientoDesde,
                 fechaAcontecimientoHasta,
-                null, null
+                null
         );
         List<HechoDTO> hechos = hechosMono.block();
         model.addAttribute("hechos", hechos);
@@ -126,7 +130,7 @@ public class HechoController {
                 null, null,
                 fechaAcontecimientoDesde,
                 fechaAcontecimientoHasta,
-                null, null
+                null
         );
         List<HechoDTO> hechos = hechosMono.block();
         model.addAttribute("hechos", hechos);

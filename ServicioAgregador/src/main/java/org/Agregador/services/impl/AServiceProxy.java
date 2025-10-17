@@ -37,7 +37,6 @@ public class AServiceProxy implements IAServiceProxy {
         this.normalizador = normalizador;
     }
 
-    // Optional.ofNullable(...) -> Si el atributo es null no lo incluye en la peticion.
 //    @Override
 //    public Mono<PageResponse<Hecho>> obtenerHechosProxy(QueryParamsHechoInputDTO queryParamsHechoInputDTO, Integer page, Integer size) {
 //        return proxyWebClient
@@ -59,6 +58,9 @@ public class AServiceProxy implements IAServiceProxy {
 //                );
 //    }
 
+    // Optional.ofNullable(...) -> Si el atributo es null no lo incluye en la peticion.
+    // Así se vería un get con los params categoria y fecha de reporte
+    // /hechos/proxy?page=0&size=100&categoria=SALUD&fecha_reporte_desde=2025-01-01
     @Override
     public Mono<PageResponse<Hecho>> obtenerHechosProxy(QueryParamsHechoInputDTO queryParamsHechoInputDTO, Integer page, Integer size) {
         return proxyWebClient
@@ -72,7 +74,7 @@ public class AServiceProxy implements IAServiceProxy {
                         .queryParamIfPresent("fecha_reporte_hasta", Optional.ofNullable(queryParamsHechoInputDTO.fecha_reporte_hasta))
                         .queryParamIfPresent("fecha_acontecimiento_desde", Optional.ofNullable(queryParamsHechoInputDTO.fecha_acontecimiento_desde))
                         .queryParamIfPresent("fecha_acontecimiento_hasta", Optional.ofNullable(queryParamsHechoInputDTO.fecha_acontecimiento_hasta))
-                        .queryParamIfPresent("lat", Optional.ofNullable(queryParamsHechoInputDTO.provincia))
+                        .queryParamIfPresent("provincia", Optional.ofNullable(queryParamsHechoInputDTO.provincia))
                         .build())
                 .retrieve()
                 .bodyToFlux(HechoProxyDTO.class)

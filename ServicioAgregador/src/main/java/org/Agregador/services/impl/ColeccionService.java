@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 
@@ -190,20 +191,15 @@ public class ColeccionService implements IColeccionService {
     }
 
     @Override
-    public List<HechoOutputDTO> filtrarHechosDeColeccion(Long idColeccion, QueryParamsHechoInputDTO paramsHechoInputDTO){
+    public List<HechoOutputDTO> filtrarHechosDeColeccion(Long idColeccion, QueryParamsHechoInputDTO paramsHechoInputDTO) {
         Coleccion coleccion = coleccionesRepository.findById(idColeccion).get();
         List<Hecho> hechosDeColeccion = coleccion.getHechos();
 
         List<Hecho> hechos = getHechos(paramsHechoInputDTO, hechosDeColeccion, this.normalizador);
-        if (paramsHechoInputDTO.getLon() != null && paramsHechoInputDTO.getLat() != null) {
-            double lat = Double.parseDouble(paramsHechoInputDTO.getLat());
-            double lon = Double.parseDouble(paramsHechoInputDTO.getLon());
-            hechos = hechos.stream().filter(hecho -> this.haversine.estaDentroDelRadio
-                    (lat, lon, hecho.getUbicacion().getLatitud(), hecho.getUbicacion().getLongitud(),10)).toList();
-        }
+        if (paramsHechoInputDTO.provincia != null)
+            hechos = hechos.stream().filter(h -> !Objects.equals(h.getUbicacion().getProvincia(), paramsHechoInputDTO.provincia)).toList();
         return hechos.stream().map(this::hechoToDTO).toList();
     }
-
     static List<Hecho> getHechos(QueryParamsHechoInputDTO paramsHechoInputDTO, List<Hecho> hechos, NormalizadorStrings normalizador) {
         if(paramsHechoInputDTO.getCategoria() != null){
             //NORMALIZO LA CATEGORIA DE FILTRO
