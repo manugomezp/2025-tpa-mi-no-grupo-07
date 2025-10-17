@@ -138,4 +138,70 @@ public class HechoService {
                 .retrieve()
                 .bodyToMono(new ParameterizedTypeReference<List<Long>>() {});
     }
+
+
+    //IRRESTRICTOS PARA MAPA !!!!
+    public Mono<List<HechoDTO>> obtenerHechos(
+            String categoria,
+            String fechaReporteDesde,
+            String fechaReporteHasta,
+            String fechaAcontecimientoDesde,
+            String fechaAcontecimientoHasta,
+            String provincia
+
+    ){
+        // Definimos la paginación fija para la primera página y un tamaño máximo.
+        final Integer PAGE_NUMBER = 0;
+        final Integer PAGE_SIZE = 200; // Limite a 500 hechos para reducir la carga inicial
+
+        return agregadorWebClient
+                .get()
+                .uri(uriBuilder -> uriBuilder
+                        .path("/hechos")
+                        // Implementación de Paginación para limitar la carga
+                        .queryParam("page", PAGE_NUMBER)
+                        .queryParam("size", PAGE_SIZE)
+                        // Filtros existentes
+                        .queryParamIfPresent("categoria", Optional.ofNullable(categoria))
+                        .queryParamIfPresent("fecha_reporte_desde", Optional.ofNullable(fechaReporteDesde))
+                        .queryParamIfPresent("fecha_reporte_hasta", Optional.ofNullable(fechaReporteHasta))
+                        .queryParamIfPresent("fecha_acontecimiento_desde", Optional.ofNullable(fechaAcontecimientoDesde))
+                        .queryParamIfPresent("fecha_acontecimiento_hasta", Optional.ofNullable(fechaAcontecimientoHasta))
+                        .queryParamIfPresent("provincia", Optional.ofNullable(provincia))
+                        .build()
+                )
+                .retrieve()
+                .bodyToMono(new ParameterizedTypeReference<PageResponse<HechoDTO>>() {})
+                .map(PageResponse::getContent) // 👈 te quedás solo con la lista interna
+                .onErrorReturn(Collections.emptyList()); // por si el servicio externo falla
+    }
+
+    // Obtener hechos - usa AGREGADOR (8001)
+    public Mono<List<HechoDTO>> obtenerHechosDeColeccion(
+            Long idColeccion,
+            String modoNavegacion,
+            String categoria,
+            String fechaReporteDesde,
+            String fechaReporteHasta,
+            String fechaAcontecimientoDesde,
+            String fechaAcontecimientoHasta,
+            String provincia
+    ) {
+        return agregadorWebClient
+                .get()
+                .uri(uriBuilder -> uriBuilder
+                        .path("/colecciones/{identificador}/hechos")
+                        .queryParamIfPresent("modoNav", Optional.ofNullable(modoNavegacion))
+                        .queryParamIfPresent("categoria", Optional.ofNullable(categoria))
+                        .queryParamIfPresent("fecha_reporte_desde", Optional.ofNullable(fechaReporteDesde))
+                        .queryParamIfPresent("fecha_reporte_hasta", Optional.ofNullable(fechaReporteHasta))
+                        .queryParamIfPresent("fecha_acontecimiento_desde", Optional.ofNullable(fechaAcontecimientoDesde))
+                        .queryParamIfPresent("fecha_acontecimiento_hasta", Optional.ofNullable(fechaAcontecimientoHasta))
+                        .queryParamIfPresent("latitud", Optional.ofNullable(provincia))
+                        .build(idColeccion)
+                )
+                .retrieve()
+                .bodyToFlux(HechoDTO.class)
+                .collectList();
+    }
 }

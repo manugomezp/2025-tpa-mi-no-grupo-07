@@ -162,7 +162,6 @@
 
                     <a th:href="@{${paginaUrl}(
                             page=${page.number - 1},
-                            size=${page.size},
                             categoria=${categoria},
                             fechaAcontecimientoDesde=${fechaDelHecho},
                             coleccionId=${coleccionId},
@@ -184,7 +183,6 @@
                         <th:block th:each="i : ${#numbers.sequence(startPage, endPage)}">
                             <a th:href="@{${paginaUrl}(
                                     page=${i},
-                                    size=${page.size},
                                     categoria=${categoria},
                                     fechaAcontecimientoDesde=${fechaDelHecho},
                                     coleccionId=${coleccionId},
@@ -200,7 +198,6 @@
 
                     <a th:href="@{${paginaUrl}(
                             page=${page.number + 1},
-                            size=${page.size},
                             categoria=${categoria},
                             fechaAcontecimientoDesde=${fechaDelHecho},
                             coleccionId=${coleccionId},
@@ -218,8 +215,10 @@
 
 <script th:inline="javascript">
     document.addEventListener('DOMContentLoaded', function() {
+        // Asumiendo que el tamaño de página es constante 20, no necesitamos leer page.size
         const coleccionId = /*[[${coleccionId}]]*/ null;
         const modoNav = /*[[${modoNav}]]*/ 'IRRESTRICTA';
+        const PAGE_SIZE = 20; // Tamaño de página fijo
 
         // Determina la URL base para el backend (para filtros)
         function getBaseUrl() {
@@ -261,15 +260,27 @@
             const categoria = document.getElementById('categoria-filter').value;
             const fecha = document.getElementById('fecha-filter').value;
 
-            // Obtiene el tamaño de página actual para mantenerlo.
-            const size = /*[[${page != null ? page.size : 10}]]*/ 10;
             const baseUrl = getBaseUrl();
 
-            // Reinicia a la página 0.
-            let url = baseUrl + '&size=' + size;
+            // Reinicia a la página 0 y solo pasa los filtros.
+            let url = baseUrl;
+            let params = [];
 
-            if (categoria) url += '&categoria=' + categoria;
-            if (fecha) url += '&fechaAcontecimientoDesde=' + fecha;
+            // Añade los filtros que obligan a un viaje al backend
+            if (categoria) params.push('categoria=' + categoria);
+            if (fecha) params.push('fechaAcontecimientoDesde=' + fecha);
+
+            if (params.length > 0) {
+                // Añade 'page=0' para asegurar que la navegación empiece desde el inicio
+                params.push('page=0');
+
+                url += (url.includes('?') ? '&' : '?') + params.join('&');
+            } else {
+                // Si no hay filtros, solo asegura que si la URL no termina en '?' o '&'
+                // se añada el page=0 para recargar la primera página.
+                url += (url.includes('?') ? '&' : '?') + 'page=0';
+            }
+
 
             window.location.href = url;
         }
@@ -299,7 +310,7 @@
             window.location.href = '/hechos/hechos-en-mapa?hechoId=' + hechoId;
         };
 
-        // Limpiar filtros (recarga la página base)
+        // Limpiar filtros (recarga la página base, forzando page=0)
         document.getElementById('clearFiltersBtn').addEventListener('click', function() {
             // Limpia los campos
             document.getElementById('searchInput').value = '';

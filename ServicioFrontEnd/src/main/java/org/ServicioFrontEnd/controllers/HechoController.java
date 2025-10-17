@@ -93,12 +93,12 @@ public class HechoController {
             // 💡 CORRECCIÓN APLICADA: Reemplazamos getNumber() por getPage()
             Map<String, Object> pageMap = Map.of(
                     "content", pageResponse.getContent(),
-                    "number", pageResponse.getPage(), // 👈 Uso de getPage()
+                    "number", pageResponse.getPage(), //
                     "size", pageResponse.getSize(),
                     "totalPages", pageResponse.getTotalPages(),
                     "totalElements", pageResponse.getTotalElements(),
-                    "hasPrevious", pageResponse.getPage() > 0, // 👈 Uso de getPage()
-                    "hasNext", pageResponse.getPage() < (pageResponse.getTotalPages() - 1) // 👈 Uso de getPage()
+                    "hasPrevious", pageResponse.getPage() > 0, //
+                    "hasNext", pageResponse.getPage() < (pageResponse.getTotalPages() - 1) //
             );
 
             System.out.println("Cantidad de hechos en la página: " + pageResponse.getContent().size());
@@ -180,12 +180,12 @@ public class HechoController {
                 // 💡 CORRECCIÓN APLICADA: Reemplazamos getNumber() por getPage()
                 Map<String, Object> pageMap = Map.of(
                         "content", pageResponse.getContent(),
-                        "number", pageResponse.getPage(), // 👈 Uso de getPage()
+                        "number", pageResponse.getPage(), //
                         "size", pageResponse.getSize(),
                         "totalPages", pageResponse.getTotalPages(),
                         "totalElements", pageResponse.getTotalElements(),
-                        "hasPrevious", pageResponse.getPage() > 0, // 👈 Uso de getPage()
-                        "hasNext", pageResponse.getPage() < (pageResponse.getTotalPages() - 1) // 👈 Uso de getPage()
+                        "hasPrevious", pageResponse.getPage() > 0, //
+                        "hasNext", pageResponse.getPage() < (pageResponse.getTotalPages() - 1) //
                 );
                 model.addAttribute("page", pageMap);
                 model.addAttribute("paginaUrl", "/hechos/coleccion/" + coleccionId);
@@ -199,9 +199,6 @@ public class HechoController {
 
             return "compartidas/NavegarHechos";
         }
-
-
-
 
 
 
