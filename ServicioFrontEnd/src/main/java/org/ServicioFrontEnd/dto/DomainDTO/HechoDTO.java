@@ -18,4 +18,6 @@ public class HechoDTO {
     private String fechaDeCarga;
     private String fechaDeActualizacion;
     private List<ContenidoMultimediaDTO> cmDTO;
+
+
 }

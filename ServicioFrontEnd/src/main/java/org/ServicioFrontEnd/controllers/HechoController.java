@@ -13,6 +13,7 @@ import reactor.core.publisher.Mono;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -38,17 +39,20 @@ public class HechoController {
             @RequestParam(required = false) String fecha_acontecimiento_desde,
             @RequestParam(required = false) String fecha_acontecimiento_hasta,
             @RequestParam(required = false) String provincia,
+            //@RequestParam(required = false) Integer page,
             Model model) {
 
-        Mono<List<HechoDTO>> hechos = hechoService.obtenerHechos(
+        List<HechoDTO> hechos = hechoService.obtenerHechos(
                 categoria,
                 fecha_reporte_desde,
                 fecha_reporte_hasta,
                 fecha_acontecimiento_desde,
                 fecha_acontecimiento_hasta,
                 provincia
-        );
-        model.addAttribute("hechos", hechos.block());
+                //,page
+        ).block();
+        System.out.println("Cantidad de hechos: " + Objects.requireNonNull(hechos).size());
+        model.addAttribute("hechos", hechos);
         return "compartidas/NavegarHechos";
     }
 

@@ -1,6 +1,7 @@
 package org.ServicioFrontEnd.services;
 
 import org.ServicioFrontEnd.dto.DomainDTO.HechoDTO;
+import org.ServicioFrontEnd.dto.DomainDTO.PageResponse;
 import org.ServicioFrontEnd.dto.DomainDTO.RutaDTO;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;
@@ -10,6 +11,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
@@ -73,6 +75,7 @@ public class HechoService {
             String fechaAcontecimientoDesde,
             String fechaAcontecimientoHasta,
             String provincia
+            //,Integer PAGE_NUMBER
     ){
         // Definimos la paginación fija para la primera página y un tamaño máximo.
         final Integer PAGE_NUMBER = 0;
@@ -91,13 +94,15 @@ public class HechoService {
                         .queryParamIfPresent("fecha_reporte_hasta", Optional.ofNullable(fechaReporteHasta))
                         .queryParamIfPresent("fecha_acontecimiento_desde", Optional.ofNullable(fechaAcontecimientoDesde))
                         .queryParamIfPresent("fecha_acontecimiento_hasta", Optional.ofNullable(fechaAcontecimientoHasta))
-                        .queryParamIfPresent("latitud", Optional.ofNullable(provincia))
+                        .queryParamIfPresent("provincia", Optional.ofNullable(provincia))
                         .build()
                 )
                 .retrieve()
-                .bodyToFlux(HechoDTO.class)
-                .collectList();
+                .bodyToMono(new ParameterizedTypeReference<PageResponse<HechoDTO>>() {})
+                .map(PageResponse::getContent) // 👈 te quedás solo con la lista interna
+                .onErrorReturn(Collections.emptyList()); // por si el servicio externo falla
     }
+
 
     public Mono<HechoDTO> obtenerDetalleHecho(Long idHecho) {
         return agregadorWebClient
