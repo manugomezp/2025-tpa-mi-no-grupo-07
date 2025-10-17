@@ -15,11 +15,7 @@ import reactor.core.publisher.Mono;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Set;
-import java.util.stream.Collectors;
-
-
 
 @Controller
 @RequestMapping("/hechos")
@@ -46,17 +42,15 @@ public class HechoController {
                 .onErrorReturn(Collections.emptyList())
                 .map(hechos -> {
 
-                    int pageSize = 20;
-                    int startIndex = page * pageSize;
-                    int endIndex = Math.min(startIndex + pageSize, hechos.size());
-
+                    int startIndex = page * PAGE_SIZE;
+                    int endIndex = Math.min(startIndex + PAGE_SIZE, hechos.size());
                     List<HechoDTO> hechosPaginaActual = hechos.subList(startIndex, endIndex);
-                    int totalPages = (int) Math.ceil((double) hechos.size() / pageSize);
+                    int totalPages = (int) Math.ceil((double) hechos.size() / PAGE_SIZE);
 
                     Map<String, Object> pageMap = Map.of(
                             "content", hechosPaginaActual,
                             "number", page,
-                            "size", pageSize,
+                            "size", PAGE_SIZE,
                             "totalPages", totalPages,
                             "totalElements", (long) hechos.size(),
                             "hasPrevious", page > 0,
@@ -68,15 +62,9 @@ public class HechoController {
                     model.addAttribute("categoria", categoria);
                     model.addAttribute("provincia", provincia);
 
-                    Set<String> categoriasUnicas = hechos.stream()
-                            .map(HechoDTO::getCategoria)
-                            .filter(Objects::nonNull)
-                            .collect(Collectors.toSet());
-
-                    Set<String> provinciasUnicas = hechos.stream()
-                            .map(HechoDTO::getProvincia)
-                            .filter(Objects::nonNull)
-                            .collect(Collectors.toSet());
+                    // ✅ Usar los conjuntos acumulados del servicio
+                    Set<String> categoriasUnicas = hechoService.getCategoriasGuardadas();
+                    Set<String> provinciasUnicas = hechoService.getProvinciasGuardadas();
 
                     model.addAttribute("categoriasUnicas", categoriasUnicas);
                     model.addAttribute("provinciasUnicas", provinciasUnicas);
@@ -99,17 +87,15 @@ public class HechoController {
                 .onErrorReturn(Collections.emptyList())
                 .map(hechos -> {
 
-                    int pageSize = 20;
-                    int startIndex = page * pageSize;
-                    int endIndex = Math.min(startIndex + pageSize, hechos.size());
-
+                    int startIndex = page * PAGE_SIZE;
+                    int endIndex = Math.min(startIndex + PAGE_SIZE, hechos.size());
                     List<HechoDTO> hechosPaginaActual = hechos.subList(startIndex, endIndex);
-                    int totalPages = (int) Math.ceil((double) hechos.size() / pageSize);
+                    int totalPages = (int) Math.ceil((double) hechos.size() / PAGE_SIZE);
 
                     Map<String, Object> pageMap = Map.of(
                             "content", hechosPaginaActual,
                             "number", page,
-                            "size", pageSize,
+                            "size", PAGE_SIZE,
                             "totalPages", totalPages,
                             "totalElements", (long) hechos.size(),
                             "hasPrevious", page > 0,
@@ -123,15 +109,9 @@ public class HechoController {
                     model.addAttribute("categoria", categoria);
                     model.addAttribute("provincia", provincia);
 
-                    Set<String> categoriasUnicas = hechos.stream()
-                            .map(HechoDTO::getCategoria)
-                            .filter(Objects::nonNull)
-                            .collect(Collectors.toSet());
-
-                    Set<String> provinciasUnicas = hechos.stream()
-                            .map(HechoDTO::getProvincia)
-                            .filter(Objects::nonNull)
-                            .collect(Collectors.toSet());
+                    // ✅ Usar los conjuntos acumulados globales del servicio
+                    Set<String> categoriasUnicas = hechoService.getCategoriasGuardadas();
+                    Set<String> provinciasUnicas = hechoService.getProvinciasGuardadas();
 
                     model.addAttribute("categoriasUnicas", categoriasUnicas);
                     model.addAttribute("provinciasUnicas", provinciasUnicas);
@@ -140,13 +120,13 @@ public class HechoController {
                 });
     }
 
-    // Ver hechos en mapa (todos) - Asegurando manejo de error
+    // Ver hechos en mapa (todos)
     @GetMapping("/hechos-en-mapa")
     public String showHechosEnMapa(
             @RequestParam(required = false) String categoria,
             @RequestParam(required = false) String fechaAcontecimientoDesde,
             @RequestParam(required = false) String fechaAcontecimientoHasta,
-            Model model){
+            Model model) {
 
         Mono<List<HechoDTO>> hechosMono = hechoService.obtenerHechos(
                 categoria,
@@ -155,22 +135,19 @@ public class HechoController {
                 fechaAcontecimientoHasta,
                 null
         );
-        // ✅ CORRECCIÓN: Manejo de error para devolver lista vacía en caso de fallo
+
         List<HechoDTO> hechos = hechosMono.onErrorReturn(Collections.emptyList()).block();
         model.addAttribute("hechos", hechos);
 
-        Set<String> categoriasUnicas = hechos.stream()
-                .map(HechoDTO::getCategoria)
-                .filter(c -> c != null && !c.trim().isEmpty())
-                .collect(Collectors.toSet());
-
-        model.addAttribute("categorias", categoriasUnicas);
+        // ✅ Usar los sets acumulados globales
+        model.addAttribute("categorias", hechoService.getCategoriasGuardadas());
+        model.addAttribute("provincias", hechoService.getProvinciasGuardadas());
         model.addAttribute("categoriasInfo", Map.of());
 
         return "compartidas/HechosEnMapa";
     }
 
-    // Ver hechos de colección en mapa - Asegurando manejo de error
+    // Ver hechos de colección en mapa
     @GetMapping("/coleccion/{coleccionId}/mapa")
     public String showHechosColeccionMapa(
             @PathVariable Long coleccionId,
@@ -189,34 +166,30 @@ public class HechoController {
                 fechaAcontecimientoHasta,
                 null
         );
-        // ✅ CORRECCIÓN: Manejo de error para devolver lista vacía en caso de fallo
+
         List<HechoDTO> hechos = hechosMono.onErrorReturn(Collections.emptyList()).block();
         model.addAttribute("hechos", hechos);
         model.addAttribute("coleccionId", coleccionId);
         model.addAttribute("modoNav", modoNav);
 
-        Set<String> categoriasUnicas = hechos.stream()
-                .map(HechoDTO::getCategoria)
-                .filter(c -> c != null && !c.trim().isEmpty())
-                .collect(Collectors.toSet());
-
-        model.addAttribute("categorias", categoriasUnicas);
+        // ✅ Usar los conjuntos acumulados del servicio
+        model.addAttribute("categorias", hechoService.getCategoriasGuardadas());
+        model.addAttribute("provincias", hechoService.getProvinciasGuardadas());
         model.addAttribute("categoriasInfo", Map.of());
 
         return "compartidas/HechosEnMapa";
     }
 
-    // Visualizar detalle de un hecho - Asegurando manejo de error
+    // Visualizar detalle de un hecho
     @GetMapping("/{idHecho}")
     public String visualizarDetalleHecho(@PathVariable Long idHecho, Model model) {
         Mono<HechoDTO> hechoMono = hechoService.obtenerDetalleHecho(idHecho);
-        // ✅ CORRECCIÓN: Devolver un DTO vacío en caso de error
         HechoDTO hecho = hechoMono.onErrorReturn(new HechoDTO()).block();
         model.addAttribute("hecho", hecho);
         return "compartidas/HechoDetallado";
     }
 
-    // ... (Métodos crearHecho, cargarCSV, etc. sin cambios)
+    // Formulario nuevo hecho
     @GetMapping("/nuevo")
     public String mostrarFormulario(Model model) {
         model.addAttribute("hechoDTO", new HechoDTO());
@@ -231,14 +204,13 @@ public class HechoController {
             hechoService.crearHecho(hechoDTO).block();
             redirectAttributes.addFlashAttribute("success", "Hecho creado exitosamente");
             return "redirect:/hechos/navegar-hechos";
-
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("error", "Error: " + e.getMessage());
             return "redirect:/hechos/nuevo";
         }
     }
 
-
+    // Carga de fuentes CSV
     @GetMapping("/cargar-csv")
     public String mostrarFormularioCargaCSV() {
         return "admin/SubirFuenteEstatica";
@@ -249,11 +221,11 @@ public class HechoController {
                             @RequestParam("archivoDataset") MultipartFile archivo,
                             RedirectAttributes redirectAttributes) {
         try {
-            // ... (Validaciones) ...
             if (archivo.isEmpty()) {
                 redirectAttributes.addFlashAttribute("error", "Por favor selecciona un archivo");
                 return "redirect:/hechos/cargar-csv";
             }
+
             String nombreArchivo = archivo.getOriginalFilename();
             if (nombreArchivo != null &&
                     !nombreArchivo.toLowerCase().endsWith(".csv") &&
@@ -263,14 +235,14 @@ public class HechoController {
                         "Formato de archivo no soportado. Use CSV, XLSX o JSON");
                 return "redirect:/hechos/cargar-csv";
             }
+
             if (archivo.getSize() > 10 * 1024 * 1024) {
                 redirectAttributes.addFlashAttribute("error",
                         "El archivo es demasiado grande. Máximo 10MB permitido");
                 return "redirect:/hechos/cargar-csv";
             }
-            // Llamar al servicio para procesar el archivo
-            List<Long> fuentesCreadas = hechoService.cargarFuenteCSV(nombreFuente, archivo).block();
 
+            List<Long> fuentesCreadas = hechoService.cargarFuenteCSV(nombreFuente, archivo).block();
             redirectAttributes.addFlashAttribute("success",
                     "Fuente cargada exitosamente. IDs creados: " + fuentesCreadas);
             return "redirect:/hechos/navegar-hechos";

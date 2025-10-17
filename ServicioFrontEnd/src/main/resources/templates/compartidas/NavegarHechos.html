@@ -165,7 +165,7 @@
                     </div>
                 </div>
 
-                <!-- PAGINACIÓN AGREGADA AQUÍ -->
+                <!-- PAGINACIÓN -->
                 <div th:if="${page != null and page.totalPages > 1}" class="pagination">
                     <a th:href="@{${paginaUrl}(page=${page.number - 1}, categoria=${categoria}, provincia=${provincia})}"
                        th:class="'page-btn ' + (${page.hasPrevious} ? '' : 'disabled')"

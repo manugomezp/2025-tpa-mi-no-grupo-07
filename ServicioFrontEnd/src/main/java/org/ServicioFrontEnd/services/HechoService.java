@@ -23,12 +23,42 @@ public class HechoService {
     private final WebClient dinamicoWebClient;   // Para crear hechos (8030)
     private final WebClient estaticoWebClient;   // Nuevo: Para carga de fuentes (8020)
 
+    private final Set<String> categoriasGuardadas = Collections.synchronizedSet(new java.util.HashSet<>());
+    private final Set<String> provinciasGuardadas = Collections.synchronizedSet(new java.util.HashSet<>());
+
+
 
     public HechoService(WebClient.Builder webClientBuilder) {
         this.agregadorWebClient = webClientBuilder.baseUrl("http://localhost:8001").build();
         this.dinamicoWebClient = webClientBuilder.baseUrl("http://localhost:8030").build();
         this.estaticoWebClient = webClientBuilder.baseUrl("http://localhost:8020").build();
     }
+
+    private void actualizarListasLocales(List<HechoDTO> hechos) {
+        if (hechos == null || hechos.isEmpty()) return;
+
+        hechos.stream()
+                .map(HechoDTO::getCategoria)
+                .filter(c -> c != null && !c.isBlank())
+                .forEach(categoriasGuardadas::add);
+
+        hechos.stream()
+                .map(HechoDTO::getProvincia)
+                .filter(p -> p != null && !p.isBlank())
+                .forEach(provinciasGuardadas::add);
+    }
+
+    /** Devuelve las categorías acumuladas hasta el momento */
+    public Set<String> getCategoriasGuardadas() {
+        return Set.copyOf(categoriasGuardadas);
+    }
+
+    /** Devuelve las provincias acumuladas hasta el momento */
+    public Set<String> getProvinciasGuardadas() {
+        return Set.copyOf(provinciasGuardadas);
+    }
+
+
 
 
     // Crear hecho - usa DINAMICO (8030) (Sin cambios)
@@ -70,7 +100,6 @@ public class HechoService {
     }
 
 
-    //IRRESTRICTOS PARA MAPA !!!!
     public Mono<List<HechoDTO>> obtenerHechos(
             String categoria,
             String fechaReporteDesde,
@@ -78,20 +107,16 @@ public class HechoService {
             String fechaAcontecimientoDesde,
             String fechaAcontecimientoHasta,
             String provincia
-
-    ){
-        // Definimos la paginación fija para la primera página y un tamaño máximo.
+    ) {
         final Integer PAGE_NUMBER = 0;
-        final Integer PAGE_SIZE = 20; //
+        final Integer PAGE_SIZE = 20;
 
         return agregadorWebClient
                 .get()
                 .uri(uriBuilder -> uriBuilder
                         .path("/hechos")
-                        // Implementación de Paginación para limitar la carga
                         .queryParam("page", PAGE_NUMBER)
                         .queryParam("size", PAGE_SIZE)
-                        // Filtros existentes
                         .queryParamIfPresent("categoria", Optional.ofNullable(categoria))
                         .queryParamIfPresent("fecha_reporte_desde", Optional.ofNullable(fechaReporteDesde))
                         .queryParamIfPresent("fecha_reporte_hasta", Optional.ofNullable(fechaReporteHasta))
@@ -102,11 +127,11 @@ public class HechoService {
                 )
                 .retrieve()
                 .bodyToMono(new ParameterizedTypeReference<PageResponse<HechoDTO>>() {})
-                .map(PageResponse::getContent) // 👈 te quedás solo con la lista interna
-                .onErrorReturn(Collections.emptyList()); // por si el servicio externo falla
+                .map(PageResponse::getContent)
+                .doOnNext(this::actualizarListasLocales)
+                .onErrorReturn(Collections.emptyList());
     }
 
-    // Obtener hechos - usa AGREGADOR (8001)
     public Mono<List<HechoDTO>> obtenerHechosDeColeccion(
             Long idColeccion,
             String modoNavegacion,
@@ -132,6 +157,8 @@ public class HechoService {
                 )
                 .retrieve()
                 .bodyToFlux(HechoDTO.class)
-                .collectList();
+                .collectList()
+                .doOnNext(this::actualizarListasLocales);
     }
+
 }
