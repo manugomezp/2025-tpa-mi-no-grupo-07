@@ -1,12 +1,14 @@
 package org.ServicioFrontEnd.dto.DomainDTO;
 
 import lombok.Data;
+import lombok.Getter;
 
 import java.util.List;
 
 @Data
 public class PageResponse<HechoDTO> {
     private List<HechoDTO> content; // Los hechos que va a mostrar
+    @Getter
     private Integer page; // la página a la que pertenecen esos hechos
     private Integer size; // el tamaño de la página o cuantos hechos entran ahí
     private Long totalElements; // cantidad total de elementos en todas las páginas
@@ -19,6 +21,7 @@ public class PageResponse<HechoDTO> {
         this.totalElements = totalElements;
         this.totalPages = (int) Math.ceil((double) totalElements / size);
     }
+
 
 }
 
