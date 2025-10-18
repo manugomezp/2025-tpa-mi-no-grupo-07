@@ -95,23 +95,26 @@ public class HechoService {
             String fechaReporteHasta,
             String fechaAcontecimientoDesde,
             String fechaAcontecimientoHasta,
-            String provincia
+            String provincia,
+            Integer page,
+            Integer size
     ) {
-        final Integer PAGE_NUMBER = 0;
-        final Integer PAGE_SIZE = 20; //ESTO ES CUANTOS HECHOS PEDIS, NO EL TAMAÑO DE PAG TODO!!
+       // final Integer PAGE_NUMBER = 0;
+       // final Integer PAGE_SIZE = 25; //ESTO ES CUANTOS HECHOS PEDIS, NO EL TAMAÑO DE PAG TODO!!
 
         return agregadorWebClient
                 .get()
                 .uri(uriBuilder -> uriBuilder
                         .path("/hechos")
-                        .queryParam("page", PAGE_NUMBER)
-                        .queryParam("size", PAGE_SIZE)
+
                         .queryParamIfPresent("categoria", Optional.ofNullable(categoria))
                         .queryParamIfPresent("fecha_reporte_desde", Optional.ofNullable(fechaReporteDesde))
                         .queryParamIfPresent("fecha_reporte_hasta", Optional.ofNullable(fechaReporteHasta))
                         .queryParamIfPresent("fecha_acontecimiento_desde", Optional.ofNullable(fechaAcontecimientoDesde))
                         .queryParamIfPresent("fecha_acontecimiento_hasta", Optional.ofNullable(fechaAcontecimientoHasta))
                         .queryParamIfPresent("provincia", Optional.ofNullable(provincia))
+                        .queryParam("page", page)
+                        .queryParam("size", size)
                         .build()
                 )
                 .retrieve()

@@ -23,7 +23,7 @@ import java.util.Set;
 public class HechoController {
 
     private final HechoService hechoService;
-    private static final int PAGE_SIZE = 20;
+    private static final int PAGE_SIZE = 25;
 
     @PutMapping
     public String editarHecho(@RequestBody HechoDTO hechoDTO, RedirectAttributes redirectAttributes) {
@@ -38,7 +38,7 @@ public class HechoController {
             @RequestParam(defaultValue = "0") int page,
             Model model) {
 
-        return hechoService.obtenerHechos(categoria, null, null, null, null, provincia)
+        return hechoService.obtenerHechos(categoria, null, null, null, null, provincia, page, PAGE_SIZE)
                 .onErrorReturn(Collections.emptyList())
                 .map(hechos -> {
 
@@ -120,32 +120,32 @@ public class HechoController {
                 });
     }
 
-    // Ver hechos en mapa (todos)
-    @GetMapping("/hechos-en-mapa")
-    public String showHechosEnMapa(
-            @RequestParam(required = false) String categoria,
-            @RequestParam(required = false) String fechaAcontecimientoDesde,
-            @RequestParam(required = false) String fechaAcontecimientoHasta,
-            Model model) {
-
-        Mono<List<HechoDTO>> hechosMono = hechoService.obtenerHechos(
-                categoria,
-                null, null,
-                fechaAcontecimientoDesde,
-                fechaAcontecimientoHasta,
-                null
-        );
-
-        List<HechoDTO> hechos = hechosMono.onErrorReturn(Collections.emptyList()).block();
-        model.addAttribute("hechos", hechos);
-
-        // ✅ Usar los sets acumulados globales
-        model.addAttribute("categorias", hechoService.getCategoriasGuardadas());
-        model.addAttribute("provincias", hechoService.getProvinciasGuardadas());
-        model.addAttribute("categoriasInfo", Map.of());
-
-        return "compartidas/HechosEnMapa";
-    }
+//    // Ver hechos en mapa (todos)
+//    @GetMapping("/hechos-en-mapa")
+//    public String showHechosEnMapa(
+//            @RequestParam(required = false) String categoria,
+//            @RequestParam(required = false) String fechaAcontecimientoDesde,
+//            @RequestParam(required = false) String fechaAcontecimientoHasta,
+//            Model model) {
+//
+//        Mono<List<HechoDTO>> hechosMono = hechoService.obtenerHechos(
+//                categoria,
+//                null, null,
+//                fechaAcontecimientoDesde,
+//                fechaAcontecimientoHasta,
+//                null
+//        );
+//
+//        List<HechoDTO> hechos = hechosMono.onErrorReturn(Collections.emptyList()).block();
+//        model.addAttribute("hechos", hechos);
+//
+//        // ✅ Usar los sets acumulados globales
+//        model.addAttribute("categorias", hechoService.getCategoriasGuardadas());
+//        model.addAttribute("provincias", hechoService.getProvinciasGuardadas());
+//        model.addAttribute("categoriasInfo", Map.of());
+//
+//        return "compartidas/HechosEnMapa";
+//    }
 
     // Ver hechos de colección en mapa
     @GetMapping("/coleccion/{coleccionId}/mapa")
