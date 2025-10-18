@@ -8,7 +8,7 @@ import java.util.List;
 @Data
 public class PageResponse<HechoDTO> {
     private List<HechoDTO> content; // Los hechos que va a mostrar
-    @Getter
+
     private Integer page; // la página a la que pertenecen esos hechos
     private Integer size; // el tamaño de la página o cuantos hechos entran ahí
     private Long totalElements; // cantidad total de elementos en todas las páginas
@@ -23,6 +23,8 @@ public class PageResponse<HechoDTO> {
     }
 
 
+    public Integer getNumber() { return page; }
+    public boolean isHasPrevious() { return page > 0; }
+    public boolean isHasNext() { return page + 1 < totalPages; }
+
 }
-
-

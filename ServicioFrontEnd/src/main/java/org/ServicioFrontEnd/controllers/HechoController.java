@@ -23,7 +23,7 @@ import java.util.Set;
 public class HechoController {
 
     private final HechoService hechoService;
-    private static final int PAGE_SIZE = 25;
+    private static final int PAGE_SIZE = 40;
 
     @PutMapping
     public String editarHecho(@RequestBody HechoDTO hechoDTO, RedirectAttributes redirectAttributes) {
@@ -31,6 +31,7 @@ public class HechoController {
         return null;
     }
 
+    // Navegar hechos generales
     @GetMapping("/navegar-hechos")
     public Mono<String> navegarHechos(
             @RequestParam(required = false) String categoria,
@@ -38,37 +39,21 @@ public class HechoController {
             @RequestParam(defaultValue = "0") int page,
             Model model) {
 
-        return hechoService.obtenerHechos(categoria, null, null, null, null, provincia, page, PAGE_SIZE)
-                .onErrorReturn(Collections.emptyList())
-                .map(hechos -> {
+        // Normaliza las cadenas vacías a null para que queryParamIfPresent funcione.
+        final String cat = (categoria != null && categoria.isBlank()) ? null : categoria;
+        final String prov = (provincia != null && provincia.isBlank()) ? null : provincia;
 
-                    int startIndex = page * PAGE_SIZE;
-                    int endIndex = Math.min(startIndex + PAGE_SIZE, hechos.size());
-                    List<HechoDTO> hechosPaginaActual = hechos.subList(startIndex, endIndex);
-                    int totalPages = (int) Math.ceil((double) hechos.size() / PAGE_SIZE);
-
-                    Map<String, Object> pageMap = Map.of(
-                            "content", hechosPaginaActual,
-                            "number", page,
-                            "size", PAGE_SIZE,
-                            "totalPages", totalPages,
-                            "totalElements", (long) hechos.size(),
-                            "hasPrevious", page > 0,
-                            "hasNext", (page + 1) < totalPages
-                    );
-
-                    model.addAttribute("page", pageMap);
+        return hechoService.obtenerHechosPaginados(cat, null, null, null, null, prov, page, PAGE_SIZE)
+                .map(pageResponse -> {
+                    model.addAttribute("page", pageResponse);
                     model.addAttribute("paginaUrl", "/hechos/navegar-hechos");
-                    model.addAttribute("categoria", categoria);
-                    model.addAttribute("provincia", provincia);
-
-                    // ✅ Usar los conjuntos acumulados del servicio
-                    Set<String> categoriasUnicas = hechoService.getCategoriasGuardadas();
-                    Set<String> provinciasUnicas = hechoService.getProvinciasGuardadas();
-
-                    model.addAttribute("categoriasUnicas", categoriasUnicas);
-                    model.addAttribute("provinciasUnicas", provinciasUnicas);
-
+                    // Pasa los valores normalizados al modelo
+                    model.addAttribute("categoria", cat);
+                    model.addAttribute("provincia", prov);
+                    // Asegúrate de que modoNav es null para evitar que se use en la paginación HTML.
+                    model.addAttribute("modoNav", null);
+                    model.addAttribute("categoriasUnicas", hechoService.getCategoriasGuardadas());
+                    model.addAttribute("provinciasUnicas", hechoService.getProvinciasGuardadas());
                     return "compartidas/NavegarHechos";
                 });
     }
@@ -82,70 +67,59 @@ public class HechoController {
             @RequestParam(defaultValue = "0") int page,
             Model model) {
 
-        return hechoService.obtenerHechosDeColeccion(
-                        coleccionId, modoNav, categoria, null, null, null, null, provincia)
-                .onErrorReturn(Collections.emptyList())
-                .map(hechos -> {
+        // Normalizar cadenas vacías a null para los filtros
+        final String cat = (categoria != null && categoria.isBlank()) ? null : categoria;
+        final String prov = (provincia != null && provincia.isBlank()) ? null : provincia;
+        final String modo = (modoNav != null && modoNav.isBlank()) ? "IRRESTRICTA" : modoNav;
 
-                    int startIndex = page * PAGE_SIZE;
-                    int endIndex = Math.min(startIndex + PAGE_SIZE, hechos.size());
-                    List<HechoDTO> hechosPaginaActual = hechos.subList(startIndex, endIndex);
-                    int totalPages = (int) Math.ceil((double) hechos.size() / PAGE_SIZE);
 
-                    Map<String, Object> pageMap = Map.of(
-                            "content", hechosPaginaActual,
-                            "number", page,
-                            "size", PAGE_SIZE,
-                            "totalPages", totalPages,
-                            "totalElements", (long) hechos.size(),
-                            "hasPrevious", page > 0,
-                            "hasNext", (page + 1) < totalPages
-                    );
-
-                    model.addAttribute("page", pageMap);
+        // CLAVE: Llama al nuevo método del servicio
+        return hechoService.obtenerHechosDeColeccionPaginados(
+                        coleccionId,
+                        modo,
+                        cat,
+                        null, null, null, null,
+                        prov,
+                        page, PAGE_SIZE)
+                .map(pageResponse -> {
+                    model.addAttribute("page", pageResponse);
                     model.addAttribute("paginaUrl", "/hechos/coleccion/" + coleccionId);
                     model.addAttribute("coleccionId", coleccionId);
-                    model.addAttribute("modoNav", modoNav);
-                    model.addAttribute("categoria", categoria);
-                    model.addAttribute("provincia", provincia);
-
-                    // ✅ Usar los conjuntos acumulados globales del servicio
-                    Set<String> categoriasUnicas = hechoService.getCategoriasGuardadas();
-                    Set<String> provinciasUnicas = hechoService.getProvinciasGuardadas();
-
-                    model.addAttribute("categoriasUnicas", categoriasUnicas);
-                    model.addAttribute("provinciasUnicas", provinciasUnicas);
-
+                    model.addAttribute("modoNav", modo); // Pasar el valor normalizado
+                    model.addAttribute("categoria", cat); // Pasar el valor normalizado
+                    model.addAttribute("provincia", prov); // Pasar el valor normalizado
+                    model.addAttribute("categoriasUnicas", hechoService.getCategoriasGuardadas());
+                    model.addAttribute("provinciasUnicas", hechoService.getProvinciasGuardadas());
                     return "compartidas/NavegarHechos";
                 });
     }
 
-//    // Ver hechos en mapa (todos)
-//    @GetMapping("/hechos-en-mapa")
-//    public String showHechosEnMapa(
-//            @RequestParam(required = false) String categoria,
-//            @RequestParam(required = false) String fechaAcontecimientoDesde,
-//            @RequestParam(required = false) String fechaAcontecimientoHasta,
-//            Model model) {
-//
-//        Mono<List<HechoDTO>> hechosMono = hechoService.obtenerHechos(
-//                categoria,
-//                null, null,
-//                fechaAcontecimientoDesde,
-//                fechaAcontecimientoHasta,
-//                null
-//        );
-//
-//        List<HechoDTO> hechos = hechosMono.onErrorReturn(Collections.emptyList()).block();
-//        model.addAttribute("hechos", hechos);
-//
-//        // ✅ Usar los sets acumulados globales
-//        model.addAttribute("categorias", hechoService.getCategoriasGuardadas());
-//        model.addAttribute("provincias", hechoService.getProvinciasGuardadas());
-//        model.addAttribute("categoriasInfo", Map.of());
-//
-//        return "compartidas/HechosEnMapa";
-//    }
+    // Ver hechos en mapa (todos)
+    @GetMapping("/hechos-en-mapa")
+    public String showHechosEnMapa(
+            @RequestParam(required = false) String categoria,
+            @RequestParam(required = false) String fechaAcontecimientoDesde,
+            @RequestParam(required = false) String fechaAcontecimientoHasta,
+            Model model) {
+
+        Mono<List<HechoDTO>> hechosMono = hechoService.obtenerHechos(
+                categoria,
+                null, null,
+                fechaAcontecimientoDesde,
+                fechaAcontecimientoHasta,
+                null
+        );
+
+        List<HechoDTO> hechos = hechosMono.onErrorReturn(Collections.emptyList()).block();
+        model.addAttribute("hechos", hechos);
+
+
+        model.addAttribute("categorias", hechoService.getCategoriasGuardadas());
+        model.addAttribute("provincias", hechoService.getProvinciasGuardadas());
+        model.addAttribute("categoriasInfo", Map.of());
+
+        return "compartidas/HechosEnMapa";
+    }
 
     // Ver hechos de colección en mapa
     @GetMapping("/coleccion/{coleccionId}/mapa")
@@ -253,4 +227,9 @@ public class HechoController {
             return "redirect:/hechos/cargar-csv";
         }
     }
+
+
+
+
+
 }
