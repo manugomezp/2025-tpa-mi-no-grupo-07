@@ -17,87 +17,91 @@
 
                     <div th:if="${coleccionId != null}" class="navigation-mode">
                         <span th:if="${modoNav == 'CURADA'}" class="mode-badge curated">
-                            <i class="fas fa-filter"></i> Vista Curada
+                            <i class="fas fa-filter"></i> VISTA CURADA
                         </span>
                         <span th:if="${modoNav == 'IRRESTRICTA'}" class="mode-badge unrestricted">
-                            <i class="fas fa-globe"></i> Vista Completa
+                            <i class="fas fa-globe"></i> VISTA COMPLETA
                         </span>
 
                         <div class="mode-switcher">
                             <a th:if="${modoNav == 'CURADA'}"
                                th:href="@{/hechos/coleccion/{id}(id=${coleccionId}, modoNav='IRRESTRICTA')}"
                                class="switch-link">
-                                Cambiar a vista completa
+                                <i class="fas fa-toggle-on"></i> Cambiar a Completa
                             </a>
                             <a th:if="${modoNav == 'IRRESTRICTA'}"
                                th:href="@{/hechos/coleccion/{id}(id=${coleccionId}, modoNav='CURADA')}"
                                class="switch-link">
-                                Cambiar a vista curada
+                                <i class="fas fa-toggle-off"></i> Cambiar a Curada
                             </a>
                         </div>
                     </div>
 
                     <p class="facts-subtitle" th:if="${coleccionId != null}">
-                        Hechos de la colección ID: <span th:text="${coleccionId}"></span>
+                        Explorando hechos de la colección ID: <span th:text="${coleccionId}"></span>
                     </p>
                     <p class="facts-subtitle" th:unless="${coleccionId != null}">
-                        Explora todos los hechos del sistema
+                        Explora todos los hechos registrados en el sistema
                     </p>
 
                     <div class="filters-section">
                         <div class="search-box">
                             <i class="fas fa-search"></i>
-                            <input type="text" id="searchInput" placeholder="Buscar hechos..." class="search-input">
+                            <input type="text" id="searchInput" placeholder="Buscar por título o descripción..." class="search-input">
                         </div>
 
-                        <div class="filter-group">
-                            <label for="categoria-filter">Categoría:</label>
-                            <select id="categoria-filter" class="filter-select">
-                                <option value="">Todas las categorías</option>
-                                <option th:each="cat : ${categoriasUnicas}"
-                                        th:value="${cat}"
-                                        th:text="${cat}"
-                                        th:selected="${cat == categoria}"> Categoría
-                                </option>
-                            </select>
+                        <div class="filters-compact-group">
+                            <div class="filter-group">
+                                <label for="categoria-filter">Categoría:</label>
+                                <select id="categoria-filter" class="filter-select">
+                                    <option value="">Todas</option>
+                                    <option th:each="cat : ${categoriasUnicas}"
+                                            th:value="${cat}"
+                                            th:text="${cat}"
+                                            th:selected="${cat == categoria}"> Categoría
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="filter-group">
+                                <label for="provincia-filter">Provincia:</label>
+                                <select id="provincia-filter" class="filter-select">
+                                    <option value="">Todas</option>
+                                    <option th:each="prov : ${provinciasUnicas}"
+                                            th:value="${prov}"
+                                            th:text="${prov}"
+                                            th:selected="${prov == provincia}"> Provincia
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="filter-group">
+                                <label for="fecha-filter">Fecha del Hecho:</label>
+                                <input type="date" id="fecha-filter" class="filter-date"
+                                       th:value="${fechaDelHecho}">
+                            </div>
                         </div>
 
-                        <div class="filter-group">
-                            <label for="provincia-filter">Provincia:</label>
-                            <select id="provincia-filter" class="filter-select">
-                                <option value="">Todas las provincias</option>
-                                <option th:each="prov : ${provinciasUnicas}"
-                                        th:value="${prov}"
-                                        th:text="${prov}"
-                                        th:selected="${prov == provincia}"> Provincia
-                                </option>
-                            </select>
+                        <div class="filters-action-group-center">
+                            <button class="clear-filters-btn" id="clearFiltersBtn">
+                                <i class="fas fa-redo-alt"></i> Limpiar Filtros
+                            </button>
+
+                            <button
+                                    th:if="${coleccionId != null and modoNav == 'IRRESTRICTA'}"
+                                    class="view-map-btn"
+                                    id="viewMapBtn"
+                                    th:attr="onclick=|window.location.href='/hechos/coleccion/${coleccionId}/mapa?modoNav=${modoNav}'|">
+                                <i class="fas fa-map-marked-alt"></i> Mapa Colección
+                            </button>
+                            <button
+                                    th:if="${coleccionId == null}"
+                                    class="view-map-btn"
+                                    id="viewMapBtnTodos"
+                                    th:attr="onclick='window.location.href=&quot;/hechos/hechos-en-mapa&quot;'">
+                                <i class="fas fa-map-marked-alt"></i> Mapa Todos
+                            </button>
                         </div>
-
-                        <div class="filter-group">
-                            <label for="fecha-filter">Fecha del Hecho:</label>
-                            <input type="date" id="fecha-filter" class="filter-date"
-                                   th:value="${fechaDelHecho}">
-                        </div>
-
-                        <button class="clear-filters-btn" id="clearFiltersBtn">
-                            <i class="fas fa-times"></i> Limpiar
-                        </button>
-
-                        <button
-                                th:if="${coleccionId != null and modoNav == 'IRRESTRICTA'}"
-                                class="view-map-btn"
-                                id="viewMapBtn"
-                                th:attr="onclick=|window.location.href='/hechos/coleccion/${coleccionId}/mapa?modoNav=${modoNav}'|">
-                            <i class="fas fa-map-marked-alt"></i> Ver en Mapa
-                        </button>
-                        <button
-                                th:if="${coleccionId == null}"
-                                class="view-map-btn"
-                                id="viewMapBtnTodos"
-                                th:attr="onclick='window.location.href=&quot;/hechos/hechos-en-mapa&quot;'">
-                            <i class="fas fa-map-marked-alt"></i> Ver en Mapa
-                        </button>
                     </div>
                 </div>
 
@@ -107,65 +111,63 @@
                     <p>No se encontraron hechos que coincidan con los criterios de búsqueda.</p>
                 </div>
 
-                <div th:each="hecho : ${page.content}"
-                     class="fact-card"
-                     th:attr="data-categoria=${hecho.categoria},
-                      data-provincia=${hecho.provincia},
-                      data-fecha=${hecho.fechaDelHecho}">
+                <div class="facts-grid">
+                    <div th:each="hecho : ${page.content}"
+                         class="fact-card"
+                         th:attr="data-categoria=${hecho.categoria},
+                          data-provincia=${hecho.provincia},
+                          data-fecha=${hecho.fechaDelHecho}">
 
-                    <div class="fact-header">
-                        <h3 class="fact-title" th:text="${hecho.titulo}">Título del hecho</h3>
-                        <span class="fact-collection" th:if="${hecho.coleccion}">
-                                Colección: <span th:text="${hecho.coleccion}"></span>
+                        <div class="fact-header">
+                            <h3 class="fact-title" th:text="${hecho.titulo}">Título del hecho</h3>
+                            <span class="fact-collection-badge" th:if="${hecho.coleccion}">
+                                <i class="fas fa-book"></i> <span th:text="${hecho.coleccion}"></span>
                             </span>
-                    </div>
+                        </div>
 
-                    <div class="fact-details">
-                        <div class="fact-location" th:if="${hecho.provincia}">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span th:text="${hecho.provincia}">Provincia</span>
-                            <span th:if="${hecho.latitud != null && hecho.longitud != null}">
-                                    (📍 <span th:text="${hecho.latitud}"></span>, <span th:text="${hecho.longitud}"></span>)
+                        <p class="fact-description" th:text="${hecho.descripcion}">
+                            Descripción del hecho...
+                        </p>
+
+                        <div class="fact-details">
+                            <div class="fact-category" th:if="${hecho.categoria}">
+                                <i class="fas fa-tag"></i>
+                                <span th:text="${hecho.categoria}">Categoría</span>
+                            </div>
+                            <div class="fact-date" th:if="${hecho.fechaDelHecho}">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span th:text="${hecho.fechaDelHecho}">Fecha</span>
+                            </div>
+                            <div class="fact-location" th:if="${hecho.provincia}">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span th:text="${hecho.provincia}">Provincia</span>
+                                <span class="coord-info" th:if="${hecho.latitud != null && hecho.longitud != null}">
+                                    (<span th:text="${hecho.latitud}"></span>, <span th:text="${hecho.longitud}"></span>)
                                 </span>
+                            </div>
                         </div>
-                        <div class="fact-date" th:if="${hecho.fechaDelHecho}">
-                            <i class="fas fa-calendar-alt"></i>
-                            <span th:text="${hecho.fechaDelHecho}">Fecha del hecho</span>
-                        </div>
-                        <div class="fact-category" th:if="${hecho.categoria}">
-                            <i class="fas fa-tag"></i>
-                            <span th:text="${hecho.categoria}">Categoría</span>
-                        </div>
-                    </div>
 
-                    <p class="fact-description" th:text="${hecho.descripcion}">
-                        Descripción del hecho...
-                    </p>
 
-                    <div class="fact-meta">
-                        <div class="meta-item" th:if="${hecho.fechaDeCarga}">
-                            <i class="fas fa-upload"></i>
-                            <span th:text="'Cargado: ' + ${hecho.fechaDeCarga}">Fecha carga</span>
+                        <div class="fact-meta">
+                            <div class="meta-item" th:if="${hecho.fechaDeCarga}">
+                                <i class="fas fa-upload"></i>
+                                <span th:text="'Cargado: ' + ${hecho.fechaDeCarga}">Fecha carga</span>
+                            </div>
+                            <div class="meta-item" th:if="${hecho.cmDTO != null && !hecho.cmDTO.isEmpty()}">
+                                <i class="fas fa-paperclip"></i>
+                                <span th:text="${#lists.size(hecho.cmDTO)} + ' archivos'">0 archivos</span>
+                            </div>
                         </div>
-                        <div class="meta-item" th:if="${hecho.fechaDeActualizacion}">
-                            <i class="fas fa-sync-alt"></i>
-                            <span th:text="'Actualizado: ' + ${hecho.fechaDeActualizacion}">Fecha actualización</span>
-                        </div>
-                        <div class="meta-item" th:if="${hecho.cmDTO != null && !hecho.cmDTO.isEmpty()}">
-                            <i class="fas fa-paperclip"></i>
-                            <span th:text="${#lists.size(hecho.cmDTO)} + ' archivos'">0 archivos</span>
-                        </div>
-                    </div>
 
-                    <div class="fact-actions">
-                        <button class="view-detail-btn"
-                                th:attr="onclick=|location.href='/hechos/${hecho.idInterno}'|">
-                            <i class="fas fa-info-circle"></i> Ver Detalle
-                        </button>
+                        <div class="fact-actions">
+                            <button class="view-detail-btn btn-primary"
+                                    th:attr="onclick=|location.href='/hechos/${hecho.idInterno}'|">
+                                <i class="fas fa-info-circle"></i> Ver Detalle
+                            </button>
+                        </div>
                     </div>
                 </div>
 
-                <!-- PAGINACIÓN -->
                 <div th:if="${page != null and page.totalPages > 1}" class="pagination">
                     <a th:href="@{${paginaUrl}(page=${page.number - 1}, categoria=${categoria}, provincia=${provincia})}"
                        th:class="'page-btn ' + (${page.hasPrevious} ? '' : 'disabled')"
@@ -209,8 +211,6 @@
     document.addEventListener('DOMContentLoaded', function() {
         const coleccionId = /*[[${coleccionId}]]*/ null;
         const modoNav = /*[[${modoNav}]]*/ 'IRRESTRICTA';
-        const initialCategoria = /*[[${categoria}]]*/ null;
-        const initialProvincia = /*[[${provincia}]]*/ null;
 
         function getBaseUrl() {
             if (coleccionId) {
@@ -230,7 +230,7 @@
                 const matchesSearch = titulo.includes(searchTerm) || descripcion.includes(searchTerm);
 
                 if (matchesSearch) {
-                    card.style.display = 'block';
+                    card.style.display = 'flex';
                 } else {
                     card.style.display = 'none';
                 }
@@ -241,21 +241,28 @@
             const categoria = document.getElementById('categoria-filter').value;
             const fecha = document.getElementById('fecha-filter').value;
             const provincia = document.getElementById('provincia-filter').value;
+            const page = 0;
 
-            const baseUrl = getBaseUrl();
-            let url = baseUrl;
+            let url = getBaseUrl();
             let params = [];
 
-            if (categoria) params.push('categoria=' + categoria);
-            if (fecha) params.push('fechaAcontecimientoDesde=' + fecha);
-            if (provincia) params.push('provincia=' + provincia);
-            params.push('page=0');
+            if (categoria) params.push('categoria=' + encodeURIComponent(categoria));
+            if (fecha) params.push('fechaAcontecimientoDesde=' + encodeURIComponent(fecha));
+            if (provincia) params.push('provincia=' + encodeURIComponent(provincia));
+            params.push('page=' + page);
 
-            if (params.length > 0) {
-                url += (url.includes('?') ? '&' : '?') + params.join('&');
+            const existingParams = new URLSearchParams(url.split('?')[1]);
+
+            params.forEach(param => {
+                const [key, value] = param.split('=');
+                existingParams.set(key, value);
+            });
+
+            if (coleccionId && !existingParams.has('modoNav')) {
+                existingParams.set('modoNav', modoNav);
             }
 
-            window.location.href = url;
+            window.location.href = url.split('?')[0] + '?' + existingParams.toString();
         }
 
         document.getElementById('clearFiltersBtn').addEventListener('click', function() {
@@ -263,6 +270,7 @@
             document.getElementById('categoria-filter').value = '';
             document.getElementById('provincia-filter').value = '';
             document.getElementById('fecha-filter').value = '';
+
             window.location.href = getBaseUrl();
         });
 
