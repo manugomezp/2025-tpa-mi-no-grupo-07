@@ -106,68 +106,239 @@
     /*<![CDATA[*/
     const hechos = /*[[${hechos}]]*/ [];
     const hechosConCoordenadas = hechos.filter(h => h.latitud != null && h.longitud != null);
+
+    // Configuración de estilos (igual al original)
+    const DEFAULT_STYLE = {
+        color: '#35327D',
+        icon: 'fas fa-map-pin'
+    };
+
     let map, markers;
 
     document.addEventListener('DOMContentLoaded', function() {
-        if (hechosConCoordenadas.length>0) initMap();
+        if (hechosConCoordenadas.length > 0) initMap();
         setupControls();
     });
 
     function initMap() {
-        const initialCoords = hechosConCoordenadas.length>0 ? [hechosConCoordenadas[0].latitud, hechosConCoordenadas[0].longitud] : [-34.6037, -58.3816];
-        map = L.map('map', {zoomControl:true}).setView(initialCoords, 12);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{ attribution:'&copy; OpenStreetMap contributors', maxZoom:19}).addTo(map);
+        const initialCoords = hechosConCoordenadas.length > 0 ?
+            [hechosConCoordenadas[0].latitud, hechosConCoordenadas[0].longitud] :
+            [-34.6037, -58.3816];
+
+        map = L.map('map', {zoomControl: true}).setView(initialCoords, 12);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 19
+        }).addTo(map);
 
         markers = L.layerGroup().addTo(map);
 
         hechosConCoordenadas.forEach(hecho => {
-            const marker = L.marker([hecho.latitud, hecho.longitud]).addTo(markers);
+            // Crear marcador personalizado como en el original
+            const customIcon = L.divIcon({
+                html: `<div class="custom-marker" style="background-color: ${DEFAULT_STYLE.color}">
+                          <i class="${DEFAULT_STYLE.icon}"></i>
+                       </div>`,
+                className: 'custom-div-icon',
+                iconSize: [40, 40],
+                iconAnchor: [20, 40]
+            });
+
+            const marker = L.marker([hecho.latitud, hecho.longitud], {
+                icon: customIcon
+            }).addTo(markers);
+
+            // Popup básico como en el original
+            marker.bindPopup(`
+                <div class="map-popup-content">
+                    <h4>${hecho.titulo || 'Sin título'}</h4>
+                    <p>${hecho.descripcion ? (hecho.descripcion.substring(0, 100) + '...') : 'Sin descripción'}</p>
+                    <button onclick="showHechoDetails(${hecho.id})">Ver detalles</button>
+                </div>
+            `);
+
             marker.hecho = hecho;
-            marker.on('click', ()=>showHechoDetails(hecho));
+            marker.on('click', () => showHechoDetails(hecho));
         });
 
         fitMapToMarkers();
     }
 
     function fitMapToMarkers() {
-        if(markers.getLayers().length>0){
+        if (markers.getLayers().length > 0) {
             const group = new L.featureGroup(markers.getLayers());
-            map.fitBounds(group.getBounds().pad(0.05)); // menos espacio lateral
-            setTimeout(()=>{map.invalidateSize();},100);
+            map.fitBounds(group.getBounds().pad(0.05));
+            setTimeout(() => { map.invalidateSize(); }, 100);
         }
     }
 
-    function setupControls(){
-        const sidebar=document.getElementById('sidebar');
-        const sidebarContent=document.getElementById('sidebarContent');
-        const closeSidebar=document.getElementById('closeSidebar');
+    function setupControls() {
+        const sidebar = document.getElementById('sidebar');
+        const sidebarContent = document.getElementById('sidebarContent');
+        const closeSidebar = document.getElementById('closeSidebar');
+        const searchInput = document.getElementById('searchInput');
+        const categoriaFilter = document.getElementById('categoria-filter');
+        const currentLocationBtn = document.getElementById('currentLocationBtn');
 
-        window.showHechoDetails=function(hecho){
-            sidebarContent.innerHTML=`
-            <div class="hecho-header">
-                <span class="categoria-badge">${hecho.categoria || 'Sin categoría'}</span>
-                <h3>${hecho.titulo || 'Sin título'}</h3>
-            </div>
-            <div class="hecho-details">
-                <div class="detail-row"><div class="detail-item"><i class="fas fa-calendar-alt"></i> ${hecho.fecha || 'Sin fecha'}</div></div>
-                <p>${hecho.descripcion || 'Sin descripción'}</p>
-            </div>
-        `;
+        // Función para mostrar detalles del hecho (mejorada con estilo original)
+        window.showHechoDetails = function(hecho) {
+            const titulo = hecho.titulo || 'Sin título';
+            const descripcion = hecho.descripcion || 'Sin descripción disponible.';
+            const fecha = hecho.fechaDelHecho || hecho.fecha || 'Fecha no especificada';
+            const latitud = hecho.latitud ? hecho.latitud.toFixed(4) : 'N/A';
+            const longitud = hecho.longitud ? hecho.longitud.toFixed(4) : 'N/A';
+            const estado = hecho.estado || 'Pendiente';
+            const usuario = hecho.usuario || 'Usuario anónimo';
+            const idInterno = hecho.idInterno || hecho.id || 'N/A';
+            const categoria = hecho.categoria || 'Sin categoría';
+
+            sidebarContent.innerHTML = `
+                <div class="hecho-header">
+                    <div class="categoria-badge" style="background-color: ${DEFAULT_STYLE.color}">
+                        <i class="${DEFAULT_STYLE.icon}"></i>
+                        ${categoria}
+                    </div>
+                    <h3>${titulo}</h3>
+                </div>
+
+                <div class="hecho-details">
+                    <p>${descripcion}</p>
+
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Fecha: ${fecha}</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-user"></i>
+                            <span>Usuario: ${usuario}</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Coordenadas: ${latitud}, ${longitud}</span>
+                        </div>
+                    </div>
+
+                    <div class="status-badge status-${estado.toLowerCase().replace(' ', '-')}">
+                        ${estado}
+                    </div>
+                </div>
+
+                <div class="hecho-actions">
+                    <button class="action-btn" onclick="location.href='/hechos/${idInterno}'">
+                        <i class="fas fa-info-circle"></i> Ver Detalle Completo
+                    </button>
+                </div>
+            `;
+
             sidebar.classList.add('active');
         };
-        closeSidebar.addEventListener('click', ()=>sidebar.classList.remove('active'));
 
-        // Filtrado
-        const categoriaFilter = document.getElementById('categoria-filter');
-        categoriaFilter.addEventListener('change', ()=>{
+        closeSidebar.addEventListener('click', () => sidebar.classList.remove('active'));
+
+        // Filtrado por categoría
+        categoriaFilter.addEventListener('change', () => {
             const cat = categoriaFilter.value;
             markers.clearLayers();
-            hechosConCoordenadas.filter(h => !cat || h.categoria===cat).forEach(h=>{
-                const marker = L.marker([h.latitud,h.longitud]).addTo(markers);
-                marker.hecho=h;
-                marker.on('click', ()=>showHechoDetails(h));
-            });
+
+            hechosConCoordenadas
+                .filter(h => !cat || h.categoria === cat)
+                .forEach(h => {
+                    const customIcon = L.divIcon({
+                        html: `<div class="custom-marker" style="background-color: ${DEFAULT_STYLE.color}">
+                                  <i class="${DEFAULT_STYLE.icon}"></i>
+                               </div>`,
+                        className: 'custom-div-icon',
+                        iconSize: [40, 40],
+                        iconAnchor: [20, 40]
+                    });
+
+                    const marker = L.marker([h.latitud, h.longitud], {
+                        icon: customIcon
+                    }).addTo(markers);
+
+                    marker.bindPopup(`
+                        <div class="map-popup-content">
+                            <h4>${h.titulo || 'Sin título'}</h4>
+                            <p>${h.descripcion ? (h.descripcion.substring(0, 100) + '...') : 'Sin descripción'}</p>
+                            <button onclick="showHechoDetails(${h.id})">Ver detalles</button>
+                        </div>
+                    `);
+
+                    marker.hecho = h;
+                    marker.on('click', () => showHechoDetails(h));
+                });
+
             fitMapToMarkers();
+        });
+
+        // Búsqueda en tiempo real
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase().trim();
+
+            if (!markers) return;
+
+            markers.eachLayer(function(marker) {
+                const hecho = marker.hecho;
+                const match = searchTerm === '' ||
+                    (hecho.titulo && hecho.titulo.toLowerCase().includes(searchTerm)) ||
+                    (hecho.descripcion && hecho.descripcion.toLowerCase().includes(searchTerm)) ||
+                    (hecho.categoria && hecho.categoria.toLowerCase().includes(searchTerm));
+
+                if (match) {
+                    if (!map.hasLayer(marker)) {
+                        marker.addTo(map);
+                    }
+                } else {
+                    if (map.hasLayer(marker)) {
+                        map.removeLayer(marker);
+                    }
+                }
+            });
+        });
+
+        // Geolocalización
+        currentLocationBtn.addEventListener('click', function() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        const latlng = [
+                            position.coords.latitude,
+                            position.coords.longitude
+                        ];
+                        map.setView(latlng, 15);
+
+                        // Añadir marcador temporal de ubicación actual
+                        L.marker(latlng, {
+                            icon: L.divIcon({
+                                html: '<div class="current-location-marker"><i class="fas fa-circle"></i></div>',
+                                className: 'current-location-div-icon',
+                                iconSize: [20, 20]
+                            })
+                        }).addTo(map)
+                            .bindPopup('Tu ubicación actual')
+                            .openPopup();
+                    },
+                    function(error) {
+                        alert('Error al obtener la ubicación: ' + error.message);
+                    }
+                );
+            } else {
+                alert('La geolocalización no es soportada por este navegador.');
+            }
+        });
+
+        // Reajustar mapa al cambiar tamaño de ventana
+        window.addEventListener('resize', function() {
+            if (map) {
+                setTimeout(() => {
+                    map.invalidateSize();
+                }, 250);
+            }
         });
     }
     /*]]>*/
