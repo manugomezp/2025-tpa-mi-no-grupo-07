@@ -22,21 +22,21 @@
                             <input type="text" id="searchInput" placeholder="Buscar colecciones..." class="search-input">
                         </div>
                         <button class="clear-filters-btn" id="clearFiltersBtn">
-                            <i class="fas fa-times"></i> Limpiar
+                            <i class="fas fa-redo-alt"></i> Limpiar Filtros
                         </button>
                     </div>
                 </div>
 
-                <!-- Mensaje cuando no hay colecciones -->
                 <div th:if="${#lists.isEmpty(colecciones)}" class="no-collections-message">
-                    <i class="fas fa-inbox"></i>
+                    <i class="fas fa-box-open"></i>
                     <h3>No hay colecciones disponibles</h3>
                     <p>Actualmente no hay colecciones para mostrar.</p>
                 </div>
 
-                <!-- Grid de colecciones simplificado -->
                 <div th:unless="${#lists.isEmpty(colecciones)}" class="collections-grid" id="collectionsGrid">
                     <div th:each="coleccion : ${colecciones}" class="collection-card">
+
+
                         <h3 class="collection-name" th:text="${coleccion.titulo}">Nombre colección</h3>
 
                         <p class="collection-description" th:text="${coleccion.descripcion}">
@@ -48,24 +48,27 @@
                                 <i class="fas fa-map-marker-alt"></i>
                                 <span th:text="${#lists.size(coleccion.hechos)} + ' hechos'">0 hechos</span>
                             </div>
+
+                            <div class="stat-meta">
+                                <span class="badge" th:if="${coleccion.criterioDePertenencia != null && !coleccion.criterioDePertenencia.isEmpty()}">
+                                    <i class="fas fa-check-circle"></i> Criterios
+                                </span>
+                                <span class="badge badge-empty" th:unless="${coleccion.criterioDePertenencia != null && !coleccion.criterioDePertenencia.isEmpty()}">
+                                    <i class="fas fa-ban"></i> Sin Criterios
+                                </span>
+                            </div>
                         </div>
 
-                        <div class="collection-meta">
-                            <span class="badge" th:if="${coleccion.criterioDePertenencia != null && !coleccion.criterioDePertenencia.isEmpty()}">
-                                Con criterios
-                            </span>
-                        </div>
 
-                        <!-- Botones de navegación con modos -->
                         <div class="collection-navigation">
                             <button class="view-facts-btn unrestricted-btn"
                                     th:onclick="'location.href=\'/hechos/coleccion/' + ${coleccion.id} + '?modoNav=IRRESTRICTA\''">
-                                <i class="fas fa-globe"></i> Ver Colección Completa
+                                <i class="fas fa-globe"></i> Irrestricta
                             </button>
 
                             <button class="view-facts-btn curated-btn"
                                     th:onclick="'location.href=\'/hechos/coleccion/' + ${coleccion.id} + '?modoNav=CURADA\''">
-                                <i class="fas fa-filter"></i> Ver Colección Curada
+                                <i class="fas fa-filter"></i> Curada
                             </button>
                         </div>
                     </div>
@@ -90,7 +93,7 @@
                 const matchesSearch = nombre.includes(searchTerm) || descripcion.includes(searchTerm);
 
                 if (matchesSearch) {
-                    card.style.display = 'block';
+                    card.style.display = 'flex'; // Usar flex para mantener el diseño vertical
                     visibleCount++;
                 } else {
                     card.style.display = 'none';
