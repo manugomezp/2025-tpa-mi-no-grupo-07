@@ -38,7 +38,7 @@ public class HomeController {
         model.addAttribute("titulo", "404 - Página no encontrada");
         model.addAttribute("descripcion", "La página que buscas no existe o fue movida.");
         model.addAttribute("showHomeBtn", true);
-        return "404"; // Retorna la vista "404.html"
+        return "compartidas/404"; // Retorna la vista "404.html"
     }
 
 }
