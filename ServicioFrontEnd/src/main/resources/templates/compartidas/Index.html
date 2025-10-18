@@ -1,25 +1,49 @@
 <!DOCTYPE html>
-<!-- Este template usa el layout base definido en templates/layout/base.html -->
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
-    th:replace="~{layout/base :: html}">
+      th:replace="~{layout/base :: html}">
 
-<!-- Contenido que se inyectará en el layout -->
 <div th:fragment="contenido">
-    <div class="welcome-section">
-        <h1 class="welcome-title">Bienvenido a Meta Mapa</h1>
-        <p class="welcome-subtitle">Sistema de gestión de mapeos colaborativos</p>
-    </div>
+    <div class="index-container">
+        <!-- Sección de bienvenida -->
+        <div class="welcome-section">
+            <h1 class="welcome-title">Bienvenido a Meta Mapa</h1>
+            <p class="welcome-subtitle">Sistema de gestión de mapeos colaborativos</p>
+        </div>
 
-    <div class="auth-buttons">
-        <button class="auth-btn ingresar-btn" onclick="location.href='/auth/login'">Ingresar</button>
-        <button class="auth-btn registrarse-btn" onclick="location.href='/auth/register'">Registrarse</button>
-    </div>
+        <!-- Botones de autenticación -->
+        <div class="auth-buttons">
+            <button class="auth-btn ingresar-btn" onclick="location.href='/auth/login'">
+                <i class="fas fa-sign-in-alt"></i> Ingresar
+            </button>
+            <button class="auth-btn registrarse-btn" onclick="location.href='/auth/register'">
+                <i class="fas fa-user-plus"></i> Registrarse
+            </button>
+        </div>
 
-    <div class="guest-links-simple">
-        <a class="continue-link-simple" th:href="@{/PaginaPrincipal}">Si querés continuar sin iniciar sesión hace click acá</a>
-       </div>
-    <div class="guest-links-simple">
-        <a class="continue-link-simple" th:href="@{/legal}">Información legal y de privacidad</a>
+        <!-- Enlaces para invitados -->
+        <div class="guest-links-simple">
+            <a class="continue-link-simple" th:href="@{/PaginaPrincipal}">
+                <i class="fas fa-map-marker-alt"></i> Continuar sin iniciar sesión
+            </a>
+            <a class="continue-link-simple" th:href="@{/legal}">
+                <i class="fas fa-shield-alt"></i> Información legal y de privacidad
+            </a>
+        </div>
+
+        <!-- Sección de características (opcional) -->
+        <div class="features-section">
+            <h3 class="features-title">Hechos y Colecciones Destacadas</h3>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h4 class="feature-title">Proximamente</h4>
+                    <p class="feature-description">Hechos y colecciones destacadas en la ultima semana</p>
+                </div>
+
+            </div>
+        </div>
     </div>
 </div>
 
