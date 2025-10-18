@@ -78,15 +78,20 @@
         <p>No hay hechos geolocalizados para mostrar en el mapa.</p>
     </div>
 
-    <div th:unless="${hechos.empty}" id="map" class="leaflet-map-container"></div>
+    <!-- Contenedor principal del mapa con márgenes -->
+    <div th:unless="${hechos.empty}" class="map-main-content">
+        <div id="map" class="leaflet-map-container"></div>
 
-    <div class="map-sidebar" id="sidebar">
-        <div class="sidebar-header">
-            <h3>Detalles del Hecho</h3>
-            <button class="close-sidebar" id="closeSidebar"><i class="fas fa-times"></i></button>
-        </div>
-        <div class="sidebar-content" id="sidebarContent">
-            <p class="placeholder-text">Selecciona un marcador en el mapa para ver los detalles del hecho</p>
+        <div class="map-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Detalles del Hecho</h3>
+                <button class="close-sidebar" id="closeSidebar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="sidebar-content" id="sidebarContent">
+                <p class="placeholder-text">Selecciona un marcador en el mapa para ver los detalles del hecho</p>
+            </div>
         </div>
     </div>
 </div>
@@ -154,7 +159,7 @@
                 <div class="map-popup-content">
                     <h4>${hecho.titulo || 'Sin título'}</h4>
                     <p>${hecho.descripcion ? (hecho.descripcion.substring(0, 100) + '...') : 'Sin descripción'}</p>
-                    <button onclick="showHechoDetails(${hecho.id})">Ver detalles</button>
+                    <button onclick="showHechoDetails(${hecho.id})" class="popup-details-btn">Ver detalles</button>
                 </div>
             `);
 
@@ -195,9 +200,14 @@
 
             sidebarContent.innerHTML = `
                 <div class="hecho-header">
-                    <div class="categoria-badge" style="background-color: ${DEFAULT_STYLE.color}">
-                        <i class="${DEFAULT_STYLE.icon}"></i>
-                        ${categoria}
+                    <div class="header-top">
+                        <div class="categoria-badge" style="background-color: ${DEFAULT_STYLE.color}">
+                            <i class="${DEFAULT_STYLE.icon}"></i>
+                            ${categoria}
+                        </div>
+                        <button class="close-details-btn" onclick="closeHechoDetails()">
+                            <i class="fas fa-times"></i>
+                        </button>
                     </div>
                     <h3>${titulo}</h3>
                 </div>
@@ -238,6 +248,11 @@
             sidebar.classList.add('active');
         };
 
+        // Función para cerrar detalles del hecho
+        window.closeHechoDetails = function() {
+            sidebar.classList.remove('active');
+        };
+
         closeSidebar.addEventListener('click', () => sidebar.classList.remove('active'));
 
         // Filtrado por categoría
@@ -265,7 +280,7 @@
                         <div class="map-popup-content">
                             <h4>${h.titulo || 'Sin título'}</h4>
                             <p>${h.descripcion ? (h.descripcion.substring(0, 100) + '...') : 'Sin descripción'}</p>
-                            <button onclick="showHechoDetails(${h.id})">Ver detalles</button>
+                            <button onclick="showHechoDetails(${h.id})" class="popup-details-btn">Ver detalles</button>
                         </div>
                     `);
 
