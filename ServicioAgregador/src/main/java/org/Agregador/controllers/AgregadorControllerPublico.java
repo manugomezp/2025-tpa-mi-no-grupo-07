@@ -54,7 +54,7 @@ public class AgregadorControllerPublico {
     @GetMapping("/colecciones/{identificador}/hechos")
     public List<HechoOutputDTO> obtenerHechosDeColeccionConNavegacion(
             @PathVariable("identificador") Long idColeccion,
-            @RequestParam(required = false) String modoNav,
+            @RequestParam(defaultValue = "IRRESTRICTA") String modoNav,
             @RequestParam(required = false) String categoria,
             @RequestParam(required = false) String fecha_reporte_desde,
             @RequestParam(required = false) String fecha_reporte_hasta,
