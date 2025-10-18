@@ -98,7 +98,7 @@ public class HechoService {
             String provincia
     ) {
         final Integer PAGE_NUMBER = 0;
-        final Integer PAGE_SIZE = 20;
+        final Integer PAGE_SIZE = 20; //ESTO ES CUANTOS HECHOS PEDIS, NO EL TAMAÑO DE PAG TODO!!
 
         return agregadorWebClient
                 .get()

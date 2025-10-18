@@ -31,14 +31,13 @@ public class HomeController {
         return "compartidas/InfoLegalPrivacidad";
     }
 
-    @GetMapping("/error")
+    // Manejador específico para 404
+    @GetMapping("/404")
     public String notFound(Model model) {
-        // Provide values that the 404 template (which replaces ::contenido in base.html)
-        // may use. These are safe defaults and can be extended later.
         model.addAttribute("titulo", "404 - Página no encontrada");
         model.addAttribute("descripcion", "La página que buscas no existe o fue movida.");
         model.addAttribute("showHomeBtn", true);
-        return "compartidas/404"; // Retorna la vista "404.html"
+        return "compartidas/404";
     }
 
 }
