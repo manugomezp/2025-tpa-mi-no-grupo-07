@@ -19,7 +19,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import reactor.core.publisher.Mono;
 
 
 import java.time.format.DateTimeFormatter;
@@ -110,20 +109,23 @@ public class HechoService implements IHechoService {
         if(hechosProxyPage != null && !hechosProxyPage.getContent().isEmpty()) {
             Page<Hecho> hechosPageBDD = paginarHechos(page, size/2, params);
             total = hechosProxyPage.getTotalElements() + hechosPageBDD.getTotalElements();
+            int totalPages = (int) Math.ceil((double) total / size);
+
             List<HechoOutputDTO> hechosBDDMasProxy = hechosProxyPage.getContent().stream().map(this::hechoToDTO).collect(Collectors.toList());
             hechosBDDMasProxy.addAll(hechosPageBDD.getContent().stream()
-                .map(this::hechoToDTO)
-                .toList());
-            return new PageResponse<>(hechosBDDMasProxy, page, size,total);
+                    .map(this::hechoToDTO)
+                    .toList());
+            return new PageResponse<>(hechosBDDMasProxy, page, size, total, totalPages);
         }
         else {
             Page<Hecho> hechosPageBDD = paginarHechos(page, size, params);
             total = hechosPageBDD.getTotalElements();
-            return new PageResponse<>(hechosPageBDD.getContent().stream()
-                .map(this::hechoToDTO)
-                .toList(), page, size,total);
-        }
+            int totalPages = hechosPageBDD.getTotalPages(); // Si es Page de Spring Data
 
+            return new PageResponse<>(hechosPageBDD.getContent().stream()
+                    .map(this::hechoToDTO)
+                    .toList(), page, size, total, totalPages);
+        }
     }
 
 

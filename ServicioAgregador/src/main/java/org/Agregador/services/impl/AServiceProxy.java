@@ -4,14 +4,12 @@ package org.Agregador.services.impl;
 import org.Agregador.helpers.NormalizadorStrings;
 import org.Agregador.models.dtos.input.HechoProxyDTO;
 import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
-import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.models.dtos.output.NombreFuenteODTO;
 import org.Agregador.models.dtos.output.PageResponse;
 import org.Agregador.models.entities.Coleccion.*;
 import org.Agregador.models.repository.ICategoriaRepository;
 import org.Agregador.models.repository.IFuenteRepository;
 import org.Agregador.services.IAServiceProxy;
-import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpMethod;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -82,12 +80,14 @@ public class AServiceProxy implements IAServiceProxy {
                 .collectList()
                 .map(listaHechos -> {
                     long total = listaHechos.size();
+                    int totalPages = (int) Math.ceil((double) total / size); // Calcular totalPages
+
                     return new PageResponse<>(
                             listaHechos,
                             page,
                             size,
-                            total
-                    );
+                            total,
+                            totalPages); // Usar la variable calculada
                 });
     }
 
