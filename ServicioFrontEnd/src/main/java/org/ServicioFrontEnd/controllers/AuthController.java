@@ -60,10 +60,16 @@ public class AuthController {
                 return "compartidas/InicioSesion";
             }
 
-            log.info("Login exitoso para usuario: {}. AccessToken: {}", loginRequest.getUsername(),
-                    request.getSession().getAttribute("ACCESS_TOKEN")
-                    .toString().substring(0,
-                     Math.min(20, request.getSession().getAttribute("ACCESS_TOKEN").toString().length())) + "...");
+            request.getSession(true).setAttribute("ACCESS_TOKEN", response.getAccessToken());
+            request.getSession(true).setAttribute("REFRESH_TOKEN", response.getRefreshToken());
+            request.getSession(true).setAttribute("USERNAME", loginRequest.getUsername());
+            request.getSession(true).setAttribute("LOGGED_IN", true);
+            //TODO: Obtener rol y permisos desde el servicio de usuario
+
+            log.info("Login exitoso para usuario: {}. AccessToken: {}", 
+                    request.getSession().getAttribute("USERNAME"),
+                    response.getAccessToken().substring(0, Math.min(20, response.getAccessToken().length())) + "..."
+                    );
 
             // Guardar tokens en cookies HttpOnly y en sesión
             if (response.getAccessToken() != null && !response.getAccessToken().isEmpty()) {

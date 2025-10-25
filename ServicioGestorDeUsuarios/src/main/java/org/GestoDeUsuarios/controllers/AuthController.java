@@ -59,7 +59,7 @@ public class AuthController {
             }
 
             // Autenticar usuario usando el LoginService
-            loginService.autenticarUsuario(username, password);
+            Usuario usuario = loginService.autenticarUsuario(username, password);
 
             // Generar tokens
             String accessToken = loginService.generarAccessToken(username);
