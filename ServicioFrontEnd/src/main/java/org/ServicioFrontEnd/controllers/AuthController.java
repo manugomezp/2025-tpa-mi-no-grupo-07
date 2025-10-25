@@ -62,13 +62,18 @@ public class AuthController {
 
             request.getSession(true).setAttribute("ACCESS_TOKEN", response.getAccessToken());
             request.getSession(true).setAttribute("REFRESH_TOKEN", response.getRefreshToken());
-            request.getSession(true).setAttribute("USERNAME", loginRequest.getUsername());
+            request.getSession(true).setAttribute("USERNAME", response.getUsername());
+            request.getSession(true).setAttribute("ROLE", response.getRole());
+            request.getSession(true).setAttribute("PERMISSIONS", response.getPermissions());
+
             request.getSession(true).setAttribute("LOGGED_IN", true);
             //TODO: Obtener rol y permisos desde el servicio de usuario
 
-            log.info("Login exitoso para usuario: {}. AccessToken: {}", 
+            log.info("Login exitoso para usuario: {}. AccessToken: {}. Rol: {}. Permisos: {}", 
                     request.getSession().getAttribute("USERNAME"),
-                    response.getAccessToken().substring(0, Math.min(20, response.getAccessToken().length())) + "..."
+                    response.getAccessToken().substring(0, Math.min(20, response.getAccessToken().length())) + "...",
+                    response.getRole(),
+                    response.getPermissions()
                     );
 
             // Guardar tokens en cookies HttpOnly y en sesión

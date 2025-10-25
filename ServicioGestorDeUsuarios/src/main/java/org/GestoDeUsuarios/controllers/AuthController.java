@@ -68,6 +68,9 @@ public class AuthController {
             AuthResponseDTO response = AuthResponseDTO.builder()
                     .accessToken(accessToken)
                     .refreshToken(refreshToken)
+                    .username(usuario.getNombreDeUsuario())
+                    .role(usuario.getRol().getNombre())
+                    .permissions(usuario.getPermisos().stream().map(permiso -> permiso.toString()).toList())
                     .build();
 
             log.info("El usuario {} está logueado. El token generado es {}", username, accessToken);
