@@ -4,6 +4,7 @@ import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
 import org.Agregador.models.dtos.input.SolicitudInputDTO;
 import org.Agregador.models.dtos.output.ColeccionOutputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
+import org.Agregador.models.dtos.output.PageResponse;
 import org.Agregador.services.IAServiceSolicitudEliminacion;
 import org.Agregador.services.IColeccionService;
 import org.Agregador.services.IHechoService;
@@ -29,18 +30,19 @@ public class AgregadorControllerPublico {
 
 
     @GetMapping("/hechos")
-    public List<HechoOutputDTO> obtenerHechosConParam(
+    public PageResponse<HechoOutputDTO> obtenerHechosConParam(
             @RequestParam(required = false) String categoria,
             @RequestParam(required = false) String fecha_reporte_desde,
             @RequestParam(required = false) String fecha_reporte_hasta,
             @RequestParam(required = false) String fecha_acontecimiento_desde,
             @RequestParam(required = false) String fecha_acontecimiento_hasta,
-            @RequestParam(required = false) String latitud,
-            @RequestParam(required = false) String longitud
+            @RequestParam(required = false) String provincia,
+            @RequestParam(defaultValue = "0") Integer page,
+            @RequestParam(defaultValue = "100") Integer size
     )
     {
-        QueryParamsHechoInputDTO params = new QueryParamsHechoInputDTO(categoria, fecha_reporte_desde, fecha_reporte_hasta, fecha_acontecimiento_desde, fecha_acontecimiento_hasta, latitud, longitud);
-        return hechoService.FiltrarPorParametros(params);
+        QueryParamsHechoInputDTO params = new QueryParamsHechoInputDTO(categoria, fecha_reporte_desde, fecha_reporte_hasta, fecha_acontecimiento_desde, fecha_acontecimiento_hasta, provincia);
+        return hechoService.FiltrarPorParamsPaginados(params, page, size);
     }
 
     @GetMapping("/api/colecciones")
@@ -50,23 +52,24 @@ public class AgregadorControllerPublico {
     }
 
     @GetMapping("/colecciones/{identificador}/hechos")
-    public List<HechoOutputDTO> obtenerHechosDeColeccionConNavegacion(
-            @PathVariable("identificador") String idColeccion,
-            @RequestParam(required = false) String modoNav,
+    public PageResponse<HechoOutputDTO> obtenerHechosDeColeccionConNavegacion(
+            @PathVariable("identificador") Long idColeccion,
+            @RequestParam(defaultValue = "IRRESTRICTA") String modoNav,
             @RequestParam(required = false) String categoria,
             @RequestParam(required = false) String fecha_reporte_desde,
             @RequestParam(required = false) String fecha_reporte_hasta,
             @RequestParam(required = false) String fecha_acontecimiento_desde,
             @RequestParam(required = false) String fecha_acontecimiento_hasta,
-            @RequestParam(required = false) String latitud,
-            @RequestParam(required = false) String longitud
+            @RequestParam(required = false) String provincia,
+            @RequestParam(defaultValue = "0") Integer page,
+            @RequestParam(defaultValue = "100") Integer size
     ) {
-        QueryParamsHechoInputDTO params = new QueryParamsHechoInputDTO(categoria, fecha_reporte_desde, fecha_reporte_hasta, fecha_acontecimiento_desde, fecha_acontecimiento_hasta, latitud, longitud);
-        Long id = Long.parseLong(idColeccion);
+        QueryParamsHechoInputDTO params = new QueryParamsHechoInputDTO(categoria, fecha_reporte_desde, fecha_reporte_hasta, fecha_acontecimiento_desde, fecha_acontecimiento_hasta, provincia);
+
         if(!Objects.equals(modoNav, "CURADA"))
-            return coleccionService.filtrarHechosDeColeccion(id, params);
+            return coleccionService.filtrarHechosDeColeccionPaginados(idColeccion, params, page, size);
         else
-            return coleccionService.navegacionCurada(id, params);
+            return coleccionService.navegacionCuradaPaginada(idColeccion, params, page, size);
     }
 
     @PostMapping("/solicitud")
@@ -81,5 +84,4 @@ public class AgregadorControllerPublico {
 
 
 
-    
 }

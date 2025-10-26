@@ -12,6 +12,9 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 @Controller
 @RequestMapping("/auth")
@@ -38,14 +41,70 @@ public class AuthController {
             @ModelAttribute("loginRequest") LoginInputDTO loginRequest,
             BindingResult bindingResult,
             Model model,
-            RedirectAttributes redirectAttributes) {
-        // Envía los datos de login al servicio de autenticación
-        boolean loginExitoso = true; //webApiCallerService.login(usuario, contrasena);
+            RedirectAttributes redirectAttributes,
+            HttpServletRequest request,
+            HttpServletResponse httpResponse) {
+        log.info("Iniciando proceso de login para usuario: {}", loginRequest.getUsername());
 
-        if (loginExitoso) {
-            return "/compartidas/PaginaPrincipal"; // Redirige a la página principal si el login es exitoso
-        } else {
-            return "compartidas/InicioSesion"; // Vuelve a mostrar el login si falla
+        try {
+            log.info("Llamando al servicio de login para usuario: {}", loginRequest.getUsername());
+            // Llamar al servicio de login
+            AuthResponseDTO response = gestionUsuariosApiService.login(
+                    loginRequest.getUsername(),
+                    loginRequest.getPassword()
+            );
+
+            if (response == null) {
+                log.warn("Login fallido para usuario: {}. Credenciales incorrectas", loginRequest.getUsername());
+                model.addAttribute("error", "Usuario o contraseña incorrectos");
+                return "compartidas/InicioSesion";
+            }
+
+            request.getSession(true).setAttribute("ACCESS_TOKEN", response.getAccessToken());
+            request.getSession(true).setAttribute("REFRESH_TOKEN", response.getRefreshToken());
+            request.getSession(true).setAttribute("USERNAME", response.getUsername());
+            request.getSession(true).setAttribute("ROLE", response.getRole());
+            request.getSession(true).setAttribute("PERMISSIONS", response.getPermissions());
+
+            request.getSession(true).setAttribute("LOGGED_IN", true);
+            //TODO: Obtener rol y permisos desde el servicio de usuario
+
+            log.info("Login exitoso para usuario: {}. AccessToken: {}. Rol: {}. Permisos: {}", 
+                    request.getSession().getAttribute("USERNAME"),
+                    response.getAccessToken().substring(0, Math.min(20, response.getAccessToken().length())) + "...",
+                    response.getRole(),
+                    response.getPermissions()
+                    );
+
+            // Guardar tokens en cookies HttpOnly y en sesión
+            if (response.getAccessToken() != null && !response.getAccessToken().isEmpty()) {
+                Cookie accessCookie = new Cookie("accessToken", response.getAccessToken());
+                accessCookie.setHttpOnly(true);
+                accessCookie.setSecure(request.isSecure());
+                accessCookie.setPath("/");
+                accessCookie.setMaxAge(-1); // cookie de sesión
+                httpResponse.addCookie(accessCookie);
+
+                // Guardar también en sesión del servidor si es útil
+                request.getSession(true).setAttribute("ACCESS_TOKEN", response.getAccessToken());
+            }
+            if (response.getRefreshToken() != null && !response.getRefreshToken().isEmpty()) {
+                Cookie refreshCookie = new Cookie("refreshToken", response.getRefreshToken());
+                refreshCookie.setHttpOnly(true);
+                refreshCookie.setSecure(request.isSecure());
+                refreshCookie.setPath("/");
+                // Persistente 7 días (ajustar según políticas)
+                refreshCookie.setMaxAge(7 * 24 * 60 * 60);
+                httpResponse.addCookie(refreshCookie);
+            }
+
+            log.info("Redirigiendo a PaginaPrincipal");
+            // Redirigir a la página principal
+            return "compartidas/PaginaPrincipal";
+        } catch (RuntimeException e) {
+            log.error("Error en el login para usuario: {}. Error: {}", loginRequest.getUsername(), e.getMessage(), e);
+            model.addAttribute("error", e.getMessage());
+            return "compartidas/InicioSesion";
         }
     }
 
@@ -54,7 +113,9 @@ public class AuthController {
             @ModelAttribute("registroRequest") RegistroInputDTO registroRequest,
             BindingResult bindingResult,
             Model model,
-            RedirectAttributes redirectAttributes) {
+            RedirectAttributes redirectAttributes,
+            HttpServletRequest request,
+            HttpServletResponse httpResponse) {
         log.info("Iniciando proceso de registro para usuario: {}", registroRequest.getUsername());
 
         try {
@@ -72,7 +133,25 @@ public class AuthController {
             log.info("Registro exitoso para usuario: {}. AccessToken: {}", registroRequest.getUsername(),
                     response.getAccessToken().substring(0, Math.min(20, response.getAccessToken().length())) + "...");
 
-            // TODO: Guardar tokens en cookies
+            // Guardar tokens en cookies HttpOnly y en sesión
+            if (response.getAccessToken() != null && !response.getAccessToken().isEmpty()) {
+                Cookie accessCookie = new Cookie("accessToken", response.getAccessToken());
+                accessCookie.setHttpOnly(true);
+                accessCookie.setSecure(request.isSecure());
+                accessCookie.setPath("/");
+                accessCookie.setMaxAge(-1); // cookie de sesión
+                httpResponse.addCookie(accessCookie);
+
+                request.getSession(true).setAttribute("ACCESS_TOKEN", response.getAccessToken());
+            }
+            if (response.getRefreshToken() != null && !response.getRefreshToken().isEmpty()) {
+                Cookie refreshCookie = new Cookie("refreshToken", response.getRefreshToken());
+                refreshCookie.setHttpOnly(true);
+                refreshCookie.setSecure(request.isSecure());
+                refreshCookie.setPath("/");
+                refreshCookie.setMaxAge(7 * 24 * 60 * 60);
+                httpResponse.addCookie(refreshCookie);
+            }
 
             log.info("Redirigiendo a PaginaPrincipal");
             // Redirigir a la página principal

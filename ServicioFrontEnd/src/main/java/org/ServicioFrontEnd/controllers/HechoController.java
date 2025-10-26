@@ -1,8 +1,8 @@
 package org.ServicioFrontEnd.controllers;
 
 import org.ServicioFrontEnd.dto.DomainDTO.HechoDTO;
+import org.ServicioFrontEnd.dto.DomainDTO.PageResponse;
 import org.ServicioFrontEnd.services.HechoService;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -12,17 +12,18 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import lombok.RequiredArgsConstructor;
 import reactor.core.publisher.Mono;
 
-import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 @Controller
 @RequestMapping("/hechos")
 @RequiredArgsConstructor
 public class HechoController {
 
-    HechoService hechoService;
-
-
+    private final HechoService hechoService;
+    private static final int PAGE_SIZE = 40;
 
     @PutMapping
     public String editarHecho(@RequestBody HechoDTO hechoDTO, RedirectAttributes redirectAttributes) {
@@ -30,56 +31,67 @@ public class HechoController {
         return null;
     }
 
-    // Navegar hechos
+    // Navegar hechos generales
     @GetMapping("/navegar-hechos")
-    public String navegarHechos(
+    public Mono<String> navegarHechos(
             @RequestParam(required = false) String categoria,
-            @RequestParam(required = false) String fechaAcontecimientoDesde,
-            @RequestParam(required = false) String fechaAcontecimientoHasta,
+            @RequestParam(required = false) String provincia,
+            @RequestParam(defaultValue = "0") int page,
             Model model) {
 
-        Mono<List<HechoDTO>> hechos = hechoService.obtenerHechosDeColeccion(
-                null,
-                "lista", // modoNavegacion
-                categoria,
-                null, // fechaReporteDesde
-                null, // fechaReporteHasta
-                fechaAcontecimientoDesde,
-                fechaAcontecimientoHasta,
-                null, // latitud
-                null  // longitud
-        );
-        model.addAttribute("hechos", hechos.block());
-        return "compartidas/NavegarHechos";
+        // Normaliza las cadenas vacías a null para que queryParamIfPresent funcione.
+        final String cat = (categoria != null && categoria.isBlank()) ? null : categoria;
+        final String prov = (provincia != null && provincia.isBlank()) ? null : provincia;
+
+        return hechoService.obtenerHechosPaginados(cat, null, null, null, null, prov, page, PAGE_SIZE)
+                .map(pageResponse -> {
+                    model.addAttribute("page", pageResponse);
+                    model.addAttribute("paginaUrl", "/hechos/navegar-hechos");
+                    // Pasa los valores normalizados al modelo
+                    model.addAttribute("categoria", cat);
+                    model.addAttribute("provincia", prov);
+                    // Asegúrate de que modoNav es null para evitar que se use en la paginación HTML.
+                    model.addAttribute("modoNav", null);
+                    model.addAttribute("categoriasUnicas", hechoService.getCategoriasGuardadas());
+                    model.addAttribute("provinciasUnicas", hechoService.getProvinciasGuardadas());
+                    return "compartidas/NavegarHechos";
+                });
     }
 
-
-
-    // Navegar hechos de una colección específica
     @GetMapping("/coleccion/{coleccionId}")
-    public String navegarHechosColeccion(
+    public Mono<String> navegarHechosColeccion(
             @PathVariable Long coleccionId,
-            @RequestParam(defaultValue = "IRRESTRICTA") String modoNav, // CURADA o IRRESTRICTA
+            @RequestParam(defaultValue = "IRRESTRICTA") String modoNav,
             @RequestParam(required = false) String categoria,
-            @RequestParam(required = false) String fechaAcontecimientoDesde,
-            @RequestParam(required = false) String fechaAcontecimientoHasta,
+            @RequestParam(required = false) String provincia,
+            @RequestParam(defaultValue = "0") int page,
             Model model) {
 
-        Mono<List<HechoDTO>> hechos = hechoService.obtenerHechosDeColeccion(
-                coleccionId,
-                modoNav, // modoNavegacion: CURADA o IRRESTRICTA
-                categoria,
-                null, // fechaReporteDesde
-                null, // fechaReporteHasta
-                fechaAcontecimientoDesde,
-                fechaAcontecimientoHasta,
-                null, // latitud
-                null  // longitud
-        );
-        model.addAttribute("hechos", hechos.block());
-        model.addAttribute("coleccionId", coleccionId);
-        model.addAttribute("modoNav", modoNav);
-        return "compartidas/NavegarHechos";
+        // Normalizar cadenas vacías a null para los filtros
+        final String cat = (categoria != null && categoria.isBlank()) ? null : categoria;
+        final String prov = (provincia != null && provincia.isBlank()) ? null : provincia;
+        final String modo = (modoNav != null && modoNav.isBlank()) ? "IRRESTRICTA" : modoNav;
+
+
+        // CLAVE: Llama al nuevo método del servicio
+        return hechoService.obtenerHechosDeColeccionPaginados(
+                        coleccionId,
+                        modo,
+                        cat,
+                        null, null, null, null,
+                        prov,
+                        page, PAGE_SIZE)
+                .map(pageResponse -> {
+                    model.addAttribute("page", pageResponse);
+                    model.addAttribute("paginaUrl", "/hechos/coleccion/" + coleccionId);
+                    model.addAttribute("coleccionId", coleccionId);
+                    model.addAttribute("modoNav", modo); // Pasar el valor normalizado
+                    model.addAttribute("categoria", cat); // Pasar el valor normalizado
+                    model.addAttribute("provincia", prov); // Pasar el valor normalizado
+                    model.addAttribute("categoriasUnicas", hechoService.getCategoriasGuardadas());
+                    model.addAttribute("provinciasUnicas", hechoService.getProvinciasGuardadas());
+                    return "compartidas/NavegarHechos";
+                });
     }
 
     // Ver hechos en mapa (todos)
@@ -88,18 +100,24 @@ public class HechoController {
             @RequestParam(required = false) String categoria,
             @RequestParam(required = false) String fechaAcontecimientoDesde,
             @RequestParam(required = false) String fechaAcontecimientoHasta,
-            Model model){
+            Model model) {
 
-        Mono<List<HechoDTO>> hechos = hechoService.obtenerHechos(
+        Mono<List<HechoDTO>> hechosMono = hechoService.obtenerHechos(
                 categoria,
-                null, // fechaReporteDesde
-                null, // fechaReporteHasta
+                null, null,
                 fechaAcontecimientoDesde,
                 fechaAcontecimientoHasta,
-                null, // latitud
-                null  // longitud
+                null
         );
-        model.addAttribute("hechos", hechos.block());
+
+        List<HechoDTO> hechos = hechosMono.onErrorReturn(Collections.emptyList()).block();
+        model.addAttribute("hechos", hechos);
+
+
+        model.addAttribute("categorias", hechoService.getCategoriasGuardadas());
+        model.addAttribute("provincias", hechoService.getProvinciasGuardadas());
+        model.addAttribute("categoriasInfo", Map.of());
+
         return "compartidas/HechosEnMapa";
     }
 
@@ -107,86 +125,81 @@ public class HechoController {
     @GetMapping("/coleccion/{coleccionId}/mapa")
     public String showHechosColeccionMapa(
             @PathVariable Long coleccionId,
-            @RequestParam(defaultValue = "IRRESTRICTA") String modoNav, // CURADA o IRRESTRICTA
+            @RequestParam(defaultValue = "IRRESTRICTA") String modoNav,
             @RequestParam(required = false) String categoria,
             @RequestParam(required = false) String fechaAcontecimientoDesde,
             @RequestParam(required = false) String fechaAcontecimientoHasta,
             Model model) {
 
-        Mono<List<HechoDTO>> hechos = hechoService.obtenerHechosDeColeccion(
+        Mono<List<HechoDTO>> hechosMono = hechoService.obtenerHechosDeColeccion(
                 coleccionId,
-                modoNav, // modoNavegacion: CURADA o IRRESTRICTA
+                modoNav,
                 categoria,
-                null, // fechaReporteDesde
-                null, // fechaReporteHasta
+                null, null,
                 fechaAcontecimientoDesde,
                 fechaAcontecimientoHasta,
-                null, // latitud
-                null  // longitud
+                null
         );
-        model.addAttribute("hechos", hechos.block());
+
+        List<HechoDTO> hechos = hechosMono.onErrorReturn(Collections.emptyList()).block();
+        model.addAttribute("hechos", hechos);
         model.addAttribute("coleccionId", coleccionId);
         model.addAttribute("modoNav", modoNav);
+
+        // ✅ Usar los conjuntos acumulados del servicio
+        model.addAttribute("categorias", hechoService.getCategoriasGuardadas());
+        model.addAttribute("provincias", hechoService.getProvinciasGuardadas());
+        model.addAttribute("categoriasInfo", Map.of());
+
         return "compartidas/HechosEnMapa";
     }
-
-
 
     // Visualizar detalle de un hecho
     @GetMapping("/{idHecho}")
     public String visualizarDetalleHecho(@PathVariable Long idHecho, Model model) {
         Mono<HechoDTO> hechoMono = hechoService.obtenerDetalleHecho(idHecho);
-        HechoDTO hecho = hechoMono.block();
+        HechoDTO hecho = hechoMono.onErrorReturn(new HechoDTO()).block();
         model.addAttribute("hecho", hecho);
         return "compartidas/HechoDetallado";
     }
 
-
-
-
+    // Formulario nuevo hecho
     @GetMapping("/nuevo")
-    // @PreAuthorize("hasAnyRole('CONTRIBUYENTE')") los hechos los pueden subir tmb visualizadores
-    public String mostrarFormulario() {
+    public String mostrarFormulario(Model model) {
+        model.addAttribute("hechoDTO", new HechoDTO());
+        model.addAttribute("titulo", "Subir Hecho - Meta Mapa");
         return "compartidas/SubirHecho";
     }
 
     @PostMapping
-    // @PreAuthorize("hasAnyRole('CONTRIBUYENTE')") los hechos los pueden subir tmb visualizadores
     public String crearHecho(@ModelAttribute HechoDTO hechoDTO,
                              RedirectAttributes redirectAttributes) {
         try {
             hechoService.crearHecho(hechoDTO).block();
             redirectAttributes.addFlashAttribute("success", "Hecho creado exitosamente");
             return "redirect:/hechos/navegar-hechos";
-
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("error", "Error: " + e.getMessage());
             return "redirect:/hechos/nuevo";
         }
     }
 
-
-    // Mostrar formulario para carga CSV
+    // Carga de fuentes CSV
     @GetMapping("/cargar-csv")
-  //  @PreAuthorize("hasRole('ADMIN')")
     public String mostrarFormularioCargaCSV() {
         return "admin/SubirFuenteEstatica";
     }
 
-    // Procesar carga de CSV
     @PostMapping("/cargar-csv")
-    //@PreAuthorize("hasRole('ADMIN')")
     public String cargarCSV(@RequestParam("nombreFuente") String nombreFuente,
                             @RequestParam("archivoDataset") MultipartFile archivo,
                             RedirectAttributes redirectAttributes) {
         try {
-            // Validar que el archivo no esté vacío
             if (archivo.isEmpty()) {
                 redirectAttributes.addFlashAttribute("error", "Por favor selecciona un archivo");
                 return "redirect:/hechos/cargar-csv";
             }
 
-            // Validar tipo de archivo
             String nombreArchivo = archivo.getOriginalFilename();
             if (nombreArchivo != null &&
                     !nombreArchivo.toLowerCase().endsWith(".csv") &&
@@ -197,16 +210,13 @@ public class HechoController {
                 return "redirect:/hechos/cargar-csv";
             }
 
-            // Validar tamaño del archivo (10MB máximo)
             if (archivo.getSize() > 10 * 1024 * 1024) {
                 redirectAttributes.addFlashAttribute("error",
                         "El archivo es demasiado grande. Máximo 10MB permitido");
                 return "redirect:/hechos/cargar-csv";
             }
 
-            // Llamar al servicio para procesar el archivo
             List<Long> fuentesCreadas = hechoService.cargarFuenteCSV(nombreFuente, archivo).block();
-
             redirectAttributes.addFlashAttribute("success",
                     "Fuente cargada exitosamente. IDs creados: " + fuentesCreadas);
             return "redirect:/hechos/navegar-hechos";
@@ -217,8 +227,9 @@ public class HechoController {
             return "redirect:/hechos/cargar-csv";
         }
     }
-    /// ADMIN
-    // Mostrar Solicitudes
-    // Mostrar 1 solicitud (Formulario para poder rechazar, aceptar o aceptar con cambios)
-    // Post Ese form
+
+
+
+
+
 }

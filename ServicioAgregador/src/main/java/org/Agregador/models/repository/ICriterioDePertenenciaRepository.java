@@ -15,11 +15,11 @@ public interface ICriterioDePertenenciaRepository extends JpaRepository<Criterio
     @Query(value = "SELECT * FROM CriterioDePertenencia c WHERE c.tipo = :tipo", nativeQuery = true)
     Optional<CriterioPertenencia> findByTipo(@Param("tipo") String tipo);
 
-    @Query("SELECT cc FROM CriterioCompuesto cc WHERE cc.id =: id")
-    Boolean esCompuesto(Long id);
+    @Query("SELECT cc FROM CriterioCompuesto cc WHERE cc.id = :id")
+    Optional<CriterioCompuesto> esCompuesto(@Param("id") Long id);
 
-    @Query("SELECT cc FROM CriterioCompuesto cc WHERE cc.id =: id ")
-    CriterioCompuesto obtenerCriterioCompuesto(Long id);
+    @Query("SELECT cc FROM CriterioCompuesto cc WHERE cc.id = :id ")
+    CriterioCompuesto obtenerCriterioCompuesto(@Param("id") Long id);
 //    @Query
 //    List<String>
 

@@ -5,6 +5,7 @@ import org.Agregador.helpers.NormalizadorStrings;
 import org.Agregador.models.dtos.input.HechoProxyDTO;
 import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
 import org.Agregador.models.dtos.output.NombreFuenteODTO;
+import org.Agregador.models.dtos.output.PageResponse;
 import org.Agregador.models.entities.Coleccion.*;
 import org.Agregador.models.repository.ICategoriaRepository;
 import org.Agregador.models.repository.IFuenteRepository;
@@ -24,40 +25,75 @@ public class AServiceProxy implements IAServiceProxy {
 
     private final ICategoriaRepository categoriaRepository;
     private final IFuenteRepository fuenteRepository;
-    NormalizadorStrings  normalizador;
+    NormalizadorStrings normalizador;
     private final WebClient proxyWebClient;
 
-    public AServiceProxy(WebClient.Builder webClientBuilder, ICategoriaRepository categoriaRepository, IFuenteRepository fuenteRepository,  NormalizadorStrings normalizador) {
+    public AServiceProxy(WebClient.Builder webClientBuilder, ICategoriaRepository categoriaRepository, IFuenteRepository fuenteRepository, NormalizadorStrings normalizador) {
         this.proxyWebClient = webClientBuilder.baseUrl("http://localhost:8040").build();
         this.categoriaRepository = categoriaRepository;
         this.fuenteRepository = fuenteRepository;
         this.normalizador = normalizador;
     }
 
-    // Optional.ofNullable(...) -> Si el atributo es null no lo incluye en la peticion.
-    @Override
-    public Mono<List<Hecho>> obtenerHechosProxy(QueryParamsHechoInputDTO queryParamsHechoInputDTO) {
-        return proxyWebClient
-            .get()
-            .uri(uriBuilder -> uriBuilder
-                    .path("/hechos/proxy")
-                    .queryParamIfPresent("categoria", Optional.ofNullable(queryParamsHechoInputDTO.categoria))
-                    .queryParamIfPresent("fecha_reporte_desde", Optional.ofNullable(queryParamsHechoInputDTO.fecha_reporte_desde))
-                    .queryParamIfPresent("fecha_reporte_hasta", Optional.ofNullable(queryParamsHechoInputDTO.fecha_reporte_hasta))
-                    .queryParamIfPresent("fecha_acontecimiento_desde", Optional.ofNullable(queryParamsHechoInputDTO.fecha_acontecimiento_desde))
-                    .queryParamIfPresent("fecha_acontecimiento_hasta", Optional.ofNullable(queryParamsHechoInputDTO.fecha_acontecimiento_hasta))
-                    .queryParamIfPresent("lat", Optional.ofNullable(queryParamsHechoInputDTO.lat))
-                    .queryParamIfPresent("lon", Optional.ofNullable(queryParamsHechoInputDTO.lon))
-                    .build())
-            .retrieve()
+//    @Override
+//    public Mono<PageResponse<Hecho>> obtenerHechosProxy(QueryParamsHechoInputDTO queryParamsHechoInputDTO, Integer page, Integer size) {
+//        return proxyWebClient
+//                .get()
+//                .uri(uriBuilder -> uriBuilder
+//                        .path("/hechos/proxy")
+//                        .queryParam("page", page)
+//                        .queryParam("size", size)
+//                        .queryParamIfPresent("categoria", Optional.ofNullable(queryParamsHechoInputDTO.categoria))
+//                        .queryParamIfPresent("fecha_reporte_desde", Optional.ofNullable(queryParamsHechoInputDTO.fecha_reporte_desde))
+//                        .queryParamIfPresent("fecha_reporte_hasta", Optional.ofNullable(queryParamsHechoInputDTO.fecha_reporte_hasta))
+//                        .queryParamIfPresent("fecha_acontecimiento_desde", Optional.ofNullable(queryParamsHechoInputDTO.fecha_acontecimiento_desde))
+//                        .queryParamIfPresent("fecha_acontecimiento_hasta", Optional.ofNullable(queryParamsHechoInputDTO.fecha_acontecimiento_hasta))
+//                        .queryParamIfPresent("lat", Optional.ofNullable(queryParamsHechoInputDTO.provincia))
+//                        .build())
+//                .retrieve()
+//                .bodyToFlux(HechoProxyDTO.class)
+//                .collectList();
+//                );
+//    }
 
-            .bodyToFlux(HechoProxyDTO.class)
-                .doOnNext(dto -> System.out.println("DTO crudo recibido: " + dto))
-                //  .flatMapMany(dto -> Flux.fromIterable(dto.getData())) // de Mono<List<DTO>> a Flux<DTO>
-            .map(this::DTOtoHecho)// convierte cada DTO a Hecho
-            .collectList()
-                .doOnNext(hechos -> System.out.println("CANTIDAD EN OBTENER HECHOS PROXY: " + hechos.size())); // vuelve a Mono<List<Hecho>>
+    // Optional.ofNullable(...) -> Si el atributo es null no lo incluye en la peticion.
+    // Así se vería un get con los params categoria y fecha de reporte
+    // /hechos/proxy?page=0&size=100&categoria=SALUD&fecha_reporte_desde=2025-01-01
+    @Override
+    public Mono<PageResponse<Hecho>> obtenerHechosProxy(QueryParamsHechoInputDTO queryParamsHechoInputDTO, Integer page, Integer size) {
+        return proxyWebClient
+                .get()
+                .uri(uriBuilder -> uriBuilder
+                        .path("/hechos/proxy")
+                        .queryParam("page", page)
+                        .queryParam("size", size)
+                        .queryParamIfPresent("categoria", Optional.ofNullable(queryParamsHechoInputDTO.categoria))
+                        .queryParamIfPresent("fecha_reporte_desde", Optional.ofNullable(queryParamsHechoInputDTO.fecha_reporte_desde))
+                        .queryParamIfPresent("fecha_reporte_hasta", Optional.ofNullable(queryParamsHechoInputDTO.fecha_reporte_hasta))
+                        .queryParamIfPresent("fecha_acontecimiento_desde", Optional.ofNullable(queryParamsHechoInputDTO.fecha_acontecimiento_desde))
+                        .queryParamIfPresent("fecha_acontecimiento_hasta", Optional.ofNullable(queryParamsHechoInputDTO.fecha_acontecimiento_hasta))
+                        .queryParamIfPresent("provincia", Optional.ofNullable(queryParamsHechoInputDTO.provincia))
+                        .build())
+                .retrieve()
+                .bodyToFlux(HechoProxyDTO.class)
+                .map(this::DTOtoHecho)
+                .collectList()
+                .map(listaHechos -> {
+                    long total = listaHechos.size();
+                    int totalPages = (int) Math.ceil((double) total / size); // Calcular totalPages
+
+                    return new PageResponse<>(
+                            listaHechos,
+                            page,
+                            size,
+                            total,
+                            totalPages); // Usar la variable calculada
+                });
     }
+
+
+
+
 
     @Override
     public Mono<Void> enviarFuentes(List<NombreFuenteODTO> rutas) {

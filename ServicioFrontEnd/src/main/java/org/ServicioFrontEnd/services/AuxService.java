@@ -17,4 +17,9 @@ public class AuxService {
         // TODO
         return null;
     }
+    public Mono<List<String>> obtenerCategorias(){
+        // TODO
+        return null;
+    }
+
 }

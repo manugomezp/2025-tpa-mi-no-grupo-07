@@ -1,6 +1,8 @@
 package org.Agregador.controllers;
 
 import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
+import org.Agregador.models.dtos.output.HechoOutputDTO;
+import org.Agregador.models.dtos.output.PageResponse;
 import org.Agregador.models.entities.Coleccion.Hecho;
 import org.Agregador.services.IAServiceProxy;
 import org.springframework.web.bind.annotation.*;
@@ -16,10 +18,13 @@ public class ProxyController{
         this.aServiceProxy = serviceProxy;
     }
 
-    @PostMapping("/hechos/proxy")
-    public Mono<List<Hecho>> pedirHechos(@RequestBody QueryParamsHechoInputDTO queryParamsHechoInputDTO) {
-        return aServiceProxy.obtenerHechosProxy(queryParamsHechoInputDTO);
+    @GetMapping("/hechos/proxy")
+    public Mono<PageResponse<Hecho>> pedirHechos(@RequestBody QueryParamsHechoInputDTO queryParamsHechoInputDTO,
+                                                          @RequestParam(defaultValue = "0") Integer page,
+                                                          @RequestParam(defaultValue = "50") Integer size){
+        return aServiceProxy.obtenerHechosProxy(queryParamsHechoInputDTO, page, size);
     }
+
 
 
 

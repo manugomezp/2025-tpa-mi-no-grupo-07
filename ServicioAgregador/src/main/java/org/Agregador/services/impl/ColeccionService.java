@@ -8,6 +8,7 @@ import org.Agregador.models.dtos.input.ColeccionInputDTO;
 import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
 import org.Agregador.models.dtos.output.ColeccionOutputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
+import org.Agregador.models.dtos.output.PageResponse;
 import org.Agregador.models.entities.Coleccion.*;
 import org.Agregador.models.entities.CriteriosPertenencia.*;
 import org.Agregador.models.repository.*;
@@ -16,7 +17,9 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 
@@ -109,16 +112,7 @@ public class ColeccionService implements IColeccionService {
         }
     }
 
-    @Override
-    public List<HechoOutputDTO> navegacionCurada(Long id, QueryParamsHechoInputDTO paramsHechoInputDTO) {
-        List<HechoOutputDTO> hechosFiltradosXparams = filtrarHechosDeColeccion(id, paramsHechoInputDTO);
-        List<Long> iDs = hechosFiltradosXparams.stream().map(HechoOutputDTO::getIdInterno).toList();
-        List<Hecho> hechos = hechoRepository.findByIdIn(iDs);
-        Coleccion coleccion = coleccionesRepository.findById(id).get();
-        List<Hecho> hechosFiltradosXConsenso = coleccion.filtarPorConsenso(hechos);
 
-        return hechosFiltradosXConsenso.stream().map(this::hechoToDTO).toList();
-    }
 
     public CriterioPertenencia obtenerCriterio(String unCriterio, ColeccionInputDTO dto){
         String criterio = normalizador.normalizar(unCriterio);
@@ -176,7 +170,7 @@ public class ColeccionService implements IColeccionService {
     }
 
     public ColeccionOutputDTO coleccionToDTO(Coleccion coleccion){
-        if(criterioDePertenenciaRepository.esCompuesto(coleccion.getCriterioDePertenencia().getId())) {
+        if(!criterioDePertenenciaRepository.esCompuesto(coleccion.getCriterioDePertenencia().getId()).isEmpty()) {
             CriterioCompuesto compuesto = criterioDePertenenciaRepository.obtenerCriterioCompuesto(coleccion.getCriterioDePertenencia().getId());
             return new ColeccionOutputDTO(coleccion.getId(), coleccion.getTitulo(), coleccion.getHechos().stream().map(Hecho::getTitulo).toList(), coleccion.getDescripcion(),
                     compuesto.getCriterios().stream().map(CriterioPertenencia::getDescripcion).toList());
@@ -190,19 +184,55 @@ public class ColeccionService implements IColeccionService {
     }
 
     @Override
-    public List<HechoOutputDTO> filtrarHechosDeColeccion(Long idColeccion, QueryParamsHechoInputDTO paramsHechoInputDTO){
+    public PageResponse<HechoOutputDTO> filtrarHechosDeColeccionPaginados(Long idColeccion, QueryParamsHechoInputDTO paramsHechoInputDTO, Integer page, Integer size) {
         Coleccion coleccion = coleccionesRepository.findById(idColeccion).get();
         List<Hecho> hechosDeColeccion = coleccion.getHechos();
 
         List<Hecho> hechos = getHechos(paramsHechoInputDTO, hechosDeColeccion, this.normalizador);
-        if (paramsHechoInputDTO.getLon() != null && paramsHechoInputDTO.getLat() != null) {
-            double lat = Double.parseDouble(paramsHechoInputDTO.getLat());
-            double lon = Double.parseDouble(paramsHechoInputDTO.getLon());
-            hechos = hechos.stream().filter(hecho -> this.haversine.estaDentroDelRadio
-                    (lat, lon, hecho.getUbicacion().getLatitud(), hecho.getUbicacion().getLongitud(),10)).toList();
-        }
-        return hechos.stream().map(this::hechoToDTO).toList();
+        if (paramsHechoInputDTO.provincia != null)
+            hechos = hechos.stream().filter(h -> !Objects.equals(h.getUbicacion().getProvincia(), paramsHechoInputDTO.provincia)).toList();
+
+        // Aplicar paginación manual
+        int totalElements = hechos.size();
+        int totalPages = (int) Math.ceil((double) totalElements / size);
+
+        int fromIndex = page * size;
+        int toIndex = Math.min(fromIndex + size, totalElements);
+
+        List<Hecho> paginatedContent = (fromIndex >= totalElements)
+                ? Collections.emptyList()
+                : hechos.subList(fromIndex, toIndex);
+
+        List<HechoOutputDTO> contentDTO = paginatedContent.stream().map(this::hechoToDTO).toList();
+
+        return new PageResponse<>(contentDTO, page, size, (long) totalElements, totalPages);
     }
+
+    @Override
+    public PageResponse<HechoOutputDTO> navegacionCuradaPaginada(Long id, QueryParamsHechoInputDTO paramsHechoInputDTO, Integer page, Integer size) {
+        List<HechoOutputDTO> hechosFiltradosXparams = filtrarHechosDeColeccionPaginados(id, paramsHechoInputDTO, page, size).getContent();
+        List<Long> iDs = hechosFiltradosXparams.stream().map(HechoOutputDTO::getIdInterno).toList();
+        List<Hecho> hechos = hechoRepository.findByIdIn(iDs);
+        Coleccion coleccion = coleccionesRepository.findById(id).get();
+        List<Hecho> hechosFiltradosXConsenso = coleccion.filtarPorConsenso(hechos);
+
+        // Aplicar paginación a los resultados filtrados por consenso
+        int totalElements = hechosFiltradosXConsenso.size();
+        int totalPages = (int) Math.ceil((double) totalElements / size);
+
+        int fromIndex = page * size;
+        int toIndex = Math.min(fromIndex + size, totalElements);
+
+        List<Hecho> paginatedContent = (fromIndex >= totalElements)
+                ? Collections.emptyList()
+                : hechosFiltradosXConsenso.subList(fromIndex, toIndex);
+
+        List<HechoOutputDTO> contentDTO = paginatedContent.stream().map(this::hechoToDTO).toList();
+
+        return new PageResponse<>(contentDTO, page, size, (long) totalElements, totalPages);
+    }
+
+
 
     static List<Hecho> getHechos(QueryParamsHechoInputDTO paramsHechoInputDTO, List<Hecho> hechos, NormalizadorStrings normalizador) {
         if(paramsHechoInputDTO.getCategoria() != null){

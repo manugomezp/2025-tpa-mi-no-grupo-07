@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:fragment="layout (titulo, recursos, contenido)"
-      th:replace="~{layout/base :: html}">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title ><span th:text="${titulo} + ' - Meta Mapa'">No encontrado</span></title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo} + ' - Meta Mapa'">404 - Meta Mapa</title>
     <!-- CSS específico para la página 404 -->
     <link rel="stylesheet" th:href="@{/css/404.css}">
 </head>
 <body>
-<!-- Fragmento de contenido que reemplazará el ::contenido del base.html -->
-<div th:fragment="contenido" class="row">
+<!-- Fragmento de contenido -->
+<div th:fragment="contenido" class="error-page">
     <div class="error-container">
         <div class="error-code">404</div>
 
