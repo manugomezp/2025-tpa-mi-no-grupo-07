@@ -1,5 +1,6 @@
 package org.ServicioFrontEnd.controllers;
 
+import jakarta.servlet.http.HttpSession;
 import org.ServicioFrontEnd.dto.AuthResponseDTO;
 import org.ServicioFrontEnd.dto.LoginInputDTO;
 import org.ServicioFrontEnd.dto.RegistroInputDTO;
@@ -15,6 +16,15 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import java.util.List;
+
 
 @Controller
 @RequestMapping("/auth")
@@ -67,7 +77,6 @@ public class AuthController {
             request.getSession(true).setAttribute("PERMISSIONS", response.getPermissions());
 
             request.getSession(true).setAttribute("LOGGED_IN", true);
-            //TODO: Obtener rol y permisos desde el servicio de usuario
 
             log.info("Login exitoso para usuario: {}. AccessToken: {}. Rol: {}. Permisos: {}", 
                     request.getSession().getAttribute("USERNAME"),
@@ -100,7 +109,26 @@ public class AuthController {
 
             log.info("Redirigiendo a PaginaPrincipal");
             // Redirigir a la página principal
-            return "compartidas/PaginaPrincipal";
+            // Crear Authentication para Spring Security
+            List<GrantedAuthority> authorities = List.of(new SimpleGrantedAuthority("ROLE_" + response.getRole()));
+
+            // Crear un objeto de autenticación manual
+            Authentication authentication = new UsernamePasswordAuthenticationToken(
+                response.getUsername(),
+                null,
+                authorities
+            );
+
+            // Registrar autenticación en el contexto de Spring Security
+            SecurityContext securityContext = SecurityContextHolder.createEmptyContext();
+            securityContext.setAuthentication(authentication);
+            SecurityContextHolder.setContext(securityContext);
+
+            // Guardar el contexto en la sesión HTTP (clave estándar de Spring Security)
+            HttpSession session = request.getSession(true);
+            session.setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY, securityContext);
+
+            return "redirect:/PaginaPrincipal";
         } catch (RuntimeException e) {
             log.error("Error en el login para usuario: {}. Error: {}", loginRequest.getUsername(), e.getMessage(), e);
             model.addAttribute("error", e.getMessage());

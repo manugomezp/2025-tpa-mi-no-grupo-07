@@ -12,7 +12,7 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 
-@EnableMethodSecurity(prePostEnabled = true)
+/*@EnableMethodSecurity(prePostEnabled = true)
 @EnableWebSecurity
 @Configuration
 public class SecurityConfig {
@@ -36,5 +36,40 @@ public class SecurityConfig {
         return http.build();
     }
 
-}
+}*/
+@EnableMethodSecurity(prePostEnabled = true)
+@EnableWebSecurity
+@Configuration
+public class SecurityConfig {
 
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http
+            .csrf(csrf -> csrf.disable()) // desactivamos CSRF por ahora (luego se puede mejorar)
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers(
+                    "/auth/login",         // tu formulario de login
+                    "/auth/register",      // página de registro
+                    "/css/**",        // recursos estáticos
+                    "/js/**",
+                    "/img/**"
+                ).permitAll()
+                .anyRequest().authenticated() // el resto requiere estar logueado
+                //.formLogin(AbstractHttpConfigurer::disable) // 🚫 desactiva el formLogin automático
+            )
+            .formLogin(form -> form
+                .loginPage("/auth/login")         // 👈 Página de login (GET)
+                .loginProcessingUrl("/auth/login") // 👈 Endpoint que procesa el POST
+                .defaultSuccessUrl("/PaginaPrincipal", true)
+                .permitAll()
+            )
+            /*.logout(logout -> logout
+                .logoutUrl("/logout")
+                .logoutSuccessUrl("/login?logout=true")
+                .invalidateHttpSession(true)
+                .deleteCookies("JSESSIONID", "accessToken", "refreshToken")
+            )*/;
+
+        return http.build();
+    }
+}
