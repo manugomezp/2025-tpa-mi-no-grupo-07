@@ -98,6 +98,35 @@ header {
     width: 100%;
 }
 
+.main-header h2 {
+    font-size: 2.5rem;
+    color: #35327D;
+    text-align: center;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+/* línea decorativa debajo del título */
+.main-header h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #35327D, #5b57c9);
+    margin: 10px auto 0 auto;
+    border-radius: 2px;
+}
+
+/* subtítulo */
+.main-header p {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #555;
+}
+
 .content-wrapper {
     width: 100%;
     max-width: 1200px;
@@ -123,9 +152,15 @@ header {
 
 /* GRID DE ACCIONES UNIFICADO */
 .actions-grid {
-    display: grid;
+ /*   display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 30px;
+    margin-top: 30px;*/
+    display: flex;
+    flex-wrap: wrap; /* permite que pasen a otra fila si no caben */
+    justify-content: center; /* centra horizontalmente las tarjetas */
+    align-items: stretch; /* todas del mismo alto */
+    gap: 30px; /* espacio entre tarjetas */
     margin-top: 30px;
 }
 
