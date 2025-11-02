@@ -49,7 +49,7 @@ public class CustomAuthProvider implements AuthenticationProvider {
             request.getSession().setAttribute("accessToken", authResponse.getAccessToken());
             request.getSession().setAttribute("refreshToken", authResponse.getRefreshToken());
             request.getSession().setAttribute("username", username);
-
+            
             log.info("Buscando roles y permisos del usuario");
             RolesPermisosDTO rolesPermisos = externalAuthService.getRolesPermisos(authResponse.getAccessToken());
 
@@ -60,9 +60,9 @@ public class CustomAuthProvider implements AuthenticationProvider {
 
             List<GrantedAuthority> authorities = new ArrayList<>();
             rolesPermisos.getPermisos().forEach(permiso -> {
-                authorities.add(new SimpleGrantedAuthority(permiso.name()));
+                authorities.add(new SimpleGrantedAuthority(permiso));
             });
-            authorities.add(new SimpleGrantedAuthority("ROLE_" + rolesPermisos.getRol().name()));
+            authorities.add(new SimpleGrantedAuthority("ROLE_" + rolesPermisos.getRol()));
 
             return new UsernamePasswordAuthenticationToken(username, password, authorities);
 
@@ -75,8 +75,6 @@ public class CustomAuthProvider implements AuthenticationProvider {
 
     @Override
     public boolean supports(Class<?> authentication) {
-        return false;
+        return UsernamePasswordAuthenticationToken.class.isAssignableFrom(authentication);
     }
 }
-
-

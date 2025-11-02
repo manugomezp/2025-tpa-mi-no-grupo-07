@@ -1,6 +1,5 @@
 package org.ServicioFrontEnd.controllers;
 
-import jakarta.servlet.http.HttpSession;
 import org.ServicioFrontEnd.dto.AuthResponseDTO;
 import org.ServicioFrontEnd.dto.LoginInputDTO;
 import org.ServicioFrontEnd.dto.RegistroInputDTO;
@@ -16,13 +15,14 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.springframework.security.core.Authentication;
+
+import org.ServicioFrontEnd.dto.RolesPermisosDTO;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -36,8 +36,9 @@ public class AuthController {
     GestionUsuariosApiService gestionUsuariosApiService;
 
     @GetMapping("/login")
-    public String showLoginPage() {
-        return "compartidas/InicioSesion"; // Return the login template (templates/compartidas/InicioSesion.html)
+    public String showLoginPage(Model model) {
+        model.addAttribute("loginRequest", new LoginInputDTO());
+        return "compartidas/InicioSesion";
     }
 
     @GetMapping("/register")
@@ -46,95 +47,6 @@ public class AuthController {
     }
 
 
-    @PostMapping("/login")
-    public String handleLogin(
-            @ModelAttribute("loginRequest") LoginInputDTO loginRequest,
-            BindingResult bindingResult,
-            Model model,
-            RedirectAttributes redirectAttributes,
-            HttpServletRequest request,
-            HttpServletResponse httpResponse) {
-        log.info("Iniciando proceso de login para usuario: {}", loginRequest.getUsername());
-
-        try {
-            log.info("Llamando al servicio de login para usuario: {}", loginRequest.getUsername());
-            // Llamar al servicio de login
-            AuthResponseDTO response = gestionUsuariosApiService.login(
-                    loginRequest.getUsername(),
-                    loginRequest.getPassword()
-            );
-
-            if (response == null) {
-                log.warn("Login fallido para usuario: {}. Credenciales incorrectas", loginRequest.getUsername());
-                model.addAttribute("error", "Usuario o contraseña incorrectos");
-                return "compartidas/InicioSesion";
-            }
-
-            request.getSession(true).setAttribute("ACCESS_TOKEN", response.getAccessToken());
-            request.getSession(true).setAttribute("REFRESH_TOKEN", response.getRefreshToken());
-            request.getSession(true).setAttribute("USERNAME", response.getUsername());
-            request.getSession(true).setAttribute("ROLE", response.getRole());
-            request.getSession(true).setAttribute("PERMISSIONS", response.getPermissions());
-
-            request.getSession(true).setAttribute("LOGGED_IN", true);
-
-            log.info("Login exitoso para usuario: {}. AccessToken: {}. Rol: {}. Permisos: {}", 
-                    request.getSession().getAttribute("USERNAME"),
-                    response.getAccessToken().substring(0, Math.min(20, response.getAccessToken().length())) + "...",
-                    response.getRole(),
-                    response.getPermissions()
-                    );
-
-            // Guardar tokens en cookies HttpOnly y en sesión
-            if (response.getAccessToken() != null && !response.getAccessToken().isEmpty()) {
-                Cookie accessCookie = new Cookie("accessToken", response.getAccessToken());
-                accessCookie.setHttpOnly(true);
-                accessCookie.setSecure(request.isSecure());
-                accessCookie.setPath("/");
-                accessCookie.setMaxAge(-1); // cookie de sesión
-                httpResponse.addCookie(accessCookie);
-
-                // Guardar también en sesión del servidor si es útil
-                request.getSession(true).setAttribute("ACCESS_TOKEN", response.getAccessToken());
-            }
-            if (response.getRefreshToken() != null && !response.getRefreshToken().isEmpty()) {
-                Cookie refreshCookie = new Cookie("refreshToken", response.getRefreshToken());
-                refreshCookie.setHttpOnly(true);
-                refreshCookie.setSecure(request.isSecure());
-                refreshCookie.setPath("/");
-                // Persistente 7 días (ajustar según políticas)
-                refreshCookie.setMaxAge(7 * 24 * 60 * 60);
-                httpResponse.addCookie(refreshCookie);
-            }
-
-            log.info("Redirigiendo a PaginaPrincipal");
-            // Redirigir a la página principal
-            // Crear Authentication para Spring Security
-            List<GrantedAuthority> authorities = List.of(new SimpleGrantedAuthority("ROLE_" + response.getRole()));
-
-            // Crear un objeto de autenticación manual
-            Authentication authentication = new UsernamePasswordAuthenticationToken(
-                response.getUsername(),
-                null,
-                authorities
-            );
-
-            // Registrar autenticación en el contexto de Spring Security
-            SecurityContext securityContext = SecurityContextHolder.createEmptyContext();
-            securityContext.setAuthentication(authentication);
-            SecurityContextHolder.setContext(securityContext);
-
-            // Guardar el contexto en la sesión HTTP (clave estándar de Spring Security)
-            HttpSession session = request.getSession(true);
-            session.setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY, securityContext);
-
-            return "redirect:/PaginaPrincipal";
-        } catch (RuntimeException e) {
-            log.error("Error en el login para usuario: {}. Error: {}", loginRequest.getUsername(), e.getMessage(), e);
-            model.addAttribute("error", e.getMessage());
-            return "compartidas/InicioSesion";
-        }
-    }
 
     @PostMapping("/register")
     public String handleRegistro(
@@ -171,6 +83,7 @@ public class AuthController {
                 httpResponse.addCookie(accessCookie);
 
                 request.getSession(true).setAttribute("ACCESS_TOKEN", response.getAccessToken());
+                request.getSession(true).setAttribute("accessToken", response.getAccessToken());
             }
             if (response.getRefreshToken() != null && !response.getRefreshToken().isEmpty()) {
                 Cookie refreshCookie = new Cookie("refreshToken", response.getRefreshToken());
@@ -179,6 +92,25 @@ public class AuthController {
                 refreshCookie.setPath("/");
                 refreshCookie.setMaxAge(7 * 24 * 60 * 60);
                 httpResponse.addCookie(refreshCookie);
+                request.getSession(true).setAttribute("refreshToken", response.getRefreshToken());
+            }
+
+            // Autenticar al usuario en el contexto de Spring después del registro (auto-login)
+            try {
+                RolesPermisosDTO rolesPermisos = gestionUsuariosApiService.getRolesPermisos(response.getAccessToken());
+
+                List<GrantedAuthority> authorities = new ArrayList<>();
+                rolesPermisos.getPermisos().forEach(permiso -> {
+                    authorities.add(new SimpleGrantedAuthority(permiso));
+                });
+                authorities.add(new SimpleGrantedAuthority("ROLE_" + rolesPermisos.getRol()));
+
+                UsernamePasswordAuthenticationToken authentication =
+                        new UsernamePasswordAuthenticationToken(registroRequest.getUsername(), null, authorities);
+                SecurityContextHolder.getContext().setAuthentication(authentication);
+                log.info("Usuario {} autenticado en SecurityContext tras registro", registroRequest.getUsername());
+            } catch (Exception e) {
+                log.warn("No se pudo auto-autenticar al usuario tras registro: {}", e.getMessage());
             }
 
             log.info("Redirigiendo a PaginaPrincipal");

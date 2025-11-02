@@ -43,16 +43,19 @@ public class SecurityConfig {
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, CustomAuthProvider customAuthProvider) throws Exception {
         http
             .csrf(csrf -> csrf.disable()) // desactivamos CSRF por ahora (luego se puede mejorar)
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(
-                    "/auth/login",         // tu formulario de login
+                    "/auth/login",   // tu formulario de login
                     "/auth/register",      // página de registro
                     "/css/**",        // recursos estáticos
                     "/js/**",
-                    "/img/**"
+                    "/img/**",
+                    "/PaginaPrincipal",
+                    "/",
+                    "/Index"
                 ).permitAll()
                 .anyRequest().authenticated() // el resto requiere estar logueado
                 //.formLogin(AbstractHttpConfigurer::disable) // 🚫 desactiva el formLogin automático
@@ -61,6 +64,7 @@ public class SecurityConfig {
                 .loginPage("/auth/login")         // 👈 Página de login (GET)
                 .loginProcessingUrl("/auth/login") // 👈 Endpoint que procesa el POST
                 .defaultSuccessUrl("/PaginaPrincipal", true)
+                .failureUrl("/auth/login?error=true")
                 .permitAll()
             )
             /*.logout(logout -> logout
@@ -69,6 +73,8 @@ public class SecurityConfig {
                 .invalidateHttpSession(true)
                 .deleteCookies("JSESSIONID", "accessToken", "refreshToken")
             )*/;
+
+        http.authenticationProvider(customAuthProvider);
 
         return http.build();
     }

@@ -68,11 +68,14 @@ public class GestionUsuariosApiService {
 
     public RolesPermisosDTO getRolesPermisos(String accessToken) {
         try {
+           // String json = webApiCallerService.getWithAuthRaw(authServiceUrl + "/auth/user/roles-permisos", accessToken);
+    // log.info("JSON recibido: {}", json);
             RolesPermisosDTO response = webApiCallerService.getWithAuth(
                     authServiceUrl + "/auth/user/roles-permisos",
                     accessToken,
                     RolesPermisosDTO.class
             );
+            
             return response;
         } catch (Exception e) {
             log.error(e.getMessage());

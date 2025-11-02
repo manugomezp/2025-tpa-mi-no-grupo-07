@@ -57,8 +57,8 @@ public class LoginService {
 
         return UserRolesPermissionsDTO.builder()
                 .username(usuario.getNombreDeUsuario())
-                .rol(usuario.getRol())
-                .permisos(usuario.getPermisos())
+                .rol(usuario.getRol().getNombre())
+                .permisos(usuario.getPermisos().stream().map(p -> p.toString()).toList())
                 .build();
     }
 }

@@ -15,6 +15,6 @@ import java.util.List;
 @AllArgsConstructor
 public class UserRolesPermissionsDTO {
     private String username;
-    private Rol rol;
-    private List<Permiso> permisos;
+    private String rol;
+    private List<String> permisos;
 }
