@@ -7,6 +7,7 @@ import org.GestoDeUsuarios.dto.AuthResponseDTO;
 import org.GestoDeUsuarios.dto.RefreshRequest;
 import org.GestoDeUsuarios.dto.RegistroUsuarioDTO;
 import org.GestoDeUsuarios.dto.TokenResponse;
+import org.GestoDeUsuarios.dto.TokenValidationResponseDTO;
 import org.GestoDeUsuarios.dto.UserRolesPermissionsDTO;
 import org.GestoDeUsuarios.models.entities.Usuario;
 import org.GestoDeUsuarios.services.LoginService;
@@ -20,6 +21,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -121,5 +123,18 @@ public class AuthController {
             log.error("Error al obtener roles y permisos del usuario", e);
             return ResponseEntity.badRequest().build();
         }
+    }
+
+    @PostMapping("/validar")
+    public ResponseEntity<TokenValidationResponseDTO> validarToken(@RequestHeader("Authorization") String authHeader) {
+        TokenValidationResponseDTO validacion_token_dto = loginService.validarToken(authHeader);
+
+        if (!validacion_token_dto.getValid()) {
+            log.warn("Token inválido recibido");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(validacion_token_dto);
+        }
+
+        log.info("Token validado exitosamente para usuario: {}", validacion_token_dto.getUsername());
+        return ResponseEntity.ok(validacion_token_dto);
     }
 }

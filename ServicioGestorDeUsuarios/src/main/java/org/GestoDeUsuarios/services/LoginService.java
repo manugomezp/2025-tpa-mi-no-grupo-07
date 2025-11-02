@@ -1,5 +1,7 @@
 package org.GestoDeUsuarios.services;
 
+
+import org.GestoDeUsuarios.dto.TokenValidationResponseDTO;
 import org.GestoDeUsuarios.dto.UserRolesPermissionsDTO;
 import org.GestoDeUsuarios.exceptions.NotFoundException;
 import org.GestoDeUsuarios.models.entities.Usuario;
@@ -60,5 +62,48 @@ public class LoginService {
                 .rol(usuario.getRol().getNombre())
                 .permisos(usuario.getPermisos().stream().map(p -> p.toString()).toList())
                 .build();
+    }
+
+    public Usuario obtenerUsuarioPorUsername(String username) {
+        Optional<Usuario> usuario = usuariosRepository.findByNombreDeUsuario(username);
+
+        if (usuario.isEmpty()) {
+            throw new NotFoundException("Usuario", username);
+        }
+
+        return usuario.get();
+    }
+
+    public TokenValidationResponseDTO validarToken(String authHeader) {
+        // Validar formato del header
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            return TokenValidationResponseDTO.builder()
+                    .valid(false)
+                    .build();
+        }
+
+        String token = authHeader.substring(7);
+
+        try {
+            // Validar JWT token
+            String username = JwtUtil.validarToken(token);
+            Usuario usuario = obtenerUsuarioPorUsername(username);
+
+            return TokenValidationResponse.builder()
+                    .valid(true)
+                    .userId(usuario.getId())
+                    .username(usuario.getNombreDeUsuario())
+                    .isAnonymous(false)
+                    .role(usuario.getRol().getNombre())
+                    .permissions(usuario.getPermisos().stream()
+                            .map(permiso -> permiso.toString())
+                            .toList())
+                    .build();
+
+        } catch (Exception e) {
+            return TokenValidationResponse.builder()
+                    .valid(false)
+                    .build();
+        }
     }
 }
