@@ -182,7 +182,7 @@ public class HechoService {
             String provincia
     ) {
         final Integer PAGE_NUMBER = 0;
-        final Integer PAGE_SIZE = 20; //ESTO ES CUANTOS HECHOS PEDIS, NO EL TAMAÑO DE PAG TODO!!
+        final Integer PAGE_SIZE = 200; //ESTO ES CUANTOS HECHOS PEDIS EN MAPA. 200 es el LIMITE
 
         return agregadorWebClient
                 .get()

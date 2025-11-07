@@ -38,7 +38,7 @@ public class AgregadorControllerPublico {
             @RequestParam(required = false) String fecha_acontecimiento_hasta,
             @RequestParam(required = false) String provincia,
             @RequestParam(defaultValue = "0") Integer page,
-            @RequestParam(defaultValue = "100") Integer size
+            @RequestParam(defaultValue = "200") Integer size
     )
     {
         QueryParamsHechoInputDTO params = new QueryParamsHechoInputDTO(categoria, fecha_reporte_desde, fecha_reporte_hasta, fecha_acontecimiento_desde, fecha_acontecimiento_hasta, provincia);
