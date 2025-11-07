@@ -89,7 +89,7 @@ public class LoginService {
             String username = JwtUtil.validarToken(token);
             Usuario usuario = obtenerUsuarioPorUsername(username);
 
-            return TokenValidationResponse.builder()
+            return TokenValidationResponseDTO.builder()
                     .valid(true)
                     .userId(usuario.getId())
                     .username(usuario.getNombreDeUsuario())
@@ -101,7 +101,7 @@ public class LoginService {
                     .build();
 
         } catch (Exception e) {
-            return TokenValidationResponse.builder()
+            return TokenValidationResponseDTO.builder()
                     .valid(false)
                     .build();
         }
