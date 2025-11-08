@@ -120,12 +120,30 @@ public class Coleccion {
         fuentes.remove(fuente);
     }
 
-    public List<Hecho> filtarPorConsenso(){
-        return hechos.stream().filter(hecho -> hecho.consensuado(this.tipoConsenso)).toList();
+    public List<Hecho> filtarPorConsenso() {
+        // Si no hay consenso definido, se devuelven todos los hechos no eliminados
+        if (this.tipoConsenso == null) {
+            return hechos.stream()
+                    .filter(hecho -> !hecho.getEliminado())
+                    .toList();
+        }
+        // Si hay consenso, se filtran los que lo cumplan
+        return hechos.stream()
+                .filter(hecho -> hecho.consensuado(this.tipoConsenso))
+                .filter(hecho -> !hecho.getEliminado())
+                .toList();
     }
 
-    public List<Hecho> filtarPorConsenso(List<Hecho> hechos){
-        return hechos.stream().filter(hecho -> hecho.consensuado(this.tipoConsenso)).toList();
+    public List<Hecho> filtarPorConsenso(List<Hecho> hechos) {
+        if (this.tipoConsenso == null) {
+            return hechos.stream()
+                    .filter(hecho -> !hecho.getEliminado())
+                    .toList();
+        }
+        return hechos.stream()
+                .filter(hecho -> hecho.consensuado(this.tipoConsenso))
+                .filter(hecho -> !hecho.getEliminado())
+                .toList();
     }
 
     public void agregarFuentes(List<Fuente> fuentes){

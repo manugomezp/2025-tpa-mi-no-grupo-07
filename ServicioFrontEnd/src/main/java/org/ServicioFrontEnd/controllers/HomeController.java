@@ -17,4 +17,9 @@ public class HomeController {
         // Renderiza templates/compartidas/Index.html
         return "compartidas/Index";
     }
+    @GetMapping({"/Legal"})
+    public String legal() {
+        // Renderiza templates/compartidas/Index.html
+        return "compartidas/InfoLegalPrivacidad";
+    }
 }

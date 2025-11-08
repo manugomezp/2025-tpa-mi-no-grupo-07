@@ -1,4 +1,29 @@
 package org.Agregador.schedulers;
 
+import org.Agregador.models.entities.Coleccion.Coleccion;
+import org.Agregador.models.repository.IColeccionesRepository;
+import org.Agregador.services.IAgregadorService;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Component;
+
+import java.util.List;
+import java.util.logging.Logger;
+
+@Component
 public class GeneradorHandlesColeccion {
+    private final IColeccionesRepository coleccionRepository;
+
+    public GeneradorHandlesColeccion(IColeccionesRepository coleccionRepository) {
+        this.coleccionRepository = coleccionRepository;
+    }
+
+    @Scheduled(initialDelay = 1000*180, fixedRate = 1000*60*60) //1000 ms = 1 s
+    public void generarHandlesColecciones() {
+        List<Coleccion>  colecciones = coleccionRepository.findAll();
+        for(Coleccion coleccion : colecciones) {
+            if (coleccion.getHandle().isEmpty()) {
+                coleccion.generarHandle(coleccion.getId());
+            }
+        }
+    }
 }

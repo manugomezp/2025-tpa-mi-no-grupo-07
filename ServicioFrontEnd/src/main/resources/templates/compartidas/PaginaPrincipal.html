@@ -22,14 +22,14 @@
                 <div class="action-icon"><i class="fas fa-folder-open"></i></div>
                 <h3>Navegar Colecciones</h3>
                 <p>Explora todas las colecciones disponibles</p>
-                <a th:href="@{/coleccion/obtener-colecciones}" class="action-btn">Ver Colecciones</a>
+                <a th:href="@{/coleccion/obtener-colecciones}" class="action-btn">Navegar</a>
             </div>
 
             <div class="action-card">
                 <div class="action-icon"><i class="fas fa-map-marker-alt"></i></div>
                 <h3>Navegar Hechos</h3>
                 <p>Explora todos los hechos registrados</p>
-                <a th:href="@{/hechos/navegar-hechos}" class="action-btn">Ver Hechos</a>
+                <a th:href="@{/hechos/navegar-hechos}" class="action-btn">Navegar</a>
             </div>
 
 
@@ -59,7 +59,7 @@
             <div class="action-card" sec:authorize="hasRole('ADMIN')">
                 <div class="action-icon"><i class="fas fa-plus-circle"></i></div>
                 <h3>Crear Colección</h3>
-                <p>Crea una nueva colección para organizar contenido</p>
+                <p>Crea una nueva colección</p>
                 <a th:href="@{/colecciones/nueva}" class="action-btn">Crear</a>
             </div>
 

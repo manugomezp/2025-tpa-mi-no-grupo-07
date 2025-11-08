@@ -42,20 +42,16 @@
             <!-- Usuarios autenticados con rol CONTRIBUYENTE (usando isUserInRole) -->
             <div sec:authorize="hasRole('CONTRIBUYENTE')">
                 <div class="user-profile-header" onclick="location.href='/perfil'" style="cursor:pointer;">
-                    <!-- CORREGIR RUTA DE IMAGEN // ESTA ESTA HARDCODEADA -->
-                    <img src="../../static/assets/images/Attack-on-Titan-in-real-life-4.png" alt="Foto de perfil" class="profile-pic-small">
                     <span sec:authentication="name">Usuario</span>
                 </div>
                 <button class="logout-btn" onclick="location.href='/logout'">
                     <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
                 </button>
             </div>
-
             <!-- Usuarios autenticados con rol ADMIN -->
             <div sec:authorize="hasRole('ADMIN')">
                 <div class="user-profile-header" onclick="location.href='/admin/perfil'" style="cursor:pointer;">
                     <!-- ejemplo de RUTA COMO CORRESPONDE CON THYMELEAF FUNCIONANDO -->
-                    <img th:src="@{/assets/images/admin-profile.png}" alt="Foto de perfil" class="profile-pic-small">
                     <span sec:authorize="hasRole('ADMIN')">Administrador</span>
                 </div>
                 <button class="logout-btn" onclick="location.href='/logout'">
