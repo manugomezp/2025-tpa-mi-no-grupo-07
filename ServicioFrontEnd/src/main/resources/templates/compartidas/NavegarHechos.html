@@ -97,7 +97,16 @@
                                     <i class="fas fa-search"></i> Aplicar Filtros
                                 </button>
 
-                                <button class="clear-filters-btn" id="clearFiltersBtn" type="button">
+                                <button
+                                        class="clear-filters-btn"
+                                        id="clearFiltersBtn"
+                                        type="button"
+                                        th:attr="onclick=|
+                                        var url = ${coleccionId} ?
+                                                  ('/hechos/coleccion/' + ${coleccionId} + (${modoNav} ? '?modoNav=' + ${modoNav} : '')) :
+                                                  '/hechos/navegar-hechos';
+                                        window.location.href = url;
+                                    |">
                                     <i class="fas fa-redo-alt"></i> Limpiar Filtros
                                 </button>
                             </div>
@@ -225,6 +234,7 @@
 <script th:inline="javascript">
     document.addEventListener('DOMContentLoaded', function() {
         const coleccionId = /*[[${coleccionId}]]*/ null;
+        // Se mantiene modoNav aunque no se use en el botón de limpiar, es útil para otras funciones.
         const modoNav = /*[[${modoNav}]]*/ 'IRRESTRICTA';
 
         const searchInput = document.getElementById('searchInput');
@@ -233,18 +243,6 @@
         const fechaFilter = document.getElementById('fecha-filter');
         const clearFiltersBtn = document.getElementById('clearFiltersBtn');
         const filterForm = document.getElementById('filterForm');
-
-        function getBaseUrl() {
-            let url = coleccionId
-                ? '/hechos/coleccion/' + coleccionId
-                : '/hechos/navegar-hechos';
-
-            // Si es una colección, incluye el modoNav en la URL base para el limpiado
-            if (coleccionId && modoNav) {
-                url += '?modoNav=' + modoNav;
-            }
-            return url;
-        }
 
         function aplicarFiltrosLocales() {
             if (!searchInput) return;
@@ -261,10 +259,9 @@
 
         // --- ASIGNACIÓN DE EVENTOS ---
 
-        // FIX 1: Interceptar el envío del formulario para eliminar parámetros vacíos.
+        // FIX 1: Interceptar el envío del formulario para eliminar parámetros vacíos y asegurar el filtrado.
         if (filterForm) {
             filterForm.addEventListener('submit', function(event) {
-                // Previene el envío inmediato del formulario
                 event.preventDefault();
 
                 const formData = new FormData(filterForm);
@@ -272,9 +269,10 @@
 
                 // Recorre todos los campos
                 for (const [key, value] of formData.entries()) {
-                    // Solo añade el parámetro si el valor no está vacío (ni cadena vacía, ni null, ni undefined)
+                    // Solo añade el parámetro si el valor no está vacío y no es la cadena de solo espacios
                     if (value && value.trim() !== "") {
-                        params.append(key, value.trim());
+                        // ⚠️ FIX EXTRA para Categorías: Aseguramos la codificación correcta
+                        params.append(key, encodeURIComponent(value.trim()));
                     }
                 }
 
@@ -282,27 +280,20 @@
                 const baseUrl = filterForm.getAttribute('action');
                 const finalUrl = baseUrl + '?' + params.toString();
 
-                console.log("➡️ [SUBMIT] URL de navegación final:", finalUrl);
+                console.log("➡️ [SUBMIT] URL de navegación final (filtros válidos):", finalUrl);
                 window.location.href = finalUrl;
             });
         }
 
 
-        // FIX 2: Botón Limpiar (Limpia los campos *y* redirige a la base)
+        // 🛑 FIX 2: El listener del botón Limpiar se elimina/comenta para usar el 'onclick' directo en el HTML.
+        /*
         if (clearFiltersBtn) {
             clearFiltersBtn.addEventListener('click', function() {
-                // 1. Limpiar los inputs visualmente
-                if(searchInput) searchInput.value = '';
-                if(categoriaFilter) categoriaFilter.value = '';
-                if(provinciaFilter) provinciaFilter.value = '';
-                if(fechaFilter) fechaFilter.value = '';
-
-                // 2. Redirigir a la URL base (que ya incluye el modoNav si aplica)
-                const base = getBaseUrl();
-                console.log("➡️ [CLEAR] Limpiando filtros. Navegando a:", base);
-                window.location.href = base;
+                // Lógica comentada/eliminada
             });
         }
+        */
 
         // Búsqueda Local (Input)
         if (searchInput) {
