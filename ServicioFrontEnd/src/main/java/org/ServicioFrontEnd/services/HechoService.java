@@ -21,8 +21,7 @@ public class HechoService {
     private final WebClient estaticoWebClient;   // Para carga de fuentes (8020)
 
     private final Set<String> categoriasGuardadas = Collections.synchronizedSet(new java.util.HashSet<>());
-    // 💥 Usamos el Set estático inmutable
-    // 💥 MODIFICACIÓN CLAVE: Inicialización estática de provincias
+
     @Getter
     private final Set<String> provinciasGuardadas;
 

@@ -10,6 +10,7 @@ import org.springframework.security.config.annotation.authentication.builders.Au
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.web.SecurityFilterChain;
 
 /*@EnableMethodSecurity(prePostEnabled = true)
@@ -45,7 +46,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http, CustomAuthProvider customAuthProvider) throws Exception {
         http
-            .csrf(csrf -> csrf.disable()) // desactivamos CSRF por ahora (luego se puede mejorar)
+            .csrf(AbstractHttpConfigurer::disable) // desactivamos CSRF por ahora (luego se puede mejorar)
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(
                     "/auth/login",   // tu formulario de login
@@ -55,7 +56,14 @@ public class SecurityConfig {
                     "/img/**",
                     "/PaginaPrincipal",
                     "/",
-                    "/Index"
+                    "/Index",
+                        "/navegar-hechos",
+                        "/obtener-colecciones",
+                        //este es el path de SubirHecho
+                        "/nuevo",
+                            "/**",
+                        "/coleccion/**",
+                        "/obtener-coleccion/**"
                 ).permitAll()
                 .anyRequest().authenticated() // el resto requiere estar logueado
                 //.formLogin(AbstractHttpConfigurer::disable) // 🚫 desactiva el formLogin automático

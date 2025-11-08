@@ -23,10 +23,10 @@ public class Ubicacion {
         this.longitud = longitud;
     }
 
-    public Ubicacion(Double latitud, Double longitud, String referencia) {
+    public Ubicacion(Double latitud, Double longitud, String provincia) {
         this.latitud = latitud;
         this.longitud = longitud;
-        this.referencia = referencia;
+        this.provincia = provincia;
     }
 
     // Y en el constructor que acepta provincia, asegurar que nunca sea null
