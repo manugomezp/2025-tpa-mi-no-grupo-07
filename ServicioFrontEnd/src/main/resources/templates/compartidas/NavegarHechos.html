@@ -20,7 +20,7 @@
                             <i class="fas fa-filter"></i> VISTA CURADA
                         </span>
                         <span th:if="${modoNav == 'IRRESTRICTA'}" class="mode-badge unrestricted">
-                            <i class="fas fa-globe"></i> VISTA COMPLETA
+                            <i class="fas fas-globe"></i> VISTA COMPLETA
                         </span>
 
                         <div class="mode-switcher">
@@ -45,48 +45,64 @@
                     </p>
 
                     <div class="filters-section">
-                        <div class="search-box">
-                            <i class="fas fa-search"></i>
-                            <input type="text" id="searchInput" placeholder="Buscar por título o descripción..." class="search-input">
-                        </div>
 
-                        <div class="filters-compact-group">
-                            <div class="filter-group">
-                                <label for="categoria-filter">Categoría:</label>
-                                <select id="categoria-filter" class="filter-select">
-                                    <option value="">Todas</option>
-                                    <option th:each="cat : ${categoriasUnicas}"
-                                            th:value="${cat}"
-                                            th:text="${cat}"
-                                            th:selected="${cat == categoria}"> Categoría
-                                    </option>
-                                </select>
+                        <form th:action="@{${coleccionId != null} ? '/hechos/coleccion/' + ${coleccionId} : '/hechos/navegar-hechos'}"
+                              method="GET"
+                              id="filterForm">
+
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="searchInput" placeholder="Buscar por título o descripción..." class="search-input">
                             </div>
 
-                            <div class="filter-group">
-                                <label for="provincia-filter">Provincia:</label>
-                                <select id="provincia-filter" class="filter-select">
-                                    <option value="">Todas</option>
-                                    <option th:each="prov : ${provinciasUnicas}"
-                                            th:value="${prov}"
-                                            th:text="${prov}"
-                                            th:selected="${prov == provincia}"> Provincia
-                                    </option>
-                                </select>
+                            <div class="filters-compact-group">
+                                <div class="filter-group">
+                                    <label for="categoria-filter">Categoría:</label>
+                                    <select id="categoria-filter" name="categoria" class="filter-select">
+                                        <option value="">Todas</option>
+                                        <option th:each="cat : ${categoriasUnicas}"
+                                                th:value="${cat}"
+                                                th:text="${cat}"
+                                                th:selected="${cat == categoria}"> Categoría
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="filter-group">
+                                    <label for="provincia-filter">Provincia:</label>
+                                    <select id="provincia-filter" name="provincia" class="filter-select">
+                                        <option value="">Todas</option>
+                                        <option th:each="prov : ${provinciasUnicas}"
+                                                th:value="${prov}"
+                                                th:text="${prov}"
+                                                th:selected="${prov == provincia}"> Provincia
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="filter-group">
+                                    <label for="fecha-filter">Fecha del Hecho:</label>
+                                    <input type="date" id="fecha-filter" name="fechaDelHecho" class="filter-date"
+                                           th:value="${fechaDelHecho}">
+                                </div>
                             </div>
 
-                            <div class="filter-group">
-                                <label for="fecha-filter">Fecha del Hecho:</label>
-                                <input type="date" id="fecha-filter" class="filter-date"
-                                       th:value="${fechaDelHecho}">
-                            </div>
-                        </div>
+                            <input th:if="${coleccionId != null}" type="hidden" name="modoNav" th:value="${modoNav}" />
 
+                            <input type="hidden" name="page" value="0" />
+
+                            <div class="filters-action-group-center">
+
+                                <button class="apply-filters-btn btn-primary" id="applyFiltersBtn" type="submit">
+                                    <i class="fas fa-search"></i> Aplicar Filtros
+                                </button>
+
+                                <button class="clear-filters-btn" id="clearFiltersBtn" type="button">
+                                    <i class="fas fa-redo-alt"></i> Limpiar Filtros
+                                </button>
+                            </div>
+                        </form>
                         <div class="filters-action-group-center">
-                            <button class="clear-filters-btn" id="clearFiltersBtn">
-                                <i class="fas fa-redo-alt"></i> Limpiar Filtros
-                            </button>
-
                             <button
                                     th:if="${coleccionId != null and modoNav == 'IRRESTRICTA'}"
                                     class="view-map-btn"
@@ -147,7 +163,6 @@
                             </div>
                         </div>
 
-
                         <div class="fact-meta">
                             <div class="meta-item" th:if="${hecho.fechaDeCarga}">
                                 <i class="fas fa-upload"></i>
@@ -169,7 +184,7 @@
                 </div>
 
                 <div th:if="${page != null and page.totalPages > 1}" class="pagination">
-                    <a th:href="@{${paginaUrl}(page=${page.number - 1}, categoria=${categoria}, provincia=${provincia})}"
+                    <a th:href="@{${paginaUrl}(page=${page.number - 1}, categoria=${categoria}, provincia=${provincia}, fechaDelHecho=${fechaDelHecho})}"
                        th:class="'page-btn ' + (${page.hasPrevious} ? '' : 'disabled')"
                        th:aria-disabled="${!page.hasPrevious}">
                         <i class="fas fa-chevron-left"></i> Anterior
@@ -182,7 +197,7 @@
                             T(java.lang.Math).max(0, currentPage - 1),
                             T(java.lang.Math).min(totalPages - 1, currentPage + 1)
                         )}">
-                            <a th:href="@{${paginaUrl}(page=${i}, categoria=${categoria}, provincia=${provincia})}"
+                            <a th:href="@{${paginaUrl}(page=${i}, categoria=${categoria}, provincia=${provincia}, fechaDelHecho=${fechaDelHecho})}"
                                th:class="'page-btn ' + (${i == currentPage} ? 'active' : '')">
                                 <span th:text="${i + 1}">1</span>
                             </a>
@@ -191,7 +206,7 @@
                         <span th:if="${currentPage < totalPages - 2}" class="pagination-ellipsis">...</span>
                     </th:block>
 
-                    <a th:href="@{${paginaUrl}(page=${page.number + 1}, categoria=${categoria}, provincia=${provincia})}"
+                    <a th:href="@{${paginaUrl}(page=${page.number + 1}, categoria=${categoria}, provincia=${provincia}, fechaDelHecho=${fechaDelHecho})}"
                        th:class="'page-btn ' + (${page.hasNext} ? '' : 'disabled')"
                        th:aria-disabled="${!page.hasNext}">
                         Siguiente <i class="fas fa-chevron-right"></i>
@@ -212,74 +227,88 @@
         const coleccionId = /*[[${coleccionId}]]*/ null;
         const modoNav = /*[[${modoNav}]]*/ 'IRRESTRICTA';
 
+        const searchInput = document.getElementById('searchInput');
+        const categoriaFilter = document.getElementById('categoria-filter');
+        const provinciaFilter = document.getElementById('provincia-filter');
+        const fechaFilter = document.getElementById('fecha-filter');
+        const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+        const filterForm = document.getElementById('filterForm');
+
         function getBaseUrl() {
-            if (coleccionId) {
-                return '/hechos/coleccion/' + coleccionId + '?modoNav=' + modoNav;
-            } else {
-                return '/hechos/navegar-hechos';
+            let url = coleccionId
+                ? '/hechos/coleccion/' + coleccionId
+                : '/hechos/navegar-hechos';
+
+            // Si es una colección, incluye el modoNav en la URL base para el limpiado
+            if (coleccionId && modoNav) {
+                url += '?modoNav=' + modoNav;
             }
+            return url;
         }
 
         function aplicarFiltrosLocales() {
-            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            if (!searchInput) return;
+            const searchTerm = searchInput.value.toLowerCase();
             const factCards = document.querySelectorAll('.fact-card');
 
             factCards.forEach(card => {
                 const titulo = card.querySelector('.fact-title').textContent.toLowerCase();
                 const descripcion = card.querySelector('.fact-description').textContent.toLowerCase();
                 const matchesSearch = titulo.includes(searchTerm) || descripcion.includes(searchTerm);
+                card.style.display = matchesSearch ? 'flex' : 'none';
+            });
+        }
 
-                if (matchesSearch) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
+        // --- ASIGNACIÓN DE EVENTOS ---
+
+        // FIX 1: Interceptar el envío del formulario para eliminar parámetros vacíos.
+        if (filterForm) {
+            filterForm.addEventListener('submit', function(event) {
+                // Previene el envío inmediato del formulario
+                event.preventDefault();
+
+                const formData = new FormData(filterForm);
+                const params = new URLSearchParams();
+
+                // Recorre todos los campos
+                for (const [key, value] of formData.entries()) {
+                    // Solo añade el parámetro si el valor no está vacío (ni cadena vacía, ni null, ni undefined)
+                    if (value && value.trim() !== "") {
+                        params.append(key, value.trim());
+                    }
                 }
+
+                // Construye la URL final
+                const baseUrl = filterForm.getAttribute('action');
+                const finalUrl = baseUrl + '?' + params.toString();
+
+                console.log("➡️ [SUBMIT] URL de navegación final:", finalUrl);
+                window.location.href = finalUrl;
             });
         }
 
-        function aplicarFiltrosBackend() {
-            const categoria = document.getElementById('categoria-filter').value;
-            const fecha = document.getElementById('fecha-filter').value;
-            const provincia = document.getElementById('provincia-filter').value;
-            const page = 0;
 
-            let url = getBaseUrl();
-            let params = [];
+        // FIX 2: Botón Limpiar (Limpia los campos *y* redirige a la base)
+        if (clearFiltersBtn) {
+            clearFiltersBtn.addEventListener('click', function() {
+                // 1. Limpiar los inputs visualmente
+                if(searchInput) searchInput.value = '';
+                if(categoriaFilter) categoriaFilter.value = '';
+                if(provinciaFilter) provinciaFilter.value = '';
+                if(fechaFilter) fechaFilter.value = '';
 
-            if (categoria) params.push('categoria=' + encodeURIComponent(categoria));
-            if (fecha) params.push('fechaAcontecimientoDesde=' + encodeURIComponent(fecha));
-            if (provincia) params.push('provincia=' + encodeURIComponent(provincia));
-            params.push('page=' + page);
-
-            const existingParams = new URLSearchParams(url.split('?')[1]);
-
-            params.forEach(param => {
-                const [key, value] = param.split('=');
-                existingParams.set(key, value);
+                // 2. Redirigir a la URL base (que ya incluye el modoNav si aplica)
+                const base = getBaseUrl();
+                console.log("➡️ [CLEAR] Limpiando filtros. Navegando a:", base);
+                window.location.href = base;
             });
-
-            if (coleccionId && !existingParams.has('modoNav')) {
-                existingParams.set('modoNav', modoNav);
-            }
-
-            window.location.href = url.split('?')[0] + '?' + existingParams.toString();
         }
 
-        document.getElementById('clearFiltersBtn').addEventListener('click', function() {
-            document.getElementById('searchInput').value = '';
-            document.getElementById('categoria-filter').value = '';
-            document.getElementById('provincia-filter').value = '';
-            document.getElementById('fecha-filter').value = '';
-
-            window.location.href = getBaseUrl();
-        });
-
-        document.getElementById('searchInput').addEventListener('input', aplicarFiltrosLocales);
-        document.getElementById('provincia-filter').addEventListener('change', aplicarFiltrosBackend);
-        document.getElementById('categoria-filter').addEventListener('change', aplicarFiltrosBackend);
-        document.getElementById('fecha-filter').addEventListener('change', aplicarFiltrosBackend);
-
-        setTimeout(aplicarFiltrosLocales, 100);
+        // Búsqueda Local (Input)
+        if (searchInput) {
+            searchInput.addEventListener('input', aplicarFiltrosLocales);
+            setTimeout(aplicarFiltrosLocales, 100);
+        }
     });
 </script>
 </body>

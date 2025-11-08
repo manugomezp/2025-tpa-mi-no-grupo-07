@@ -12,6 +12,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import lombok.RequiredArgsConstructor;
 import reactor.core.publisher.Mono;
 
+import java.time.LocalDate;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -36,21 +37,47 @@ public class HechoController {
     public Mono<String> navegarHechos(
             @RequestParam(required = false) String categoria,
             @RequestParam(required = false) String provincia,
+            // 💡 Usamos fechaDelHecho para mapear directamente del frontend
+            @RequestParam(required = false) String fechaDelHecho,
             @RequestParam(defaultValue = "0") int page,
             Model model) {
 
-        // Normaliza las cadenas vacías a null para que queryParamIfPresent funcione.
         final String cat = (categoria != null && categoria.isBlank()) ? null : categoria;
         final String prov = (provincia != null && provincia.isBlank()) ? null : provincia;
 
-        return hechoService.obtenerHechosPaginados(cat, null, null, null, null, prov, page, PAGE_SIZE)
+        // 1. Manejo y cálculo del rango de fecha
+        String fechaDesde = null;
+        String fechaHasta = null;
+
+        if (fechaDelHecho != null && !fechaDelHecho.isBlank()) {
+            fechaDesde = fechaDelHecho + "T00:00:00"; // Desde el inicio del día
+
+            // Calculamos el final del día. Nota: asume que la fecha es yyyy-MM-dd
+            try {
+                LocalDate fechaSeleccionada = LocalDate.parse(fechaDelHecho);
+                // El final del día es el día seleccionado a las 23:59:59.999...
+                // Por convención, usamos T23:59:59 para el filtro del backend.
+                fechaHasta = fechaDelHecho + "T23:59:59";
+            } catch (Exception e) {
+                // Manejar error de parseo si es necesario
+                System.err.println("Error al parsear la fecha: " + fechaDelHecho);
+            }
+        }
+
+        // 2. Llamada al servicio con ambos parámetros
+        return hechoService.obtenerHechosPaginados(
+                        cat,
+                        null, null,
+                        fechaDesde, // Usamos la fecha y hora calculada
+                        fechaHasta, // Usamos la fecha y hora calculada
+                        prov,
+                        page, PAGE_SIZE)
                 .map(pageResponse -> {
                     model.addAttribute("page", pageResponse);
                     model.addAttribute("paginaUrl", "/hechos/navegar-hechos");
-                    // Pasa los valores normalizados al modelo
                     model.addAttribute("categoria", cat);
                     model.addAttribute("provincia", prov);
-                    // Asegúrate de que modoNav es null para evitar que se use en la paginación HTML.
+                    model.addAttribute("fechaDelHecho", fechaDelHecho); // Pasamos el valor original al HTML
                     model.addAttribute("modoNav", null);
                     model.addAttribute("categoriasUnicas", hechoService.getCategoriasGuardadas());
                     model.addAttribute("provinciasUnicas", hechoService.getProvinciasGuardadas());
@@ -64,30 +91,47 @@ public class HechoController {
             @RequestParam(defaultValue = "IRRESTRICTA") String modoNav,
             @RequestParam(required = false) String categoria,
             @RequestParam(required = false) String provincia,
+            // 💡 Usamos fechaDelHecho
+            @RequestParam(required = false) String fechaDelHecho,
             @RequestParam(defaultValue = "0") int page,
             Model model) {
 
-        // Normalizar cadenas vacías a null para los filtros
         final String cat = (categoria != null && categoria.isBlank()) ? null : categoria;
         final String prov = (provincia != null && provincia.isBlank()) ? null : provincia;
         final String modo = (modoNav != null && modoNav.isBlank()) ? "IRRESTRICTA" : modoNav;
 
+        // 1. Manejo y cálculo del rango de fecha (Igual que en el método anterior)
+        String fechaDesde = null;
+        String fechaHasta = null;
 
-        // CLAVE: Llama al nuevo método del servicio
+        if (fechaDelHecho != null && !fechaDelHecho.isBlank()) {
+            fechaDesde = fechaDelHecho + "T00:00:00";
+            try {
+                LocalDate fechaSeleccionada = LocalDate.parse(fechaDelHecho);
+                fechaHasta = fechaDelHecho + "T23:59:59";
+            } catch (Exception e) {
+                System.err.println("Error al parsear la fecha: " + fechaDelHecho);
+            }
+        }
+
+        // 2. Llamada al servicio con ambos parámetros
         return hechoService.obtenerHechosDeColeccionPaginados(
                         coleccionId,
                         modo,
                         cat,
-                        null, null, null, null,
+                        null, null,
+                        fechaDesde,
+                        fechaHasta,
                         prov,
                         page, PAGE_SIZE)
                 .map(pageResponse -> {
                     model.addAttribute("page", pageResponse);
                     model.addAttribute("paginaUrl", "/hechos/coleccion/" + coleccionId);
                     model.addAttribute("coleccionId", coleccionId);
-                    model.addAttribute("modoNav", modo); // Pasar el valor normalizado
-                    model.addAttribute("categoria", cat); // Pasar el valor normalizado
-                    model.addAttribute("provincia", prov); // Pasar el valor normalizado
+                    model.addAttribute("modoNav", modo);
+                    model.addAttribute("categoria", cat);
+                    model.addAttribute("provincia", prov);
+                    model.addAttribute("fechaDelHecho", fechaDelHecho); // Pasamos el valor original al HTML
                     model.addAttribute("categoriasUnicas", hechoService.getCategoriasGuardadas());
                     model.addAttribute("provinciasUnicas", hechoService.getProvinciasGuardadas());
                     return "compartidas/NavegarHechos";
