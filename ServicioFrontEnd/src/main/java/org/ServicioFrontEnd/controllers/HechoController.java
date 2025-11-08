@@ -8,6 +8,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import org.springframework.format.annotation.DateTimeFormat; // Importación necesaria si usas LocalDate
 
 import lombok.RequiredArgsConstructor;
 import reactor.core.publisher.Mono;
@@ -16,7 +17,6 @@ import java.time.LocalDate;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 @Controller
 @RequestMapping("/hechos")
@@ -32,12 +32,13 @@ public class HechoController {
         return null;
     }
 
-    // Navegar hechos generales
+    /**
+     * Navegar hechos generales (sin colección)
+     */
     @GetMapping("/navegar-hechos")
     public Mono<String> navegarHechos(
             @RequestParam(required = false) String categoria,
             @RequestParam(required = false) String provincia,
-            // 💡 Usamos fechaDelHecho para mapear directamente del frontend
             @RequestParam(required = false) String fechaDelHecho,
             @RequestParam(defaultValue = "0") int page,
             Model model) {
@@ -51,25 +52,20 @@ public class HechoController {
 
         if (fechaDelHecho != null && !fechaDelHecho.isBlank()) {
             fechaDesde = fechaDelHecho + "T00:00:00"; // Desde el inicio del día
-
-            // Calculamos el final del día. Nota: asume que la fecha es yyyy-MM-dd
             try {
                 LocalDate fechaSeleccionada = LocalDate.parse(fechaDelHecho);
-                // El final del día es el día seleccionado a las 23:59:59.999...
-                // Por convención, usamos T23:59:59 para el filtro del backend.
                 fechaHasta = fechaDelHecho + "T23:59:59";
             } catch (Exception e) {
-                // Manejar error de parseo si es necesario
                 System.err.println("Error al parsear la fecha: " + fechaDelHecho);
             }
         }
 
-        // 2. Llamada al servicio con ambos parámetros
+        // 2. Llamada al servicio con los filtros
         return hechoService.obtenerHechosPaginados(
                         cat,
-                        null, null,
-                        fechaDesde, // Usamos la fecha y hora calculada
-                        fechaHasta, // Usamos la fecha y hora calculada
+                        null, null, // Sin filtro por fecha de reporte
+                        fechaDesde,
+                        fechaHasta,
                         prov,
                         page, PAGE_SIZE)
                 .map(pageResponse -> {
@@ -77,7 +73,7 @@ public class HechoController {
                     model.addAttribute("paginaUrl", "/hechos/navegar-hechos");
                     model.addAttribute("categoria", cat);
                     model.addAttribute("provincia", prov);
-                    model.addAttribute("fechaDelHecho", fechaDelHecho); // Pasamos el valor original al HTML
+                    model.addAttribute("fechaDelHecho", fechaDelHecho); // Valor original para el input date
                     model.addAttribute("modoNav", null);
                     model.addAttribute("categoriasUnicas", hechoService.getCategoriasGuardadas());
                     model.addAttribute("provinciasUnicas", hechoService.getProvinciasGuardadas());
@@ -85,13 +81,15 @@ public class HechoController {
                 });
     }
 
+    /**
+     * Navegar hechos de colección
+     */
     @GetMapping("/coleccion/{coleccionId}")
     public Mono<String> navegarHechosColeccion(
             @PathVariable Long coleccionId,
             @RequestParam(defaultValue = "IRRESTRICTA") String modoNav,
             @RequestParam(required = false) String categoria,
             @RequestParam(required = false) String provincia,
-            // 💡 Usamos fechaDelHecho
             @RequestParam(required = false) String fechaDelHecho,
             @RequestParam(defaultValue = "0") int page,
             Model model) {
@@ -100,7 +98,7 @@ public class HechoController {
         final String prov = (provincia != null && provincia.isBlank()) ? null : provincia;
         final String modo = (modoNav != null && modoNav.isBlank()) ? "IRRESTRICTA" : modoNav;
 
-        // 1. Manejo y cálculo del rango de fecha (Igual que en el método anterior)
+        // 1. Manejo y cálculo del rango de fecha
         String fechaDesde = null;
         String fechaHasta = null;
 
@@ -114,12 +112,12 @@ public class HechoController {
             }
         }
 
-        // 2. Llamada al servicio con ambos parámetros
+        // 2. Llamada al servicio con los filtros
         return hechoService.obtenerHechosDeColeccionPaginados(
                         coleccionId,
                         modo,
                         cat,
-                        null, null,
+                        null, null, // Sin filtro por fecha de reporte
                         fechaDesde,
                         fechaHasta,
                         prov,
@@ -131,14 +129,16 @@ public class HechoController {
                     model.addAttribute("modoNav", modo);
                     model.addAttribute("categoria", cat);
                     model.addAttribute("provincia", prov);
-                    model.addAttribute("fechaDelHecho", fechaDelHecho); // Pasamos el valor original al HTML
+                    model.addAttribute("fechaDelHecho", fechaDelHecho); // Valor original para el input date
                     model.addAttribute("categoriasUnicas", hechoService.getCategoriasGuardadas());
                     model.addAttribute("provinciasUnicas", hechoService.getProvinciasGuardadas());
                     return "compartidas/NavegarHechos";
                 });
     }
 
-    // Ver hechos en mapa (todos)
+    /**
+     * Ver hechos en mapa (todos)
+     */
     @GetMapping("/hechos-en-mapa")
     public String showHechosEnMapa(
             @RequestParam(required = false) String categoria,
@@ -148,15 +148,14 @@ public class HechoController {
 
         Mono<List<HechoDTO>> hechosMono = hechoService.obtenerHechos(
                 categoria,
-                null, null,
+                null, null, // Sin fecha de reporte
                 fechaAcontecimientoDesde,
                 fechaAcontecimientoHasta,
-                null
+                null // Sin provincia
         );
 
         List<HechoDTO> hechos = hechosMono.onErrorReturn(Collections.emptyList()).block();
         model.addAttribute("hechos", hechos);
-
 
         model.addAttribute("categorias", hechoService.getCategoriasGuardadas());
         model.addAttribute("provincias", hechoService.getProvinciasGuardadas());
@@ -165,7 +164,9 @@ public class HechoController {
         return "compartidas/HechosEnMapa";
     }
 
-    // Ver hechos de colección en mapa
+    /**
+     * Ver hechos de colección en mapa
+     */
     @GetMapping("/coleccion/{coleccionId}/mapa")
     public String showHechosColeccionMapa(
             @PathVariable Long coleccionId,
@@ -179,10 +180,10 @@ public class HechoController {
                 coleccionId,
                 modoNav,
                 categoria,
-                null, null,
+                null, null, // Sin fecha de reporte
                 fechaAcontecimientoDesde,
                 fechaAcontecimientoHasta,
-                null
+                null // Sin provincia
         );
 
         List<HechoDTO> hechos = hechosMono.onErrorReturn(Collections.emptyList()).block();
@@ -190,7 +191,6 @@ public class HechoController {
         model.addAttribute("coleccionId", coleccionId);
         model.addAttribute("modoNav", modoNav);
 
-        // ✅ Usar los conjuntos acumulados del servicio
         model.addAttribute("categorias", hechoService.getCategoriasGuardadas());
         model.addAttribute("provincias", hechoService.getProvinciasGuardadas());
         model.addAttribute("categoriasInfo", Map.of());
@@ -271,9 +271,4 @@ public class HechoController {
             return "redirect:/hechos/cargar-csv";
         }
     }
-
-
-
-
-
 }

@@ -210,14 +210,17 @@ public class ColeccionService implements IColeccionService {
 
     @Override
     public PageResponse<HechoOutputDTO> navegacionCuradaPaginada(Long id, QueryParamsHechoInputDTO paramsHechoInputDTO, Integer page, Integer size) {
-        List<HechoOutputDTO> hechosFiltradosXparams = filtrarHechosDeColeccionPaginados(id, paramsHechoInputDTO, page, size).getContent();
-        List<Long> iDs = hechosFiltradosXparams.stream().map(HechoOutputDTO::getIdInterno).toList();
-        List<Hecho> hechos = hechoRepository.findByIdIn(iDs);
-        Coleccion coleccion = coleccionesRepository.findById(id).get();
-        List<Hecho> hechosFiltradosXConsenso = coleccion.filtarPorConsenso(hechos);
 
-        // Aplicar paginación a los resultados filtrados por consenso
-        int totalElements = hechosFiltradosXConsenso.size();
+        Coleccion coleccion = coleccionesRepository.findById(id).get();
+        List<Hecho> hechosDeColeccion = coleccion.getHechos();
+        List<Hecho> hechosFiltradosXConsenso = coleccion.filtarPorConsenso(hechosDeColeccion);
+
+        List<Hecho> hechos = getHechos(paramsHechoInputDTO, hechosFiltradosXConsenso, this.normalizador);
+        if (paramsHechoInputDTO.provincia != null)
+            hechos = hechos.stream().filter(h -> !Objects.equals(h.getUbicacion().getProvincia(), paramsHechoInputDTO.provincia)).toList();
+
+        // Aplicar paginación manual
+        int totalElements = hechos.size();
         int totalPages = (int) Math.ceil((double) totalElements / size);
 
         int fromIndex = page * size;
@@ -225,7 +228,7 @@ public class ColeccionService implements IColeccionService {
 
         List<Hecho> paginatedContent = (fromIndex >= totalElements)
                 ? Collections.emptyList()
-                : hechosFiltradosXConsenso.subList(fromIndex, toIndex);
+                : hechos.subList(fromIndex, toIndex);
 
         List<HechoOutputDTO> contentDTO = paginatedContent.stream().map(this::hechoToDTO).toList();
 

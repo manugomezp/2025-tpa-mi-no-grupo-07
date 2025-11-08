@@ -50,11 +50,6 @@
                               method="GET"
                               id="filterForm">
 
-                            <div class="search-box">
-                                <i class="fas fa-search"></i>
-                                <input type="text" id="searchInput" placeholder="Buscar por título o descripción..." class="search-input">
-                            </div>
-
                             <div class="filters-compact-group">
                                 <div class="filter-group">
                                     <label for="categoria-filter">Categoría:</label>
@@ -109,6 +104,7 @@
                                     |">
                                     <i class="fas fa-redo-alt"></i> Limpiar Filtros
                                 </button>
+
                             </div>
                         </form>
                         <div class="filters-action-group-center">
@@ -233,33 +229,14 @@
 
 <script th:inline="javascript">
     document.addEventListener('DOMContentLoaded', function() {
-        const coleccionId = /*[[${coleccionId}]]*/ null;
-        // Se mantiene modoNav aunque no se use en el botón de limpiar, es útil para otras funciones.
-        const modoNav = /*[[${modoNav}]]*/ 'IRRESTRICTA';
-
-        const searchInput = document.getElementById('searchInput');
         const categoriaFilter = document.getElementById('categoria-filter');
         const provinciaFilter = document.getElementById('provincia-filter');
         const fechaFilter = document.getElementById('fecha-filter');
-        const clearFiltersBtn = document.getElementById('clearFiltersBtn');
         const filterForm = document.getElementById('filterForm');
-
-        function aplicarFiltrosLocales() {
-            if (!searchInput) return;
-            const searchTerm = searchInput.value.toLowerCase();
-            const factCards = document.querySelectorAll('.fact-card');
-
-            factCards.forEach(card => {
-                const titulo = card.querySelector('.fact-title').textContent.toLowerCase();
-                const descripcion = card.querySelector('.fact-description').textContent.toLowerCase();
-                const matchesSearch = titulo.includes(searchTerm) || descripcion.includes(searchTerm);
-                card.style.display = matchesSearch ? 'flex' : 'none';
-            });
-        }
 
         // --- ASIGNACIÓN DE EVENTOS ---
 
-        // FIX 1: Interceptar el envío del formulario para eliminar parámetros vacíos y asegurar el filtrado.
+        // Interceptar el envío del formulario para eliminar parámetros vacíos y asegurar la codificación.
         if (filterForm) {
             filterForm.addEventListener('submit', function(event) {
                 event.preventDefault();
@@ -267,16 +244,14 @@
                 const formData = new FormData(filterForm);
                 const params = new URLSearchParams();
 
-                // Recorre todos los campos
                 for (const [key, value] of formData.entries()) {
-                    // Solo añade el parámetro si el valor no está vacío y no es la cadena de solo espacios
+                    // Solo añade el parámetro si el valor existe y no son solo espacios
                     if (value && value.trim() !== "") {
-                        // ⚠️ FIX EXTRA para Categorías: Aseguramos la codificación correcta
+                        // Usamos encodeURIComponent para manejar tildes/espacios/caracteres especiales
                         params.append(key, encodeURIComponent(value.trim()));
                     }
                 }
 
-                // Construye la URL final
                 const baseUrl = filterForm.getAttribute('action');
                 const finalUrl = baseUrl + '?' + params.toString();
 
@@ -285,21 +260,8 @@
             });
         }
 
+        // 🛑 El botón 'Limpiar Filtros' no tiene listener aquí. Su lógica está hardcodeada en el 'onclick' del HTML.
 
-        // 🛑 FIX 2: El listener del botón Limpiar se elimina/comenta para usar el 'onclick' directo en el HTML.
-        /*
-        if (clearFiltersBtn) {
-            clearFiltersBtn.addEventListener('click', function() {
-                // Lógica comentada/eliminada
-            });
-        }
-        */
-
-        // Búsqueda Local (Input)
-        if (searchInput) {
-            searchInput.addEventListener('input', aplicarFiltrosLocales);
-            setTimeout(aplicarFiltrosLocales, 100);
-        }
     });
 </script>
 </body>

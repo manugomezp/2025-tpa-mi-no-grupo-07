@@ -16,9 +16,9 @@ import java.util.*;
 @Service
 public class HechoService {
 
-    private final WebClient agregadorWebClient;  // Para obtener hechos (8001)
-    private final WebClient dinamicoWebClient;   // Para crear hechos (8030)
-    private final WebClient estaticoWebClient;   // Para carga de fuentes (8020)
+    private final WebClient agregadorWebClient;
+    private final WebClient dinamicoWebClient;
+    private final WebClient estaticoWebClient;
 
     private final Set<String> categoriasGuardadas = Collections.synchronizedSet(new java.util.HashSet<>());
 
@@ -38,16 +38,13 @@ public class HechoService {
         hechos.stream()
                 .map(HechoDTO::getCategoria)
                 .filter(c -> c != null && !c.isBlank())
+                // 💡 Asegurar que las categorías guardadas estén en MAYÚSCULAS
+                .map(String::toUpperCase)
                 .forEach(categoriasGuardadas::add);
-
-        // 💥 REMOVER: Ya no actualizamos provincias basadas en los DTOs, usamos el Set estático.
-        // hechos.stream()
-        //         .map(HechoDTO::getProvincia)
-        //         .filter(p -> p != null && !p.isBlank())
-        //         .forEach(provinciasGuardadas::add);
     }
 
     public Set<String> getCategoriasGuardadas() {
+        // 💡 Devolver copia de seguridad en el formato guardado (MAYÚSCULAS)
         return Set.copyOf(categoriasGuardadas);
     }
 
@@ -87,7 +84,9 @@ public class HechoService {
                 .bodyToMono(new ParameterizedTypeReference<List<Long>>() {});
     }
 
-    // Hechos generales paginados
+    /**
+     * Hechos generales paginados (General)
+     */
     public Mono<PageResponse<HechoDTO>> obtenerHechosPaginados(
             String categoria,
             String fechaReporteDesde,
@@ -98,16 +97,20 @@ public class HechoService {
             int page,
             int size
     ) {
+        // 💡 Normalización a mayúsculas y trim() para los filtros antes del WebClient
+        final String normalizedCategoria = (categoria != null) ? categoria.trim().toUpperCase() : null;
+        final String normalizedProvincia = (provincia != null) ? provincia.trim().toUpperCase() : null;
+
         return agregadorWebClient
                 .get()
                 .uri(uriBuilder -> uriBuilder
                         .path("/hechos")
-                        .queryParamIfPresent("categoria", Optional.ofNullable(categoria))
+                        .queryParamIfPresent("categoria", Optional.ofNullable(normalizedCategoria))
                         .queryParamIfPresent("fecha_reporte_desde", Optional.ofNullable(fechaReporteDesde))
                         .queryParamIfPresent("fecha_reporte_hasta", Optional.ofNullable(fechaReporteHasta))
                         .queryParamIfPresent("fecha_acontecimiento_desde", Optional.ofNullable(fechaAcontecimientoDesde))
                         .queryParamIfPresent("fecha_acontecimiento_hasta", Optional.ofNullable(fechaAcontecimientoHasta))
-                        .queryParamIfPresent("provincia", Optional.ofNullable(provincia))
+                        .queryParamIfPresent("provincia", Optional.ofNullable(normalizedProvincia))
                         .queryParam("page", page)
                         .queryParam("size", size)
                         .build()
@@ -119,7 +122,9 @@ public class HechoService {
                 .onErrorReturn(new PageResponse<>(Collections.emptyList(), page, size, 0L));
     }
 
-    // Hechos de UNA coleccion paginados
+    /**
+     * Hechos de UNA coleccion paginados
+     */
     public Mono<PageResponse<HechoDTO>> obtenerHechosDeColeccionPaginados(
             Long idColeccion,
             String modoNavegacion,
@@ -132,33 +137,25 @@ public class HechoService {
             int page,
             int size
     ) {
-        // Si el modoNav es "IRRESTRICTA", lo enviamos explícitamente porque el backend lo puede necesitar
-        // cuando está con paginación, o si no lo convertimos a null para que se omita (como en el método general).
-        // Dejamos la versión que NO lo omite para resolver el conflicto de la paginación.
+        // 💡 Normalización a mayúsculas y trim() para los filtros antes del WebClient
+        final String normalizedCategoria = (categoria != null) ? categoria.trim().toUpperCase() : null;
+        final String normalizedProvincia = (provincia != null) ? provincia.trim().toUpperCase() : null;
         String modoParaBackend = modoNavegacion;
-
-        // Si quieres que el parámetro se omita cuando es IRRESTRICTA (si el backend lo permite)
-        // String modoParaBackend = "IRRESTRICTA".equalsIgnoreCase(modoNavegacion) ? null : modoNavegacion;
-
 
         return agregadorWebClient
                 .get()
                 .uri(uriBuilder -> uriBuilder
                         .path("/colecciones/{identificador}/hechos")
-
-                        // CLAVE: Enviamos modoNav explícitamente si no es null.
                         .queryParamIfPresent("modoNav", Optional.ofNullable(modoParaBackend))
-
-                        // Los demás filtros se mantienen usando Optional.ofNullable
-                        .queryParamIfPresent("categoria", Optional.ofNullable(categoria))
+                        .queryParamIfPresent("categoria", Optional.ofNullable(normalizedCategoria))
                         .queryParamIfPresent("fecha_reporte_desde", Optional.ofNullable(fechaReporteDesde))
                         .queryParamIfPresent("fecha_reporte_hasta", Optional.ofNullable(fechaReporteHasta))
                         .queryParamIfPresent("fecha_acontecimiento_desde", Optional.ofNullable(fechaAcontecimientoDesde))
                         .queryParamIfPresent("fecha_acontecimiento_hasta", Optional.ofNullable(fechaAcontecimientoHasta))
-                        .queryParamIfPresent("provincia", Optional.ofNullable(provincia))
+                        .queryParamIfPresent("provincia", Optional.ofNullable(normalizedProvincia))
                         .queryParam("page", page)
                         .queryParam("size", size)
-                        .build(idColeccion) // CLAVE: Usamos el ID en el Path
+                        .build(idColeccion)
                 )
                 .accept(MediaType.APPLICATION_JSON)
                 .retrieve()
@@ -168,10 +165,9 @@ public class HechoService {
     }
 
 
-
-
-    /// DEJAR CON FIRMAS VIEJAS PARA MAPA!!!
-    ///
+    /**
+     * Obtener Hechos sin paginar para el mapa (General)
+     */
     public Mono<List<HechoDTO>> obtenerHechos(
             String categoria,
             String fechaReporteDesde,
@@ -181,7 +177,11 @@ public class HechoService {
             String provincia
     ) {
         final Integer PAGE_NUMBER = 0;
-        final Integer PAGE_SIZE = 200; //ESTO ES CUANTOS HECHOS PEDIS EN MAPA. 200 es el LIMITE
+        final Integer PAGE_SIZE = 200;
+
+        // 💡 Normalización a mayúsculas y trim()
+        final String normalizedCategoria = (categoria != null) ? categoria.trim().toUpperCase() : null;
+        final String normalizedProvincia = (provincia != null) ? provincia.trim().toUpperCase() : null;
 
         return agregadorWebClient
                 .get()
@@ -189,12 +189,12 @@ public class HechoService {
                         .path("/hechos")
                         .queryParam("page", PAGE_NUMBER)
                         .queryParam("size", PAGE_SIZE)
-                        .queryParamIfPresent("categoria", Optional.ofNullable(categoria))
+                        .queryParamIfPresent("categoria", Optional.ofNullable(normalizedCategoria))
                         .queryParamIfPresent("fecha_reporte_desde", Optional.ofNullable(fechaReporteDesde))
                         .queryParamIfPresent("fecha_reporte_hasta", Optional.ofNullable(fechaReporteHasta))
                         .queryParamIfPresent("fecha_acontecimiento_desde", Optional.ofNullable(fechaAcontecimientoDesde))
                         .queryParamIfPresent("fecha_acontecimiento_hasta", Optional.ofNullable(fechaAcontecimientoHasta))
-                        .queryParamIfPresent("provincia", Optional.ofNullable(provincia))
+                        .queryParamIfPresent("provincia", Optional.ofNullable(normalizedProvincia))
                         .build()
                 )
                 .retrieve()
@@ -204,6 +204,9 @@ public class HechoService {
                 .onErrorReturn(Collections.emptyList());
     }
 
+    /**
+     * Obtener Hechos sin paginar para el mapa (Colección)
+     */
     public Mono<List<HechoDTO>> obtenerHechosDeColeccion(
             Long idColeccion,
             String modoNavegacion,
@@ -214,18 +217,21 @@ public class HechoService {
             String fechaAcontecimientoHasta,
             String provincia
     ) {
+        // 💡 Normalización a mayúsculas y trim()
+        final String normalizedCategoria = (categoria != null) ? categoria.trim().toUpperCase() : null;
+        final String normalizedProvincia = (provincia != null) ? provincia.trim().toUpperCase() : null;
+
         return agregadorWebClient
                 .get()
                 .uri(uriBuilder -> uriBuilder
                         .path("/colecciones/{identificador}/hechos")
                         .queryParamIfPresent("modoNav", Optional.ofNullable(modoNavegacion))
-                        .queryParamIfPresent("categoria", Optional.ofNullable(categoria))
+                        .queryParamIfPresent("categoria", Optional.ofNullable(normalizedCategoria))
                         .queryParamIfPresent("fecha_reporte_desde", Optional.ofNullable(fechaReporteDesde))
                         .queryParamIfPresent("fecha_reporte_hasta", Optional.ofNullable(fechaReporteHasta))
                         .queryParamIfPresent("fecha_acontecimiento_desde", Optional.ofNullable(fechaAcontecimientoDesde))
                         .queryParamIfPresent("fecha_acontecimiento_hasta", Optional.ofNullable(fechaAcontecimientoHasta))
-                        // --> CORRECCIÓN: usar "provincia" (antes estaba "latitud")
-                        .queryParamIfPresent("provincia", Optional.ofNullable(provincia))
+                        .queryParamIfPresent("provincia", Optional.ofNullable(normalizedProvincia))
                         .build(idColeccion)
                 )
                 .retrieve()
@@ -234,7 +240,4 @@ public class HechoService {
                 .doOnNext(this::actualizarListasLocales)
                 .onErrorReturn(Collections.emptyList());
     }
-
-
-
 }
