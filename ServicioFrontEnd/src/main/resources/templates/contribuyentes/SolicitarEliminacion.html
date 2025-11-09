@@ -59,16 +59,16 @@
                         <h3 class="reason-title">Descripción detallada del motivo *</h3>
 
                         <div class="reason-description">
-                            <label for="deletion-details">Explica detalladamente por qué el hecho debe ser eliminado (Mínimo 500 caracteres)</label>
+                            <label for="deletion-details">Explica detalladamente por qué el hecho debe ser eliminado (Mínimo 500, Máximo 1000 caracteres)</label>
                             <textarea id="deletion-details"
                                       th:field="*{descripcion}"
                                       placeholder="El hecho debe eliminarse porque..."
-                                      rows="8"></textarea>
-                            <div th:if="${#fields.hasErrors('descripcion')}" class="error-message">
-                                <span th:errors="*{descripcion}">Error en la descripción</span>
-                            </div>
+                                      rows="8"
+                                      maxlength="1000"></textarea> <div th:if="${#fields.hasErrors('descripcion')}" class="error-message">
+                            <span th:errors="*{descripcion}">Error en la descripción</span>
+                        </div>
                             <small class="help-text">
-                                Debe proporcionar al menos <strong>500 caracteres</strong> de justificación.
+                                Debe proporcionar entre <strong>500 y 1000 caracteres</strong> de justificación.
                             </small>
                         </div>
                     </div>
@@ -92,11 +92,22 @@
     document.addEventListener('DOMContentLoaded', function() {
         const form = document.querySelector('.deletion-form');
         const textarea = document.getElementById('deletion-details');
+        const MIN_CHARS = 500;
+        const MAX_CHARS = 1000; // Constante agregada
 
         form.addEventListener('submit', function(e) {
-            if (textarea.value.trim().length < 500) {
+            const currentLength = textarea.value.trim().length;
+
+            if (currentLength < MIN_CHARS) {
                 e.preventDefault();
-                alert('La descripción debe contener al menos 500 caracteres.');
+                alert(`La descripción debe contener al menos ${MIN_CHARS} caracteres.`);
+                textarea.focus();
+                return;
+            }
+            // VALIDACIÓN MÁXIMA AÑADIDA
+            if (currentLength > MAX_CHARS) {
+                e.preventDefault();
+                alert(`La descripción no puede exceder los ${MAX_CHARS} caracteres.`);
                 textarea.focus();
                 return;
             }
@@ -106,21 +117,29 @@
             }
         });
 
-        // Contador de caracteres en tiempo real
+        // Contador de caracteres en tiempo real (ajustado para el máximo)
         const charCounter = document.createElement('div');
         charCounter.className = 'char-counter';
         charCounter.style.marginTop = '5px';
         charCounter.style.fontSize = '0.85rem';
         charCounter.style.color = '#666';
-        textarea.parentNode.insertBefore(charCounter, textarea.nextSibling);
+
+        // Insertar contador después del texto de ayuda si existe, sino después del textarea
+        const helpTextElement = document.querySelector('.help-text');
+        if (helpTextElement) {
+            helpTextElement.parentNode.insertBefore(charCounter, helpTextElement.nextSibling);
+        } else {
+            textarea.parentNode.insertBefore(charCounter, textarea.nextSibling);
+        }
 
         function updateCharCounter() {
             const count = textarea.value.length;
-            charCounter.textContent = `${count}/500 caracteres`;
-            if (count < 500) {
-                charCounter.style.color = '#e74c3c';
+            charCounter.textContent = `${count}/${MAX_CHARS} caracteres`;
+
+            if (count < MIN_CHARS || count > MAX_CHARS) {
+                charCounter.style.color = '#e74c3c'; // Rojo si está fuera del rango
             } else {
-                charCounter.style.color = '#27ae60';
+                charCounter.style.color = '#27ae60'; // Verde si está dentro del rango
             }
         }
 

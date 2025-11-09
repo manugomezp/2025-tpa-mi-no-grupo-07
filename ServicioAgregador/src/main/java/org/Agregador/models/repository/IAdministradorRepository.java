@@ -12,7 +12,7 @@ public interface IAdministradorRepository extends JpaRepository<Administrador, L
     // Buscar por usuario asociado
     Optional<Administrador> findByUsuarioId(Long idUsuario);
 
-    // Buscar un administrador al azar (query nativa, depende de la BD)
-    @Query(value = "SELECT * FROM Administrador ORDER BY RANDOM() LIMIT 1", nativeQuery = true)
+    // Buscar un administrador al azar (MySQL)
+    @Query(value = "SELECT * FROM Administrador ORDER BY RAND() LIMIT 1", nativeQuery = true)
     Optional<Administrador> findAlAzar();
 }

@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.logging.Logger;
 
 
 @RestController
@@ -75,6 +76,7 @@ public class AgregadorControllerPublico {
     @PostMapping("/solicitud")
     public void crearSolicitud(@RequestBody SolicitudInputDTO solicitudInputDTO){
         iaServiceSolicitudEliminacion.recibirSolicitud(solicitudInputDTO);
+
     }
 
     @GetMapping("/hechos/{id}")

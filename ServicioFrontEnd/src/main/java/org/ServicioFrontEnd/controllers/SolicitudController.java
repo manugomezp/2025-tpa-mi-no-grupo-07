@@ -1,11 +1,13 @@
 package org.ServicioFrontEnd.controllers;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.ServicioFrontEnd.dto.DomainDTO.HechoDTO;
 
 import org.ServicioFrontEnd.dto.DomainDTO.SolicitudEliminacionDTO;
 import org.ServicioFrontEnd.services.HechoService;
+import org.ServicioFrontEnd.services.SolicitudEliminacionService;
 import org.springframework.security.access.prepost.PreAuthorize;
 
 import org.springframework.stereotype.Controller;
@@ -16,13 +18,17 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import reactor.core.publisher.Mono;
 
 
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.Authentication; // Necesaria para el tipo de objeto
+
 @Controller
 @RequestMapping("/solicitudes")
 @RequiredArgsConstructor
 public class SolicitudController {
 
     private final HechoService hechoService;
-    // private final SolicitudService solicitudService;
+    private final SolicitudEliminacionService solicitudEliminacionService;
+
 
     // --- Contribuyente ---
 
@@ -60,7 +66,7 @@ public class SolicitudController {
             @PathVariable("id") Long hechoId,
             @Valid @ModelAttribute("solicitudForm") SolicitudEliminacionDTO solicitudForm,
             BindingResult result,
-            RedirectAttributes redirectAttributes) { // Se eliminó Authentication del método
+            RedirectAttributes redirectAttributes) {
 
         // 1. Manejo de Errores de Validación (Size min 500, NotBlank)
         if (result.hasErrors()) {
@@ -71,21 +77,49 @@ public class SolicitudController {
         }
 
         // 2. Procesar y Guardar la solicitud (Lógica de negocio)
+
+
+
         solicitudForm.setIdHecho(hechoId);
 
-        // TODO setear usuario
-        String nombreUsuario = "USUARIO_PLACEHOLDER";
+        String nombreUsuario = "ANÓNIMO";
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        if (authentication != null && authentication.isAuthenticated() && !(authentication.getPrincipal() instanceof String && authentication.getPrincipal().equals("anonymousUser"))) {
+            // El principal es generalmente el nombre de usuario (String) o un objeto UserDetails
+            nombreUsuario = authentication.getName();
+        }
+
+        //HARDCODEO POR AHORA
+        //String nombreUsuario = "USUARIO_PLACEHOLDER"; // TODO: Obtener del contexto de seguridad
 
         try {
-            // Ejemplo de llamada al servicio: TODO
-            // solicitudService.guardarSolicitud(hechoId, solicitudForm.getDescripcion(), nombreUsuario);
+            // PASO CLAVE: Obtener el HechoDTO para conseguir el título.
+            // Usamos block() porque no podemos usar Mono/Flux en un método @PostMapping simple
+            // que redirige (a menos que usemos WebFlux completamente).
+            HechoDTO hecho = hechoService.obtenerDetalleHecho(hechoId).block();
+
+            if (hecho == null) {
+                redirectAttributes.addFlashAttribute("mensajeError", "Error: Hecho no encontrado.");
+                return "redirect:/hechos/" + hechoId;
+            }
+
+            // AGREGAR EL NOMBRE DEL HECHO
+            solicitudForm.setTituloHecho(hecho.getTitulo());
+
+            // setear usuario
+            solicitudForm.setNombreUsuario(nombreUsuario);
+
+            // Llamada al servicio
+            solicitudEliminacionService.enviarSolicitud(solicitudForm).block(); // Usamos block() para esperar la respuesta
 
             // 3. Éxito
             redirectAttributes.addFlashAttribute("mensajeExito", "Solicitud de eliminación enviada con éxito.");
         } catch (IllegalArgumentException e) {
             redirectAttributes.addFlashAttribute("mensajeError", "Error al procesar la solicitud: " + e.getMessage());
         } catch (Exception e) {
-            redirectAttributes.addFlashAttribute("mensajeError", "Error interno al guardar la solicitud.");
+            // Capturamos cualquier error, incluyendo posibles errores de WebClient/block()
+            redirectAttributes.addFlashAttribute("mensajeError", "Error interno al guardar la solicitud: " + e.getMessage());
         }
 
         // Redirigir al detalle del hecho

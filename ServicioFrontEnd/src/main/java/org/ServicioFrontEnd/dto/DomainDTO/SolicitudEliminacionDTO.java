@@ -12,4 +12,5 @@ public class SolicitudEliminacionDTO {
     String tituloHecho;
     String descripcion;
     String nombreUsuario;
+
 }

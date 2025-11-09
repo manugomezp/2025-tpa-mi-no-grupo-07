@@ -17,13 +17,13 @@ public class GeneradorHandlesColeccion {
         this.coleccionRepository = coleccionRepository;
     }
 
-    @Scheduled(initialDelay = 1000*180, fixedRate = 1000*60*60) //1000 ms = 1 s
+    @Scheduled( fixedRate = 1000*60*60*2) //1000 ms = 1 s
     public void generarHandlesColecciones() {
         List<Coleccion>  colecciones = coleccionRepository.findAll();
         for(Coleccion coleccion : colecciones) {
-            if (coleccion.getHandle().isEmpty()) {
                 coleccion.generarHandle(coleccion.getId());
-            }
+                coleccionRepository.save(coleccion);
         }
+        Logger.getAnonymousLogger().info("Generando Handles");
     }
 }
