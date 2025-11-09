@@ -150,7 +150,7 @@ public class HechoController {
     @GetMapping("/hechos-en-mapa")
     public String showHechosEnMapa(
             @RequestParam(required = false) String categoria,
-            @RequestParam(required = false) String fuente,
+            // @RequestParam(required = false) String fuente,
             @RequestParam(required = false) String fechaAcontecimientoDesde,
             @RequestParam(required = false) String fechaAcontecimientoHasta,
             Model model) {
@@ -161,7 +161,7 @@ public class HechoController {
                 fechaAcontecimientoDesde,
                 fechaAcontecimientoHasta,
                 null, // Sin provincia
-                fuente
+                null
         );
 
         List<HechoDTO> hechos = hechosMono.onErrorReturn(Collections.emptyList()).block();

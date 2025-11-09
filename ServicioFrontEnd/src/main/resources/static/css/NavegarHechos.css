@@ -157,6 +157,14 @@ header {
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
 }
 
+.filters-action-group-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
 .search-box {
     grid-row: 1;
     grid-column: 1 / -1; /* Ocupa todo el ancho */
@@ -225,15 +233,7 @@ header {
 }
 
 /* Grupo de botones de acción CENTRADO */
-.filters-action-group-center {
-    grid-row: 3;
-    grid-column: 1 / -1;
-    display: flex;
-    justify-content: center; /* CENTRADO HORIZONTAL */
-    align-items: center;
-    gap: 15px;
-    margin-top: 10px;
-}
+
 
 .clear-filters-btn {
     padding: 12px 25px;
@@ -579,9 +579,14 @@ footer {
     }
 
     .filters-action-group-center {
-        flex-direction: column; /* Botones apilados en móvil */
-        gap: 10px;
-    }
+    grid-row: 3;
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center; /* CENTRADO HORIZONTAL */
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;
+}
 
     .clear-filters-btn, .view-map-btn {
         width: 100%;
