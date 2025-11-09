@@ -19,6 +19,7 @@
     <link rel="stylesheet" th:href="@{/css/InfoLegalPrivacidad.css}">
     <link rel="stylesheet" th:href="@{/css/HechoDetallado.css}">
     <link rel="stylesheet" th:href="@{/css/SubirHecho.css}">
+    <link rel="stylesheet" th:href="@{/css/SolicitarEliminacion.css}">
 
     <!-- Incluir recursos adicionales sólo si se provee el fragmento 'recursos' -->
     <!-- <th:block th:if="${recursos != null}" th:replace="${recursos}"/> -->
@@ -51,7 +52,6 @@
             <!-- Usuarios autenticados con rol ADMIN -->
             <div sec:authorize="hasRole('ADMIN')">
                 <div class="user-profile-header" onclick="location.href='/admin/perfil'" style="cursor:pointer;">
-                    <!-- ejemplo de RUTA COMO CORRESPONDE CON THYMELEAF FUNCIONANDO -->
                     <span sec:authorize="hasRole('ADMIN')">Administrador</span>
                 </div>
                 <button class="logout-btn" onclick="location.href='/logout'">

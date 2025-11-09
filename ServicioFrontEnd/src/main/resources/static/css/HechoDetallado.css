@@ -273,6 +273,20 @@
 }
 
 /* Botones específicos para HechoDetallado */
+.action-btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: background 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
 .view-map-btn {
     background: #35327D;
     color: white;
@@ -290,6 +304,18 @@
 .share-btn:hover {
     background: #219653;
 }
+
+/* 🆕 ESTILOS PARA EL BOTÓN SOLICITAR ELIMINACIÓN */
+.delete-request-btn {
+    background: #d9534f; /* Rojo de advertencia */
+    color: white;
+}
+
+.delete-request-btn:hover {
+    background: #c9302c;
+}
+/* ------------------------------------------- */
+
 
 /* Lightbox */
 .lightbox {

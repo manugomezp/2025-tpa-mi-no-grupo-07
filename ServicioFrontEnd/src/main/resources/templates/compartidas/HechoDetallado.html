@@ -40,96 +40,97 @@
                     </div>
 
 
-                        <!-- Descripción -->
-                        <div class="detail-section">
-                            <h3 class="section-title">
-                                <i class="fas fa-align-left"></i> Descripción
-                            </h3>
-                            <div class="description-content">
-                                <p th:text="${hecho.descripcion} ?: 'No hay descripción disponible'">Descripción del hecho...</p>
-                            </div>
+                    <div class="detail-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-align-left"></i> Descripción
+                        </h3>
+                        <div class="description-content">
+                            <p th:text="${hecho.descripcion} ?: 'No hay descripción disponible'">Descripción del hecho...</p>
                         </div>
+                    </div>
 
-                        <!-- Galería Multimedia -->
-                        <div class="detail-section" th:if="${hecho.cmDTO != null && !hecho.cmDTO.isEmpty()}">
-                            <h3 class="section-title">
-                                <i class="fas fa-images"></i> Contenido Multimedia
-                                <span class="media-count" th:text="'(' + ${#lists.size(hecho.cmDTO)} + ')'"></span>
-                            </h3>
-                            <div class="multimedia-gallery">
-                                <div th:each="archivo, stat : ${hecho.cmDTO}" class="gallery-item">
-                                    <!-- Para imágenes (asumiendo que podemos detectar por tipo o extensión) -->
-                                    <div th:if="${archivo.tipo != null && archivo.tipo.startsWith('image')}" class="image-item">
-                                        <img th:src="'/api/archivos/' + ${archivo.id}"
-                                             th:alt="'Imagen ' + ${stat.index + 1}"
-                                             class="gallery-image">
-                                        <div class="gallery-overlay">
-                                            <button class="gallery-btn"
-                                                    th:onclick="'openLightbox(\'' + '/api/archivos/' + ${archivo.id} + '\')'">
-                                                <i class="fas fa-expand"></i>
-                                            </button>
-                                        </div>
-                                    </div>
-
-                                    <!-- Para otros tipos de archivos -->
-                                    <div th:unless="${archivo.tipo != null && archivo.tipo.startsWith('image')}" class="doc-item">
-                                        <i class="fas fa-file"></i>
-                                        <span th:text="${archivo.nombre} ?: 'archivo'">documento</span>
-                                        <a th:href="'/api/archivos/' + ${archivo.id}"
-                                           class="download-btn"
-                                           target="_blank"
-                                           th:download="${archivo.nombre}">
-                                            <i class="fas fa-download"></i> Descargar
-                                        </a>
+                    <div class="detail-section" th:if="${hecho.cmDTO != null && !hecho.cmDTO.isEmpty()}">
+                        <h3 class="section-title">
+                            <i class="fas fa-images"></i> Contenido Multimedia
+                            <span class="media-count" th:text="'(' + ${#lists.size(hecho.cmDTO)} + ')'"></span>
+                        </h3>
+                        <div class="multimedia-gallery">
+                            <div th:each="archivo, stat : ${hecho.cmDTO}" class="gallery-item">
+                                <div th:if="${archivo.tipo != null && archivo.tipo.startsWith('image')}" class="image-item">
+                                    <img th:src="'/api/archivos/' + ${archivo.id}"
+                                         th:alt="'Imagen ' + ${stat.index + 1}"
+                                         class="gallery-image">
+                                    <div class="gallery-overlay">
+                                        <button class="gallery-btn"
+                                                th:onclick="'openLightbox(\'' + '/api/archivos/' + ${archivo.id} + '\')'">
+                                            <i class="fas fa-expand"></i>
+                                        </button>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
 
-                        <!-- Información adicional -->
-                        <div class="detail-section">
-                            <h3 class="section-title">
-                                <i class="fas fa-info-circle"></i> Información adicional
-                            </h3>
-                            <div class="additional-info">
-                                <div class="info-grid">
-                                    <div class="info-item" th:if="${hecho.categoria}">
-                                        <span class="info-label">Categoría:</span>
-                                        <span class="info-value" th:text="${hecho.categoria}">Categoría</span>
-                                    </div>
-                                    <div class="info-item" th:if="${hecho.fechaDelHecho}">
-                                        <span class="info-label">Fecha del hecho:</span>
-                                        <span class="info-value" th:text="${hecho.fechaDelHecho}">Fecha</span>
-                                    </div>
-                                    <div class="info-item" th:if="${hecho.provincia}">
-                                        <span class="info-label">Provincia:</span>
-                                        <span class="info-value" th:text="${hecho.provincia}">Provincia</span>
-                                    </div>
-                                    <div class="info-item" th:if="${hecho.coleccion}">
-                                        <span class="info-label">Colección:</span>
-                                        <span class="info-value" th:text="${hecho.coleccion}">Colección</span>
-                                    </div>
+                                <div th:unless="${archivo.tipo != null && archivo.tipo.startsWith('image')}" class="doc-item">
+                                    <i class="fas fa-file"></i>
+                                    <span th:text="${archivo.nombre} ?: 'archivo'">documento</span>
+                                    <a th:href="'/api/archivos/' + ${archivo.id}"
+                                       class="download-btn"
+                                       target="_blank"
+                                       th:download="${archivo.nombre}">
+                                        <i class="fas fa-download"></i> Descargar
+                                    </a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="fact-detail-actions">
-                        <button class="action-btn view-map-btn"
-                                th:onclick="'location.href=\'/hechos/hechos-en-mapa?hechoId=' + ${hecho.idInterno} + '\''">
-                            <i class="fas fa-map-marked-alt"></i> Ver en Mapa
-                        </button>
-                        <button class="action-btn share-btn" id="shareBtn">
-                            <i class="fas fa-share-alt"></i> Compartir
-                        </button>
+                    <div class="detail-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-info-circle"></i> Información adicional
+                        </h3>
+                        <div class="additional-info">
+                            <div class="info-grid">
+                                <div class="info-item" th:if="${hecho.categoria}">
+                                    <span class="info-label">Categoría:</span>
+                                    <span class="info-value" th:text="${hecho.categoria}">Categoría</span>
+                                </div>
+                                <div class="info-item" th:if="${hecho.fechaDelHecho}">
+                                    <span class="info-label">Fecha del hecho:</span>
+                                    <span class="info-value" th:text="${hecho.fechaDelHecho}">Fecha</span>
+                                </div>
+                                <div class="info-item" th:if="${hecho.provincia}">
+                                    <span class="info-label">Provincia:</span>
+                                    <span class="info-value" th:text="${hecho.provincia}">Provincia</span>
+                                </div>
+                                <div class="info-item" th:if="${hecho.coleccion}">
+                                    <span class="info-label">Colección:</span>
+                                    <span class="info-value" th:text="${hecho.coleccion}">Colección</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
+                </div>
+
+                <div class="fact-detail-actions">
+
+
+
+                    <button class="action-btn view-map-btn"
+                            th:onclick="'location.href=\'/hechos/hechos-en-mapa?hechoId=' + ${hecho.idInterno} + '\''">
+                        <i class="fas fa-map-marked-alt"></i> Ver en Mapa
+                    </button>
+                    <button class="action-btn share-btn" id="shareBtn">
+                        <i class="fas fa-share-alt"></i> Compartir
+                    </button>
+                    <button class="action-btn delete-request-btn"
+                            th:onclick="'location.href=\'/solicitudes/' + ${hecho.idInterno} + '\''">
+                        <i class="fas fa-trash-alt"></i> Solicitar Eliminación
+                    </button>
                 </div>
             </div>
         </div>
     </div>
+    </div>
 </main>
 
-<!-- Lightbox para imágenes -->
 <div class="lightbox" id="imageLightbox">
     <div class="lightbox-content">
         <button class="lightbox-close" onclick="closeLightbox()">
@@ -139,7 +140,6 @@
     </div>
 </div>
 
-<!-- Leaflet para el mapa mini -->
 <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
 <script th:inline="javascript">
@@ -147,6 +147,8 @@
         // Inicializar mapa mini si hay coordenadas
         const latitud = /*[[${hecho.latitud}]]*/ null;
         const longitud = /*[[${hecho.longitud}]]*/ null;
+
+        // ... (El resto del código JavaScript se mantiene igual)
 
         if (latitud && longitud) {
             const map = L.map('miniMap').setView([latitud, longitud], 13);
