@@ -96,12 +96,7 @@
                                         class="clear-filters-btn"
                                         id="clearFiltersBtn"
                                         type="button"
-                                        th:attr="onclick=|
-                                        var url = ${coleccionId} ?
-                                                  ('/hechos/navegar-hechos/' + ${coleccionId} + (${modoNav} ? '?modoNav=' + ${modoNav} : '')) :
-                                                  '/hechos/navegar-hechos';
-                                        window.location.href = url;
-                                    |">
+                                        th:attr="onclick=|window.location.href='${coleccionId != null ? '/hechos/coleccion/' + coleccionId + '?modoNav=IRRESTRICTA' : '/hechos/navegar-hechos'}'|">
                                     <i class="fas fa-redo-alt"></i> Limpiar Filtros
                                 </button>
 
