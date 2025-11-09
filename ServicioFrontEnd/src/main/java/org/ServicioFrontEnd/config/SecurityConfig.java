@@ -64,7 +64,8 @@ public class SecurityConfig {
                             "/**",
                         "/coleccion/**",
                         "/obtener-coleccion/**",
-                        "/hechos-en-mapa"
+                        "/hechos-en-mapa",
+                        "/solicitudes/**"
                 ).permitAll()
                 .anyRequest().authenticated() // el resto requiere estar logueado
                 //.formLogin(AbstractHttpConfigurer::disable) // 🚫 desactiva el formLogin automático

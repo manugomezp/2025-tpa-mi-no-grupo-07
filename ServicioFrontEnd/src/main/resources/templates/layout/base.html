@@ -42,7 +42,7 @@
 
             <!-- Usuarios autenticados con rol CONTRIBUYENTE (usando isUserInRole) -->
             <div sec:authorize="hasRole('CONTRIBUYENTE')">
-                <div class="user-profile-header" onclick="location.href='/perfil'" style="cursor:pointer;">
+                <div class="user-profile-header" style="cursor:pointer;">
                     <span sec:authentication="name">Usuario</span>
                 </div>
                 <button class="logout-btn" onclick="location.href='/logout'">
@@ -51,8 +51,8 @@
             </div>
             <!-- Usuarios autenticados con rol ADMIN -->
             <div sec:authorize="hasRole('ADMIN')">
-                <div class="user-profile-header" onclick="location.href='/admin/perfil'" style="cursor:pointer;">
-                    <span sec:authorize="hasRole('ADMIN')">Administrador</span>
+                <div class="user-profile-header" style="cursor:pointer;">
+                    <span sec:authentication="name">Administrador</span>
                 </div>
                 <button class="logout-btn" onclick="location.href='/logout'">
                     <i class="fas fa-sign-out-alt"></i> Cerrar Sesión

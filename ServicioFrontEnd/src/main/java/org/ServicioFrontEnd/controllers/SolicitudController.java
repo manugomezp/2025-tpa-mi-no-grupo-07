@@ -36,7 +36,7 @@ public class SolicitudController {
      * Muestra el formulario de solicitud de eliminación. Protegido por rol.
      * URL: /solicitudes/{idHecho}
      */
-    @PreAuthorize("hasRole('CONTRIBUYENTE')")
+    //@PreAuthorize("hasRole('CONTRIBUYENTE')")
     @GetMapping("/{idHecho}")
     public Mono<String> visualizarFormularioEliminacion(@PathVariable Long idHecho, Model model) {
 
@@ -60,7 +60,7 @@ public class SolicitudController {
      * Procesa el envío del formulario de solicitud de eliminación. Protegido por rol.
      * URL: /solicitudes/eliminacion/{id}
      */
-    @PreAuthorize("hasRole('CONTRIBUYENTE')")
+    //@PreAuthorize("hasRole('CONTRIBUYENTE')")
     @PostMapping("/eliminacion/{id}")
     public String procesarSolicitudEliminacion(
             @PathVariable("id") Long hechoId,
