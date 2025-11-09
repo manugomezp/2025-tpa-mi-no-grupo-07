@@ -24,6 +24,15 @@ public class SolicitudEliminacionService {
                 .bodyToFlux(SolicitudEliminacionDTO.class)
                 .collectList();
     }
+    public Mono<Void> enviarSolicitud(SolicitudEliminacionDTO solicitud){
+        return solicitudWebClient
+                .post() // Método: POST
+                .uri("/solicitud") // Path: /solicitud
+                .body(Mono.just(solicitud), SolicitudEliminacionDTO.class)
+                .retrieve()
+                .toBodilessEntity()
+                .then();
+    }
 
 
 }

@@ -98,7 +98,7 @@
                                         type="button"
                                         th:attr="onclick=|
                                         var url = ${coleccionId} ?
-                                                  ('/hechos/coleccion/' + ${coleccionId} + (${modoNav} ? '?modoNav=' + ${modoNav} : '')) :
+                                                  ('/hechos/navegar-hechos/' + ${coleccionId} + (${modoNav} ? '?modoNav=' + ${modoNav} : '')) :
                                                   '/hechos/navegar-hechos';
                                         window.location.href = url;
                                     |">

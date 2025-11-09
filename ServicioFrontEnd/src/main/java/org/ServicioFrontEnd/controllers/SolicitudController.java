@@ -3,11 +3,11 @@ package org.ServicioFrontEnd.controllers;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.ServicioFrontEnd.dto.DomainDTO.HechoDTO;
-// Se eliminó la importación de UsuarioDTO
-import org.ServicioFrontEnd.dto.SolicitudEliminacionOutputDTO;
+
+import org.ServicioFrontEnd.dto.DomainDTO.SolicitudEliminacionDTO;
 import org.ServicioFrontEnd.services.HechoService;
 import org.springframework.security.access.prepost.PreAuthorize;
-// Se eliminó la importación de Authentication
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -38,7 +38,7 @@ public class SolicitudController {
 
         return hechoMono.map(hecho -> {
             if (!model.containsAttribute("solicitudForm")) {
-                model.addAttribute("solicitudForm", new SolicitudEliminacionOutputDTO());
+                model.addAttribute("solicitudForm", new SolicitudEliminacionDTO());
             }
 
             model.addAttribute("hecho", hecho);
@@ -58,7 +58,7 @@ public class SolicitudController {
     @PostMapping("/eliminacion/{id}")
     public String procesarSolicitudEliminacion(
             @PathVariable("id") Long hechoId,
-            @Valid @ModelAttribute("solicitudForm") SolicitudEliminacionOutputDTO solicitudForm,
+            @Valid @ModelAttribute("solicitudForm") SolicitudEliminacionDTO solicitudForm,
             BindingResult result,
             RedirectAttributes redirectAttributes) { // Se eliminó Authentication del método
 
@@ -71,7 +71,7 @@ public class SolicitudController {
         }
 
         // 2. Procesar y Guardar la solicitud (Lógica de negocio)
-        solicitudForm.setHechoId(hechoId);
+        solicitudForm.setIdHecho(hechoId);
 
         // TODO setear usuario
         String nombreUsuario = "USUARIO_PLACEHOLDER";
