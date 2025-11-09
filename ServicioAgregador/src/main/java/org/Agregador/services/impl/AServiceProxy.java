@@ -73,6 +73,7 @@ public class AServiceProxy implements IAServiceProxy {
                         .queryParamIfPresent("fecha_acontecimiento_desde", Optional.ofNullable(queryParamsHechoInputDTO.fecha_acontecimiento_desde))
                         .queryParamIfPresent("fecha_acontecimiento_hasta", Optional.ofNullable(queryParamsHechoInputDTO.fecha_acontecimiento_hasta))
                         .queryParamIfPresent("provincia", Optional.ofNullable(queryParamsHechoInputDTO.provincia))
+                        .queryParamIfPresent("fuente", Optional.ofNullable(queryParamsHechoInputDTO.fuente))
                         .build())
                 .retrieve()
                 .bodyToFlux(HechoProxyDTO.class)

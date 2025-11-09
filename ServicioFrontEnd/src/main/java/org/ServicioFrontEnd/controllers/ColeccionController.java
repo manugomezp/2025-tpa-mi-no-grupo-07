@@ -6,6 +6,7 @@ import org.ServicioFrontEnd.dto.DomainDTO.CriterioDTO;
 import org.ServicioFrontEnd.dto.DomainDTO.FuenteDTO;
 import org.ServicioFrontEnd.services.AuxService;
 import org.ServicioFrontEnd.services.ColeccionService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -67,7 +68,7 @@ public class ColeccionController {
     }
 
     @PatchMapping("/editar-coleccion/{id}")
-   // @PreAuthorize("hasRole('ADMIN') and hasAuthority('EDITAR_COLECCION')")
+   @PreAuthorize("hasRole('ADMIN') and hasAuthority('EDITAR_COLECCION')")
     public String editarColeccion(@PathVariable Long id,
                                   @ModelAttribute ColeccionAdminDTO coleccionAdminDTO,
                                   RedirectAttributes redirectAttributes) {

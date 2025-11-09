@@ -8,6 +8,7 @@ import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.models.dtos.output.PageResponse;
 import org.Agregador.models.entities.Coleccion.Categoria;
 import org.Agregador.models.entities.Coleccion.ContenidoMultimedia;
+import org.Agregador.models.entities.Coleccion.Fuente;
 import org.Agregador.models.entities.Coleccion.Hecho;
 
 import org.Agregador.models.entities.Coleccion.Ubicacion;
@@ -90,6 +91,7 @@ public class HechoService implements IHechoService {
                 params.getFecha_acontecimiento_desde(),
                 params.getFecha_acontecimiento_hasta(),
                 params.getProvincia(),
+                params.getFuente(),
                 pageable);
     }
 
@@ -110,6 +112,7 @@ public class HechoService implements IHechoService {
             //NORMALIZAR HECHOS DE PROXY
             hechosProxyPage.getContent().forEach(hecho -> {hecho.setTitulo(normalizador.normalizar(hecho.getTitulo()));});
             hechosProxyPage.getContent().forEach(hecho -> {hecho.getCategoria().setTipo(normalizador.normalizar(hecho.getCategoria().getTipo()));});
+            hechosProxyPage.getContent().forEach(hecho -> {hecho.getFuente().setNombre(normalizador.normalizar(hecho.getFuente().getNombre()));});
 
 
             Page<Hecho> hechosPageBDD = paginarHechos(page, size/2, params);
@@ -239,6 +242,10 @@ public class HechoService implements IHechoService {
         Optional.ofNullable(hecho.getCategoria())
                 .map(Categoria::getTipo)
                 .ifPresent(dto::setCategoria);
+
+        Optional.ofNullable(hecho.getFuente())
+                .map(Fuente::getNombre)
+                .ifPresent(dto::setFuente);
 
         Optional.ofNullable(hecho.getUbicacion())
                 .map(Ubicacion::getLatitud)

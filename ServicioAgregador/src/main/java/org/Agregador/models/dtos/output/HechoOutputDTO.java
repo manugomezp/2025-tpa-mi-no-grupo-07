@@ -14,6 +14,7 @@ public class HechoOutputDTO {
     private String titulo;
     private String descripcion;
     private String provincia;
+    private String fuente;
     private String categoria;
     private Double latitud;
     private Double longitud;

@@ -30,6 +30,7 @@ public class Fuente {
     @Column(name="id_externo")
     private Long idExterno;
 
+    
     public Fuente(TipoFuente tipoFuente, String nombre){
         this.tipoFuente = tipoFuente;
         this.nombre = nombre;

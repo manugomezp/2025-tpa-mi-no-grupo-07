@@ -56,6 +56,7 @@ public interface IHechoRepository extends JpaRepository<Hecho, Long> {
             String fechaAcontecimientoDesde,
             String fechaAcontecimientoHasta,
             String provincia,
+            String fuente,
             Pageable pageable
     );
 

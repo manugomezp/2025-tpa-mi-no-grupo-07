@@ -39,12 +39,14 @@ public class HechoController {
     public Mono<String> navegarHechos(
             @RequestParam(required = false) String categoria,
             @RequestParam(required = false) String provincia,
+            @RequestParam(required = false) String fuenteHecho,
             @RequestParam(required = false) String fechaDelHecho,
             @RequestParam(defaultValue = "0") int page,
             Model model) {
 
         final String cat = (categoria != null && categoria.isBlank()) ? null : categoria;
         final String prov = (provincia != null && provincia.isBlank()) ? null : provincia;
+        final String fuente = (fuenteHecho != null && fuenteHecho.isBlank()) ? null : fuenteHecho;
 
         // 1. Manejo y cálculo del rango de fecha
         String fechaDesde = null;
@@ -67,12 +69,14 @@ public class HechoController {
                         fechaDesde,
                         fechaHasta,
                         prov,
+                        fuente,
                         page, PAGE_SIZE)
                 .map(pageResponse -> {
                     model.addAttribute("page", pageResponse);
                     model.addAttribute("paginaUrl", "/hechos/navegar-hechos");
                     model.addAttribute("categoria", cat);
                     model.addAttribute("provincia", prov);
+                    model.addAttribute("fuente",fuente);
                     model.addAttribute("fechaDelHecho", fechaDelHecho); // Valor original para el input date
                     model.addAttribute("modoNav", null);
                     model.addAttribute("categoriasUnicas", hechoService.getCategoriasGuardadas());
@@ -90,12 +94,14 @@ public class HechoController {
             @RequestParam(defaultValue = "IRRESTRICTA") String modoNav,
             @RequestParam(required = false) String categoria,
             @RequestParam(required = false) String provincia,
+            @RequestParam(required = false) String fuenteHecho,
             @RequestParam(required = false) String fechaDelHecho,
             @RequestParam(defaultValue = "0") int page,
             Model model) {
 
         final String cat = (categoria != null && categoria.isBlank()) ? null : categoria;
         final String prov = (provincia != null && provincia.isBlank()) ? null : provincia;
+        final String fuente = (provincia != null && provincia.isBlank()) ? null : fuenteHecho;
         final String modo = (modoNav != null && modoNav.isBlank()) ? "IRRESTRICTA" : modoNav;
 
         // 1. Manejo y cálculo del rango de fecha
@@ -121,6 +127,7 @@ public class HechoController {
                         fechaDesde,
                         fechaHasta,
                         prov,
+                        fuente,
                         page, PAGE_SIZE)
                 .map(pageResponse -> {
                     model.addAttribute("page", pageResponse);
@@ -129,6 +136,7 @@ public class HechoController {
                     model.addAttribute("modoNav", modo);
                     model.addAttribute("categoria", cat);
                     model.addAttribute("provincia", prov);
+                    model.addAttribute("fuente",fuente);
                     model.addAttribute("fechaDelHecho", fechaDelHecho); // Valor original para el input date
                     model.addAttribute("categoriasUnicas", hechoService.getCategoriasGuardadas());
                     model.addAttribute("provinciasUnicas", hechoService.getProvinciasGuardadas());
@@ -142,6 +150,7 @@ public class HechoController {
     @GetMapping("/hechos-en-mapa")
     public String showHechosEnMapa(
             @RequestParam(required = false) String categoria,
+            @RequestParam(required = false) String fuente,
             @RequestParam(required = false) String fechaAcontecimientoDesde,
             @RequestParam(required = false) String fechaAcontecimientoHasta,
             Model model) {
@@ -151,7 +160,8 @@ public class HechoController {
                 null, null, // Sin fecha de reporte
                 fechaAcontecimientoDesde,
                 fechaAcontecimientoHasta,
-                null // Sin provincia
+                null, // Sin provincia
+                fuente
         );
 
         List<HechoDTO> hechos = hechosMono.onErrorReturn(Collections.emptyList()).block();
@@ -159,6 +169,7 @@ public class HechoController {
 
         model.addAttribute("categorias", hechoService.getCategoriasGuardadas());
         model.addAttribute("provincias", hechoService.getProvinciasGuardadas());
+        model.addAttribute("fuentes", hechoService.getFuentesGuardadas());
         model.addAttribute("categoriasInfo", Map.of());
 
         return "compartidas/HechosEnMapa";

@@ -12,6 +12,7 @@ public class HechoDTO {
     private String descripcion;
     private String provincia;
     private String categoria;
+    private String fuente;
     private Double latitud;
     private Double longitud;
     private String fechaDelHecho;

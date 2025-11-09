@@ -38,11 +38,12 @@ public class AgregadorControllerPublico {
             @RequestParam(required = false) String fecha_acontecimiento_desde,
             @RequestParam(required = false) String fecha_acontecimiento_hasta,
             @RequestParam(required = false) String provincia,
+            @RequestParam(required = false) String fuente,
             @RequestParam(defaultValue = "0") Integer page,
             @RequestParam(defaultValue = "200") Integer size
     )
     {
-        QueryParamsHechoInputDTO params = new QueryParamsHechoInputDTO(categoria, fecha_reporte_desde, fecha_reporte_hasta, fecha_acontecimiento_desde, fecha_acontecimiento_hasta, provincia);
+        QueryParamsHechoInputDTO params = new QueryParamsHechoInputDTO(categoria, fecha_reporte_desde, fecha_reporte_hasta, fecha_acontecimiento_desde, fecha_acontecimiento_hasta, provincia,fuente);
         return hechoService.FiltrarPorParamsPaginados(params, page, size);
     }
 
@@ -62,10 +63,11 @@ public class AgregadorControllerPublico {
             @RequestParam(required = false) String fecha_acontecimiento_desde,
             @RequestParam(required = false) String fecha_acontecimiento_hasta,
             @RequestParam(required = false) String provincia,
+            @RequestParam(required = false) String fuente,
             @RequestParam(defaultValue = "0") Integer page,
             @RequestParam(defaultValue = "100") Integer size
     ) {
-        QueryParamsHechoInputDTO params = new QueryParamsHechoInputDTO(categoria, fecha_reporte_desde, fecha_reporte_hasta, fecha_acontecimiento_desde, fecha_acontecimiento_hasta, provincia);
+        QueryParamsHechoInputDTO params = new QueryParamsHechoInputDTO(categoria, fecha_reporte_desde, fecha_reporte_hasta, fecha_acontecimiento_desde, fecha_acontecimiento_hasta, provincia, fuente);
 
         if(!Objects.equals(modoNav, "CURADA"))
             return coleccionService.filtrarHechosDeColeccionPaginados(idColeccion, params, page, size);

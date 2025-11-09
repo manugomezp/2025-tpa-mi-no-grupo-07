@@ -21,6 +21,7 @@ public class HechoService {
     private final WebClient estaticoWebClient;
 
     private final Set<String> categoriasGuardadas = Collections.synchronizedSet(new java.util.HashSet<>());
+    private final Set<String> fuentesGuardadas = Collections.synchronizedSet(new java.util.HashSet<>());
 
     @Getter
     private final Set<String> provinciasGuardadas;
@@ -41,11 +42,22 @@ public class HechoService {
                 // 💡 Asegurar que las categorías guardadas estén en MAYÚSCULAS
                 .map(String::toUpperCase)
                 .forEach(categoriasGuardadas::add);
+        
+        hechos.stream()
+                .map(HechoDTO::getFuente)
+                .filter(c -> c != null && !c.isBlank())
+                // 💡 Asegurar que las categorías guardadas estén en MAYÚSCULAS
+                .map(String::toUpperCase)
+                .forEach(fuentesGuardadas::add);
     }
 
     public Set<String> getCategoriasGuardadas() {
         // 💡 Devolver copia de seguridad en el formato guardado (MAYÚSCULAS)
         return Set.copyOf(categoriasGuardadas);
+    }
+    public Set<String> getFuentesGuardadas() {
+        // 💡 Devolver copia de seguridad en el formato guardado (MAYÚSCULAS)
+        return Set.copyOf(fuentesGuardadas);
     }
 
     // Crear hecho - usa DINAMICO (8030)
@@ -94,12 +106,14 @@ public class HechoService {
             String fechaAcontecimientoDesde,
             String fechaAcontecimientoHasta,
             String provincia,
+            String fuente,
             int page,
             int size
     ) {
         // 💡 Normalización a mayúsculas y trim() para los filtros antes del WebClient
         final String normalizedCategoria = (categoria != null) ? categoria.trim().toUpperCase() : null;
         final String normalizedProvincia = (provincia != null) ? provincia.trim().toUpperCase() : null;
+        final String normalizedFuente = (fuente != null) ? fuente.trim().toUpperCase() : null;
 
         return agregadorWebClient
                 .get()
@@ -111,6 +125,7 @@ public class HechoService {
                         .queryParamIfPresent("fecha_acontecimiento_desde", Optional.ofNullable(fechaAcontecimientoDesde))
                         .queryParamIfPresent("fecha_acontecimiento_hasta", Optional.ofNullable(fechaAcontecimientoHasta))
                         .queryParamIfPresent("provincia", Optional.ofNullable(normalizedProvincia))
+                        .queryParamIfPresent("fuente", Optional.ofNullable(normalizedFuente))
                         .queryParam("page", page)
                         .queryParam("size", size)
                         .build()
@@ -134,12 +149,14 @@ public class HechoService {
             String fechaAcontecimientoDesde,
             String fechaAcontecimientoHasta,
             String provincia,
+            String fuente,
             int page,
             int size
     ) {
         // 💡 Normalización a mayúsculas y trim() para los filtros antes del WebClient
         final String normalizedCategoria = (categoria != null) ? categoria.trim().toUpperCase() : null;
         final String normalizedProvincia = (provincia != null) ? provincia.trim().toUpperCase() : null;
+        final String normalizedFuente = (provincia != null) ? fuente.trim().toUpperCase() : null;
         String modoParaBackend = modoNavegacion;
 
         return agregadorWebClient
@@ -153,6 +170,7 @@ public class HechoService {
                         .queryParamIfPresent("fecha_acontecimiento_desde", Optional.ofNullable(fechaAcontecimientoDesde))
                         .queryParamIfPresent("fecha_acontecimiento_hasta", Optional.ofNullable(fechaAcontecimientoHasta))
                         .queryParamIfPresent("provincia", Optional.ofNullable(normalizedProvincia))
+                        .queryParamIfPresent("fuente", Optional.ofNullable(normalizedFuente))
                         .queryParam("page", page)
                         .queryParam("size", size)
                         .build(idColeccion)
@@ -174,7 +192,8 @@ public class HechoService {
             String fechaReporteHasta,
             String fechaAcontecimientoDesde,
             String fechaAcontecimientoHasta,
-            String provincia
+            String provincia,
+            String fuente
     ) {
         final Integer PAGE_NUMBER = 0;
         final Integer PAGE_SIZE = 200;
@@ -182,6 +201,7 @@ public class HechoService {
         // 💡 Normalización a mayúsculas y trim()
         final String normalizedCategoria = (categoria != null) ? categoria.trim().toUpperCase() : null;
         final String normalizedProvincia = (provincia != null) ? provincia.trim().toUpperCase() : null;
+        final String normalizedFuente = (fuente != null) ? fuente.trim().toUpperCase() : null;
 
         return agregadorWebClient
                 .get()
@@ -195,6 +215,7 @@ public class HechoService {
                         .queryParamIfPresent("fecha_acontecimiento_desde", Optional.ofNullable(fechaAcontecimientoDesde))
                         .queryParamIfPresent("fecha_acontecimiento_hasta", Optional.ofNullable(fechaAcontecimientoHasta))
                         .queryParamIfPresent("provincia", Optional.ofNullable(normalizedProvincia))
+                        .queryParamIfPresent("fuente", Optional.ofNullable(normalizedFuente))
                         .build()
                 )
                 .retrieve()

@@ -82,6 +82,19 @@
                                 </div>
                             </div>
 
+                            <div class="filters-compact-group">
+                                <div class="filter-group">
+                                    <label for="fuente-filter">Fuente:</label>
+                                    <select id="fuente-filter" name="fuente" class="filter-select">
+                                        <option value="">Todas</option>
+                                        <option th:each="fuente : ${fuentes}"
+                                                th:value="${fuente}"
+                                                th:text="${fuente}"
+                                                th:selected="${fuente == fuente}"> Fuente
+                                        </option>
+                                    </select>
+                                </div>
+
                             <input th:if="${coleccionId != null}" type="hidden" name="modoNav" th:value="${modoNav}" />
 
                             <input type="hidden" name="page" value="0" />
@@ -160,6 +173,10 @@
                                 <span class="coord-info" th:if="${hecho.latitud != null && hecho.longitud != null}">
                                     (<span th:text="${hecho.latitud}"></span>, <span th:text="${hecho.longitud}"></span>)
                                 </span>
+                            </div>
+                            <div class="fact-location" th:if="${hecho.fuente}">
+                                <i class="fas fa-database"></i>
+                                <span th:text="${hecho.fuente}">Fuente</span>
                             </div>
                         </div>
 
