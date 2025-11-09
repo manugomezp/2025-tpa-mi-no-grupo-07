@@ -107,6 +107,11 @@ public class HechoService implements IHechoService {
         }
 
         if(hechosProxyPage != null && !hechosProxyPage.getContent().isEmpty()) {
+            //NORMALIZAR HECHOS DE PROXY
+            hechosProxyPage.getContent().forEach(hecho -> {hecho.setTitulo(normalizador.normalizar(hecho.getTitulo()));});
+            hechosProxyPage.getContent().forEach(hecho -> {hecho.getCategoria().setTipo(normalizador.normalizar(hecho.getCategoria().getTipo()));});
+
+            
             Page<Hecho> hechosPageBDD = paginarHechos(page, size/2, params);
             total = hechosProxyPage.getTotalElements() + hechosPageBDD.getTotalElements();
             int totalPages = (int) Math.ceil((double) total / size);
