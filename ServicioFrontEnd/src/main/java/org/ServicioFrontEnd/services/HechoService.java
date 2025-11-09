@@ -217,7 +217,10 @@ public class HechoService {
             String fechaAcontecimientoHasta,
             String provincia
     ) {
-        // 💡 Normalización a mayúsculas y trim()
+        // 📢 FIX: Definir paginación grande para el mapa
+        final Integer PAGE_NUMBER = 0;
+        final Integer PAGE_SIZE = 200; // Aumentamos el tamaño para asegurarnos de traer todos los hechos.
+
         final String normalizedCategoria = (categoria != null) ? categoria.trim().toUpperCase() : null;
         final String normalizedProvincia = (provincia != null) ? provincia.trim().toUpperCase() : null;
 
@@ -232,11 +235,15 @@ public class HechoService {
                         .queryParamIfPresent("fecha_acontecimiento_desde", Optional.ofNullable(fechaAcontecimientoDesde))
                         .queryParamIfPresent("fecha_acontecimiento_hasta", Optional.ofNullable(fechaAcontecimientoHasta))
                         .queryParamIfPresent("provincia", Optional.ofNullable(normalizedProvincia))
+                        // 📢 FIX: Añadir parámetros de paginación
+                        .queryParam("page", PAGE_NUMBER)
+                        .queryParam("size", PAGE_SIZE)
                         .build(idColeccion)
                 )
                 .retrieve()
-                .bodyToFlux(HechoDTO.class)
-                .collectList()
+                // 📢 FIX CRÍTICO: Esperar PageResponse y luego mapear a Content
+                .bodyToMono(new ParameterizedTypeReference<PageResponse<HechoDTO>>() {})
+                .map(PageResponse::getContent)
                 .doOnNext(this::actualizarListasLocales)
                 .onErrorReturn(Collections.emptyList());
     }
