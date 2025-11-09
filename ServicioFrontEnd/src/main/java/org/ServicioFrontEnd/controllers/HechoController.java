@@ -76,7 +76,7 @@ public class HechoController {
                     model.addAttribute("paginaUrl", "/hechos/navegar-hechos");
                     model.addAttribute("categoria", cat);
                     model.addAttribute("provincia", prov);
-                    model.addAttribute("fuente",fuente);
+                    model.addAttribute("fuentesUnicas",hechoService.getFuentesGuardadas());
                     model.addAttribute("fechaDelHecho", fechaDelHecho); // Valor original para el input date
                     model.addAttribute("modoNav", null);
                     model.addAttribute("categoriasUnicas", hechoService.getCategoriasGuardadas());
@@ -101,7 +101,7 @@ public class HechoController {
 
         final String cat = (categoria != null && categoria.isBlank()) ? null : categoria;
         final String prov = (provincia != null && provincia.isBlank()) ? null : provincia;
-        final String fuente = (provincia != null && provincia.isBlank()) ? null : fuenteHecho;
+        final String fuente = (fuenteHecho != null && fuenteHecho.isBlank()) ? null : fuenteHecho;
         final String modo = (modoNav != null && modoNav.isBlank()) ? "IRRESTRICTA" : modoNav;
 
         // 1. Manejo y cálculo del rango de fecha

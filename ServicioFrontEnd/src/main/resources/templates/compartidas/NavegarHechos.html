@@ -87,7 +87,7 @@
                                     <label for="fuente-filter">Fuente:</label>
                                     <select id="fuente-filter" name="fuente" class="filter-select">
                                         <option value="">Todas</option>
-                                        <option th:each="fuente : ${fuentes}"
+                                        <option th:each="fuente : ${fuentesUnicas}"
                                                 th:value="${fuente}"
                                                 th:text="${fuente}"
                                                 th:selected="${fuente == fuente}"> Fuente
