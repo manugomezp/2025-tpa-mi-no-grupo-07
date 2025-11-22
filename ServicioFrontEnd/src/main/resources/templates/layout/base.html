@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+    th:fragment="html">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -62,7 +63,7 @@
 </header>
 
 <main class="main-container">
-    <div th:replace="~{${contenido} :: contenido}"></div>
+    <div th:replace="~{::contenido}"></div>
 </main>
 
 <footer>

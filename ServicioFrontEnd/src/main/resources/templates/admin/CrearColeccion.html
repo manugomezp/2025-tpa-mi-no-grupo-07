@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{base :: html(~{::title}, ~{::main})}">
+      th:replace="~{layout/base :: html}">
 <head>
     <meta charset="UTF-8">
     <title>Crear Colección - Meta Mapa</title>
-    <style>
+    <!-- <style>
         * {
             margin: 0;
             padding: 0;
@@ -455,7 +455,7 @@
                 gap: 10px;
             }
         }
-    </style>
+    </style> -->
 </head>
 
 <body>
@@ -477,8 +477,8 @@
                 <span th:text="${error}"></span>
             </div>
 
-            <form class="collection-form" th:action="@{/admin/colecciones/crear}" th:object="${coleccion}" method="post" id="collectionForm">
-                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            <form class="collection-form" th:action="@{/coleccion}" th:object="${coleccion}" method="post" id="collectionForm">
+                <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
 
                 <!-- Información Básica -->
                 <div class="form-group">
@@ -488,15 +488,27 @@
 
                     <div class="form-group">
                         <label for="titulo">Título de la Colección <span class="required">(*)</span></label>
-                        <input type="text" id="titulo" th:field="*{coleccion.titulo}"
+                           <input type="text" id="titulo" th:field="*{titulo}"
                                placeholder="Ingresa el título de la colección" required maxlength="255">
                     </div>
 
                     <div class="form-group">
                         <label for="descripcion">Descripción <span class="required">(*)</span></label>
-                        <textarea id="descripcion" th:field="*{coleccion.descripcion}"
+                        <textarea id="descripcion" th:field="*{descripcion}"
                                   placeholder="Describe el propósito y contenido de esta colección..."
                                   rows="4" required></textarea>
+                    </div>
+
+                    <!-- Ubicación (opcional) -->
+                    <div class="form-group">
+                        <label for="ubicacion">Ubicación (opcional)</label>
+                        <div style="display:flex;gap:8px;align-items:center;">
+                            <input type="text" id="ubicacion" placeholder="Coordenadas seleccionadas" readonly style="flex:1;" />
+                            <button type="button" id="openMapBtn" class="map-btn">Seleccionar en mapa</button>
+                        </div>
+                        <!-- Hidden fields to submit -->
+                        <input type="hidden" id="latitud" name="latitud" />
+                        <input type="hidden" id="longitud" name="longitud" />
                     </div>
                 </div>
 
@@ -576,10 +588,10 @@
                     <div class="checkbox-group">
                         <div th:each="fuente : ${fuentes}" class="checkbox-item">
                             <input type="checkbox"
-                                   th:id="'fuente_' + ${fuente.id}"
+                                   th:id="'fuente_' + ${fuente.id_interno}"
                                    th:name="fuentesId"
-                                   th:value="${fuente.id}">
-                            <label th:for="'fuente_' + ${fuente.id}" th:text="${fuente.nombre}"></label>
+                                   th:value="${fuente.id_interno}">
+                            <label th:for="'fuente_' + ${fuente.id_interno}" th:text="${fuente.nombre}"></label>
                         </div>
                     </div>
                 </div>
@@ -618,9 +630,10 @@
     </div>
 </main>
 
-<!-- Leaflet JS -->
-<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-<script th:inline="javascript">
+    <!-- Leaflet CSS + JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script>
     document.addEventListener('DOMContentLoaded', function() {
         let map, marker;
         let selectedLat = null;
@@ -633,27 +646,40 @@
         const confirmLocationBtn = document.getElementById('confirmLocationBtn');
         const selectedCoords = document.getElementById('selectedCoords');
 
-        // Open modal
-        openMapBtn.addEventListener('click', function() {
-            mapModal.style.display = 'flex';
-            initMap();
-        });
+        // Open modal (guardado por si el botón no existe)
+        if (openMapBtn) {
+            openMapBtn.addEventListener('click', function() {
+                if (mapModal) {
+                    mapModal.style.display = 'flex';
+                }
+                initMap();
+            });
+        }
 
         // Close modal
-        closeMapModal.addEventListener('click', function() {
-            mapModal.style.display = 'none';
-        });
+        if (closeMapModal) {
+            closeMapModal.addEventListener('click', function() {
+                if (mapModal) mapModal.style.display = 'none';
+            });
+        }
 
         // Confirm location
-        confirmLocationBtn.addEventListener('click', function() {
-            if (selectedLat && selectedLng) {
-                document.getElementById('latitud').value = selectedLat;
-                document.getElementById('longitud').value = selectedLng;
-                mapModal.style.display = 'none';
-            } else {
-                alert('Por favor, selecciona una ubicación en el mapa');
-            }
-        });
+        if (confirmLocationBtn) {
+            confirmLocationBtn.addEventListener('click', function() {
+                if (selectedLat && selectedLng) {
+                    const latField = document.getElementById('latitud');
+                    const lngField = document.getElementById('longitud');
+                    const ubicacionField = document.getElementById('ubicacion');
+                    if (latField) latField.value = selectedLat;
+                    if (lngField) lngField.value = selectedLng;
+                    if (ubicacionField) ubicacionField.value = selectedLat + ', ' + selectedLng;
+                    if (selectedCoords) selectedCoords.textContent = selectedLat + ', ' + selectedLng;
+                    if (mapModal) mapModal.style.display = 'none';
+                } else {
+                    alert('Por favor, selecciona una ubicación en el mapa');
+                }
+            });
+        }
 
         // Initialize map
         function initMap() {
@@ -681,7 +707,7 @@
                     .bindPopup('Ubicación seleccionada')
                     .openPopup();
 
-                selectedCoords.textContent = `${selectedLat}, ${selectedLng}`;
+                if (selectedCoords) selectedCoords.textContent = selectedLat + ', ' + selectedLng;
             });
 
             // Try to use current location
@@ -703,23 +729,27 @@
 
         // Close modal when clicking outside
         window.addEventListener('click', function(e) {
-            if (e.target === mapModal) {
+            if (e.target === mapModal && mapModal) {
                 mapModal.style.display = 'none';
             }
         });
 
         // Form validation
         const form = document.getElementById('collectionForm');
-        form.addEventListener('submit', function(e) {
-            const titulo = document.getElementById('titulo').value;
-            const descripcion = document.getElementById('descripcion').value;
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                const tituloEl = document.getElementById('titulo');
+                const descripcionEl = document.getElementById('descripcion');
+                const titulo = tituloEl ? tituloEl.value : '';
+                const descripcion = descripcionEl ? descripcionEl.value : '';
 
-            if (!titulo || !descripcion) {
-                e.preventDefault();
-                alert('Por favor, completa los campos obligatorios: Título y Descripción');
-                return false;
-            }
-        });
+                if (!titulo || !descripcion) {
+                    e.preventDefault();
+                    alert('Por favor, completa los campos obligatorios: Título y Descripción');
+                    return false;
+                }
+            });
+        }
 
         // Radio button selection styling
         const radioItems = document.querySelectorAll('.radio-item');

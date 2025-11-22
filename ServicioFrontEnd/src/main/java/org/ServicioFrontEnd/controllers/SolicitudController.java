@@ -8,6 +8,7 @@ import org.ServicioFrontEnd.dto.DomainDTO.HechoDTO;
 import org.ServicioFrontEnd.dto.DomainDTO.SolicitudEliminacionDTO;
 import org.ServicioFrontEnd.services.HechoService;
 import org.ServicioFrontEnd.services.SolicitudEliminacionService;
+import java.util.List;
 import org.springframework.security.access.prepost.PreAuthorize;
 
 import org.springframework.stereotype.Controller;
@@ -29,14 +30,19 @@ public class SolicitudController {
     private final HechoService hechoService;
     private final SolicitudEliminacionService solicitudEliminacionService;
 
+    
+    @GetMapping
+    public Mono<List<SolicitudEliminacionDTO>> verSolicitudes(Model model) {
+        Mono<List<SolicitudEliminacionDTO>> solicitudes = solicitudEliminacionService.obtenerSolicitudes();
+        return solicitudes;
+    }
 
-    // --- Contribuyente ---
+    @GetMapping("/navegar-solicitudes")
+    public String navegarSolicitudes(Model model) {
 
-    /**
-     * Muestra el formulario de solicitud de eliminación. Protegido por rol.
-     * URL: /solicitudes/{idHecho}
-     */
-    //@PreAuthorize("hasRole('CONTRIBUYENTE')")
+        return "admin/SolicitudesPendientes";
+    }
+
     @GetMapping("/{idHecho}")
     public Mono<String> visualizarFormularioEliminacion(@PathVariable Long idHecho, Model model) {
 

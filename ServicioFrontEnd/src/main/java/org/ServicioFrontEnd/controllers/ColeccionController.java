@@ -6,6 +6,7 @@ import org.ServicioFrontEnd.dto.DomainDTO.CriterioDTO;
 import org.ServicioFrontEnd.dto.DomainDTO.FuenteDTO;
 import org.ServicioFrontEnd.services.AuxService;
 import org.ServicioFrontEnd.services.ColeccionService;
+import org.ServicioFrontEnd.services.FuenteService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -24,16 +25,33 @@ import java.util.List;
 public class ColeccionController {
 
     private final ColeccionService coleccionService;
+    private final FuenteService fuenteService;
     private final AuxService auxService;
 
-    public ColeccionController(ColeccionService coleccionService, AuxService auxService) {
+    public ColeccionController(ColeccionService coleccionService, AuxService auxService, FuenteService fuenteService) {
         this.coleccionService = coleccionService;
+        this.fuenteService = fuenteService;
         this.auxService = auxService;
+    }
+
+    @GetMapping("/nueva")
+    public String nuevaColeccion(Model model) {
+        // Obtener datos dinámicos
+        List<String> consensos = List.of("MAYORIA_SIMPLE", "MULTIPLES_MENCIONES", "MAYORIA_ABSOLUTA");
+        List<FuenteDTO> fuentes = fuenteService.obtenerFuentes().block();
+        // List<CriterioDTO> criterios = auxService.obtenerCriterios().block();
+
+        model.addAttribute("coleccion", new ColeccionAdminDTO());
+        model.addAttribute("consenso", consensos);
+        model.addAttribute("fuentes", fuentes);
+        // model.addAttribute("criterios", criterios);
+
+        return "admin/CrearColeccion";
     }
 
     @PostMapping
    // @PreAuthorize("hasRole('ADMIN') and hasAuthority('CREAR_COLECCION')")
-    public String crearColeccion(@RequestBody ColeccionAdminDTO coleccionAdminDTO, RedirectAttributes redirectAttributes) {
+    public String crearColeccion(@ModelAttribute ColeccionAdminDTO coleccionAdminDTO, RedirectAttributes redirectAttributes) {
         coleccionService.crearColeccion(coleccionAdminDTO).block();
         redirectAttributes.addFlashAttribute("mensaje", "Colección creada exitosamente");
         return "redirect:/colecciones";
@@ -56,7 +74,7 @@ public class ColeccionController {
 
         // Obtener datos dinámicos
         List<String> consensos = List.of("MAYORIA_SIMPLE", "MULTIPLES_MENCIONES", "MAYORIA_ABSOLUTA");
-        List<FuenteDTO> fuentes = auxService.obtenerFuentes().block();
+        List<FuenteDTO> fuentes = fuenteService.obtenerFuentes().block();
         List<CriterioDTO> criterios = auxService.obtenerCriterios().block();
 
         model.addAttribute("coleccion", coleccion);
