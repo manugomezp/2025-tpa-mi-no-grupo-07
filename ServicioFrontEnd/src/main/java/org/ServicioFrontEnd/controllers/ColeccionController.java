@@ -42,7 +42,7 @@ public class ColeccionController {
         // List<CriterioDTO> criterios = auxService.obtenerCriterios().block();
 
         model.addAttribute("coleccion", new ColeccionAdminDTO());
-        model.addAttribute("consenso", consensos);
+        // model.addAttribute("consenso", consensos);
         model.addAttribute("fuentes", fuentes);
         // model.addAttribute("criterios", criterios);
 
