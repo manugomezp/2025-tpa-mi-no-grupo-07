@@ -48,41 +48,41 @@ public class SecurityConfig {
         http
             .csrf(AbstractHttpConfigurer::disable) // desactivamos CSRF por ahora (luego se puede mejorar)
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers(
-                    "/auth/login",   // tu formulario de login
-                    "/auth/register",      // página de registro
-                    "/css/**",        // recursos estáticos
-                    "/js/**",
-                    "/img/**",
-                    "/PaginaPrincipal",
-                    "/",
-                    "/Index",
-                        "/navegar-hechos",
-                        "/obtener-colecciones",
-                        //este es el path de SubirHecho
-                        "/nuevo",
-                            "/**",
-                        "/coleccion/**",
-                        "/obtener-coleccion/**",
-                        "/hechos-en-mapa",
-                        "/solicitudes/**"
-                ).permitAll()
-                .anyRequest().authenticated() // el resto requiere estar logueado
-                //.formLogin(AbstractHttpConfigurer::disable) // 🚫 desactiva el formLogin automático
+            .requestMatchers(
+                "/auth/login",   // tu formulario de login
+                "/auth/register",      // página de registro
+                "/css/**",        // recursos estáticos
+                "/js/**",
+                "/img/**",
+                "/PaginaPrincipal",
+                "/",
+                "/Index",
+                "/navegar-hechos",
+                "/obtener-colecciones",
+                //este es el path de SubirHecho
+                "/nuevo",
+                    "/**",
+                "/coleccion/**",
+                "/obtener-coleccion/**",
+                "/hechos-en-mapa",
+                "/solicitudes/**"
+            ).permitAll()
+            .anyRequest().authenticated() // el resto requiere estar logueado
+            //.formLogin(AbstractHttpConfigurer::disable) // 🚫 desactiva el formLogin automático
             )
             .formLogin(form -> form
-                .loginPage("/auth/login")         // 👈 Página de login (GET)
-                .loginProcessingUrl("/auth/login") // 👈 Endpoint que procesa el POST
-                .defaultSuccessUrl("/PaginaPrincipal", true)
-                .failureUrl("/auth/login?error=true")
-                .permitAll()
+            .loginPage("/auth/login")         // 👈 Página de login (GET)
+            .loginProcessingUrl("/auth/login") // 👈 Endpoint que procesa el POST
+            .defaultSuccessUrl("/PaginaPrincipal", true)
+            .failureUrl("/auth/login?error=true")
+            .permitAll()
             )
-            /*.logout(logout -> logout
-                .logoutUrl("/logout")
-                .logoutSuccessUrl("/login?logout=true")
-                .invalidateHttpSession(true)
-                .deleteCookies("JSESSIONID", "accessToken", "refreshToken")
-            )*/;
+            .logout(logout -> logout
+            .logoutUrl("/logout")
+            .logoutSuccessUrl("/Index")
+            .invalidateHttpSession(true)
+            .deleteCookies("JSESSIONID", "accessToken", "refreshToken")
+            );
 
         http.authenticationProvider(customAuthProvider);
 

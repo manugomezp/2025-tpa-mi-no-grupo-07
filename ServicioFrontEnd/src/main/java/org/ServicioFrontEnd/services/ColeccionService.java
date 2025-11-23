@@ -31,7 +31,7 @@ public class ColeccionService {
     public Mono<Void> crearColeccion(ColeccionAdminDTO coleccionAdminDTO){
         return coleccionWebClient
                 .post()
-                .uri("http://localhost:8001/api/coleccion")
+                .uri("http://localhost:8001/api/admin/coleccion")
                 .bodyValue(coleccionAdminDTO)
                 .retrieve()
                 .bodyToMono(Void.class);

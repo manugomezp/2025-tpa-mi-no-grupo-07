@@ -132,11 +132,15 @@ public class ColeccionService implements IColeccionService {
                 return new CriterioTitulo(normalizador.normalizar(dto.getTitulo()));
             }
             case "UBICACION" -> {
-                Ubicacion ubicacion = new Ubicacion(Double.parseDouble(dto.getLatitud()), Double.parseDouble(dto.getLongitud()), dto.getProvincia());
+                Ubicacion ubicacion = new Ubicacion(Double.parseDouble(dto.getLatitud()), Double.parseDouble(dto.getLongitud()));
                 return new CriterioUbicacion(ubicacion, Integer.parseInt(dto.getDistanciaMaximaEnKm()));
             }
         }
         return null;
+    }
+
+    public List<CriterioPertenencia> obtenerCriteriosDePertenencia(){
+        return criterioDePertenenciaRepository.findAll();
     }
 
     public Coleccion dtoToColeccion(ColeccionInputDTO coleccionInputDTO) {

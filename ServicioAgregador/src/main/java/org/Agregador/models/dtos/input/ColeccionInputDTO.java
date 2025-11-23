@@ -3,17 +3,18 @@ package org.Agregador.models.dtos.input;
 
 
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.util.List;
 
 @Getter
+@NoArgsConstructor
 public class ColeccionInputDTO {
     Long id;
     String titulo;
     String descripcion;
     List<Long> hechosId;
     List<String> criterioDePertenenciaId;
-    String provincia;
     String longitud;
     String latitud;
     String distanciaMaximaEnKm;
@@ -22,7 +23,7 @@ public class ColeccionInputDTO {
     String fecha_fin;
     List<Long> fuentesId;
 
-    public ColeccionInputDTO(String titulo, String descripcion, List<Long> hechosId, List<String> criterioDePertenenciaId, String longitud, String latitud, String distanciaMaximaEnKm, String tipoCategoria, String fecha_inicio, String fecha_fin, List<Long> fuentes, String provincia) {
+    public ColeccionInputDTO(String titulo, String descripcion, List<Long> hechosId, List<String> criterioDePertenenciaId, String longitud, String latitud, String distanciaMaximaEnKm, String tipoCategoria, String fecha_inicio, String fecha_fin, List<Long> fuentesId) {
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.hechosId = hechosId;
@@ -33,8 +34,8 @@ public class ColeccionInputDTO {
         this.tipoCategoria = tipoCategoria;
         this.fecha_inicio = fecha_inicio;
         this.fecha_fin = fecha_fin;
-        this.fuentesId = fuentes;
-        this.provincia = provincia;
+        this.fuentesId = fuentesId;
+        // this.provincia = provincia;
     }
 
     public ColeccionInputDTO(String titulo, String descripcion, List<Long> hechosId, List<String> criterioDePertenenciaId, String longitud, String latitud, String distanciaMaximaEnKm, String tipoCategoria, String fecha_inicio, String fecha_fin) {

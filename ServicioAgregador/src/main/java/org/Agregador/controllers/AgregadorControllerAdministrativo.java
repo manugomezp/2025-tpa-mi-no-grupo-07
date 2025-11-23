@@ -5,7 +5,9 @@ import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
 
 import org.Agregador.models.dtos.output.ColeccionHechosDTO;
 import org.Agregador.models.dtos.output.ColeccionOutputDTO;
+import org.Agregador.models.dtos.output.CriterioDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
+import org.Agregador.models.entities.CriteriosPertenencia.CriterioPertenencia;
 import org.Agregador.services.IAServiceSolicitudEliminacion;
 import org.Agregador.services.IColeccionService;
 import org.Agregador.services.IFuenteService;
@@ -33,7 +35,7 @@ public class AgregadorControllerAdministrativo {
         this.aServiceEstadisticas = aServiceEstadisticas;
     }
 
-    @PostMapping("/api/coleccion")
+    @PostMapping("/api/admin/coleccion")
     public void crearColeccion(@RequestBody ColeccionInputDTO coleccionInputDTO)
     {
          coleccionService.crearColeccion(coleccionInputDTO);
@@ -114,7 +116,22 @@ public class AgregadorControllerAdministrativo {
         serviceSolicitudEliminacion.rechazarSolicitud(Long.valueOf(idSolicitud));
     }
 
+    @GetMapping("/criterio-de-pertenencia")
+    public List<CriterioDTO> obtenerCriteriosDePertenencia(){
+        List<CriterioPertenencia> criterios = coleccionService.obtenerCriteriosDePertenencia();
+        return criterios.stream()
+                .map(this::convertirACriterioDTO)
+                .toList();
+    }
+
+    private CriterioDTO convertirACriterioDTO(CriterioPertenencia criterio) {
+        var criterioDTO = new CriterioDTO();
+        criterioDTO.setId(criterio.getId());
+        criterioDTO.setDescripcion(criterio.getDescripcion());
+        return criterioDTO;
+        
+    }
+    }
 
 
 
-}

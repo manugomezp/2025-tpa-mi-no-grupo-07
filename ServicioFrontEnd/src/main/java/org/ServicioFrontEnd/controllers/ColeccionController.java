@@ -39,12 +39,12 @@ public class ColeccionController {
         // Obtener datos dinámicos
         List<String> consensos = List.of("MAYORIA_SIMPLE", "MULTIPLES_MENCIONES", "MAYORIA_ABSOLUTA");
         List<FuenteDTO> fuentes = fuenteService.obtenerFuentes().block();
-        // List<CriterioDTO> criterios = auxService.obtenerCriterios().block();
+        List<CriterioDTO> criterios = auxService.obtenerCriterios().block();
 
         model.addAttribute("coleccion", new ColeccionAdminDTO());
-        // model.addAttribute("consenso", consensos);
+        model.addAttribute("consenso", consensos);
         model.addAttribute("fuentes", fuentes);
-        // model.addAttribute("criterios", criterios);
+        model.addAttribute("criterios", criterios);
 
         return "admin/CrearColeccion";
     }

@@ -25,7 +25,7 @@ public class AuxService {
     public Mono<List<CriterioDTO>> obtenerCriterios(){
         return auxWebClient
                 .get()
-                .uri("http://localhost:8001/fuentes")
+                .uri("http://localhost:8001/criterio-de-pertenencia")
                 .retrieve()
                 .bodyToFlux(CriterioDTO.class)
                 .collectList();
