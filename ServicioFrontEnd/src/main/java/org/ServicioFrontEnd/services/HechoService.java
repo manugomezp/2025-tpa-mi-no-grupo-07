@@ -64,12 +64,12 @@ public class HechoService {
     public Mono<List<CategoriaDTO>> obtenerCategoriasDesdeBackend() {
         return agregadorWebClient
                 .get()
-                .uri("/hechos/categorias")
+                .uri("/categorias")
                 .retrieve()
                 .bodyToMono(new ParameterizedTypeReference<List<CategoriaDTO>>() {})
                 .onErrorReturn(List.of());
     }
-
+    
     // Crear hecho - usa DINAMICO (8030)
     public Mono<Void> crearHecho(HechoDTO hechoDTO) {
         return dinamicoWebClient

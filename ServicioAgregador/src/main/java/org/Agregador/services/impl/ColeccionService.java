@@ -115,9 +115,8 @@ public class ColeccionService implements IColeccionService {
         }
     }
     @Override
-
     public List<CategoriaDTO> obtenerTodasLasCategorias() {
-        return categoriaRepository.findAllOrdered()
+        return categoriaRepository.findAll()
                 .stream()
                 .map(c -> new CategoriaDTO(c.getId(), c.getTipo()))
                 .toList();

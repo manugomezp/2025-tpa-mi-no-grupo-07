@@ -12,10 +12,6 @@ public interface ICategoriaRepository extends JpaRepository<Categoria, Long> {
         // Buscar por tipo
         Optional<Categoria> findByTipo(String tipo);
 
-        // Verificar existencia por tipo
-        boolean existsByTipo(String tipo);
-        @Query("SELECT c FROM Categoria c ORDER BY c.tipo ASC")
-        List<Categoria> findAllOrdered();
 
         // findAll() ya reemplaza buscarATodos()
         // findById(id).orElse(null) reemplaza buscarID()
