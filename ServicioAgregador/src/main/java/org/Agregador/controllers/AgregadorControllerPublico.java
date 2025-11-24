@@ -86,6 +86,15 @@ public class AgregadorControllerPublico {
         return this.hechoService.mostrarHecho(id);
     }
 
+    @GetMapping("/hechos/top")
+    public List<HechoOutputDTO> obtenerTop3Hechos() {
+        return hechoService.obtenerTop3HechosMasPedidos();
+    }
+
+    @GetMapping("/colecciones/top")
+    public ColeccionOutputDTO obtenerColeccionConMasHechos() {
+        return coleccionService.obtenerColeccionConMasHechos();
+    }
 
 
 }
