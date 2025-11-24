@@ -17,5 +17,6 @@ public class ColeccionAdminDTO {
     String tipoCategoria;
     String fecha_inicio;
     String fecha_fin;
+    String tipo_consenso;
     List<Long> fuentesId;
 }

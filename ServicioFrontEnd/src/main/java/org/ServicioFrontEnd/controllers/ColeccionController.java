@@ -50,11 +50,11 @@ public class ColeccionController {
     }
 
     @PostMapping
-   // @PreAuthorize("hasRole('ADMIN') and hasAuthority('CREAR_COLECCION')")
+   @PreAuthorize("hasRole('ADMIN') and hasAuthority('CREAR_COLECCION')")
     public String crearColeccion(@ModelAttribute ColeccionAdminDTO coleccionAdminDTO, RedirectAttributes redirectAttributes) {
         coleccionService.crearColeccion(coleccionAdminDTO).block();
         redirectAttributes.addFlashAttribute("mensaje", "Colección creada exitosamente");
-        return "redirect:/colecciones";
+        return "compartidas/PaginaPrincipal";
     }
 
 
