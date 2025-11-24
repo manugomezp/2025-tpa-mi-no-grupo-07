@@ -23,6 +23,7 @@ public interface IColeccionService {
      void agregarFuente(Long idCole, Long idInterno);
      void eliminarFuente(Long idCole, Long idInterno);
      ColeccionOutputDTO obtenerColeccion(Long id);
-      List<CriterioPertenencia> obtenerCriteriosDePertenencia();
+     ColeccionOutputDTO obtenerColeccionConMasHechos();
+     List<CriterioPertenencia> obtenerCriteriosDePertenencia();
 
 }

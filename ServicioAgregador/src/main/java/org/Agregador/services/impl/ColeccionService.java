@@ -13,8 +13,10 @@ import org.Agregador.models.entities.Coleccion.*;
 import org.Agregador.models.entities.CriteriosPertenencia.*;
 import org.Agregador.models.repository.*;
 import org.Agregador.services.IColeccionService;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
+import java.awt.print.Pageable;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Collections;
@@ -237,6 +239,19 @@ public class ColeccionService implements IColeccionService {
         List<HechoOutputDTO> contentDTO = paginatedContent.stream().map(this::hechoToDTO).toList();
 
         return new PageResponse<>(contentDTO, page, size, (long) totalElements, totalPages);
+    }
+    @Override
+    public ColeccionOutputDTO obtenerColeccionConMasHechos(){
+        Coleccion coleccionMax = coleccionesRepository
+                .findTopByHechos((Pageable) PageRequest.of(0, 1))
+                .stream()
+                .findFirst()
+                .orElse(null);
+
+        if (coleccionMax == null) {
+            return null; // o lanzar excepción, según tu diseño
+        }
+        return coleccionToDTO(coleccionMax);
     }
 
 
