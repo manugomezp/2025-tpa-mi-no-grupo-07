@@ -588,10 +588,10 @@
                     <div class="checkbox-group">
                         <div th:each="fuente : ${fuentes}" class="checkbox-item">
                             <input type="checkbox"
-                                   th:id="'fuente_' + ${fuente.id}"
+                                   th:id="'fuente_' + ${fuente.id_interno}"
                                    th:name="fuentesId"
-                                   th:value="${fuente.id}">
-                            <label th:for="'fuente_' + ${fuente.id}" th:text="${fuente.nombre}"></label>
+                                   th:value="${fuente.id_interno}">
+                            <label th:for="'fuente_' + ${fuente.id_interno}" th:text="${fuente.nombre}"></label>
                         </div>
                     </div>
                 </div>
