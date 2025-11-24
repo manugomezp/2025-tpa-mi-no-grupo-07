@@ -21,7 +21,7 @@ public class ColeccionInputDTO {
     String tipoCategoria;
     String fecha_inicio;
     String fecha_fin;
-    String tipo_consenso;
+    String tipoConsenso;
     List<Long> fuentesId;
 
     public ColeccionInputDTO(String titulo, String descripcion, List<Long> hechosId, List<Long> criterioDePertenenciaId, String longitud, String latitud, String distanciaMaximaEnKm, String tipoCategoria, String fecha_inicio, String fecha_fin, List<Long> fuentesId) {
