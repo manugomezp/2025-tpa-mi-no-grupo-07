@@ -14,7 +14,7 @@ public class ColeccionInputDTO {
     String titulo;
     String descripcion;
     List<Long> hechosId;
-    List<String> criterioDePertenenciaId;
+    List<Long> criterioDePertenenciaId;
     String longitud;
     String latitud;
     String distanciaMaximaEnKm;
@@ -23,7 +23,7 @@ public class ColeccionInputDTO {
     String fecha_fin;
     List<Long> fuentesId;
 
-    public ColeccionInputDTO(String titulo, String descripcion, List<Long> hechosId, List<String> criterioDePertenenciaId, String longitud, String latitud, String distanciaMaximaEnKm, String tipoCategoria, String fecha_inicio, String fecha_fin, List<Long> fuentesId) {
+    public ColeccionInputDTO(String titulo, String descripcion, List<Long> hechosId, List<Long> criterioDePertenenciaId, String longitud, String latitud, String distanciaMaximaEnKm, String tipoCategoria, String fecha_inicio, String fecha_fin, List<Long> fuentesId) {
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.hechosId = hechosId;
@@ -38,7 +38,7 @@ public class ColeccionInputDTO {
         // this.provincia = provincia;
     }
 
-    public ColeccionInputDTO(String titulo, String descripcion, List<Long> hechosId, List<String> criterioDePertenenciaId, String longitud, String latitud, String distanciaMaximaEnKm, String tipoCategoria, String fecha_inicio, String fecha_fin) {
+    public ColeccionInputDTO(String titulo, String descripcion, List<Long> hechosId, List<Long> criterioDePertenenciaId, String longitud, String latitud, String distanciaMaximaEnKm, String tipoCategoria, String fecha_inicio, String fecha_fin) {
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.hechosId = hechosId;

@@ -75,16 +75,16 @@ public class ColeccionService implements IColeccionService {
         }
         if(coleccionInputDTO.getCriterioDePertenenciaId() != null){
             //Long id = Long.parseLong(coleccionInputDTO.getCriterioDePertenenciaId());
-            List<String> criterios = coleccionInputDTO.getCriterioDePertenenciaId();
-            if(criterios.size()>1) {
+            List<Long> criteriosId = coleccionInputDTO.getCriterioDePertenenciaId();
+            if(criteriosId.size()>1) {
                 CriterioCompuesto compuesto = new CriterioCompuesto();
-                for (String criterio : criterios) {
-                    CriterioPertenencia criterioNuevo = obtenerCriterio(criterio, coleccionInputDTO);
+                for (Long criterioId : criteriosId) {
+                    CriterioPertenencia criterioNuevo = criterioDePertenenciaRepository.findById(criterioId).get();
                     compuesto.addCriterio(criterioNuevo);
                 }
                 coleccion.setCriterioDePertenencia(compuesto);
             }
-            coleccion.setCriterioDePertenencia(obtenerCriterio(criterios.stream().findFirst().stream().toString(), coleccionInputDTO));
+            coleccion.setCriterioDePertenencia(criterioDePertenenciaRepository.findById(criteriosId.get(0)).get());
         }
 
         coleccionesRepository.save(coleccion);
@@ -148,11 +148,11 @@ public class ColeccionService implements IColeccionService {
     public Coleccion dtoToColeccion(ColeccionInputDTO coleccionInputDTO) {
         String titulo = coleccionInputDTO.getTitulo();
         String descrip = coleccionInputDTO.getDescripcion();
-        List<String> criterios = coleccionInputDTO.getCriterioDePertenenciaId().stream().map(criterio -> normalizador.normalizar(criterio)).toList();
-        if(criterios.size()>1) {
+        // List<Long> criterios = coleccionInputDTO.getCriterioDePertenenciaId().stream().map(criterio -> normalizador.normalizar(criterio)).toList();
+        if(coleccionInputDTO.getCriterioDePertenenciaId().size()>1) {
             CriterioCompuesto compuesto = new CriterioCompuesto();
-            for(String criterio: criterios){
-                CriterioPertenencia criterioNuevo = obtenerCriterio(criterio, coleccionInputDTO);
+            for(Long criterioId : coleccionInputDTO.getCriterioDePertenenciaId()) {
+                CriterioPertenencia criterioNuevo = criterioDePertenenciaRepository.findById(criterioId).get();
                 compuesto.addCriterio(criterioNuevo);
             }
             Coleccion coleccion = new Coleccion(titulo, descrip, compuesto);
@@ -160,8 +160,7 @@ public class ColeccionService implements IColeccionService {
          //   coleccion.agregarHechos(hechoRepository.devuelveHechos(coleccionInputDTO.getHechosId()));
             return coleccion;
         }
-        String tipoDeCriterio = coleccionInputDTO.getCriterioDePertenenciaId().get(0);
-        CriterioPertenencia criterio = obtenerCriterio(tipoDeCriterio, coleccionInputDTO);
+        CriterioPertenencia criterio = criterioDePertenenciaRepository.findById(coleccionInputDTO.getCriterioDePertenenciaId().get(0)).get();
 
         Coleccion coleccion = new Coleccion(titulo, descrip, criterio);
        // Long id = coleccionInputDTO.getFuentesId().get(0);
