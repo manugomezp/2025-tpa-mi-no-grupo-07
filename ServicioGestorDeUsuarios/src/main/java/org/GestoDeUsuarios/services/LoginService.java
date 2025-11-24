@@ -41,7 +41,14 @@ public class LoginService {
     }
 
     public String generarAccessToken(String username) {
-        return JwtUtil.generarAccessToken(username);
+
+        Usuario usuario = obtenerUsuarioPorUsername(username);
+
+        return JwtUtil.generarAccessToken(
+            usuario.getNombreDeUsuario(),
+            usuario.getRol().getNombre(),
+            usuario.getPermisos().stream().map(p -> p.toString()).toList()
+        );
     }
 
     public String generarRefreshToken(String username) {

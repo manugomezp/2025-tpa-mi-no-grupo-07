@@ -1,6 +1,7 @@
 package org.GestoDeUsuarios.filters;
 
 
+import io.jsonwebtoken.Claims;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -12,7 +13,10 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
+import java.util.List;
 
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
@@ -25,12 +29,19 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         if (header != null && header.startsWith("Bearer ")) {
             String token = header.substring(7);
             try {
-                String username = JwtUtil.validarToken(token);
-                var auth = new UsernamePasswordAuthenticationToken(
+                // Valida firma/expiracion y obtiene claims
+                Claims claims = JwtUtil.getClaims(token);
+                String username = claims.getSubject();
+
+                UsernamePasswordAuthenticationToken auth =
+                    new UsernamePasswordAuthenticationToken(username, null, Collections.emptyList());
+
+
+                /*var auth = new UsernamePasswordAuthenticationToken(
                         username,
                         null,
                         Collections.singletonList(new SimpleGrantedAuthority("ROLE_USER")) //TODO Deberia ver los roles en BDD o en
-                );
+                );*/
                 SecurityContextHolder.getContext().setAuthentication(auth);
             } catch (Exception e) {
                 response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Token inválido");
@@ -47,6 +58,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     protected boolean shouldNotFilter(HttpServletRequest request) {
         String path = request.getRequestURI();
         // No aplicar el filtro JWT solo a los endpoints públicos de autenticación
-        return path.equals("/api/auth") || path.equals("/api/auth/refresh");
+        return path.equals("/api/auth")
+            || path.equals("/api/auth/refresh")
+            || path.equals("/api/auth/registro");
     }
 }
