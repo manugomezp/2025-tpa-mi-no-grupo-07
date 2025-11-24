@@ -156,7 +156,7 @@ public class ColeccionService implements IColeccionService {
     public Coleccion dtoToColeccion(ColeccionInputDTO coleccionInputDTO) {
         String titulo = coleccionInputDTO.getTitulo();
         String descrip = coleccionInputDTO.getDescripcion();
-        String consensoStr = coleccionInputDTO.getTipo_consenso();
+        String consensoStr = coleccionInputDTO.getTipoConsenso();
         // List<Long> criterios = coleccionInputDTO.getCriterioDePertenenciaId().stream().map(criterio -> normalizador.normalizar(criterio)).toList();
         if(coleccionInputDTO.getCriterioDePertenenciaId().size()>1) {
             CriterioCompuesto compuesto = new CriterioCompuesto();
@@ -171,7 +171,7 @@ public class ColeccionService implements IColeccionService {
         }
         CriterioPertenencia criterio = criterioDePertenenciaRepository.findById(coleccionInputDTO.getCriterioDePertenenciaId().get(0)).get();
 
-        Coleccion coleccion = new Coleccion(titulo, descrip, criterio);
+        Coleccion coleccion = new Coleccion(titulo, descrip, criterio, TipoConsenso.valueOf(consensoStr));
        // Long id = coleccionInputDTO.getFuentesId().get(0);
         coleccion.agregarFuentes(fuenteRepository.findByIdIn(coleccionInputDTO.getFuentesId()));
 

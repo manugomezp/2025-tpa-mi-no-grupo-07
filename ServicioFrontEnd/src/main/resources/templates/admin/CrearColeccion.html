@@ -522,8 +522,8 @@
                     </div>
 
                     <div class="radio-group" id="consensoGroup">
-                        <div class="radio-item" data-value="mayoria_simple">
-                            <input type="radio" id="consenso_simple" name="tipoConsenso" value="mayoria_simple">
+                        <div class="radio-item" data-value="MAYORIA_SIMPLE">
+                            <input type="radio" th:field="*{tipoConsenso}" id="consenso_simple" th:value="'MAYORIA_SIMPLE'">
                             <label for="consenso_simple">
                                 Mayoría Simple
                                 <div class="radio-description">
@@ -532,8 +532,8 @@
                             </label>
                         </div>
 
-                        <div class="radio-item" data-value="mayoria_absoluta">
-                            <input type="radio" id="consenso_absoluta" name="tipoConsenso" value="mayoria_absoluta">
+                        <div class="radio-item" data-value="MAYORIA_ABSOLUTA">
+                            <input type="radio" th:field="*{tipoConsenso}" id="consenso_absoluta" th:value="'MAYORIA_ABSOLUTA'">
                             <label for="consenso_absoluta">
                                 Mayoría Absoluta
                                 <div class="radio-description">
@@ -542,8 +542,8 @@
                             </label>
                         </div>
 
-                        <div class="radio-item" data-value="multiples_menciones">
-                            <input type="radio" id="consenso_menciones" name="tipoConsenso" value="multiples_menciones">
+                        <div class="radio-item" data-value="MULTIPLES_MENCIONES">
+                            <input type="radio" th:field="*{tipoConsenso}" id="consenso_menciones" th:value="'MULTIPLES_MENCIONES'">
                             <label for="consenso_menciones">
                                 Múltiples Menciones
                                 <div class="radio-description">
