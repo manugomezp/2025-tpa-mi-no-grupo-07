@@ -1,6 +1,7 @@
 package org.ServicioFrontEnd.services;
 
 import lombok.Getter;
+import org.ServicioFrontEnd.dto.DomainDTO.CategoriaDTO;
 import org.ServicioFrontEnd.dto.DomainDTO.HechoDTO;
 import org.ServicioFrontEnd.dto.DomainDTO.PageResponse;
 import org.ServicioFrontEnd.dto.DomainDTO.RutaDTO;
@@ -58,6 +59,15 @@ public class HechoService {
     public Set<String> getFuentesGuardadas() {
         // 💡 Devolver copia de seguridad en el formato guardado (MAYÚSCULAS)
         return Set.copyOf(fuentesGuardadas);
+    }
+
+    public Mono<List<CategoriaDTO>> obtenerCategoriasDesdeBackend() {
+        return agregadorWebClient
+                .get()
+                .uri("/hechos/categorias")
+                .retrieve()
+                .bodyToMono(new ParameterizedTypeReference<List<CategoriaDTO>>() {})
+                .onErrorReturn(List.of());
     }
 
     // Crear hecho - usa DINAMICO (8030)

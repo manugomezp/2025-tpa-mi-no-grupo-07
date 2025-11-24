@@ -3,6 +3,7 @@ package org.Agregador.services;
 
 import org.Agregador.models.dtos.input.ColeccionInputDTO;
 import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
+import org.Agregador.models.dtos.output.CategoriaDTO;
 import org.Agregador.models.dtos.output.ColeccionOutputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.models.dtos.output.PageResponse;
@@ -25,5 +26,6 @@ public interface IColeccionService {
      ColeccionOutputDTO obtenerColeccion(Long id);
      ColeccionOutputDTO obtenerColeccionConMasHechos();
      List<CriterioPertenencia> obtenerCriteriosDePertenencia();
+     List<CategoriaDTO> obtenerTodasLasCategorias();
 
 }

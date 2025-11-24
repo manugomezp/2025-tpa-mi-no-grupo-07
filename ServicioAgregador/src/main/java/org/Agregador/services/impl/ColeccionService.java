@@ -6,6 +6,7 @@ import org.Agregador.helpers.NormalizadorStrings;
 import org.Agregador.models.dtos.ContenidoMultimediaDTO;
 import org.Agregador.models.dtos.input.ColeccionInputDTO;
 import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
+import org.Agregador.models.dtos.output.CategoriaDTO;
 import org.Agregador.models.dtos.output.ColeccionOutputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.models.dtos.output.PageResponse;
@@ -112,6 +113,14 @@ public class ColeccionService implements IColeccionService {
         catch(Exception e){
             System.out.println("El id proporcionado no está asociado a ninguna fuente o coleccion." + e.getMessage());
         }
+    }
+    @Override
+
+    public List<CategoriaDTO> obtenerTodasLasCategorias() {
+        return categoriaRepository.findAllOrdered()
+                .stream()
+                .map(c -> new CategoriaDTO(c.getId(), c.getTipo()))
+                .toList();
     }
 
 
