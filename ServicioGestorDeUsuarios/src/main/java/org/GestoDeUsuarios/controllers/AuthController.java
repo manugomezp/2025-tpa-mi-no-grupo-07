@@ -101,7 +101,7 @@ public class AuthController {
                 return ResponseEntity.badRequest().build();
             }
 
-            String newAccessToken = JwtUtil.generarAccessToken(username);
+            String newAccessToken = loginService.generarAccessToken(username);
             TokenResponse response = new TokenResponse(newAccessToken, request.getRefreshToken());
 
             return ResponseEntity.ok(response);
