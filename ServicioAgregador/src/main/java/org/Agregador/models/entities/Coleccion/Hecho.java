@@ -101,6 +101,7 @@ public class Hecho {
         this.eliminado = false;
         this.tipoConsensos = new HashSet<>();
         this.contenidosMultimedia = new ArrayList<>();
+        this.cantVecesPedidoDetalle = 0;
     }
 
     // CONSTRUCTOR PARA HECHO DINAMICO
@@ -120,6 +121,7 @@ public class Hecho {
         this.contenidosMultimedia = contenidosMultimedia;
         this.fuente = fuente;
         this.usuario = usuario;
+        this.cantVecesPedidoDetalle = 0;
     }
 
     // CONSTRUCTOR PARA HECHO ESTATICO
@@ -137,6 +139,7 @@ public class Hecho {
         this.origen = tipoOrigen;
         this.tipoConsensos = new HashSet<>();
         this.fechaActualizacion = fechaActualizacion;
+        this.cantVecesPedidoDetalle = 0;
       }
 
 
