@@ -204,7 +204,7 @@ public class ColeccionService implements IColeccionService {
 
         List<Hecho> hechos = getHechos(paramsHechoInputDTO, hechosDeColeccion, this.normalizador);
         if (paramsHechoInputDTO.provincia != null)
-            hechos = hechos.stream().filter(h -> !Objects.equals(h.getUbicacion().getProvincia(), paramsHechoInputDTO.provincia)).toList();
+            hechos = hechos.stream().filter(h -> Objects.equals(h.getUbicacion().getProvincia(), paramsHechoInputDTO.provincia)).toList();
 
         // Aplicar paginación manual
         int totalElements = hechos.size();

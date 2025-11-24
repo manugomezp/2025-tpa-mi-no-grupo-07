@@ -75,13 +75,15 @@ public class HechoController {
                 .map(pageResponse -> {
                     model.addAttribute("page", pageResponse);
                     model.addAttribute("paginaUrl", "/hechos/navegar-hechos");
+                    model.addAttribute("modoNav", "IRRESTRICTA");
                     model.addAttribute("categoria", cat);
                     model.addAttribute("provincia", prov);
-                    model.addAttribute("fuentesUnicas",hechoService.getFuentesGuardadas());
+                    model.addAttribute("fuente",fuente);
                     model.addAttribute("fechaDelHecho", fechaDelHecho); // Valor original para el input date
                     model.addAttribute("modoNav", null);
                     model.addAttribute("categoriasUnicas", hechoService.getCategoriasGuardadas());
                     model.addAttribute("provinciasUnicas", hechoService.getProvinciasGuardadas());
+                    model.addAttribute("fuentesUnicas",hechoService.getFuentesGuardadas());
                     return "compartidas/NavegarHechos";
                 });
     }
@@ -141,6 +143,7 @@ public class HechoController {
                     model.addAttribute("fechaDelHecho", fechaDelHecho); // Valor original para el input date
                     model.addAttribute("categoriasUnicas", hechoService.getCategoriasGuardadas());
                     model.addAttribute("provinciasUnicas", hechoService.getProvinciasGuardadas());
+                    model.addAttribute("fuentesUnicas",hechoService.getFuentesGuardadas());
                     return "compartidas/NavegarHechos";
                 });
     }

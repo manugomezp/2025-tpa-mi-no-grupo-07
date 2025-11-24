@@ -129,6 +129,7 @@ public class HechoService {
                 .get()
                 .uri(uriBuilder -> uriBuilder
                         .path("/hechos")
+                        .queryParamIfPresent("modoNav", Optional.ofNullable("IRRESTRICTA"))
                         .queryParamIfPresent("categoria", Optional.ofNullable(normalizedCategoria))
                         .queryParamIfPresent("fecha_reporte_desde", Optional.ofNullable(fechaReporteDesde))
                         .queryParamIfPresent("fecha_reporte_hasta", Optional.ofNullable(fechaReporteHasta))
@@ -166,7 +167,7 @@ public class HechoService {
         // 💡 Normalización a mayúsculas y trim() para los filtros antes del WebClient
         final String normalizedCategoria = (categoria != null) ? categoria.trim().toUpperCase() : null;
         final String normalizedProvincia = (provincia != null) ? provincia.trim().toUpperCase() : null;
-        final String normalizedFuente = (provincia != null) ? fuente.trim().toUpperCase() : null;
+        final String normalizedFuente = (fuente != null) ? fuente.trim().toUpperCase() : null;
         String modoParaBackend = modoNavegacion;
 
         return agregadorWebClient

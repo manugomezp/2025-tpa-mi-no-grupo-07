@@ -82,57 +82,82 @@ public class HechoService implements IHechoService {
     public Page<Hecho> paginarHechos(Integer page, Integer size, QueryParamsHechoInputDTO params ){
         Pageable pageable = PageRequest.of(page, size);
 
-        return  hechoRepository.filtrarPorParametros(
-                params.getCategoria(),
+        String categoria = normalizador.normalizarONull(params.getCategoria());
+        String provincia = normalizador.normalizarONull(params.getProvincia());
+        String fuente = normalizador.normalizarONull(params.getFuente());
+
+        return hechoRepository.filtrarPorParametros(
+                categoria,
                 params.getFecha_reporte_desde(),
                 params.getFecha_reporte_hasta(),
                 params.getFecha_acontecimiento_desde(),
                 params.getFecha_acontecimiento_hasta(),
-                params.getProvincia(),
-                params.getFuente(),
-                pageable);
+                provincia,
+                fuente,
+                pageable
+        );
     }
 
     @Override
     public PageResponse<HechoOutputDTO> FiltrarPorParamsPaginados(QueryParamsHechoInputDTO params, Integer page, Integer size){
-        Long total;
-        PageResponse<Hecho> hechosProxyPage;
+
+        // Normalizar todos los filtros al principio
+        params.setCategoria(normalizador.normalizarONull(params.getCategoria()));
+        params.setProvincia(normalizador.normalizarONull(params.getProvincia()));
+        params.setFuente(normalizador.normalizarONull(params.getFuente()));
+
+        int half = Math.max(1, size / 2);
+
+        PageResponse<Hecho> hechosProxyPage = null;
         try {
-            hechosProxyPage = serviceProxy.obtenerHechosProxy(params, page, size/2)
+            hechosProxyPage = serviceProxy.obtenerHechosProxy(params, page, half)
                     .filter(Objects::nonNull)
                     .block();
         } catch (Exception ex) {
             System.err.println("Error al conectar con el servicio proxy: " + ex.getMessage());
-            hechosProxyPage = null;
         }
 
-        if(hechosProxyPage != null && !hechosProxyPage.getContent().isEmpty()) {
-            //NORMALIZAR HECHOS DE PROXY
-            hechosProxyPage.getContent().forEach(hecho -> {hecho.setTitulo(normalizador.normalizar(hecho.getTitulo()));});
-            hechosProxyPage.getContent().forEach(hecho -> {hecho.getCategoria().setTipo(normalizador.normalizar(hecho.getCategoria().getTipo()));});
-            hechosProxyPage.getContent().forEach(hecho -> {hecho.getFuente().setNombre(normalizador.normalizar(hecho.getFuente().getNombre()));});
+        // Normalizar hechos del proxy (SIN NPE)
+        if (hechosProxyPage != null && hechosProxyPage.getContent() != null) {
+            hechosProxyPage.getContent().forEach(h -> {
+                if (h.getTitulo() != null)
+                    h.setTitulo(normalizador.normalizar(h.getTitulo()));
 
+                if (h.getCategoria() != null && h.getCategoria().getTipo() != null)
+                    h.getCategoria().setTipo(normalizador.normalizar(h.getCategoria().getTipo()));
 
-            Page<Hecho> hechosPageBDD = paginarHechos(page, size/2, params);
-            total = hechosProxyPage.getTotalElements() + hechosPageBDD.getTotalElements();
-            int totalPages = (int) Math.ceil((double) total / size);
-
-            List<HechoOutputDTO> hechosBDDMasProxy = hechosProxyPage.getContent().stream().map(this::hechoToDTO).collect(Collectors.toList());
-            hechosBDDMasProxy.addAll(hechosPageBDD.getContent().stream()
-                    .map(this::hechoToDTO)
-                    .toList());
-            return new PageResponse<>(hechosBDDMasProxy, page, size, total, totalPages);
+                if (h.getFuente() != null && h.getFuente().getNombre() != null)
+                    h.getFuente().setNombre(normalizador.normalizar(h.getFuente().getNombre()));
+            });
         }
-        else {
-            Page<Hecho> hechosPageBDD = paginarHechos(page, size, params);
-            total = hechosPageBDD.getTotalElements();
-            int totalPages = hechosPageBDD.getTotalPages(); // Si es Page de Spring Data
 
-            return new PageResponse<>(hechosPageBDD.getContent().stream()
-                    .map(this::hechoToDTO)
-                    .toList(), page, size, total, totalPages);
-        }
+        // Obtener hechos de base
+        Page<Hecho> hechosPageBDD = paginarHechos(page, half, params);
+
+        // Combinar páginas
+        List<HechoOutputDTO> resultado = new ArrayList<>();
+
+        if (hechosProxyPage != null && hechosProxyPage.getContent() != null)
+            resultado.addAll(
+                    hechosProxyPage.getContent().stream()
+                            .map(this::hechoToDTO)
+                            .toList()
+            );
+
+        resultado.addAll(
+                hechosPageBDD.getContent().stream()
+                        .map(this::hechoToDTO)
+                        .toList()
+        );
+
+        long total = hechosPageBDD.getTotalElements() +
+                (hechosProxyPage != null ? hechosProxyPage.getTotalElements() : 0);
+
+        int totalPages = (int) Math.ceil((double) total / size);
+
+        return new PageResponse<>(resultado, page, size, total, totalPages);
     }
+
 
 
 
