@@ -1,5 +1,6 @@
 package org.ServicioFrontEnd.controllers;
 
+import org.ServicioFrontEnd.dto.DomainDTO.CategoriaDTO;
 import org.ServicioFrontEnd.dto.DomainDTO.HechoDTO;
 import org.ServicioFrontEnd.dto.DomainDTO.PageResponse;
 import org.ServicioFrontEnd.services.HechoService;
@@ -218,11 +219,17 @@ public class HechoController {
         return "compartidas/HechoDetallado";
     }
 
-    // Formulario nuevo hecho
     @GetMapping("/nuevo")
-    public String mostrarFormulario(Model model) {
+    public String mostrarFormularioNuevoHecho(Model model) {
+
         model.addAttribute("hechoDTO", new HechoDTO());
-        model.addAttribute("titulo", "Subir Hecho - Meta Mapa");
+
+        List<CategoriaDTO> categorias = hechoService
+                .obtenerCategoriasDesdeBackend()
+                .block();
+
+        model.addAttribute("categorias", categorias);
+
         return "compartidas/SubirHecho";
     }
 

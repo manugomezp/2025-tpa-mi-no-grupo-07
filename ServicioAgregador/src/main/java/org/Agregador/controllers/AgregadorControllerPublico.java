@@ -2,6 +2,7 @@ package org.Agregador.controllers;
 
 import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
 import org.Agregador.models.dtos.input.SolicitudInputDTO;
+import org.Agregador.models.dtos.output.CategoriaDTO;
 import org.Agregador.models.dtos.output.ColeccionOutputDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
 import org.Agregador.models.dtos.output.PageResponse;
@@ -94,6 +95,12 @@ public class AgregadorControllerPublico {
     @GetMapping("/colecciones/top")
     public ColeccionOutputDTO obtenerColeccionConMasHechos() {
         return coleccionService.obtenerColeccionConMasHechos();
+    }
+
+
+    @GetMapping("/categorias")
+    public List<CategoriaDTO> obtenerCategorias() {
+        return coleccionService.obtenerTodasLasCategorias();
     }
 
 

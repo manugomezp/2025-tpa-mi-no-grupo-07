@@ -52,19 +52,15 @@
 
                     <div class="form-section">
                         <div class="form-group">
-                            <label for="categoria">Categoría <span class="required">(*)</span></label>
-                            <select id="categoria" th:field="*{categoria}" required>
-                                <option value="">Selecciona una categoría</option>
-                                <option value="infraestructura">Infraestructura</option>
-                                <option value="cultura">Cultura y Arte</option>
-                                <option value="transporte">Transporte</option>
-                                <option value="educacion">Educación</option>
-                                <option value="salud">Salud</option>
-                                <option value="medioambiente">Medio Ambiente</option>
-                                <option value="deportes">Deportes</option>
-                                <option value="comercio">Comercio</option>
-                                <option value="seguridad">Seguridad</option>
-                                <option value="eventos">Eventos</option>
+                            <label>Categoría</label>
+                            <select name="categoria" class="form-select" required>
+                                <option value="" disabled selected>Seleccione una categoría</option>
+
+                                <th:block th:each="cat : ${categorias}">
+                                    <option th:value="${cat.tipo}"
+                                            th:text="${cat.tipo}">
+                                    </option>
+                                </th:block>
                             </select>
                             <small class="error-message" th:if="${#fields.hasErrors('categoria')}" th:errors="*{categoria}"></small>
                         </div>
