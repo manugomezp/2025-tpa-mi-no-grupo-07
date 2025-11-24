@@ -7,7 +7,7 @@ import org.Agregador.models.dtos.output.ColeccionHechosDTO;
 import org.Agregador.models.dtos.output.ColeccionOutputDTO;
 import org.Agregador.models.dtos.output.CriterioDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
-import org.Agregador.models.entities.CriteriosPertenencia.CriterioPertenencia;
+import org.Agregador.models.entities.CriteriosPertenencia.*;
 import org.Agregador.services.IAServiceSolicitudEliminacion;
 import org.Agregador.services.IColeccionService;
 import org.Agregador.services.IFuenteService;
@@ -128,6 +128,17 @@ public class AgregadorControllerAdministrativo {
         var criterioDTO = new CriterioDTO();
         criterioDTO.setId(criterio.getId());
         criterioDTO.setDescripcion(criterio.getDescripcion());
+        if(criterio instanceof CriterioFecha criterioTemporal){
+            criterioDTO.setFecha_inicial(criterioTemporal.getFecha_inicial().toString());
+            criterioDTO.setFecha_final(criterioTemporal.getFecha_final().toString());
+        } else if (criterio instanceof CriterioUbicacion criterioGeografico) {
+            criterioDTO.setReferencia_ubicacion(criterioGeografico.getUbicacion().getReferencia());
+        }else if (criterio instanceof CriterioTitulo criterioTitulo) {
+            criterioDTO.setTitulo(criterioTitulo.getTitulo());
+        }else if (criterio instanceof CriterioCategoria criterioCategoria) {
+            criterioDTO.setTipo_categoria(criterioCategoria.getCategoria().getTipo());
+        }
+
         return criterioDTO;
         
     }
