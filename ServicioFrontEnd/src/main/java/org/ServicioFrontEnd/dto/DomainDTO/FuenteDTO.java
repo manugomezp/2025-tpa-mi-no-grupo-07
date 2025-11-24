@@ -4,7 +4,7 @@ import lombok.Data;
 
 @Data
 public class FuenteDTO {
-    String id_interno;
+    Long id;
     String tipo;
     String nombre;
 }
