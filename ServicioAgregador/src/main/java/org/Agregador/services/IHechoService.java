@@ -15,4 +15,5 @@ public interface IHechoService {
     public PageResponse<HechoOutputDTO> FiltrarPorParamsPaginados(QueryParamsHechoInputDTO paramsHechoInputDTO, Integer page, Integer size);
 
     public HechoOutputDTO mostrarHecho(Long id);
+    public List<HechoOutputDTO> obtenerTop3HechosMasPedidos();
 }

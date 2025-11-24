@@ -81,6 +81,9 @@ public class Hecho {
     @JoinColumn(name = "usuario_id")
     private Usuario usuario;
 
+    @Column(name="cantVecesPedidoDetalle")
+    private Integer cantVecesPedidoDetalle;
+
 
     // CONSTRUCTOR PARA HECHO PROXY
     public Hecho(Long idExterno, String titulo, String descripcion, Categoria categoria, Ubicacion ubicacion, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, LocalDateTime fechaActualizacion, Fuente fuente) {
