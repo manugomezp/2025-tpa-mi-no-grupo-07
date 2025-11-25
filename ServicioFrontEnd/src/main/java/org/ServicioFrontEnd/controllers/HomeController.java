@@ -2,6 +2,7 @@ package org.ServicioFrontEnd.controllers;
 
 import lombok.RequiredArgsConstructor;
 import org.ServicioFrontEnd.services.HechoService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 
@@ -27,4 +28,7 @@ public class HomeController {
         // Renderiza templates/compartidas/Index.html
         return "compartidas/InfoLegalPrivacidad";
     }
+
+    
+
 }

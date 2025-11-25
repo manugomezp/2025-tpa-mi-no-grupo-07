@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{base :: html(~{::title}, ~{::main})}">
+      th:replace="~{layout/base :: html}">
 <head>
     <meta charset="UTF-8">
     <title th:text="'Editar ' + ${coleccion.titulo} + ' - Meta Mapa'">Editar Colección - Meta Mapa</title>
@@ -507,8 +507,8 @@
                 <span th:text="${error}"></span>
             </div>
 
-            <form class="collection-form" th:action="@{/admin/colecciones/editar-coleccion/{id}(id=${coleccion.id})}"
-                  th:object="${coleccion}" method="post" id="collectionForm">
+            <form class="collection-form" th:action="@{/coleccion/admin/actualizar/{id}(id=${coleccion.id})}"
+                  th:object="${coleccion}" method="patch" id="collectionForm">
                 <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
                 <input type="hidden" name="_method" value="patch" />
 
@@ -542,9 +542,9 @@
                     </div>
 
                     <div class="radio-group" id="consensoGroup">
-                        <div class="radio-item" data-value="mayoria_simple">
-                            <input type="radio" id="consenso_simple" name="tipoConsenso" value="mayoria_simple"
-                                   th:checked="${coleccion.tipoConsenso == 'mayoria_simple'}">
+                        <div class="radio-item" data-value="MAYORIA_SIMPLE">
+                            <input type="radio" id="consenso_simple" name="tipoConsenso" value="MAYORIA_SIMPLE"
+                                   th:checked="${coleccion.tipoConsenso == 'MAYORIA_SIMPLE'}">
                             <label for="consenso_simple">
                                 Mayoría Simple
                                 <div class="radio-description">
@@ -553,9 +553,9 @@
                             </label>
                         </div>
 
-                        <div class="radio-item" data-value="mayoria_absoluta">
-                            <input type="radio" id="consenso_absoluta" name="tipoConsenso" value="mayoria_absoluta"
-                                   th:checked="${coleccion.tipoConsenso == 'mayoria_absoluta'}">
+                        <div class="radio-item" data-value="MAYORIA_ABSOLUTA">
+                            <input type="radio" id="consenso_absoluta" name="tipoConsenso" value="MAYORIA_ABSOLUTA"
+                                   th:checked="${coleccion.tipoConsenso == 'MAYORIA_ABSOLUTA'}">
                             <label for="consenso_absoluta">
                                 Mayoría Absoluta
                                 <div class="radio-description">
@@ -564,9 +564,9 @@
                             </label>
                         </div>
 
-                        <div class="radio-item" data-value="multiples_menciones">
-                            <input type="radio" id="consenso_menciones" name="tipoConsenso" value="multiples_menciones"
-                                   th:checked="${coleccion.tipoConsenso == 'multiples_menciones'}">
+                        <div class="radio-item" data-value="MULTIPLES_MENCIONES">
+                            <input type="radio" id="consenso_menciones" name="tipoConsenso" value="MULTIPLES_MENCIONES"
+                                   th:checked="${coleccion.tipoConsenso == 'MULTIPLES_MENCIONES'}">
                             <label for="consenso_menciones">
                                 Múltiples Menciones
                                 <div class="radio-description">
@@ -595,7 +595,7 @@
                                    th:name="criterioDePertenenciaId"
                                    th:value="${criterio.id}"
                                    th:checked="${coleccion.criterioDePertenenciaId != null and coleccion.criterioDePertenenciaId.contains(criterio.id)}">
-                            <label th:for="'criterio_' + ${criterio.id}" th:text="${criterio.nombre}"></label>
+                            <label th:for="'criterio_' + ${criterio.id}" th:text="${criterio.descripcion}"></label>
                         </div>
                     </div>
                 </div>

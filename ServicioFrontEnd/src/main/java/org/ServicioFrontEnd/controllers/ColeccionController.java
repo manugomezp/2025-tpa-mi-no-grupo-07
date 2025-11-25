@@ -49,6 +49,22 @@ public class ColeccionController {
         return "admin/CrearColeccion";
     }
 
+    @GetMapping({"/admin/editar/{id}"})
+    @PreAuthorize("hasRole('ADMIN')")
+    public String PanelAdmin(Model model, @PathVariable Long id) {
+        // Obtener datos dinámicos
+        List<String> consensos = List.of("MAYORIA_SIMPLE", "MULTIPLES_MENCIONES", "MAYORIA_ABSOLUTA");
+        List<FuenteDTO> fuentes = fuenteService.obtenerFuentes().block();
+        List<CriterioDTO> criterios = auxService.obtenerCriterios().block();
+        ColeccionAdminDTO coleccion = coleccionService.obtenerColeccion(id).block();
+
+        model.addAttribute("coleccion", coleccion);
+        model.addAttribute("consenso", consensos);
+        model.addAttribute("fuentes", fuentes);
+        model.addAttribute("criterios", criterios);
+        return "admin/EditarColeccion";
+    }
+
     @PostMapping
    @PreAuthorize("hasRole('ADMIN') and hasAuthority('CREAR_COLECCION')")
     public String crearColeccion(@ModelAttribute ColeccionAdminDTO coleccionAdminDTO, RedirectAttributes redirectAttributes) {
@@ -85,8 +101,8 @@ public class ColeccionController {
         return "admin/EditarColeccion";
     }
 
-    @PatchMapping("/editar-coleccion/{id}")
-   @PreAuthorize("hasRole('ADMIN') and hasAuthority('EDITAR_COLECCION')")
+    @PatchMapping("/admin/actualizar/{id}")
+   @PreAuthorize("hasRole('ADMIN')")
     public String editarColeccion(@PathVariable Long id,
                                   @ModelAttribute ColeccionAdminDTO coleccionAdminDTO,
                                   RedirectAttributes redirectAttributes) {
@@ -94,10 +110,10 @@ public class ColeccionController {
             coleccionAdminDTO.setId(id);
             coleccionService.editarColeccion(coleccionAdminDTO).block();
             redirectAttributes.addFlashAttribute("success", "Colección actualizada exitosamente");
-            return "redirect:/visualizador/navegar-colecciones";
+            return "compartidas/NavegarColecciones";
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("error", "Error al actualizar: " + e.getMessage());
-            return "redirect:/admin/colecciones/editar-coleccion/" + id;
+            return "compartidas/NavegarColecciones";
         }
     }
 

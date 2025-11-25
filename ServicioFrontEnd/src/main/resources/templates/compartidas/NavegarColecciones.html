@@ -70,6 +70,11 @@
                                     th:onclick="'location.href=\'/hechos/coleccion/' + ${coleccion.id} + '?modoNav=CURADA\''">
                                 <i class="fas fa-filter"></i> Curada
                             </button>
+
+                            <button class="view-facts-btn curated-btn" sec:authorize="hasRole('ADMIN')"
+                                    th:onclick="'location.href=\'/coleccion/admin/editar/' + ${coleccion.id} + '\''">
+                                <i class="fas fa-filter"></i> Editar Colección
+                            </button>
                         </div>
                     </div>
                 </div>
