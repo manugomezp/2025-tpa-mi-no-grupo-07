@@ -95,25 +95,25 @@
                                     </select>
                                 </div>
 
-                            <input th:if="${coleccionId != null}" type="hidden" name="modoNav" th:value="${modoNav}" />
+                                <input th:if="${coleccionId != null}" type="hidden" name="modoNav" th:value="${modoNav}" />
 
-                            <input type="hidden" name="page" value="0" />
+                                <input type="hidden" name="page" value="0" />
 
-                            <div class="filters-action-group-center">
+                                <div class="filters-action-group-center">
 
-                                <button class="apply-filters-btn btn-primary" id="applyFiltersBtn" type="submit">
-                                    <i class="fas fa-search"></i> Aplicar Filtros
-                                </button>
+                                    <button class="apply-filters-btn btn-primary" id="applyFiltersBtn" type="submit">
+                                        <i class="fas fa-search"></i> Aplicar Filtros
+                                    </button>
 
-                                <button
-                                        class="clear-filters-btn"
-                                        id="clearFiltersBtn"
-                                        type="button"
-                                        th:attr="onclick=|window.location.href='${coleccionId != null ? '/hechos/coleccion/' + coleccionId + '?modoNav=IRRESTRICTA' : '/hechos/navegar-hechos'}'|">
-                                    <i class="fas fa-redo-alt"></i> Limpiar Filtros
-                                </button>
+                                    <button
+                                            class="clear-filters-btn"
+                                            id="clearFiltersBtn"
+                                            type="button"
+                                            th:attr="onclick=|window.location.href='${coleccionId != null ? '/hechos/coleccion/' + coleccionId + '?modoNav=IRRESTRICTA' : '/hechos/navegar-hechos'}'|">
+                                        <i class="fas fa-redo-alt"></i> Limpiar Filtros
+                                    </button>
 
-                            </div>
+                                </div>
                         </form>
                         <div class="filters-action-group-center">
                             <button

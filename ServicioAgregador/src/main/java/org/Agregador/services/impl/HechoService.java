@@ -84,7 +84,7 @@ public class HechoService implements IHechoService {
 
         String categoria = normalizador.normalizarONull(params.getCategoria());
         String provincia = normalizador.normalizarONull(params.getProvincia());
-        String fuente = normalizador.normalizarONull(params.getFuente());
+        String fuente = params.getFuente();
 
         return hechoRepository.filtrarPorParametros(
                 categoria,
@@ -104,7 +104,7 @@ public class HechoService implements IHechoService {
         // Normalizar todos los filtros al principio
         params.setCategoria(normalizador.normalizarONull(params.getCategoria()));
         params.setProvincia(normalizador.normalizarONull(params.getProvincia()));
-        params.setFuente(normalizador.normalizarONull(params.getFuente()));
+        params.setFuente(params.getFuente());
 
         int half = Math.max(1, size / 2);
 
@@ -127,7 +127,7 @@ public class HechoService implements IHechoService {
                     h.getCategoria().setTipo(normalizador.normalizar(h.getCategoria().getTipo()));
 
                 if (h.getFuente() != null && h.getFuente().getNombre() != null)
-                    h.getFuente().setNombre(normalizador.normalizar(h.getFuente().getNombre()));
+                    h.getFuente().setNombre(h.getFuente().getNombre());
             });
         }
 
@@ -250,7 +250,7 @@ public class HechoService implements IHechoService {
         // Normalización igual que tu lógica
         hechos.forEach(h -> h.setTitulo(normalizador.normalizar(h.getTitulo())));
         hechos.forEach(h -> h.getCategoria().setTipo(normalizador.normalizar(h.getCategoria().getTipo())));
-        hechos.forEach(h -> h.getFuente().setNombre(normalizador.normalizar(h.getFuente().getNombre())));
+        hechos.forEach(h -> h.getFuente().setNombre(h.getFuente().getNombre()));
 
         return hechos.stream()
                 .sorted(Comparator.comparingLong(Hecho::getCantVecesPedidoDetalle).reversed())

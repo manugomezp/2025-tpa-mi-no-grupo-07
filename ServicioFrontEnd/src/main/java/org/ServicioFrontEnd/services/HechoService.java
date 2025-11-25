@@ -10,6 +10,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 public class HechoService {
@@ -44,11 +45,13 @@ public class HechoService {
         hechos.stream()
                 .map(HechoDTO::getFuente)
                 .filter(c -> c != null && !c.isBlank())
-                // 💡 Asegurar que las categorías guardadas estén en MAYÚSCULAS
-                .map(String::toUpperCase)
                 .forEach(fuentesGuardadas::add);
-        refreshCategorias();
+//        refreshCategorias();
+//        refreshFuentes();
+    }
+    public void refresh(){
         refreshFuentes();
+        refreshCategorias();
     }
     private void refreshCategorias() {
         List<CategoriaDTO> categoriaDTOS = obtenerCategoriasDesdeBackend().block();
@@ -60,13 +63,19 @@ public class HechoService {
     }
 
     public Set<String> getCategoriasGuardadas() {
-        // 💡 Devolver copia de seguridad en el formato guardado (MAYÚSCULAS)
-        return Set.copyOf(categoriasGuardadas);
+        return categoriasGuardadas.stream()
+                .filter(Objects::nonNull)
+                .filter(s -> !s.isBlank())
+                .collect(Collectors.toSet());
     }
+
     public Set<String> getFuentesGuardadas() {
-        // 💡 Devolver copia de seguridad en el formato guardado (MAYÚSCULAS)
-        return Set.copyOf(fuentesGuardadas);
+        return fuentesGuardadas.stream()
+                .filter(Objects::nonNull)
+                .filter(s -> !s.isBlank())
+                .collect(Collectors.toSet());
     }
+
 
     public Mono<List<CategoriaDTO>> obtenerCategoriasDesdeBackend() {
         return agregadorWebClient
