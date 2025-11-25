@@ -44,7 +44,13 @@ public class AgregadorControllerPublico {
             @RequestParam(defaultValue = "200") Integer size
     )
     {
-        QueryParamsHechoInputDTO params = new QueryParamsHechoInputDTO(categoria, fecha_reporte_desde, fecha_reporte_hasta, fecha_acontecimiento_desde, fecha_acontecimiento_hasta, provincia,fuente);
+        QueryParamsHechoInputDTO params = new QueryParamsHechoInputDTO(categoria,
+         fecha_reporte_desde,
+          fecha_reporte_hasta,
+           fecha_acontecimiento_desde,
+            fecha_acontecimiento_hasta,
+             provincia,
+             fuente);
         return hechoService.FiltrarPorParamsPaginados(params, page, size);
     }
 

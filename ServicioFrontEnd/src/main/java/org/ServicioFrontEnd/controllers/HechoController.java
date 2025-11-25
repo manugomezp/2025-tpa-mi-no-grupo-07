@@ -40,14 +40,14 @@ public class HechoController {
     public Mono<String> navegarHechos(
             @RequestParam(required = false) String categoria,
             @RequestParam(required = false) String provincia,
-            @RequestParam(required = false) String fuenteHecho,
+            @RequestParam(required = false) String fuente,
             @RequestParam(required = false) String fechaDelHecho,
             @RequestParam(defaultValue = "0") int page,
             Model model) {
 
         final String cat = (categoria != null && categoria.isBlank()) ? null : categoria;
         final String prov = (provincia != null && provincia.isBlank()) ? null : provincia;
-        final String fuente = (fuenteHecho != null && fuenteHecho.isBlank()) ? null : fuenteHecho;
+        final String fue = (fuente != null && fuente.isBlank()) ? null : fuente;
 
         // 1. Manejo y cálculo del rango de fecha
         String fechaDesde = null;
@@ -70,7 +70,7 @@ public class HechoController {
                         fechaDesde,
                         fechaHasta,
                         prov,
-                        fuente,
+                        fue,
                         page, PAGE_SIZE)
                 .map(pageResponse -> {
                     model.addAttribute("page", pageResponse);
@@ -78,7 +78,7 @@ public class HechoController {
                    // model.addAttribute("modoNav", "IRRESTRICTA");
                     model.addAttribute("categoria", cat);
                     model.addAttribute("provincia", prov);
-                    model.addAttribute("fuente",fuente);
+                    model.addAttribute("fuente",fue);
                     model.addAttribute("fechaDelHecho", fechaDelHecho); // Valor original para el input date
                     model.addAttribute("modoNav", null);
                     model.addAttribute("categoriasUnicas", hechoService.getCategoriasGuardadas());
