@@ -249,17 +249,9 @@ public class ColeccionService implements IColeccionService {
         return new PageResponse<>(contentDTO, page, size, (long) totalElements, totalPages);
     }
     @Override
-    public ColeccionOutputDTO obtenerColeccionConMasHechos(){
-        Coleccion coleccionMax = coleccionesRepository
-                .findTopByHechos((Pageable) PageRequest.of(0, 1))
-                .stream()
-                .findFirst()
-                .orElse(null);
-
-        if (coleccionMax == null) {
-            return null; // o lanzar excepción, según tu diseño
-        }
-        return coleccionToDTO(coleccionMax);
+    public ColeccionOutputDTO obtenerColeccionConMasHechos() {
+        Coleccion c = coleccionesRepository.findTop1ByOrderByHechosDesc();
+        return c == null ? null : coleccionToDTO(c);
     }
 
 

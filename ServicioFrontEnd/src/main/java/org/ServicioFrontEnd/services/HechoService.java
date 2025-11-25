@@ -1,10 +1,7 @@
 package org.ServicioFrontEnd.services;
 
 import lombok.Getter;
-import org.ServicioFrontEnd.dto.DomainDTO.CategoriaDTO;
-import org.ServicioFrontEnd.dto.DomainDTO.HechoDTO;
-import org.ServicioFrontEnd.dto.DomainDTO.PageResponse;
-import org.ServicioFrontEnd.dto.DomainDTO.RutaDTO;
+import org.ServicioFrontEnd.dto.DomainDTO.*;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
@@ -50,6 +47,16 @@ public class HechoService {
                 // 💡 Asegurar que las categorías guardadas estén en MAYÚSCULAS
                 .map(String::toUpperCase)
                 .forEach(fuentesGuardadas::add);
+        refreshCategorias();
+        refreshFuentes();
+    }
+    private void refreshCategorias() {
+        List<CategoriaDTO> categoriaDTOS = obtenerCategoriasDesdeBackend().block();
+        categoriaDTOS.stream().map(CategoriaDTO::getTipo).forEach(categoriasGuardadas::add);
+    }
+    private void refreshFuentes() {
+        List<FuenteDTO> fuenteDTOS = obtenerFuentesDesdeBackend().block();
+        fuenteDTOS.stream().map(FuenteDTO::getNombre).forEach(fuentesGuardadas::add);
     }
 
     public Set<String> getCategoriasGuardadas() {
@@ -67,6 +74,14 @@ public class HechoService {
                 .uri("/categorias")
                 .retrieve()
                 .bodyToMono(new ParameterizedTypeReference<List<CategoriaDTO>>() {})
+                .onErrorReturn(List.of());
+    }
+    public Mono<List<FuenteDTO>> obtenerFuentesDesdeBackend() {
+        return agregadorWebClient
+                .get()
+                .uri("/fuentes")
+                .retrieve()
+                .bodyToMono(new ParameterizedTypeReference<List<FuenteDTO>>() {})
                 .onErrorReturn(List.of());
     }
     
