@@ -177,33 +177,6 @@ public class AgregadorService implements IAgregadorService {
     }
 
 
-// IMPLEMENTACIÓN DEPRECADA PERO QUEDA COMENTADA POR LAS DUDAS!
-//      public Mono<List<Hecho>> GuardarHechos(List<Hecho> hechos) {
-//        System.out.println("LA CANTIDAD DE HECHOS ES DE " + hechos.size());
-//        return Flux.fromIterable(hechos)
-//                .doOnNext(hechoRepository::guardar)
-//                .then(Mono.just(hechos));
-//      }
-
-
-//    public Mono<List<Hecho>> ActualizarHechos(List<Hecho> hechos) {
-//        return null; //Flux.fromIterable(hechos);
-//        // Agregar id del Dinamico, asi sabemos cual es el hecho editado
-//    }
-
-//    private Mono<Void> GuardarHechos(List<Hecho> hechos) {
-//                System.out.println("LA CANTIDAD DE HECHOS ES DE " + hechos.size());
-//                return Mono.fromRunnable(() -> {
-//                    hechos.forEach(hechoRepository::guardar);
-//                    //List<Coleccion> colecciones = coleccionesRepository.buscarATodos();
-////                  colecciones.forEach(coleccion -> coleccion.agregarHechos(hechos));
-////                  colecciones.forEach(coleccionesRepository::actualizarColeccion);
-//                    hechos.forEach(hecho -> hecho.setProcesado(true));
-//                    hechos.forEach(hechoRepository::actualizar);
-//                })
-//                        .subscribeOn(Schedulers.boundedElastic())
-//            .then();
-//       }
 
     private Mono<Void> GuardarHechos(List<Hecho> hechos) {
         //System.out.println("LA CANTIDAD DE HECHOS ES DE " + hechos.size());
@@ -235,27 +208,7 @@ public class AgregadorService implements IAgregadorService {
     }
 
 
-//      @Override
-//      public Mono<Void> refrescarColecciones() {
-//          return Flux.concat(
-//                          serviceDinamica.obtenerHechosDinamica()
-//                                  .doOnNext(inputs -> System.out.println(">>> Llegaron inputs DINAMICA: " + inputs))
-//                                  .flatMapMany(inputs -> InputsDinamicaToHechos(Mono.just(inputs), TipoOrigen.CARGA_CONTRIBUYENTE)
-//                                          .flatMapMany(Flux::fromIterable)),
-//                          serviceEstatica.obtenerHechosEstatica()
-//                                  .doOnNext(inputs -> System.out.println(">>> Llegaron inputs ESTATICA: " + inputs))
-//                                  .flatMapMany(inputs -> InputsEstaticaToHechos(Mono.just(inputs), TipoOrigen.CARGA_DATASET)
-//                                          .flatMapMany(Flux::fromIterable))
-//                  )
-//                  .collectList()
-//                  .flatMap(this::GuardarHechos)
-//                  .onErrorResume(e -> {
-//                      System.err.println("Error en refrescarColecciones: " + e.getMessage());
-//                      System.out.println(">>> Se capturó un error en refrescarColecciones <<<");
-//                      // Logger del error
-//                      return Mono.empty();
-//                  });
-//      }
+
 
     @Override
     public Mono<Void> refrescarColecciones() {
@@ -286,40 +239,6 @@ public class AgregadorService implements IAgregadorService {
                 });
     }
 
-//        private Mono<List<Hecho>> GuardarHechos(List<Hecho> hechos) {
-//        System.out.println("LA CANTIDAD DE HECHOS ES DE " + hechos.size());
-//        return Mono.fromRunnable(() -> hechos.forEach(hechoRepository::guardar));
-//    }
-//
-//
-//      public Mono<Void> refrescarColecciones() {
-//        return Flux.concat(
-//                        serviceDinamica.obtenerHechosDinamica()
-//                                .doOnNext(inputs -> System.out.println(">>> Llegaron inputs DINAMICA: " + inputs))
-//                                .flatMapMany(inputs -> InputsDinamicaToHechos(Mono.just(inputs), TipoOrigen.CARGA_CONTRIBUYENTE)
-//                                        .flatMapMany(Flux::fromIterable)),
-//                        serviceEstatica.obtenerHechosEstatica()
-//                                .doOnNext(inputs -> System.out.println(">>> Llegaron inputs ESTATICA: " + inputs))
-//                                .flatMapMany(inputs -> InputsEstaticaToHechos(Mono.just(inputs), TipoOrigen.CARGA_DATASET)
-//                                        .flatMapMany(Flux::fromIterable))
-//                )
-//                .collectList()
-//                .flatMap(this::GuardarHechos)
-//                .doOnNext(hechos -> {
-////                  List<Coleccion> colecciones = coleccionesRepository.buscarATodos();
-////                  colecciones.forEach(coleccion -> coleccion.agregarHechos(hechos));
-////                  colecciones.forEach(coleccionesRepository::actualizarColeccion);
-//                  hechos.forEach(hecho -> hecho.setProcesado(true));
-//                  hechos.forEach(hechoRepository::actualizar);
-//                })
-//
-//                .onErrorResume(e -> {
-//                    System.err.println("Error en refrescarColecciones: " + e.getMessage());
-//                  // Logger del error
-//                   return Mono.empty();
-//                })
-//                .then();
-//      }
 
   // El admin acepta la solicitudDeEliminacion que involucra al hecho.
 // Entonces, el FRONTEND envía el json con la info del hecho a eliminar
