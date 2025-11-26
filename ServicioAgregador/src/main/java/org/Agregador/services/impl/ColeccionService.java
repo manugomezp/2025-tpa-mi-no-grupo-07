@@ -124,30 +124,30 @@ public class ColeccionService implements IColeccionService {
 
 
 
-    public CriterioPertenencia obtenerCriterio(String unCriterio, ColeccionInputDTO dto){
-        String criterio = normalizador.normalizar(unCriterio);
-        switch (criterio) {
-            case "FECHA" -> {
-
-                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-                LocalDateTime fin = LocalDateTime.parse(dto.getFecha_fin(), formatter);
-                LocalDateTime inicio = LocalDateTime.parse(dto.getFecha_inicio(), formatter);
-
-                return new CriterioFecha(inicio, fin);
-            }
-            case "CATEGORIA" -> {
-                return new CriterioCategoria(categoriaRepository.findByTipo(normalizador.normalizar(dto.getTipoCategoria())).get());
-            }
-            case "TITULO" -> {
-                return new CriterioTitulo(normalizador.normalizar(dto.getTitulo()));
-            }
-            case "UBICACION" -> {
-                Ubicacion ubicacion = new Ubicacion(Double.parseDouble(dto.getLatitud()), Double.parseDouble(dto.getLongitud()));
-                return new CriterioUbicacion(ubicacion, Integer.parseInt(dto.getDistanciaMaximaEnKm()));
-            }
-        }
-        return null;
-    }
+//    public CriterioPertenencia obtenerCriterio(String unCriterio, ColeccionInputDTO dto){
+//        String criterio = normalizador.normalizar(unCriterio);
+//        switch (criterio) {
+//            case "FECHA" -> {
+//
+//                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+//                LocalDateTime fin = LocalDateTime.parse(dto.getFecha_fin(), formatter);
+//                LocalDateTime inicio = LocalDateTime.parse(dto.getFecha_inicio(), formatter);
+//
+//                return new CriterioFecha(inicio, fin);
+//            }
+//            case "CATEGORIA" -> {
+//                return new CriterioCategoria(categoriaRepository.findByTipo(normalizador.normalizar(dto.getTipoCategoria())).get());
+//            }
+//            case "TITULO" -> {
+//                return new CriterioTitulo(normalizador.normalizar(dto.getTitulo()));
+//            }
+//            case "UBICACION" -> {
+//                Ubicacion ubicacion = new Ubicacion(Double.parseDouble(dto.getLatitud()), Double.parseDouble(dto.getLongitud()));
+//                return new CriterioUbicacion(ubicacion, Integer.parseInt(dto.getDistanciaMaximaEnKm()));
+//            }
+//        }
+//        return null;
+//    }
 
     public List<CriterioPertenencia> obtenerCriteriosDePertenencia(){
         return criterioDePertenenciaRepository.findAll();
@@ -157,6 +157,7 @@ public class ColeccionService implements IColeccionService {
         String titulo = coleccionInputDTO.getTitulo();
         String descrip = coleccionInputDTO.getDescripcion();
         String consensoStr = coleccionInputDTO.getTipoConsenso();
+        CriterioPertenencia criterio;
         // List<Long> criterios = coleccionInputDTO.getCriterioDePertenenciaId().stream().map(criterio -> normalizador.normalizar(criterio)).toList();
         if(coleccionInputDTO.getCriterioDePertenenciaId().size()>1) {
             CriterioCompuesto compuesto = new CriterioCompuesto();
@@ -169,7 +170,8 @@ public class ColeccionService implements IColeccionService {
          //   coleccion.agregarHechos(hechoRepository.devuelveHechos(coleccionInputDTO.getHechosId()));
             return coleccion;
         }
-        CriterioPertenencia criterio = criterioDePertenenciaRepository.findById(coleccionInputDTO.getCriterioDePertenenciaId().get(0)).get();
+
+        criterio = criterioDePertenenciaRepository.findById(coleccionInputDTO.getCriterioDePertenenciaId().get(0)).get();
 
         Coleccion coleccion = new Coleccion(titulo, descrip, criterio, TipoConsenso.valueOf(consensoStr));
        // Long id = coleccionInputDTO.getFuentesId().get(0);

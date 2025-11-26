@@ -31,6 +31,8 @@ public class HechoService implements IHechoService {
     private IHechoHistorialRepository hechoHistorialRepository;
 
     public void crearHecho(CreacionHechoInputDTO creacionHechoInputDTO) {
+        Long idUsuario;
+
         System.out.println(">>> HechoInputDto recibido: " + creacionHechoInputDTO);
         System.out.println(">>> Titulo: " + creacionHechoInputDTO.getTitulo());
         System.out.println(">>> CategoriaId: " + creacionHechoInputDTO.getCategoriaId());
@@ -39,7 +41,10 @@ public class HechoService implements IHechoService {
         String descrp = creacionHechoInputDTO.getDescripcion();
         Ubicacion ubicacion = new Ubicacion(creacionHechoInputDTO.getLatitud(), creacionHechoInputDTO.getLongitud());
         LocalDateTime fecha_del_hecho =creacionHechoInputDTO.getFechaDelHecho();
-        Long idUsuario = creacionHechoInputDTO.getIdUsuario();
+        if(creacionHechoInputDTO.getIdUsuario() == null)
+            idUsuario = 0L;
+        else
+            idUsuario = creacionHechoInputDTO.getIdUsuario();
 
         Categoria categoria = categoriaRepository.findById(creacionHechoInputDTO.getCategoriaId())
                 .orElseThrow(() -> new RuntimeException("Categoría no encontrada"));

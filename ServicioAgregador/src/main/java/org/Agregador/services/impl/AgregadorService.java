@@ -4,6 +4,7 @@ import org.Agregador.models.dtos.ContenidoMultimediaDTO;
 import org.Agregador.models.dtos.input.HechoDinamicoDTO;
 import org.Agregador.models.dtos.input.HechoEstaticoDTO;
 import org.Agregador.models.entities.Coleccion.*;
+import org.Agregador.models.entities.Usuario.Usuario;
 import org.Agregador.models.repository.*;
 
 import org.Agregador.services.IAServiceDinamica;
@@ -114,6 +115,7 @@ public class AgregadorService implements IAgregadorService {
     public Hecho InputDinamicaToHecho(HechoDinamicoDTO dto, TipoOrigen tipoOrigen) {
         Categoria categoria = null;
         Categoria nula;
+        Usuario usuario;
         if(hechoRepository.obtenerIdHechoDinamico(dto.getId()) != null){
             // Si entra acá, significa que el hecho que llega es una nueva versión de uno que YA FUE cargado.
             Long idHechoDinamico = hechoRepository.obtenerIdHechoDinamico(dto.getId());
@@ -155,14 +157,14 @@ public class AgregadorService implements IAgregadorService {
                 .stream()
                 .map(this::mapperContenidoMultimedia)
                 .toList();
+        if(dto.getId_usuario() == null)
+            usuario = null;
+        else
+            usuario = usuarioRepository.findById(dto.getId()).get();
 
         Fuente fuenteDinamica = fuenteRepository.obtenerFuenteDinamica();
-//        if (fuenteDinamica == null) {
-//            fuenteDinamica = new Fuente(TipoFuente.DINAMICA);
-//            fuenteDinamica = fuenteRepository.save(fuenteDinamica);
-//        }
 
-        return new Hecho(dto.getId(), titulo, descr, categoriaRepository.findByTipo(tipoCategoria).get(), ubicacion ,tipoOrigen, fechaDelHecho, fechaDeCarga,  fechaActualizacion,  contenidosMultimedia, fuenteDinamica, usuarioRepository.findById(dto.getId()).get());
+        return new Hecho(dto.getId(), titulo, descr, categoriaRepository.findByTipo(tipoCategoria).get(), ubicacion ,tipoOrigen, fechaDelHecho, fechaDeCarga,  fechaActualizacion,  contenidosMultimedia, fuenteDinamica, usuario);
 
 
     }
