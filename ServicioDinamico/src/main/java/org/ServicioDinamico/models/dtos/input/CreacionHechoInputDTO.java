@@ -9,9 +9,6 @@ import java.util.List;
 @Setter
 @Getter
 public class CreacionHechoInputDTO {
-    
-
-
     private String titulo;
     private String descripcion;
     private Long categoriaId;
@@ -19,8 +16,6 @@ public class CreacionHechoInputDTO {
     private double longitud;
     private List<ContenidoMultimediaDTO> contenidosMultimedia;
     private LocalDateTime fechaDelHecho;
-    private List<String> etiquetas;
-
     private Long idUsuario;
 
 }

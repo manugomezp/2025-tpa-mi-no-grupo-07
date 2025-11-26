@@ -2,6 +2,7 @@ package org.ServicioFrontEnd.controllers;
 
 import org.ServicioFrontEnd.dto.DomainDTO.CategoriaDTO;
 import org.ServicioFrontEnd.dto.DomainDTO.HechoDTO;
+import org.ServicioFrontEnd.dto.DomainDTO.HechoDinamicoDTO;
 import org.ServicioFrontEnd.dto.DomainDTO.PageResponse;
 import org.ServicioFrontEnd.services.HechoService;
 import org.springframework.stereotype.Controller;
@@ -237,7 +238,7 @@ public class HechoController {
     }
 
     @PostMapping
-    public String crearHecho(@ModelAttribute HechoDTO hechoDTO,
+    public String crearHecho(@ModelAttribute HechoDinamicoDTO hechoDTO,
                              RedirectAttributes redirectAttributes) {
         try {
             hechoService.crearHecho(hechoDTO).block();
