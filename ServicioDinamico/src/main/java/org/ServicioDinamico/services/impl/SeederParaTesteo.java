@@ -57,7 +57,8 @@ public class SeederParaTesteo implements ISeederParaTesteo, CommandLineRunner {
             new ArrayList<>(),
             ubicacion1,
             TipoOrigen.CARGA_CONTRIBUYENTE,
-            LocalDateTime.now()
+            LocalDateTime.now(),
+                1L
         );
         hecho1.setValidado(true);
 
@@ -70,7 +71,8 @@ public class SeederParaTesteo implements ISeederParaTesteo, CommandLineRunner {
             new ArrayList<>(),
             ubicacion2,
             TipoOrigen.CARGA_CONTRIBUYENTE,
-            LocalDateTime.now()
+            LocalDateTime.now(),
+                1L
         );
         hecho2.setValidado(true);
 
@@ -83,7 +85,8 @@ public class SeederParaTesteo implements ISeederParaTesteo, CommandLineRunner {
             new ArrayList<>(),
             ubicacion3,
             TipoOrigen.CARGA_CONTRIBUYENTE,
-            LocalDateTime.now()
+            LocalDateTime.now(),
+                1L
         );
         hecho3.setValidado(true);
 
