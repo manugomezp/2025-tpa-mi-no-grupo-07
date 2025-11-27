@@ -2,7 +2,7 @@ package org.ServicioFrontEnd.dto.DomainDTO;
 
 import lombok.Data;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.List;
 
 @Data
@@ -10,9 +10,9 @@ public class HechoDinamicoDTO {
     private String titulo;
     private String descripcion;
     private Long categoriaId;
-    private double latitud;
-    private double longitud;
+    private Double latitud;
+    private Double longitud;
     private List<ContenidoMultimediaDTO> contenidosMultimedia;
-    private LocalDateTime fechaDelHecho;
+    private LocalDate fechaDelHecho;
     private Long idUsuario;
 }

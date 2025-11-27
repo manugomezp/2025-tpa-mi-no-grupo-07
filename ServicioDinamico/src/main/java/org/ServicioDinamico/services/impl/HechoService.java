@@ -13,7 +13,9 @@ import org.ServicioDinamico.models.repository.IHechoRepository;
 import org.ServicioDinamico.services.IHechoService;
 
 import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,6 +34,7 @@ public class HechoService implements IHechoService {
 
     public void crearHecho(CreacionHechoInputDTO creacionHechoInputDTO) {
         Long idUsuario;
+        Categoria categoria;
 
         System.out.println(">>> HechoInputDto recibido: " + creacionHechoInputDTO);
         System.out.println(">>> Titulo: " + creacionHechoInputDTO.getTitulo());
@@ -40,19 +43,25 @@ public class HechoService implements IHechoService {
         String titulo = creacionHechoInputDTO.getTitulo();
         String descrp = creacionHechoInputDTO.getDescripcion();
         Ubicacion ubicacion = new Ubicacion(creacionHechoInputDTO.getLatitud(), creacionHechoInputDTO.getLongitud());
-        LocalDateTime fecha_del_hecho =creacionHechoInputDTO.getFechaDelHecho();
+        LocalDateTime fecha_del_hecho =creacionHechoInputDTO.getFechaDelHecho().atStartOfDay();
         if(creacionHechoInputDTO.getIdUsuario() == null)
             idUsuario = 0L;
         else
             idUsuario = creacionHechoInputDTO.getIdUsuario();
 
-        Categoria categoria = categoriaRepository.findById(creacionHechoInputDTO.getCategoriaId())
-                .orElseThrow(() -> new RuntimeException("Categoría no encontrada"));
+        if(creacionHechoInputDTO.getCategoriaId() == null || !categoriaRepository.existsById(creacionHechoInputDTO.getCategoriaId()))
+             categoria = null;
+        else {
+           categoria = categoriaRepository.findById(creacionHechoInputDTO.getCategoriaId()).get();
+        }
 
-        List<ContenidoMultimedia> contenidosMultimedia = creacionHechoInputDTO.getContenidosMultimedia()
-                .stream()
-                .map(this::mapperContenidoMultimedia)
-                .toList();
+        List<ContenidoMultimedia> contenidosMultimedia =
+                Optional.ofNullable(creacionHechoInputDTO.getContenidosMultimedia())
+                        .orElse(Collections.emptyList())
+                        .stream()
+                        .map(this::mapperContenidoMultimedia)
+                        .toList();
+
 
         Hecho hecho = new Hecho(titulo, descrp, categoria,contenidosMultimedia , ubicacion, TipoOrigen.CARGA_CONTRIBUYENTE, fecha_del_hecho, idUsuario);
         hechosRepository.save(hecho);
