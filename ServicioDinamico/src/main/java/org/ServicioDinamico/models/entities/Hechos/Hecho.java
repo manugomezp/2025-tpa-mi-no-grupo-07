@@ -29,9 +29,10 @@ public class Hecho {
     @Column(name="descripcion")
     private String descripcion;
 
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "categoria_id")
-    private Categoria categoria;
+//    @ManyToOne(fetch = FetchType.EAGER)
+//    @JoinColumn(name = "categoria_id")
+    @Column
+    private String categoria;
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "hecho_id")
     private List<ContenidoMultimedia> contenidosMultimedia;
@@ -72,7 +73,7 @@ public class Hecho {
     @Column(name="idUsuario")
     private Long idUsuario;
 
-    public Hecho(Long id, String titulo, String descripcion, Categoria categoria,List<ContenidoMultimedia> contenidosMultimedia, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, Long idUsuario) {
+    public Hecho(Long id, String titulo, String descripcion,String categoria, List<ContenidoMultimedia> contenidosMultimedia, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, Long idUsuario) {
         this.id = id;
         this.titulo = titulo;
         this.descripcion = descripcion;
@@ -89,7 +90,7 @@ public class Hecho {
         this.procesado = false;
         this.idUsuario = idUsuario;
     }
-    public Hecho(Long id, String titulo, String descripcion, Categoria categoria, List<ContenidoMultimedia> contenidosMultimedia, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, Long idUsuario) {
+    public Hecho(Long id, String titulo, String descripcion, String categoria, List<ContenidoMultimedia> contenidosMultimedia, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, Long idUsuario) {
         this.id = id;
         this.titulo = titulo;
         this.descripcion = descripcion;
@@ -106,7 +107,7 @@ public class Hecho {
         this.procesado = false;
         this.idUsuario = idUsuario;
     }
-    public Hecho(String titulo, String descripcion, Categoria categoria,List<ContenidoMultimedia> contenidosMultimedia,  Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, Long idUsuario) {
+    public Hecho(String titulo, String descripcion,String categoria, List<ContenidoMultimedia> contenidosMultimedia,  Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, Long idUsuario) {
         this.id = null;
         this.titulo = titulo;
         this.descripcion = descripcion;

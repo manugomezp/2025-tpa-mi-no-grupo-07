@@ -7,7 +7,6 @@ import org.ServicioDinamico.models.dtos.input.CreacionHechoInputDTO;
 import org.ServicioDinamico.models.dtos.input.EdicionHechoInputDTO;
 import org.ServicioDinamico.models.dtos.output.HechoOutputDTO;
 import org.ServicioDinamico.models.entities.Hechos.*;
-import org.ServicioDinamico.models.repository.ICategoriaRepository;
 import org.ServicioDinamico.models.repository.IHechoHistorialRepository;
 import org.ServicioDinamico.models.repository.IHechoRepository;
 import org.ServicioDinamico.services.IHechoService;
@@ -27,18 +26,17 @@ import org.springframework.stereotype.Service;
 public class HechoService implements IHechoService {
     @Autowired
     private IHechoRepository hechosRepository;
-    @Autowired
-    private ICategoriaRepository categoriaRepository;
+//    @Autowired
+//    private ICategoriaRepository categoriaRepository;
     @Autowired
     private IHechoHistorialRepository hechoHistorialRepository;
 
     public void crearHecho(CreacionHechoInputDTO creacionHechoInputDTO) {
         Long idUsuario;
-        Categoria categoria;
 
         System.out.println(">>> HechoInputDto recibido: " + creacionHechoInputDTO);
         System.out.println(">>> Titulo: " + creacionHechoInputDTO.getTitulo());
-        System.out.println(">>> CategoriaId: " + creacionHechoInputDTO.getCategoriaId());
+        System.out.println(">>> CategoriaId: " + creacionHechoInputDTO.getCategoria());
 
         String titulo = creacionHechoInputDTO.getTitulo();
         String descrp = creacionHechoInputDTO.getDescripcion();
@@ -49,11 +47,6 @@ public class HechoService implements IHechoService {
         else
             idUsuario = creacionHechoInputDTO.getIdUsuario();
 
-        if(creacionHechoInputDTO.getCategoriaId() == null || !categoriaRepository.existsById(creacionHechoInputDTO.getCategoriaId()))
-             categoria = null;
-        else {
-           categoria = categoriaRepository.findById(creacionHechoInputDTO.getCategoriaId()).get();
-        }
 
         List<ContenidoMultimedia> contenidosMultimedia =
                 Optional.ofNullable(creacionHechoInputDTO.getContenidosMultimedia())
@@ -63,7 +56,7 @@ public class HechoService implements IHechoService {
                         .toList();
 
 
-        Hecho hecho = new Hecho(titulo, descrp, categoria,contenidosMultimedia , ubicacion, TipoOrigen.CARGA_CONTRIBUYENTE, fecha_del_hecho, idUsuario);
+        Hecho hecho = new Hecho(titulo, descrp, creacionHechoInputDTO.getCategoria(),contenidosMultimedia , ubicacion, TipoOrigen.CARGA_CONTRIBUYENTE, fecha_del_hecho, idUsuario);
         hechosRepository.save(hecho);
     }
 
@@ -90,9 +83,9 @@ public class HechoService implements IHechoService {
             hecho.setTitulo(edicionHechoInputDTO.getTitulo());
             hecho.setDescripcion(edicionHechoInputDTO.getDescripcion());
 
-            Categoria categoria = categoriaRepository.findById(edicionHechoInputDTO.getCategoriaId())
-                    .orElseThrow(() -> new RuntimeException("Categoría no encontrada"));
-            hecho.setCategoria(categoria);
+//            Categoria categoria = categoriaRepository.findById(edicionHechoInputDTO.getCategoriaId())
+//                    .orElseThrow(() -> new RuntimeException("Categoría no encontrada"));
+            hecho.setCategoria(edicionHechoInputDTO.getCategoria());
 
             Ubicacion ubicacion = new Ubicacion(edicionHechoInputDTO.getLatitud(), edicionHechoInputDTO.getLongitud());
             hecho.setUbicacion(ubicacion);
@@ -145,7 +138,7 @@ public class HechoService implements IHechoService {
             dto.setTitulo(hecho.getTitulo());
             dto.setDescripcion(hecho.getDescripcion());
 
-            dto.setCategoria(hecho.getCategoria().getTipo());
+            dto.setCategoria(hecho.getCategoria());
             dto.setLatitud(hecho.getUbicacion().getLatitud());
             dto.setLongitud(hecho.getUbicacion().getLongitud());
             dto.setReferencia(hecho.getUbicacion().getReferencia());

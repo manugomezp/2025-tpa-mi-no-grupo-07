@@ -14,9 +14,9 @@ public class EdicionHechoInputDTO {
     private Long id;
     private String titulo;
     private String descripcion;
-    private Long categoriaId;
-    private double latitud;
-    private double longitud;
+    private String categoria;
+    private Double latitud;
+    private Double longitud;
     private List<ContenidoMultimediaDTO> contenidosMultimedia;
     private LocalDateTime fechaDelHecho;
     private List<String> etiquetas;

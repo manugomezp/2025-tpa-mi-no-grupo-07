@@ -12,7 +12,7 @@ import java.util.List;
 public class CreacionHechoInputDTO {
     private String titulo;
     private String descripcion;
-    private Long categoriaId;
+    private String categoria;
     private Double latitud;
     private Double longitud;
     private List<ContenidoMultimediaDTO> contenidosMultimedia;

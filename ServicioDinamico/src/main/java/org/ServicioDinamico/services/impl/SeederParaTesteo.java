@@ -2,11 +2,9 @@ package org.ServicioDinamico.services.impl;
 
 
 
-import org.ServicioDinamico.models.entities.Hechos.Categoria;
 import org.ServicioDinamico.models.entities.Hechos.Hecho;
 import org.ServicioDinamico.models.entities.Hechos.TipoOrigen;
 import org.ServicioDinamico.models.entities.Hechos.Ubicacion;
-import org.ServicioDinamico.models.repository.ICategoriaRepository;
 import org.ServicioDinamico.models.repository.IHechoRepository;
 import org.ServicioDinamico.services.ISeederParaTesteo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,8 +20,8 @@ public class SeederParaTesteo implements ISeederParaTesteo, CommandLineRunner {
     @Autowired
     private IHechoRepository hechoRepository;
 
-    @Autowired
-    private ICategoriaRepository categoriaRepository;
+//    @Autowired
+//    private ICategoriaRepository categoriaRepository;
 
     @org.springframework.beans.factory.annotation.Value("${app.seeder.limpiar_bd}")
     private boolean limpiar_bd;
@@ -34,18 +32,17 @@ public class SeederParaTesteo implements ISeederParaTesteo, CommandLineRunner {
         if (limpiar_bd) {
             System.out.println(">>> SEEDER: Limpiando base de datos...");
             hechoRepository.deleteAll();
-            categoriaRepository.deleteAll();
             System.out.println(">>> SEEDER: Base de datos limpiada");
         }
 
         // Crear 3 categorías
-        Categoria categoriaIncendio = new Categoria("Incendio");
-        Categoria categoriaInundacion = new Categoria("Inundación");
-        Categoria categoriaAccidente = new Categoria("Accidente");
+//        Categoria categoriaIncendio = new Categoria("Incendio");
+//        Categoria categoriaInundacion = new Categoria("Inundación");
+//        Categoria categoriaAccidente = new Categoria("Accidente");
 
-        categoriaRepository.save(categoriaIncendio);
-        categoriaRepository.save(categoriaInundacion);
-        categoriaRepository.save(categoriaAccidente);
+//        categoriaRepository.save(categoriaIncendio);
+//        categoriaRepository.save(categoriaInundacion);
+//        categoriaRepository.save(categoriaAccidente);
 
         // Crear 3 hechos
         Ubicacion ubicacion1 = new Ubicacion(-34.6037, -58.3816); // Buenos Aires
@@ -53,7 +50,7 @@ public class SeederParaTesteo implements ISeederParaTesteo, CommandLineRunner {
         Hecho hecho1 = new Hecho(
             "Incendio en edificio céntrico",
             "Se reporta incendio en edificio de oficinas en zona céntrica",
-            categoriaIncendio,
+            "INCENDIO",
             new ArrayList<>(),
             ubicacion1,
             TipoOrigen.CARGA_CONTRIBUYENTE,
@@ -67,7 +64,7 @@ public class SeederParaTesteo implements ISeederParaTesteo, CommandLineRunner {
         Hecho hecho2 = new Hecho(
             "Inundación en avenida principal",
             "Calle inundada por rotura de caño maestro",
-            categoriaInundacion,
+            "INUNDACION",
             new ArrayList<>(),
             ubicacion2,
             TipoOrigen.CARGA_CONTRIBUYENTE,
@@ -81,7 +78,7 @@ public class SeederParaTesteo implements ISeederParaTesteo, CommandLineRunner {
         Hecho hecho3 = new Hecho(
             "Accidente de tránsito múltiple",
             "Choque en cadena en autopista durante hora pico",
-            categoriaAccidente,
+            "ACCIDENTE",
             new ArrayList<>(),
             ubicacion3,
             TipoOrigen.CARGA_CONTRIBUYENTE,
@@ -96,7 +93,6 @@ public class SeederParaTesteo implements ISeederParaTesteo, CommandLineRunner {
 
         System.out.println(">>> SEEDER: Se crearon 3 categorías y 3 hechos");
         System.out.println(">>> Total de hechos: " + hechoRepository.count());
-        System.out.println(">>> Total de categorías: " + categoriaRepository.count());
     }
 
     @Override
