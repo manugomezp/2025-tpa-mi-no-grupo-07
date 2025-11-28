@@ -71,13 +71,13 @@
                                 <i class="fas fa-filter"></i> Curada
                             </button>
 
-                            <button class="view-facts-btn curated-btn" sec:authorize="hasRole('ADMIN')"
+                            <button class="view-facts-btn curated-btn view-facts-btn-sm" sec:authorize="hasRole('ADMIN')"
                                 th:onclick="'location.href=\'/coleccion/admin/editar/' + ${coleccion.id} + '\''">
-                                <i class="fas fa-pencil-alt"></i> Editar Colección
+                                <i class="fas fa-pencil-alt"></i> Editar
                             </button>
-                            <button class="view-facts-btn curated-btn" sec:authorize="hasRole('ADMIN')"
+                            <button class="view-facts-btn curated-btn view-facts-btn-sm" sec:authorize="hasRole('ADMIN')"
                                 th:onclick="'location.href=\'/coleccion/admin/eliminar/' + ${coleccion.id} + '\''" style="color: red;">
-                                <i class="fas fa-times-circle"></i> Eliminar Colección
+                                <i class="fas fa-times-circle"></i> Eliminar
                             </button>
                         </div>
                     </div>
