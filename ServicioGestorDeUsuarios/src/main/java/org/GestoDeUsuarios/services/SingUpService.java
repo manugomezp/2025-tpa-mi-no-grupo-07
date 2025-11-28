@@ -38,9 +38,19 @@ public class SingUpService {
             throw new IllegalArgumentException("El usuario ya existe");
         }
 
-        // Obtener el rol CONTRIBUYENTE
-        Rol rolContribuyente = rolRepository.findByNombre("CONTRIBUYENTE")
-                .orElseThrow(() -> new NotFoundException("Rol", "CONTRIBUYENTE"));
+        // Determinar el rol (por defecto CONTRIBUYENTE si no se especifica)
+        String rolNombre = (registroDTO.getRole() != null && !registroDTO.getRole().trim().isEmpty())
+                ? registroDTO.getRole().toUpperCase()
+                : "CONTRIBUYENTE";
+
+        // Validar que el rol existe
+        if (!rolNombre.equals("ADMIN") && !rolNombre.equals("CONTRIBUYENTE")) {
+            throw new IllegalArgumentException("Rol inválido. Debe ser ADMIN o CONTRIBUYENTE");
+        }
+
+        // Obtener el rol
+        Rol rol = rolRepository.findByNombre(rolNombre)
+                .orElseThrow(() -> new NotFoundException("Rol", rolNombre));
 
         // Crear nuevo usuario
         Usuario nuevoUsuario = new Usuario();
@@ -49,7 +59,7 @@ public class SingUpService {
         nuevoUsuario.setFechaNacimiento(registroDTO.getFechaNacimiento());
         nuevoUsuario.setNombreDeUsuario(registroDTO.getUsername());
         nuevoUsuario.setContrasenia(passwordEncoder.encode(registroDTO.getPassword()));
-        nuevoUsuario.setRol(rolContribuyente);
+        nuevoUsuario.setRol(rol);
 
         // Guardar usuario
         usuarioRepository.save(nuevoUsuario);
@@ -61,6 +71,9 @@ public class SingUpService {
         return AuthResponseDTO.builder()
                 .accessToken(accessToken)
                 .refreshToken(refreshToken)
+                .username(nuevoUsuario.getNombreDeUsuario())
+                .role(nuevoUsuario.getRol().getNombre())
+                .permissions(nuevoUsuario.getPermisos().stream().map(permiso -> permiso.toString()).toList())
                 .build();
     }
 

@@ -7,4 +7,5 @@ public enum Permiso {
     APROBAR_HECHO,
     CREAR_COLECCION,
     CARGAR_FUENTE_ESTATICA,
+    CREAR_ADMIN
 }

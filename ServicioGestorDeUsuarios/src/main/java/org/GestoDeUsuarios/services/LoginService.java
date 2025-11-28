@@ -2,7 +2,6 @@ package org.GestoDeUsuarios.services;
 
 
 import org.GestoDeUsuarios.dto.TokenValidationResponseDTO;
-import org.GestoDeUsuarios.dto.UserRolesPermissionsDTO;
 import org.GestoDeUsuarios.exceptions.NotFoundException;
 import org.GestoDeUsuarios.models.entities.Usuario;
 import org.GestoDeUsuarios.models.repository.IUsuarioRepository;
@@ -53,22 +52,6 @@ public class LoginService {
 
     public String generarRefreshToken(String username) {
         return JwtUtil.generarRefreshToken(username);
-    }
-
-    public UserRolesPermissionsDTO obtenerRolesYPermisosUsuario(String username) {
-        Optional<Usuario> usuarioOpt = usuariosRepository.findByNombreDeUsuario(username);
-
-        if (usuarioOpt.isEmpty()) {
-            throw new NotFoundException("Usuario", username);
-        }
-
-        Usuario usuario = usuarioOpt.get();
-
-        return UserRolesPermissionsDTO.builder()
-                .username(usuario.getNombreDeUsuario())
-                .rol(usuario.getRol().getNombre())
-                .permisos(usuario.getPermisos().stream().map(p -> p.toString()).toList())
-                .build();
     }
 
     public Usuario obtenerUsuarioPorUsername(String username) {

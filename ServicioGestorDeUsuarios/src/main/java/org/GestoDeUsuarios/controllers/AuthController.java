@@ -8,7 +8,6 @@ import org.GestoDeUsuarios.dto.RefreshRequest;
 import org.GestoDeUsuarios.dto.RegistroUsuarioDTO;
 import org.GestoDeUsuarios.dto.TokenResponse;
 import org.GestoDeUsuarios.dto.TokenValidationResponseDTO;
-import org.GestoDeUsuarios.dto.UserRolesPermissionsDTO;
 import org.GestoDeUsuarios.models.entities.Usuario;
 import org.GestoDeUsuarios.services.LoginService;
 import org.GestoDeUsuarios.services.SingUpService;
@@ -34,11 +33,36 @@ public class AuthController {
     private final SingUpService singUpService;
 
     @PostMapping("/registro")
-    public ResponseEntity<AuthResponseDTO> registroApi(@RequestBody RegistroUsuarioDTO registroDTO) {
+    public ResponseEntity<AuthResponseDTO> registroApi(
+            @RequestBody RegistroUsuarioDTO registroDTO,
+            Authentication authentication) {
         try {
+            // Intentando registrar un ADMIN
+            boolean isAdminRegistration = "ADMIN".equalsIgnoreCase(registroDTO.getRole());
+
+            if (isAdminRegistration) {
+                // Autenticar un admin requiere permiso CREAR_ADMIN
+                if (authentication == null) {
+                    log.warn("Intento de crear admin sin autenticación");
+                    return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+                }
+
+                boolean hasPermission = authentication.getAuthorities().stream()
+                        .anyMatch(auth -> auth.getAuthority().equals("PERMISSION_CREAR_ADMIN"));
+
+                if (!hasPermission) {
+                    log.warn("Usuario {} intentó crear admin sin permiso CREAR_ADMIN", authentication.getName());
+                    return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+                }
+
+                log.info("Nuevo admin registrado por {}: {}", authentication.getName(), registroDTO.getUsername());
+            }
+
             AuthResponseDTO response = singUpService.registrarUsuario(registroDTO);
-            log.info("Nuevo usuario registrado: {}", registroDTO.getUsername());
+            log.info("Nuevo usuario registrado: {} con rol {}", registroDTO.getUsername(),
+                    registroDTO.getRole() != null ? registroDTO.getRole() : "CONTRIBUYENTE");
             return ResponseEntity.status(HttpStatus.CREATED).body(response);
+
         } catch (IllegalArgumentException e) {
             log.warn("Error de validación en registro: {}", e.getMessage());
             return ResponseEntity.status(HttpStatus.CONFLICT).build();
@@ -48,7 +72,7 @@ public class AuthController {
         }
     }
 
-    @PostMapping
+    @PostMapping("/login")
     public ResponseEntity<AuthResponseDTO> loginApi(@RequestBody Map<String, String> credentials) {
         try {
             String username = credentials.get("username");
@@ -106,21 +130,6 @@ public class AuthController {
 
             return ResponseEntity.ok(response);
         } catch (Exception e) {
-            return ResponseEntity.badRequest().build();
-        }
-    }
-
-    @GetMapping("/user/roles-permisos")
-    public ResponseEntity<UserRolesPermissionsDTO> getUserRolesAndPermissions(Authentication authentication) {
-        try {
-            String username = authentication.getName();
-            UserRolesPermissionsDTO response = loginService.obtenerRolesYPermisosUsuario(username);
-            return ResponseEntity.ok(response);
-        } catch (RuntimeException e) {
-            log.error("Usuario no encontrado", e);
-            return ResponseEntity.notFound().build();
-        } catch (Exception e) {
-            log.error("Error al obtener roles y permisos del usuario", e);
             return ResponseEntity.badRequest().build();
         }
     }

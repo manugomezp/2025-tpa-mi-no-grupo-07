@@ -15,4 +15,5 @@ public class RegistroUsuarioDTO {
     private String fechaNacimiento;
     private String username;
     private String password;
+    private String role; // "ADMIN" o "CONTRIBUYENTE". Default : CONTRIBUYENTE
 }

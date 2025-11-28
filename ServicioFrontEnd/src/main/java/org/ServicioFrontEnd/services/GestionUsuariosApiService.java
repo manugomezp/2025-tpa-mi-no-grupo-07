@@ -3,7 +3,6 @@ package org.ServicioFrontEnd.services;
 
 import org.ServicioFrontEnd.dto.AuthResponseDTO;
 import org.ServicioFrontEnd.dto.RegistroInputDTO;
-import org.ServicioFrontEnd.dto.RolesPermisosDTO;
 import org.ServicioFrontEnd.services.internal.WebApiCallerService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -44,7 +43,7 @@ public class GestionUsuariosApiService {
         try {
             AuthResponseDTO response = webClient
                     .post()
-                    .uri(authServiceUrl + "/auth")
+                    .uri(authServiceUrl + "/auth/login")
                     .bodyValue(Map.of(
                             "username", username,
                             "password", password
@@ -63,23 +62,6 @@ public class GestionUsuariosApiService {
             throw new RuntimeException("Error en el servicio de autenticación: " + e.getMessage(), e);
         } catch (Exception e) {
             throw new RuntimeException("Error de conexión con el servicio de autenticación: " + e.getMessage(), e);
-        }
-    }
-
-    public RolesPermisosDTO getRolesPermisos(String accessToken) {
-        try {
-           // String json = webApiCallerService.getWithAuthRaw(authServiceUrl + "/auth/user/roles-permisos", accessToken);
-    // log.info("JSON recibido: {}", json);
-            RolesPermisosDTO response = webApiCallerService.getWithAuth(
-                    authServiceUrl + "/auth/user/roles-permisos",
-                    accessToken,
-                    RolesPermisosDTO.class
-            );
-            
-            return response;
-        } catch (Exception e) {
-            log.error(e.getMessage());
-            throw new RuntimeException("Error al obtener roles y permisos: " + e.getMessage(), e);
         }
     }
 

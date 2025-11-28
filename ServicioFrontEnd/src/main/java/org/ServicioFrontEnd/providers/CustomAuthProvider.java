@@ -2,7 +2,6 @@ package org.ServicioFrontEnd.providers;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.ServicioFrontEnd.dto.AuthResponseDTO;
-import org.ServicioFrontEnd.dto.RolesPermisosDTO;
 import org.ServicioFrontEnd.services.GestionUsuariosApiService;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.BadCredentialsException;
@@ -49,20 +48,16 @@ public class CustomAuthProvider implements AuthenticationProvider {
             request.getSession().setAttribute("accessToken", authResponse.getAccessToken());
             request.getSession().setAttribute("refreshToken", authResponse.getRefreshToken());
             request.getSession().setAttribute("username", username);
-            
-            log.info("Buscando roles y permisos del usuario");
-            RolesPermisosDTO rolesPermisos = externalAuthService.getRolesPermisos(authResponse.getAccessToken());
+            request.getSession().setAttribute("rol", authResponse.getRole());
+            request.getSession().setAttribute("permisos", authResponse.getPermissions());
 
             log.info("Cargando roles y permisos del usuario en sesión");
 
-            request.getSession().setAttribute("rol", rolesPermisos.getRol());
-            request.getSession().setAttribute("permisos", rolesPermisos.getPermisos());
-
             List<GrantedAuthority> authorities = new ArrayList<>();
-            rolesPermisos.getPermisos().forEach(permiso -> {
+            authResponse.getPermissions().forEach(permiso -> {
                 authorities.add(new SimpleGrantedAuthority(permiso));
             });
-            authorities.add(new SimpleGrantedAuthority("ROLE_" + rolesPermisos.getRol()));
+            authorities.add(new SimpleGrantedAuthority("ROLE_" + authResponse.getRole()));
 
             return new UsernamePasswordAuthenticationToken(username, password, authorities);
 

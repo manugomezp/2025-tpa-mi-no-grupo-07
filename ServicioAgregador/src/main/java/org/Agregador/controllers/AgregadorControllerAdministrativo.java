@@ -13,6 +13,7 @@ import org.Agregador.services.IColeccionService;
 import org.Agregador.services.IFuenteService;
 import org.Agregador.services.impl.AServiceEstadisticas;
 import org.Agregador.services.impl.AgregadorService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -35,12 +36,14 @@ public class AgregadorControllerAdministrativo {
         this.aServiceEstadisticas = aServiceEstadisticas;
     }
 
+    @PreAuthorize("hasAuthority('PERMISSION_CREAR_COLECCION')")
     @PostMapping("/api/admin/coleccion")
     public void crearColeccion(@RequestBody ColeccionInputDTO coleccionInputDTO)
     {
          coleccionService.crearColeccion(coleccionInputDTO);
     }
 
+    @PreAuthorize("hasRole('Admin')")
     @DeleteMapping("/coleccion/{identificador}")
     public void eliminarColeccion(@PathVariable("identificador") Long id) {
         coleccionService.eliminarColeccion(id);

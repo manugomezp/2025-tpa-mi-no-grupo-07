@@ -52,6 +52,7 @@ public class SeederService implements CommandLineRunner {
         admin.agregarPermiso(Permiso.APROBAR_HECHO);
         admin.agregarPermiso(Permiso.CREAR_COLECCION);
         admin.agregarPermiso(Permiso.CARGAR_FUENTE_ESTATICA);
+        admin.agregarPermiso(Permiso.CREAR_ADMIN);
 
         // Guardar roles
         rolRepository.save(contribuyente);

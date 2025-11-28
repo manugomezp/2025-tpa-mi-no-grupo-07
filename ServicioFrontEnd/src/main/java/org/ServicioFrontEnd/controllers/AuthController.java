@@ -16,7 +16,6 @@ import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-import org.ServicioFrontEnd.dto.RolesPermisosDTO;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -97,13 +96,11 @@ public class AuthController {
 
             // Autenticar al usuario en el contexto de Spring después del registro (auto-login)
             try {
-                RolesPermisosDTO rolesPermisos = gestionUsuariosApiService.getRolesPermisos(response.getAccessToken());
-
                 List<GrantedAuthority> authorities = new ArrayList<>();
-                rolesPermisos.getPermisos().forEach(permiso -> {
+                response.getPermissions().forEach(permiso -> {
                     authorities.add(new SimpleGrantedAuthority(permiso));
                 });
-                authorities.add(new SimpleGrantedAuthority("ROLE_" + rolesPermisos.getRol()));
+                authorities.add(new SimpleGrantedAuthority("ROLE_" + response.getRole()));
 
                 UsernamePasswordAuthenticationToken authentication =
                         new UsernamePasswordAuthenticationToken(registroRequest.getUsername(), null, authorities);

@@ -29,19 +29,31 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         if (header != null && header.startsWith("Bearer ")) {
             String token = header.substring(7);
             try {
-                // Valida firma/expiracion y obtiene claims
                 Claims claims = JwtUtil.getClaims(token);
                 String username = claims.getSubject();
 
+
+                String role = claims.get("role", String.class);
+                List<String> permisos = claims.get("permisos", List.class);
+
+                // Build authorities list
+                List<SimpleGrantedAuthority> authorities = new ArrayList<>();
+
+                // Agregar role como authority
+                if (role != null) {
+                    authorities.add(new SimpleGrantedAuthority("ROLE_" + role));
+                }
+
+                // Agregar permisos como authority
+                if (permisos != null) {
+                    for (String permiso : permisos) {
+                        authorities.add(new SimpleGrantedAuthority("PERMISSION_" + permiso));
+                    }
+                }
+
                 UsernamePasswordAuthenticationToken auth =
-                    new UsernamePasswordAuthenticationToken(username, null, Collections.emptyList());
+                    new UsernamePasswordAuthenticationToken(username, null, authorities);
 
-
-                /*var auth = new UsernamePasswordAuthenticationToken(
-                        username,
-                        null,
-                        Collections.singletonList(new SimpleGrantedAuthority("ROLE_USER")) //TODO Deberia ver los roles en BDD o en
-                );*/
                 SecurityContextHolder.getContext().setAuthentication(auth);
             } catch (Exception e) {
                 response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Token inválido");
@@ -58,8 +70,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     protected boolean shouldNotFilter(HttpServletRequest request) {
         String path = request.getRequestURI();
         // No aplicar el filtro JWT solo a los endpoints públicos de autenticación
-        return path.equals("/api/auth")
-            || path.equals("/api/auth/refresh")
-            || path.equals("/api/auth/registro");
+        return path.equals("/api/auth/login")
+            || path.equals("/api/auth/refresh");
     }
 }
