@@ -87,6 +87,9 @@ public class ColeccionService implements IColeccionService {
             }
             coleccion.setCriterioDePertenencia(criterioDePertenenciaRepository.findById(criteriosId.get(0)).get());
         }
+        if(coleccionInputDTO.getTipoConsenso() != null){
+            coleccion.setTipoConsenso(TipoConsenso.valueOf(coleccionInputDTO.getTipoConsenso()));
+        }
 
         coleccionesRepository.save(coleccion);
     }

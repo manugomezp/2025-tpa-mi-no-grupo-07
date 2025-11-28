@@ -101,7 +101,7 @@ public class ColeccionController {
         return "admin/EditarColeccion";
     }
 
-    @PatchMapping("/admin/actualizar/{id}")
+   @PostMapping("/admin/actualizar/{id}")
    @PreAuthorize("hasRole('ADMIN')")
     public String editarColeccion(@PathVariable Long id,
                                   @ModelAttribute ColeccionAdminDTO coleccionAdminDTO,
@@ -118,11 +118,11 @@ public class ColeccionController {
     }
 
 
-    @DeleteMapping("/eliminar-coleccion/{id}")
-   // @PreAuthorize("hasRole('ADMIN') and hasAuthority('ELIMINAR_COLECCION')")
+    @DeleteMapping("admin/eliminar/{id}")
+   @PreAuthorize("hasRole('ADMIN')")
     public String eliminarColeccion(@PathVariable Long id){
         coleccionService.eliminarColeccion(id).block();
-        return "redirect:/coleccion/obtener-colecciones"; //REDIRECT ver colecciones
+        return "compartidas/NavegarColecciones"; //REDIRECT ver colecciones
     }
 
 

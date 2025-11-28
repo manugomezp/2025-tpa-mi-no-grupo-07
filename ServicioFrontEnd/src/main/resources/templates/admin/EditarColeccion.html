@@ -508,7 +508,7 @@
             </div>
 
             <form class="collection-form" th:action="@{/coleccion/admin/actualizar/{id}(id=${coleccion.id})}"
-                  th:object="${coleccion}" method="patch" id="collectionForm">
+                th:object="${coleccion}" method="post" id="collectionForm">
                 <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
                 <input type="hidden" name="_method" value="patch" />
 
@@ -530,6 +530,9 @@
                                   placeholder="Describe el propósito y contenido de esta colección..."
                                   rows="4" required></textarea>
                     </div>
+                    <!-- Hidden fields for coordinates (bound to DTO) -->
+                    <input type="hidden" id="longitud" th:field="*{longitud}" />
+                    <input type="hidden" id="latitud" th:field="*{latitud}" />
                 </div>
 
                 <!-- Tipo de Consenso -->
@@ -670,27 +673,35 @@
         const confirmLocationBtn = document.getElementById('confirmLocationBtn');
         const selectedCoords = document.getElementById('selectedCoords');
 
-        // Open modal
-        openMapBtn.addEventListener('click', function() {
-            mapModal.style.display = 'flex';
-            initMap();
-        });
+        // Open modal (guard in case button isn't present in markup)
+        if (openMapBtn) {
+            openMapBtn.addEventListener('click', function() {
+                mapModal.style.display = 'flex';
+                initMap();
+            });
+        }
 
         // Close modal
-        closeMapModal.addEventListener('click', function() {
-            mapModal.style.display = 'none';
-        });
+        if (closeMapModal) {
+            closeMapModal.addEventListener('click', function() {
+                mapModal.style.display = 'none';
+            });
+        }
 
         // Confirm location
-        confirmLocationBtn.addEventListener('click', function() {
-            if (selectedLat && selectedLng) {
-                document.getElementById('latitud').value = selectedLat;
-                document.getElementById('longitud').value = selectedLng;
-                mapModal.style.display = 'none';
-            } else {
-                alert('Por favor, selecciona una ubicación en el mapa');
-            }
-        });
+        if (confirmLocationBtn) {
+            confirmLocationBtn.addEventListener('click', function() {
+                if (selectedLat && selectedLng) {
+                    const latInput = document.getElementById('latitud');
+                    const lngInput = document.getElementById('longitud');
+                    if (latInput) latInput.value = selectedLat;
+                    if (lngInput) lngInput.value = selectedLng;
+                    mapModal.style.display = 'none';
+                } else {
+                    alert('Por favor, selecciona una ubicación en el mapa');
+                }
+            });
+        }
 
         // Initialize map
         function initMap() {
