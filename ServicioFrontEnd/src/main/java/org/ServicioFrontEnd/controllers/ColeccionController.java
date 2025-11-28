@@ -110,7 +110,7 @@ public class ColeccionController {
             coleccionAdminDTO.setId(id);
             coleccionService.editarColeccion(coleccionAdminDTO).block();
             redirectAttributes.addFlashAttribute("success", "Colección actualizada exitosamente");
-            return "compartidas/NavegarColecciones";
+            return "compartidas/PaginaPrincipal";
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("error", "Error al actualizar: " + e.getMessage());
             return "compartidas/NavegarColecciones";
@@ -118,7 +118,7 @@ public class ColeccionController {
     }
 
 
-    @DeleteMapping("admin/eliminar/{id}")
+    @DeleteMapping("admin/eliminar-coleccion/{id}")
    @PreAuthorize("hasRole('ADMIN')")
     public String eliminarColeccion(@PathVariable Long id){
         coleccionService.eliminarColeccion(id).block();
