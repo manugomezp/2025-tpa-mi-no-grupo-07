@@ -9,7 +9,7 @@ import java.util.List;
 public class HechoDinamicoDTO {
     private String titulo;
     private String descripcion;
-    private Long categoriaId;
+    private String categoria;
     private Double latitud;
     private Double longitud;
     private List<ContenidoMultimediaDTO> contenidosMultimedia;

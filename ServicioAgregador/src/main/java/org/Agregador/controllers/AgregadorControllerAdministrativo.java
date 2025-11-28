@@ -119,6 +119,7 @@ public class AgregadorControllerAdministrativo {
         serviceSolicitudEliminacion.rechazarSolicitud(Long.valueOf(idSolicitud));
     }
 
+    @PreAuthorize("hasAuthority('PERMISSION_CREAR_COLECCION')")
     @GetMapping("/criterio-de-pertenencia")
     public List<CriterioDTO> obtenerCriteriosDePertenencia(){
         List<CriterioPertenencia> criterios = coleccionService.obtenerCriteriosDePertenencia();

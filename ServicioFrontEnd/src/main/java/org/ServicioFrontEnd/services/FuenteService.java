@@ -1,9 +1,12 @@
 package org.ServicioFrontEnd.services;
 
+import jakarta.servlet.http.HttpServletRequest;
 import org.ServicioFrontEnd.dto.DomainDTO.ColeccionDTO;
 import org.ServicioFrontEnd.dto.DomainDTO.FuenteDTO;
 import org.ServicioFrontEnd.dto.DomainDTO.ColeccionAdminDTO;
 import org.springframework.stereotype.Service;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 import org.springframework.http.HttpMethod;
@@ -15,15 +18,27 @@ import java.util.List;
 public class FuenteService {
 
     private final WebClient fuenteWebClient;
+    private final GetTokenService getTokenService = new GetTokenService();
 
     public FuenteService(WebClient.Builder webClientBuilder) {
         this.fuenteWebClient = webClientBuilder.baseUrl("http://localhost:8001").build();
     }
 
+//    private String getAccessToken() {
+//        try {
+//            ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.currentRequestAttributes();
+//            HttpServletRequest request = attributes.getRequest();
+//            String token = (String) request.getSession().getAttribute("accessToken");
+//            return token != null ? token : "";
+//        } catch (Exception e) {
+//            return "";
+//        }
+//    }
     public Mono<List<FuenteDTO>> obtenerFuentes() {
         return fuenteWebClient
                 .get()
                 .uri("http://localhost:8001/fuentes")
+                .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
                 .retrieve()
                 .bodyToFlux(FuenteDTO.class)
                 .collectList();

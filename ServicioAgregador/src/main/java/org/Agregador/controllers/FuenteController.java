@@ -3,6 +3,7 @@ package org.Agregador.controllers;
 import org.Agregador.models.dtos.input.NombreFuenteDTO;
 import org.Agregador.models.dtos.output.FuenteDTO;
 import org.Agregador.services.IFuenteService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -29,6 +30,7 @@ public class FuenteController {
         fuenteService.eliminarFuente(id);
     }
 
+    @PreAuthorize("hasAuthority('PERMISSION_CREAR_COLECCION')")
     @GetMapping("/fuentes")
     public List<FuenteDTO> obtenerFuentes(){
        return fuenteService.buscar();

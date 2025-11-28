@@ -9,6 +9,7 @@ import org.Agregador.models.dtos.output.PageResponse;
 import org.Agregador.services.IAServiceSolicitudEliminacion;
 import org.Agregador.services.IColeccionService;
 import org.Agregador.services.IHechoService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -103,7 +104,7 @@ public class AgregadorControllerPublico {
         return coleccionService.obtenerColeccionConMasHechos();
     }
 
-
+    //@PreAuthorize("hasAuthority('PERMISSION_SUBIR_HECHO')")
     @GetMapping("/categorias")
     public List<CategoriaDTO> obtenerCategorias() {
         return coleccionService.obtenerTodasLasCategorias();

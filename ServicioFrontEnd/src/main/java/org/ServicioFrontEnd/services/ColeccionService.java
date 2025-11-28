@@ -16,27 +16,28 @@ import java.util.List;
 public class ColeccionService {
 
     private final WebClient coleccionWebClient;
+    private final GetTokenService  getTokenService = new  GetTokenService();
 
     public ColeccionService(WebClient.Builder webClientBuilder) {
         this.coleccionWebClient = webClientBuilder.baseUrl("http://localhost:8001").build();
     }
 
-    private String getAccessToken() {
-        try {
-            ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.currentRequestAttributes();
-            HttpServletRequest request = attributes.getRequest();
-            String token = (String) request.getSession().getAttribute("accessToken");
-            return token != null ? token : "";
-        } catch (Exception e) {
-            return "";
-        }
-    }
+//    private String getAccessToken() {
+//        try {
+//            ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.currentRequestAttributes();
+//            HttpServletRequest request = attributes.getRequest();
+//            String token = (String) request.getSession().getAttribute("accessToken");
+//            return token != null ? token : "";
+//        } catch (Exception e) {
+//            return "";
+//        }
+//    }
 
     public Mono<List<ColeccionDTO>> obtenerColecciones() {
         return coleccionWebClient
                 .get()
                 .uri("http://localhost:8001/api/colecciones")
-                .header("Authorization", "Bearer " + getAccessToken())
+                .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
                 .retrieve()
                 .bodyToFlux(ColeccionDTO.class)
                 .collectList();
@@ -46,7 +47,7 @@ public class ColeccionService {
         return coleccionWebClient
                 .post()
                 .uri("http://localhost:8001/api/admin/coleccion")
-                .header("Authorization", "Bearer " + getAccessToken())
+                .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
                 .bodyValue(coleccionAdminDTO)
                 .retrieve()
                 .bodyToMono(Void.class);
@@ -56,7 +57,7 @@ public class ColeccionService {
         return coleccionWebClient
                 .get()
                 .uri("http://localhost:8001/coleccion/{idColeccion}", idColeccion)
-                .header("Authorization", "Bearer " + getAccessToken())
+                .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
                 .retrieve()
                 .bodyToMono(ColeccionAdminDTO.class);
     }
@@ -65,7 +66,7 @@ public class ColeccionService {
         return coleccionWebClient
                 .method(HttpMethod.DELETE)
                 .uri("http://localhost:8001/coleccion/{idColeccion}", idColeccion)
-                .header("Authorization", "Bearer " + getAccessToken())
+                .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
                 .retrieve()
                 .bodyToMono(Void.class);
     }
@@ -74,7 +75,7 @@ public class ColeccionService {
         return coleccionWebClient
                 .method(HttpMethod.PATCH)
                 .uri("http://localhost:8001/coleccion")
-                .header("Authorization", "Bearer " + getAccessToken())
+                .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
                 .bodyValue(coleccionDTO)
                 .retrieve()
                 .bodyToMono(Void.class);
@@ -84,7 +85,7 @@ public class ColeccionService {
         return coleccionWebClient
                 .post()
                 .uri("http://localhost:8001/colecciones/{idCol}/agregarFuente/{idIntFuente}", idCol, idIntFuente)
-                .header("Authorization", "Bearer " + getAccessToken())
+                .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
                 .retrieve()
                 .bodyToMono(Void.class);
     }
@@ -93,7 +94,7 @@ public class ColeccionService {
         return coleccionWebClient
                 .post()
                 .uri("http://localhost:8001/colecciones/{idCol}/eliminarFuente/{idIntFuente}", idCol, idIntFuente)
-                .header("Authorization", "Bearer " + getAccessToken())
+                .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
                 .retrieve()
                 .bodyToMono(Void.class);
     }
@@ -102,7 +103,7 @@ public class ColeccionService {
         return coleccionWebClient
                 .post()
                 .uri("http://localhost:8001/colecciones/{identificador}/cambiarConsenso/{algo_consenso}", idCol, algo_consenso)
-                .header("Authorization", "Bearer " + getAccessToken())
+                .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
                 .retrieve()
                 .bodyToMono(Void.class);
     }
