@@ -1,12 +1,14 @@
 package org.ServicioFrontEnd.services;
 
+import jakarta.servlet.http.HttpServletRequest;
 import org.ServicioFrontEnd.dto.DomainDTO.ColeccionDTO;
 import org.ServicioFrontEnd.dto.DomainDTO.ColeccionAdminDTO;
 import org.springframework.stereotype.Service;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 import org.springframework.http.HttpMethod;
-
 
 import java.util.List;
 
@@ -19,10 +21,22 @@ public class ColeccionService {
         this.coleccionWebClient = webClientBuilder.baseUrl("http://localhost:8001").build();
     }
 
+    private String getAccessToken() {
+        try {
+            ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.currentRequestAttributes();
+            HttpServletRequest request = attributes.getRequest();
+            String token = (String) request.getSession().getAttribute("accessToken");
+            return token != null ? token : "";
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
     public Mono<List<ColeccionDTO>> obtenerColecciones() {
         return coleccionWebClient
                 .get()
                 .uri("http://localhost:8001/api/colecciones")
+                .header("Authorization", "Bearer " + getAccessToken())
                 .retrieve()
                 .bodyToFlux(ColeccionDTO.class)
                 .collectList();
@@ -32,6 +46,7 @@ public class ColeccionService {
         return coleccionWebClient
                 .post()
                 .uri("http://localhost:8001/api/admin/coleccion")
+                .header("Authorization", "Bearer " + getAccessToken())
                 .bodyValue(coleccionAdminDTO)
                 .retrieve()
                 .bodyToMono(Void.class);
@@ -41,14 +56,16 @@ public class ColeccionService {
         return coleccionWebClient
                 .get()
                 .uri("http://localhost:8001/coleccion/{idColeccion}", idColeccion)
+                .header("Authorization", "Bearer " + getAccessToken())
                 .retrieve()
                 .bodyToMono(ColeccionAdminDTO.class);
     }
-    
+
     public Mono<Void> eliminarColeccion(Long idColeccion){
         return coleccionWebClient
                 .method(HttpMethod.DELETE)
                 .uri("http://localhost:8001/coleccion/{idColeccion}", idColeccion)
+                .header("Authorization", "Bearer " + getAccessToken())
                 .retrieve()
                 .bodyToMono(Void.class);
     }
@@ -57,57 +74,36 @@ public class ColeccionService {
         return coleccionWebClient
                 .method(HttpMethod.PATCH)
                 .uri("http://localhost:8001/coleccion")
+                .header("Authorization", "Bearer " + getAccessToken())
                 .bodyValue(coleccionDTO)
                 .retrieve()
                 .bodyToMono(Void.class);
     }
+
     public Mono<Void> agregarFuente(Long idCol, Long idIntFuente){
         return coleccionWebClient
                 .post()
                 .uri("http://localhost:8001/colecciones/{idCol}/agregarFuente/{idIntFuente}", idCol, idIntFuente)
+                .header("Authorization", "Bearer " + getAccessToken())
                 .retrieve()
                 .bodyToMono(Void.class);
     }
+
     public Mono<Void> eliminarFuente(Long idCol, Long idIntFuente){
         return coleccionWebClient
                 .post()
                 .uri("http://localhost:8001/colecciones/{idCol}/eliminarFuente/{idIntFuente}", idCol, idIntFuente)
+                .header("Authorization", "Bearer " + getAccessToken())
                 .retrieve()
                 .bodyToMono(Void.class);
     }
+
     public Mono<Void> cambiarConsenso(Long idCol, String algo_consenso){
         return coleccionWebClient
                 .post()
                 .uri("http://localhost:8001/colecciones/{identificador}/cambiarConsenso/{algo_consenso}", idCol, algo_consenso)
+                .header("Authorization", "Bearer " + getAccessToken())
                 .retrieve()
                 .bodyToMono(Void.class);
     }
-
-
-
-
-//        //DEEPSEEK
-//    public Mono<ColeccionAdminDTO> obtenerColeccionAdminPorId(Long id) {
-//        return coleccionWebClient
-//                .get()
-//                .uri("/admin/colecciones/{id}", id)
-//                .retrieve()
-//                .bodyToMono(ColeccionAdminDTO.class);
-//    }
-//
-//    /*
-//    public Mono<ColeccionAdminDTO> actualizarColeccionAdmin(ColeccionAdminDTO coleccionDTO) {
-//        return coleccionWebClient
-//                .put()
-//                .uri("/admin/colecciones/{id}", coleccionDTO.getId())
-//                .contentType(MediaType.APPLICATION_JSON)
-//                .bodyValue(coleccionDTO)
-//                .retrieve()
-//                .bodyToMono(ColeccionAdminDTO.class);
-//    }
-//    */
-
-
-
-
 }

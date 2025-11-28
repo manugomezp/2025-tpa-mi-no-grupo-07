@@ -5,6 +5,7 @@ import org.ServicioFrontEnd.dto.AuthResponseDTO;
 import org.ServicioFrontEnd.dto.RefreshTokenDTO;
 import org.ServicioFrontEnd.exceptions.NotFoundException;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.context.request.RequestContextHolder;

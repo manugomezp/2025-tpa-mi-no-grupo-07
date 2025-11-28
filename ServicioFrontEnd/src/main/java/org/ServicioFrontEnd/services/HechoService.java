@@ -1,10 +1,13 @@
 package org.ServicioFrontEnd.services;
 
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.Getter;
 import org.ServicioFrontEnd.dto.DomainDTO.*;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
@@ -30,6 +33,17 @@ public class HechoService {
         this.dinamicoWebClient = webClientBuilder.baseUrl("http://localhost:8030").build();
         this.estaticoWebClient = webClientBuilder.baseUrl("http://localhost:8020").build();
         this.provinciasGuardadas = Set.of("Ciudad Autónoma de Buenos Aires", "Buenos Aires", "Córdoba", "Santa Fe", "Mendoza", "San Juan", "San Luis", "La Rioja", "Jujuy", "Salta", "Tucumán", "Catamarca", "La Pampa", "Río Negro", "Chubut", "Santa Cruz", "Tierra del Fuego, Antártida e Islas del Atlántico Sur", "Santiago del Estero", "Formosa", "Chaco", "Corrientes", "Misiones", "Entre Ríos", "Neuquén", "Desconocida");
+    }
+
+    private String getAccessToken() {
+        try {
+            ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.currentRequestAttributes();
+            HttpServletRequest request = attributes.getRequest();
+            String token = (String) request.getSession().getAttribute("accessToken");
+            return token != null ? token : "";
+        } catch (Exception e) {
+            return "";
+        }
     }
 
     private void actualizarListasLocales(List<HechoDTO> hechos) {
@@ -81,6 +95,7 @@ public class HechoService {
         return agregadorWebClient
                 .get()
                 .uri("/categorias")
+                .header("Authorization", "Bearer " + getAccessToken())
                 .retrieve()
                 .bodyToMono(new ParameterizedTypeReference<List<CategoriaDTO>>() {})
                 .onErrorReturn(List.of());
@@ -89,6 +104,7 @@ public class HechoService {
         return agregadorWebClient
                 .get()
                 .uri("/fuentes")
+                .header("Authorization", "Bearer " + getAccessToken())
                 .retrieve()
                 .bodyToMono(new ParameterizedTypeReference<List<FuenteDTO>>() {})
                 .onErrorReturn(List.of());
@@ -113,6 +129,7 @@ public class HechoService {
                         .path("/hechos/{identificador}")
                         .build(idHecho)
                 )
+                .header("Authorization", "Bearer " + getAccessToken())
                 .retrieve()
                 .bodyToMono(HechoDTO.class);
     }
@@ -166,6 +183,7 @@ public class HechoService {
                         .queryParam("size", size)
                         .build()
                 )
+                .header("Authorization", "Bearer " + getAccessToken())
                 .accept(MediaType.APPLICATION_JSON)
                 .retrieve()
                 .bodyToMono(new ParameterizedTypeReference<PageResponse<HechoDTO>>() {})
@@ -211,6 +229,7 @@ public class HechoService {
                         .queryParam("size", size)
                         .build(idColeccion)
                 )
+                .header("Authorization", "Bearer " + getAccessToken())
                 .accept(MediaType.APPLICATION_JSON)
                 .retrieve()
                 .bodyToMono(new ParameterizedTypeReference<PageResponse<HechoDTO>>() {})
@@ -254,6 +273,7 @@ public class HechoService {
                         .queryParamIfPresent("fuente", Optional.ofNullable(normalizedFuente))
                         .build()
                 )
+                .header("Authorization", "Bearer " + getAccessToken())
                 .retrieve()
                 .bodyToMono(new ParameterizedTypeReference<PageResponse<HechoDTO>>() {})
                 .map(PageResponse::getContent)
@@ -297,6 +317,7 @@ public class HechoService {
                         .queryParam("size", PAGE_SIZE)
                         .build(idColeccion)
                 )
+                .header("Authorization", "Bearer " + getAccessToken())
                 .retrieve()
                 // 📢 FIX CRÍTICO: Esperar PageResponse y luego mapear a Content
                 .bodyToMono(new ParameterizedTypeReference<PageResponse<HechoDTO>>() {})
