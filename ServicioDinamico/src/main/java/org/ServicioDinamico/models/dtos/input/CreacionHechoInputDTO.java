@@ -17,6 +17,6 @@ public class CreacionHechoInputDTO {
     private Double longitud;
     private List<ContenidoMultimediaDTO> contenidosMultimedia;
     private LocalDate fechaDelHecho;
-    private Long idUsuario;
+   
 
 }

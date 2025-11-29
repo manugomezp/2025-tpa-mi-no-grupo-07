@@ -9,13 +9,12 @@ import java.util.List;
 
 public interface IHechoService {
 
-    void crearHecho(CreacionHechoInputDTO creacionHechoInputDTO);
-    void editarHecho(EdicionHechoInputDTO edicionHechoInputDTO);
+    void crearHecho(CreacionHechoInputDTO creacionHechoInputDTO, Long authenticatedUserId);
+    void editarHecho(EdicionHechoInputDTO edicionHechoInputDTO, Long authenticatedUserId, String userRole);
     void aprobarHecho(long id);
-    //void editarHecho(HechoInputDTO hechoInputDTO, Usuario usuario); TODO
     List<HechoOutputDTO> devolverHechos();
     List<HechoOutputDTO> obtenerHechosPendientesDeValidacion();
-    void eliminarHecho(Long hecho_id);
+    void eliminarHecho(Long hecho_id, Long authenticatedUserId, String userRole);
     List<HechoOutputDTO> devolverHechosEditables(Long idUsuario);
 
 }

@@ -111,11 +111,11 @@ public class HechoService {
     }
     
     // Crear hecho - usa DINAMICO (8030)
-    //ESTARÍA PIOLA QUE EN EL CASO DE QUE EL USUARIO NO TENGA ID (POR NO ESTAR REGISTRADO) LLEGUE EL ID = 0
     public Mono<Void> crearHecho(HechoDinamicoDTO hechoDTO) {
         return dinamicoWebClient
                 .post()
                 .uri("/hecho")
+                .header("Authorization", "Bearer " + getAccessToken())
                 .contentType(MediaType.APPLICATION_JSON)
                 .bodyValue(hechoDTO)
                 .retrieve()

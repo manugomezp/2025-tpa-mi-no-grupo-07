@@ -1,7 +1,9 @@
 package org.ServicioDinamico.services.impl;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
+import org.ServicioDinamico.exceptions.ForbiddenException;
 import org.ServicioDinamico.models.dtos.input.ContenidoMultimediaDTO;
 import org.ServicioDinamico.models.dtos.input.CreacionHechoInputDTO;
 import org.ServicioDinamico.models.dtos.input.EdicionHechoInputDTO;
@@ -31,22 +33,16 @@ public class HechoService implements IHechoService {
     @Autowired
     private IHechoHistorialRepository hechoHistorialRepository;
 
-    public void crearHecho(CreacionHechoInputDTO creacionHechoInputDTO) {
-        Long idUsuario;
-
+    public void crearHecho(CreacionHechoInputDTO creacionHechoInputDTO, Long authenticatedUserId) {
         System.out.println(">>> HechoInputDto recibido: " + creacionHechoInputDTO);
         System.out.println(">>> Titulo: " + creacionHechoInputDTO.getTitulo());
         System.out.println(">>> CategoriaId: " + creacionHechoInputDTO.getCategoria());
+        System.out.println(">>> UserID: " + authenticatedUserId);
 
         String titulo = creacionHechoInputDTO.getTitulo();
         String descrp = creacionHechoInputDTO.getDescripcion();
         Ubicacion ubicacion = new Ubicacion(creacionHechoInputDTO.getLatitud(), creacionHechoInputDTO.getLongitud());
-        LocalDateTime fecha_del_hecho =creacionHechoInputDTO.getFechaDelHecho().atStartOfDay();
-        if(creacionHechoInputDTO.getIdUsuario() == null)
-            idUsuario = 0L;
-        else
-            idUsuario = creacionHechoInputDTO.getIdUsuario();
-
+        LocalDateTime fecha_del_hecho = creacionHechoInputDTO.getFechaDelHecho().atStartOfDay();
 
         List<ContenidoMultimedia> contenidosMultimedia =
                 Optional.ofNullable(creacionHechoInputDTO.getContenidosMultimedia())
@@ -55,17 +51,25 @@ public class HechoService implements IHechoService {
                         .map(this::mapperContenidoMultimedia)
                         .toList();
 
-
-        Hecho hecho = new Hecho(titulo, descrp, creacionHechoInputDTO.getCategoria(),contenidosMultimedia , ubicacion, TipoOrigen.CARGA_CONTRIBUYENTE, fecha_del_hecho, idUsuario);
+        // Use authenticated user's ID instead of DTO value for security
+        Hecho hecho = new Hecho(titulo, descrp, creacionHechoInputDTO.getCategoria(),
+                contenidosMultimedia, ubicacion, TipoOrigen.CARGA_CONTRIBUYENTE,
+                fecha_del_hecho, authenticatedUserId);
         hechosRepository.save(hecho);
     }
 
     @Transactional
-    //public void editarHecho(HechoInputDTO hechoInputDTO, Usuario usuario)
-    public void editarHecho(EdicionHechoInputDTO edicionHechoInputDTO){
+    public void editarHecho(EdicionHechoInputDTO edicionHechoInputDTO, Long authenticatedUserId, String userRole) {
         int limite_dias_para_editar = 7;
         var hecho = hechosRepository.findById(edicionHechoInputDTO.getId())
                 .orElseThrow(() -> new RuntimeException("Hecho no encontrado"));
+
+        // AUTHORIZATION: Verify ownership (unless user is ADMIN)
+        if (!"ADMIN".equals(userRole)) {
+            if (!hecho.getIdUsuario().equals(authenticatedUserId)) {
+                throw new ForbiddenException("You can only edit your own Hechos");
+            }
+        }
 
         // Validar ventana de 7 días
         if (hecho.getFechaDeCarga().plusDays(limite_dias_para_editar).isAfter(LocalDateTime.now())) {
@@ -76,25 +80,24 @@ public class HechoService implements IHechoService {
             historial.setTitulo(hecho.getTitulo());
             historial.setDescripcion(hecho.getDescripcion());
             historial.setFechaActualizacion(LocalDateTime.now());
-            //historial.setUsuario(usuario); // usuario que hizo la modificación TODO
             hechoHistorialRepository.save(historial);
 
             // --- Actualizar el hecho ---
             hecho.setTitulo(edicionHechoInputDTO.getTitulo());
             hecho.setDescripcion(edicionHechoInputDTO.getDescripcion());
 
-//            Categoria categoria = categoriaRepository.findById(edicionHechoInputDTO.getCategoriaId())
-//                    .orElseThrow(() -> new RuntimeException("Categoría no encontrada"));
             hecho.setCategoria(edicionHechoInputDTO.getCategoria());
 
             Ubicacion ubicacion = new Ubicacion(edicionHechoInputDTO.getLatitud(), edicionHechoInputDTO.getLongitud());
             hecho.setUbicacion(ubicacion);
 
-            List<ContenidoMultimedia> contenidosMultimedia = edicionHechoInputDTO.getContenidosMultimedia()
+            // Update contenidosMultimedia collection (don't replace, clear and add for orphanRemoval)
+            hecho.getContenidosMultimedia().clear();
+            List<ContenidoMultimedia> nuevosContenidos = edicionHechoInputDTO.getContenidosMultimedia()
                     .stream()
                     .map(this::mapperContenidoMultimedia)
-                    .toList();
-            hecho.setContenidosMultimedia(contenidosMultimedia);
+                    .collect(Collectors.toList());
+            hecho.getContenidosMultimedia().addAll(nuevosContenidos);
 
             hecho.setProcesado(false);
             hecho.setFechaActualizacion(LocalDateTime.now());
@@ -158,8 +161,17 @@ public class HechoService implements IHechoService {
 
 
     @Override
-    public void eliminarHecho(Long hecho_id) {
-        var hecho = hechosRepository.findById(hecho_id).get();
+    public void eliminarHecho(Long hecho_id, Long authenticatedUserId, String userRole) {
+        var hecho = hechosRepository.findById(hecho_id)
+                .orElseThrow(() -> new RuntimeException("Hecho no encontrado"));
+
+        // AUTHORIZATION: Verify ownership (unless user is ADMIN)
+        if (!"ADMIN".equals(userRole)) {
+            if (!hecho.getIdUsuario().equals(authenticatedUserId)) {
+                throw new ForbiddenException("Solo se pueden borrar hechos propios");
+            }
+        }
+
         hecho.setEliminado(true);
         hechosRepository.save(hecho);
     }

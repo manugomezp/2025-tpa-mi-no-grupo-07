@@ -5,7 +5,6 @@ import org.ServicioDinamico.models.dtos.input.CreacionHechoInputDTO;
 import org.ServicioDinamico.models.dtos.input.EdicionHechoInputDTO;
 import org.ServicioDinamico.models.dtos.output.HechoOutputDTO;
 import org.ServicioDinamico.models.entities.Hechos.*;
-import org.ServicioDinamico.models.repository.ICategoriaRepository;
 import org.ServicioDinamico.models.repository.IHechoHistorialRepository;
 import org.ServicioDinamico.models.repository.IHechoRepository;
 import org.ServicioDinamico.services.impl.HechoService;
@@ -30,9 +29,6 @@ public class HechoServiceTest {
     private IHechoRepository hechosRepository;
 
     @Mock
-    private ICategoriaRepository categoriaRepository;
-
-    @Mock
     private IHechoHistorialRepository hechoHistorialRepository;
 
     @InjectMocks
@@ -49,40 +45,19 @@ public class HechoServiceTest {
         CreacionHechoInputDTO inputDTO = new CreacionHechoInputDTO();
         inputDTO.setTitulo("Título de prueba");
         inputDTO.setDescripcion("Descripción de prueba");
-        inputDTO.setCategoriaId(1L);
+        inputDTO.setCategoria("Seguridad");
         inputDTO.setLatitud(-34.6037);
         inputDTO.setLongitud(-58.3816);
-        inputDTO.setFechaDelHecho(LocalDateTime.now());
+        inputDTO.setFechaDelHecho(java.time.LocalDate.now());
         inputDTO.setContenidosMultimedia(new ArrayList<>());
 
-        Categoria categoria = new Categoria(1L, "Seguridad");
-        when(categoriaRepository.findById(1L)).thenReturn(Optional.of(categoria));
         when(hechosRepository.save(any(Hecho.class))).thenReturn(new Hecho());
 
         // Act
-        hechoService.crearHecho(inputDTO);
+        hechoService.crearHecho(inputDTO, 1L);
 
         // Assert
-        verify(categoriaRepository, times(1)).findById(1L);
         verify(hechosRepository, times(1)).save(any(Hecho.class));
-    }
-
-    @Test
-    public void testCrearHechoCategoriaNoEncontrada() {
-        // Arrange
-        CreacionHechoInputDTO inputDTO = new CreacionHechoInputDTO();
-        inputDTO.setCategoriaId(999L);
-        inputDTO.setTitulo("Test");
-        inputDTO.setDescripcion("Test");
-        inputDTO.setLatitud(-34.6037);
-        inputDTO.setLongitud(-58.3816);
-        inputDTO.setFechaDelHecho(LocalDateTime.now());
-        inputDTO.setContenidosMultimedia(new ArrayList<>());
-
-        when(categoriaRepository.findById(999L)).thenReturn(Optional.empty());
-
-        // Act & Assert
-        assertThrows(RuntimeException.class, () -> hechoService.crearHecho(inputDTO));
     }
 
     @Test
@@ -92,27 +67,24 @@ public class HechoServiceTest {
         inputDTO.setId(1L);
         inputDTO.setTitulo("Título editado");
         inputDTO.setDescripcion("Descripción editada");
-        inputDTO.setCategoriaId(2L);
+        inputDTO.setCategoria("Categoria Nueva");
         inputDTO.setLatitud(-34.6037);
         inputDTO.setLongitud(-58.3816);
         inputDTO.setContenidosMultimedia(new ArrayList<>());
 
-        Categoria categoriaOriginal = new Categoria(1L, "Categoria Original");
-        Categoria categoriaNueva = new Categoria(2L, "Categoria Nueva");
         Ubicacion ubicacion = new Ubicacion(-34.6037, -58.3816);
 
         Hecho hechoExistente = new Hecho("Título original", "Descripción original",
-                categoriaOriginal, new ArrayList<>(), ubicacion,
-                TipoOrigen.CARGA_CONTRIBUYENTE, LocalDateTime.now().minusDays(3));
+                "Categoria Original", new ArrayList<>(), ubicacion,
+                TipoOrigen.CARGA_CONTRIBUYENTE, LocalDateTime.now().minusDays(3), 1L);
         hechoExistente.setId(1L);
 
         when(hechosRepository.findById(1L)).thenReturn(Optional.of(hechoExistente));
-        when(categoriaRepository.findById(2L)).thenReturn(Optional.of(categoriaNueva));
         when(hechosRepository.save(any(Hecho.class))).thenReturn(hechoExistente);
         when(hechoHistorialRepository.save(any(HechoHistorial.class))).thenReturn(new HechoHistorial());
 
         // Act
-        hechoService.editarHecho(inputDTO);
+        hechoService.editarHecho(inputDTO, 1L, "USER");
 
         // Assert
         verify(hechoHistorialRepository, times(1)).save(any(HechoHistorial.class));
@@ -128,26 +100,24 @@ public class HechoServiceTest {
         inputDTO.setId(1L);
         inputDTO.setTitulo("Título editado");
         inputDTO.setDescripcion("Descripción editada");
-        inputDTO.setCategoriaId(1L);
+        inputDTO.setCategoria("Categoria Original");
         inputDTO.setLatitud(-34.6037);
         inputDTO.setLongitud(-58.3816);
         inputDTO.setContenidosMultimedia(new ArrayList<>());
-
-        Categoria categoria = new Categoria(1L, "Categoria Original");
 
         Ubicacion ubicacion = new Ubicacion(-34.6037, -58.3816);
 
         // Fecha de carga de hace 10 días (fuera de la ventana de 7 días)
         Hecho hechoExistente = new Hecho("Título original", "Descripción original",
-                categoria, new ArrayList<>(), ubicacion,
-                TipoOrigen.CARGA_CONTRIBUYENTE, LocalDateTime.now().minusDays(10));
+                "Categoria Original", new ArrayList<>(), ubicacion,
+                TipoOrigen.CARGA_CONTRIBUYENTE, LocalDateTime.now().minusDays(10), 1L);
         hechoExistente.setId(1L);
         hechoExistente.setFechaDeCarga(LocalDateTime.now().minusDays(10));
 
         when(hechosRepository.findById(1L)).thenReturn(Optional.of(hechoExistente));
 
         // Act
-        hechoService.editarHecho(inputDTO);
+        hechoService.editarHecho(inputDTO, 1L, "USER");
 
         // Assert - No debe guardar ni crear historial
         verify(hechoHistorialRepository, never()).save(any(HechoHistorial.class));
@@ -157,11 +127,10 @@ public class HechoServiceTest {
     @Test
     public void testEliminarHecho() {
         // Arrange
-        Categoria categoria = new Categoria(1L, "Seguridad");
         Ubicacion ubicacion = new Ubicacion(-34.6037, -58.3816);
-        Hecho hecho = new Hecho("Título", "Descripción", categoria,
+        Hecho hecho = new Hecho("Título", "Descripción", "Seguridad",
                 new ArrayList<>(), ubicacion, TipoOrigen.CARGA_CONTRIBUYENTE,
-                LocalDateTime.now());
+                LocalDateTime.now(), 1L);
         hecho.setId(1L);
         hecho.setEliminado(false);
 
@@ -169,7 +138,7 @@ public class HechoServiceTest {
         when(hechosRepository.save(any(Hecho.class))).thenReturn(hecho);
 
         // Act
-        hechoService.eliminarHecho(1L);
+        hechoService.eliminarHecho(1L, 1L, "USER");
 
         // Assert
         assertTrue(hecho.getEliminado());
@@ -179,17 +148,16 @@ public class HechoServiceTest {
     @Test
     public void testDevolverHechos() {
         // Arrange
-        Categoria categoria = new Categoria(1L, "Seguridad");
         Ubicacion ubicacion = new Ubicacion(-34.6037, -58.3816);
 
-        Hecho hecho1 = new Hecho("Título 1", "Descripción 1", categoria,
+        Hecho hecho1 = new Hecho("Título 1", "Descripción 1", "Seguridad",
                 new ArrayList<>(), ubicacion, TipoOrigen.CARGA_CONTRIBUYENTE,
-                LocalDateTime.now());
+                LocalDateTime.now(), 1L);
         hecho1.setId(1L);
 
-        Hecho hecho2 = new Hecho("Título 2", "Descripción 2", categoria,
+        Hecho hecho2 = new Hecho("Título 2", "Descripción 2", "Seguridad",
                 new ArrayList<>(), ubicacion, TipoOrigen.CARGA_CONTRIBUYENTE,
-                LocalDateTime.now());
+                LocalDateTime.now(), 1L);
         hecho2.setId(2L);
 
         List<Hecho> hechos = List.of(hecho1, hecho2);
@@ -211,12 +179,11 @@ public class HechoServiceTest {
     @Test
     public void testObtenerHechosPendientesDeValidacion() {
         // Arrange
-        Categoria categoria = new Categoria(1L, "Seguridad");
         Ubicacion ubicacion = new Ubicacion(-34.6037, -58.3816);
 
         Hecho hecho = new Hecho("Título pendiente", "Descripción pendiente",
-                categoria, new ArrayList<>(), ubicacion,
-                TipoOrigen.CARGA_CONTRIBUYENTE, LocalDateTime.now());
+                "Seguridad", new ArrayList<>(), ubicacion,
+                TipoOrigen.CARGA_CONTRIBUYENTE, LocalDateTime.now(), 1L);
         hecho.setId(1L);
         hecho.setValidado(false);
 
@@ -244,14 +211,12 @@ public class HechoServiceTest {
         CreacionHechoInputDTO inputDTO = new CreacionHechoInputDTO();
         inputDTO.setTitulo("Test");
         inputDTO.setDescripcion("Test");
-        inputDTO.setCategoriaId(1L);
+        inputDTO.setCategoria("Test");
         inputDTO.setLatitud(-34.6037);
         inputDTO.setLongitud(-58.3816);
-        inputDTO.setFechaDelHecho(LocalDateTime.now());
+        inputDTO.setFechaDelHecho(java.time.LocalDate.now());
         inputDTO.setContenidosMultimedia(List.of(dto));
 
-        Categoria categoria = new Categoria(1L, "Test");
-        when(categoriaRepository.findById(1L)).thenReturn(Optional.of(categoria));
         when(hechosRepository.save(any(Hecho.class))).thenAnswer(invocation -> {
             Hecho savedHecho = invocation.getArgument(0);
             assertNotNull(savedHecho.getContenidosMultimedia());
@@ -262,7 +227,7 @@ public class HechoServiceTest {
         });
 
         // Act
-        hechoService.crearHecho(inputDTO);
+        hechoService.crearHecho(inputDTO, 1L);
 
         // Assert
         verify(hechosRepository, times(1)).save(any(Hecho.class));
@@ -271,11 +236,10 @@ public class HechoServiceTest {
     @Test
     public void testAprobarHecho() {
         // Arrange
-        Categoria categoria = new Categoria(1L, "Seguridad");
         Ubicacion ubicacion = new Ubicacion(-34.6037, -58.3816);
-        Hecho hecho = new Hecho("Título", "Descripción", categoria,
+        Hecho hecho = new Hecho("Título", "Descripción", "Seguridad",
                 new ArrayList<>(), ubicacion, TipoOrigen.CARGA_CONTRIBUYENTE,
-                LocalDateTime.now());
+                LocalDateTime.now(), 1L);
         hecho.setId(1L);
         hecho.setValidado(false);
 

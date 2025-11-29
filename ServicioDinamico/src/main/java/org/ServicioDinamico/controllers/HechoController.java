@@ -1,9 +1,11 @@
 package org.ServicioDinamico.controllers;
 
+import jakarta.servlet.http.HttpServletRequest;
 import org.ServicioDinamico.models.dtos.input.CreacionHechoInputDTO;
 import org.ServicioDinamico.models.dtos.input.EdicionHechoInputDTO;
 import org.ServicioDinamico.models.dtos.output.HechoOutputDTO;
 import org.ServicioDinamico.services.IHechoService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,13 +20,16 @@ public class HechoController {
     }
 
     @PostMapping("/hecho")
-    public void crearHecho(@RequestBody CreacionHechoInputDTO creacionHechoInputDTO) {
-        this.hechoService.crearHecho(creacionHechoInputDTO);
+    public void crearHecho(@RequestBody CreacionHechoInputDTO creacionHechoInputDTO, HttpServletRequest request) {
+        Long userId = (Long) request.getAttribute("userId");
+        this.hechoService.crearHecho(creacionHechoInputDTO, userId);
     }
 
     @PutMapping("/hecho")
-    public void editarHecho(@RequestBody EdicionHechoInputDTO edicionHechoInputDTO) {
-        this.hechoService.editarHecho(edicionHechoInputDTO);  // Este endpoint ya sirve para aceptar un hecho. Del front cuando se haga click en aceptar, viene el boolean aceptado. Del lado del back validaremos que solo se haya editado ese campo si es perfil Administrador
+    public void editarHecho(@RequestBody EdicionHechoInputDTO edicionHechoInputDTO, HttpServletRequest request) {
+        Long userId = (Long) request.getAttribute("userId");
+        String role = (String) request.getAttribute("role");
+        this.hechoService.editarHecho(edicionHechoInputDTO, userId, role);
     }
 
     @GetMapping("/hechos/{id}")
@@ -32,24 +37,26 @@ public class HechoController {
         return this.hechoService.devolverHechosEditables(id);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PatchMapping("/hecho/{id}/aprobar")
     public void aprobarHecho(@PathVariable Long id) {
         this.hechoService.aprobarHecho(id);
     }
 
     @DeleteMapping("/hechos")
-    public boolean eliminarHecho(@RequestBody Long hecho_id) {
-        this.hechoService.eliminarHecho(hecho_id);
+    public boolean eliminarHecho(@RequestBody Long hecho_id, HttpServletRequest request) {
+        Long userId = (Long) request.getAttribute("userId");
+        String role = (String) request.getAttribute("role");
+        this.hechoService.eliminarHecho(hecho_id, userId, role);
         return true;
     }
 
-
     @GetMapping("/hechos/dinamica")
     public List<HechoOutputDTO> devolverHechos() {
-
         return this.hechoService.devolverHechos();
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/hechos/pendiente_validacion")
     public List<HechoOutputDTO> devolverHechoPendientesDeValidacion(){
         return hechoService.obtenerHechosPendientesDeValidacion();
