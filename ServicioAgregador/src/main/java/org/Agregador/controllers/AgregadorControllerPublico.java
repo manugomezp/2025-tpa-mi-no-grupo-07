@@ -34,7 +34,7 @@ public class AgregadorControllerPublico {
     }
 
 
-    @GetMapping("/hechos")
+    @GetMapping("/api/publico/hechos")
     public PageResponse<HechoOutputDTO> obtenerHechosConParam(
             @RequestParam(required = false) String categoria,
             @RequestParam(required = false) String fecha_reporte_desde,
@@ -57,13 +57,13 @@ public class AgregadorControllerPublico {
         return hechoService.FiltrarPorParamsPaginados(params, page, size);
     }
 
-    @GetMapping("/api/colecciones")
+    @GetMapping("/api/publico/colecciones")
     public List<ColeccionOutputDTO> obtenerColecciones() {
         return coleccionService.devuelveColeccionesDisponibles();
 
     }
 
-    @GetMapping("/colecciones/{identificador}/hechos")
+    @GetMapping("/api/publico/colecciones/{identificador}/hechos")
     public PageResponse<HechoOutputDTO> obtenerHechosDeColeccionConNavegacion(
             @PathVariable("identificador") Long idColeccion,
             @RequestParam(defaultValue = "IRRESTRICTA") String modoNav,
@@ -85,24 +85,24 @@ public class AgregadorControllerPublico {
             return coleccionService.navegacionCuradaPaginada(idColeccion, params, page, size);
     }
 
-    @PostMapping("/solicitud")
+    @PostMapping("/api/publico/solicitud")
     public void crearSolicitud(@RequestBody SolicitudInputDTO solicitudInputDTO){
         logger.info("Llego Solicitud a controller");
         iaServiceSolicitudEliminacion.recibirSolicitud(solicitudInputDTO);
 
     }
 
-    @GetMapping("/hechos/{id}")
+    @GetMapping("/api/publico/hechos/{id}")
     public HechoOutputDTO obtenerDetallesHecho(@PathVariable Long id){
         return this.hechoService.mostrarHecho(id);
     }
 
-    @GetMapping("/hechos/top")
+    @GetMapping("/api/publico/hechos/top")
     public List<HechoOutputDTO> obtenerTop3Hechos() {
         return hechoService.obtenerTop3HechosMasPedidos();
     }
 
-    @GetMapping("/colecciones/top")
+    @GetMapping("/api/publico/colecciones/top")
     public ColeccionOutputDTO obtenerColeccionConMasHechos() {
         return coleccionService.obtenerColeccionConMasHechos();
     }
@@ -112,6 +112,5 @@ public class AgregadorControllerPublico {
     public List<CategoriaDTO> obtenerCategorias() {
         return coleccionService.obtenerTodasLasCategorias();
     }
-
 
 }

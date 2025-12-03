@@ -114,7 +114,7 @@ public class HechoService {
     public Mono<Void> crearHecho(HechoDinamicoDTO hechoDTO) {
         return dinamicoWebClient
                 .post()
-                .uri("/hecho")
+                .uri("/api/publico/hecho")
                 .header("Authorization", "Bearer " + getAccessToken())
                 .contentType(MediaType.APPLICATION_JSON)
                 .bodyValue(hechoDTO)
@@ -126,7 +126,7 @@ public class HechoService {
         return agregadorWebClient
                 .get()
                 .uri(uriBuilder -> uriBuilder
-                        .path("/hechos/{identificador}")
+                        .path("/api/publico/hechos/{identificador}")
                         .build(idHecho)
                 )
                 .header("Authorization", "Bearer " + getAccessToken())
@@ -170,7 +170,7 @@ public class HechoService {
         return agregadorWebClient
                 .get()
                 .uri(uriBuilder -> uriBuilder
-                        .path("/hechos")
+                        .path("/api/publico/hechos")
                         .queryParamIfPresent("modoNav", Optional.ofNullable("IRRESTRICTA"))
                         .queryParamIfPresent("categoria", Optional.ofNullable(normalizedCategoria))
                         .queryParamIfPresent("fecha_reporte_desde", Optional.ofNullable(fechaReporteDesde))
@@ -216,7 +216,7 @@ public class HechoService {
         return agregadorWebClient
                 .get()
                 .uri(uriBuilder -> uriBuilder
-                        .path("/colecciones/{identificador}/hechos")
+                        .path("/api/publico/colecciones/{identificador}/hechos")
                         .queryParamIfPresent("modoNav", Optional.ofNullable(modoParaBackend))
                         .queryParamIfPresent("categoria", Optional.ofNullable(normalizedCategoria))
                         .queryParamIfPresent("fecha_reporte_desde", Optional.ofNullable(fechaReporteDesde))
@@ -261,7 +261,7 @@ public class HechoService {
         return agregadorWebClient
                 .get()
                 .uri(uriBuilder -> uriBuilder
-                        .path("/hechos")
+                        .path("/api/publico/hechos")
                         .queryParam("page", PAGE_NUMBER)
                         .queryParam("size", PAGE_SIZE)
                         .queryParamIfPresent("categoria", Optional.ofNullable(normalizedCategoria))
@@ -304,7 +304,7 @@ public class HechoService {
         return agregadorWebClient
                 .get()
                 .uri(uriBuilder -> uriBuilder
-                        .path("/colecciones/{identificador}/hechos")
+                        .path("/api/publico/colecciones/{identificador}/hechos")
                         .queryParamIfPresent("modoNav", Optional.ofNullable(modoNavegacion))
                         .queryParamIfPresent("categoria", Optional.ofNullable(normalizedCategoria))
                         .queryParamIfPresent("fecha_reporte_desde", Optional.ofNullable(fechaReporteDesde))
@@ -333,7 +333,7 @@ public class HechoService {
     public Mono<List<HechoDTO>> obtenerTop3Hechos() {
         return agregadorWebClient
                 .get()
-                .uri("/hechos/top")
+                .uri("/api/publico/hechos/top")
                 .header("Authorization", "Bearer " + getAccessToken())
                 .accept(MediaType.APPLICATION_JSON)
                 .retrieve()
