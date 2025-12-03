@@ -94,7 +94,7 @@ public class HechoService {
     public Mono<List<CategoriaDTO>> obtenerCategoriasDesdeBackend() {
         return agregadorWebClient
                 .get()
-                .uri("/categorias")
+                .uri("/api/publico/categorias")
                 .header("Authorization", "Bearer " + getAccessToken())
                 .retrieve()
                 .bodyToMono(new ParameterizedTypeReference<List<CategoriaDTO>>() {})
@@ -103,7 +103,7 @@ public class HechoService {
     public Mono<List<FuenteDTO>> obtenerFuentesDesdeBackend() {
         return agregadorWebClient
                 .get()
-                .uri("/fuentes")
+                .uri("/api/publico/fuentes")
                 .header("Authorization", "Bearer " + getAccessToken())
                 .retrieve()
                 .bodyToMono(new ParameterizedTypeReference<List<FuenteDTO>>() {})
@@ -126,7 +126,7 @@ public class HechoService {
         return agregadorWebClient
                 .get()
                 .uri(uriBuilder -> uriBuilder
-                        .path("/hechos/{identificador}")
+                        .path("/api/publico/hechos/{identificador}")
                         .build(idHecho)
                 )
                 .header("Authorization", "Bearer " + getAccessToken())
@@ -170,7 +170,7 @@ public class HechoService {
         return agregadorWebClient
                 .get()
                 .uri(uriBuilder -> uriBuilder
-                        .path("/hechos")
+                        .path("/api/publico/hechos")
                         .queryParamIfPresent("modoNav", Optional.ofNullable("IRRESTRICTA"))
                         .queryParamIfPresent("categoria", Optional.ofNullable(normalizedCategoria))
                         .queryParamIfPresent("fecha_reporte_desde", Optional.ofNullable(fechaReporteDesde))
@@ -216,7 +216,7 @@ public class HechoService {
         return agregadorWebClient
                 .get()
                 .uri(uriBuilder -> uriBuilder
-                        .path("/colecciones/{identificador}/hechos")
+                        .path("/api/publico/colecciones/{identificador}/hechos")
                         .queryParamIfPresent("modoNav", Optional.ofNullable(modoParaBackend))
                         .queryParamIfPresent("categoria", Optional.ofNullable(normalizedCategoria))
                         .queryParamIfPresent("fecha_reporte_desde", Optional.ofNullable(fechaReporteDesde))
@@ -261,7 +261,7 @@ public class HechoService {
         return agregadorWebClient
                 .get()
                 .uri(uriBuilder -> uriBuilder
-                        .path("/hechos")
+                        .path("/api/publico/hechos")
                         .queryParam("page", PAGE_NUMBER)
                         .queryParam("size", PAGE_SIZE)
                         .queryParamIfPresent("categoria", Optional.ofNullable(normalizedCategoria))
@@ -304,7 +304,7 @@ public class HechoService {
         return agregadorWebClient
                 .get()
                 .uri(uriBuilder -> uriBuilder
-                        .path("/colecciones/{identificador}/hechos")
+                        .path("/api/publico/colecciones/{identificador}/hechos")
                         .queryParamIfPresent("modoNav", Optional.ofNullable(modoNavegacion))
                         .queryParamIfPresent("categoria", Optional.ofNullable(normalizedCategoria))
                         .queryParamIfPresent("fecha_reporte_desde", Optional.ofNullable(fechaReporteDesde))
@@ -322,6 +322,22 @@ public class HechoService {
                 // 📢 FIX CRÍTICO: Esperar PageResponse y luego mapear a Content
                 .bodyToMono(new ParameterizedTypeReference<PageResponse<HechoDTO>>() {})
                 .map(PageResponse::getContent)
+                .doOnNext(this::actualizarListasLocales)
+                .onErrorReturn(Collections.emptyList());
+    }
+
+    /**
+     * Obtener los 3 hechos más pedidos
+     */
+
+    public Mono<List<HechoDTO>> obtenerTop3Hechos() {
+        return agregadorWebClient
+                .get()
+                .uri("/api/publico/hechos/top")
+                .header("Authorization", "Bearer " + getAccessToken())
+                .accept(MediaType.APPLICATION_JSON)
+                .retrieve()
+                .bodyToMono(new ParameterizedTypeReference<List<HechoDTO>>() {})
                 .doOnNext(this::actualizarListasLocales)
                 .onErrorReturn(Collections.emptyList());
     }

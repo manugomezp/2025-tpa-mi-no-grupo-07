@@ -66,7 +66,7 @@ public class AServiceSolicitudEliminacion implements IAServiceSolicitudEliminaci
             Usuario usuario = new Usuario();
             usuario.setNombreUsuario("NoEncontroAdmin");
             usuario.setFechaDeIngreso(Date.from(Instant.now()));
-            usuario.setRutaProfilePic(null);
+            usuario.setRutaProfilePic("noPhoto");
             usuarioRepository.save(usuario);
             administrador.setUsuario(usuario);
             administrador.setNombreCompleto("NoEncontroAdmin");

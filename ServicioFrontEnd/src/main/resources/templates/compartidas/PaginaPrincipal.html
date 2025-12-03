@@ -33,14 +33,17 @@
             </div>
 
 
-            <div class="action-card">
+
+            <!-- SOLO CONTRIBUYENTE -->
+
+            <div class="action-card" sec:authorize="hasRole('CONTRIBUYENTE')">
                 <div class="action-icon"><i class="fas fa-upload"></i></div>
                 <h3>Subir Hecho</h3>
                 <p>Agrega nuevos hechos al sistema colaborativo</p>
                 <a th:href="@{/hechos/nuevo}" class="action-btn">Subir</a>
             </div>
 
-            <!-- SOLO CONTRIBUYENTE -->
+
             <div class="action-card" sec:authorize="hasRole('CONTRIBUYENTE')">
                 <div class="action-icon"><i class="fas fa-edit"></i></div>
                 <h3>Editar Hechos</h3>

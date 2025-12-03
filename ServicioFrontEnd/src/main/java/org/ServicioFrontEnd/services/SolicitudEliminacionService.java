@@ -28,7 +28,7 @@ public class SolicitudEliminacionService {
     public Mono<Void> enviarSolicitud(SolicitudEliminacionDTO solicitud){
         return solicitudWebClient
                 .post() // Método: POST
-                .uri("/solicitud") // Path: /solicitud
+                .uri("api/publico/solicitud") // Path: /solicitud
                 .body(Mono.just(solicitud), SolicitudEliminacionDTO.class)
                 .retrieve()
                 .toBodilessEntity()
