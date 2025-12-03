@@ -57,7 +57,7 @@ public class AgregadorControllerPublico {
         return hechoService.FiltrarPorParamsPaginados(params, page, size);
     }
 
-    @GetMapping("/api/colecciones")
+    @GetMapping("/api/publico/colecciones")
     public List<ColeccionOutputDTO> obtenerColecciones() {
         return coleccionService.devuelveColeccionesDisponibles();
 

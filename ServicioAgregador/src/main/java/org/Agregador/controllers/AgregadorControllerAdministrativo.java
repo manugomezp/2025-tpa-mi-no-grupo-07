@@ -43,7 +43,7 @@ public class AgregadorControllerAdministrativo {
          coleccionService.crearColeccion(coleccionInputDTO);
     }
 
-    @PreAuthorize("hasRole('Admin')")
+    // @PreAuthorize("hasRole('Admin')")
     @DeleteMapping("/coleccion/{identificador}")
     public void eliminarColeccion(@PathVariable("identificador") Long id) {
         coleccionService.eliminarColeccion(id);

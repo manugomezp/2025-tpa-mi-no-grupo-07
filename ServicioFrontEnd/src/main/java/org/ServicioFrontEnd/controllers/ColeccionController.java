@@ -84,7 +84,6 @@ public class ColeccionController {
     }
 
     @GetMapping("/obtener-coleccion/{id}")
-   // @PreAuthorize("hasRole('ADMIN') and hasAuthority('OBTENER_COLECCION')")
     public String obtenerColeccion(@PathVariable Long id, Model model){
         ColeccionAdminDTO coleccion = coleccionService.obtenerColeccion(id).block();
 
@@ -118,30 +117,27 @@ public class ColeccionController {
     }
 
 
-    @DeleteMapping("admin/eliminar-coleccion/{id}")
+    @PostMapping("admin/eliminar-coleccion/{id}")
    @PreAuthorize("hasRole('ADMIN')")
     public String eliminarColeccion(@PathVariable Long id){
         coleccionService.eliminarColeccion(id).block();
-        return "compartidas/NavegarColecciones"; //REDIRECT ver colecciones
+        return "redirect:/coleccion/obtener-colecciones"; //REDIRECT ver colecciones
     }
 
 
     @PostMapping("/coleccion/{idColeccion}/eliminar-fuente/{id_interno_fuente}")
-   // @PreAuthorize("hasRole('ADMIN') and hasAuthority('ELIMINAR_FUENTE_COLECCION')")
     public String eliminarFuente(@PathVariable Long idColeccion, @PathVariable Long id_interno_fuente){
         coleccionService.eliminarFuente(idColeccion, id_interno_fuente).block();
         return "redirect:/coleccion/obtener-colecciones"; //REDIRECT ver colecciones
     }
 
     @PostMapping("/coleccion/{idColeccion}/agregar-fuente/{id_interno_fuente}")
-   // @PreAuthorize("hasRole('ADMIN') and hasAuthority('AGREGAR_FUENTE_COLECCION')")
     public String agregarFuente(@PathVariable Long idColeccion, @PathVariable Long id_interno_fuente){
         coleccionService.agregarFuente(idColeccion, id_interno_fuente).block();
         return "redirect:/coleccion/obtener-colecciones";
     }
 
     @PostMapping("/coleccion/{idColeccion}/consenso/{algoritmo_consenso}")
-   // @PreAuthorize("hasRole('ADMIN') and hasAuthority('AGREGAR_CONSENSO_COLECCION')")
     public String cambiarConsenso(@PathVariable Long idColeccion, @PathVariable String algoritmo_consenso){
         coleccionService.cambiarConsenso(idColeccion, algoritmo_consenso).block();
         return "redirect:/coleccion/obtener-colecciones";

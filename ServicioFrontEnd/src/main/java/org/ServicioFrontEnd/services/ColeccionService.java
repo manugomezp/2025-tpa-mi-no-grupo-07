@@ -36,8 +36,8 @@ public class ColeccionService {
     public Mono<List<ColeccionDTO>> obtenerColecciones() {
         return coleccionWebClient
                 .get()
-                .uri("http://localhost:8001/api/colecciones")
-                .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
+                .uri("http://localhost:8001/api/publico/colecciones")
+                // .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
                 .retrieve()
                 .bodyToFlux(ColeccionDTO.class)
                 .collectList();
