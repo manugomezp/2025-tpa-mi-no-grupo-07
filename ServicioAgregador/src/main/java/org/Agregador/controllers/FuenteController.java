@@ -31,7 +31,7 @@ public class FuenteController {
     }
 
     @PreAuthorize("hasAuthority('PERMISSION_CREAR_COLECCION')")
-    @GetMapping("/fuentes")
+    @GetMapping("/api/publico/fuentes")
     public List<FuenteDTO> obtenerFuentes(){
        return fuenteService.buscar();
     }

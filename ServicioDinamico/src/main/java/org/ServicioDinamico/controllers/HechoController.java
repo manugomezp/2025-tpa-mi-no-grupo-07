@@ -19,7 +19,7 @@ public class HechoController {
         this.hechoService = hechoService;
     }
 
-    @PostMapping("/hecho")
+    @PostMapping("/api/publico/hecho")
     public void crearHecho(@RequestBody CreacionHechoInputDTO creacionHechoInputDTO, HttpServletRequest request) {
         Long userId = (Long) request.getAttribute("userId");
         this.hechoService.crearHecho(creacionHechoInputDTO, userId);

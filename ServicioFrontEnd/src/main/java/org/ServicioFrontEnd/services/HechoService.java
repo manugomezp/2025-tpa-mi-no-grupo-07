@@ -94,7 +94,7 @@ public class HechoService {
     public Mono<List<CategoriaDTO>> obtenerCategoriasDesdeBackend() {
         return agregadorWebClient
                 .get()
-                .uri("/categorias")
+                .uri("/api/publico/categorias")
                 .header("Authorization", "Bearer " + getAccessToken())
                 .retrieve()
                 .bodyToMono(new ParameterizedTypeReference<List<CategoriaDTO>>() {})
@@ -103,7 +103,7 @@ public class HechoService {
     public Mono<List<FuenteDTO>> obtenerFuentesDesdeBackend() {
         return agregadorWebClient
                 .get()
-                .uri("/fuentes")
+                .uri("/api/publico/fuentes")
                 .header("Authorization", "Bearer " + getAccessToken())
                 .retrieve()
                 .bodyToMono(new ParameterizedTypeReference<List<FuenteDTO>>() {})

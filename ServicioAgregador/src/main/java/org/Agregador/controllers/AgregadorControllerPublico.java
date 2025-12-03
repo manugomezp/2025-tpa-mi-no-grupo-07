@@ -108,7 +108,7 @@ public class AgregadorControllerPublico {
     }
 
     //@PreAuthorize("hasAuthority('PERMISSION_SUBIR_HECHO')")
-    @GetMapping("/categorias")
+    @GetMapping("/api/publico/categorias")
     public List<CategoriaDTO> obtenerCategorias() {
         return coleccionService.obtenerTodasLasCategorias();
     }
