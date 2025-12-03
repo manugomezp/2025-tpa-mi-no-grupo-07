@@ -243,10 +243,10 @@ public class HechoController {
         try {
             hechoService.crearHecho(hechoDTO).block();
             redirectAttributes.addFlashAttribute("success", "Hecho creado exitosamente");
-            return "redirect:/hechos/navegar-hechos";
+            return "redirect:/PaginaPrincipal";
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("error", "Error: " + e.getMessage());
-            return "redirect:/hechos/nuevo";
+            return "redirect:/PaginaPrincipal";
         }
     }
 

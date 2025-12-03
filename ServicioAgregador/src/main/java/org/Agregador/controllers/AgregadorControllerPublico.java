@@ -9,6 +9,7 @@ import org.Agregador.models.dtos.output.PageResponse;
 import org.Agregador.services.IAServiceSolicitudEliminacion;
 import org.Agregador.services.IColeccionService;
 import org.Agregador.services.IHechoService;
+import org.Agregador.services.impl.AServiceSolicitudEliminacion;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,6 +25,7 @@ public class AgregadorControllerPublico {
     private final IColeccionService coleccionService;
     private final IAServiceSolicitudEliminacion iaServiceSolicitudEliminacion;
     private final IHechoService hechoService;
+    private static final Logger logger = Logger.getLogger(AgregadorControllerPublico.class.getName());
 
     public AgregadorControllerPublico(IColeccionService coleccionService, IAServiceSolicitudEliminacion iaServiceSolicitudEliminacion, IHechoService hechoService){
         this.coleccionService = coleccionService;
@@ -85,6 +87,7 @@ public class AgregadorControllerPublico {
 
     @PostMapping("/solicitud")
     public void crearSolicitud(@RequestBody SolicitudInputDTO solicitudInputDTO){
+        logger.info("Llego Solicitud a controller");
         iaServiceSolicitudEliminacion.recibirSolicitud(solicitudInputDTO);
 
     }

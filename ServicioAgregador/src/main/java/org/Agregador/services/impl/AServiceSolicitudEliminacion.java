@@ -7,6 +7,7 @@ import org.Agregador.models.entities.Coleccion.TipoFuente;
 import org.Agregador.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
 import org.Agregador.models.entities.SolicitudDeEliminacion.TipoEstado;
 import org.Agregador.models.entities.Usuario.Administrador;
+import org.Agregador.models.entities.Usuario.Usuario;
 import org.Agregador.models.repository.IAdministradorRepository;
 import org.Agregador.models.repository.IHechoRepository;
 import org.Agregador.models.repository.ISolicitudEliminacionRepository;
@@ -15,7 +16,9 @@ import org.Agregador.services.IAServiceSolicitudEliminacion;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
+import java.util.Date;
 import java.util.logging.Logger;
 
 @Service
@@ -48,6 +51,7 @@ public class AServiceSolicitudEliminacion implements IAServiceSolicitudEliminaci
 
     @Override
     public void recibirSolicitud(SolicitudInputDTO solicitudInputDTO){
+        logger.info("Llego Solicitud a service");
         //VERIFICO SPAM. SI ES SPAM SE RECHAZA LA SOLICITUD (NO SE GUARDA)
         if (detectorDeSpam.esSpam(solicitudInputDTO.getDescripcion())) {
             logger.warning("Solicitud detectada como SPAM: '" + solicitudInputDTO.getDescripcion() + "'");
@@ -56,7 +60,21 @@ public class AServiceSolicitudEliminacion implements IAServiceSolicitudEliminaci
         SolicitudDeEliminacion solicitud = new SolicitudDeEliminacion(solicitudInputDTO.getIdHecho(),
                 solicitudInputDTO.getDescripcion(),solicitudInputDTO.getNombreUsuario());
 
-        Administrador administrador = administradorRepository.findAlAzar().get();
+        Administrador administrador;  ;
+        if (administradorRepository.findAlAzar().isEmpty()) {
+            administrador = new Administrador();
+            Usuario usuario = new Usuario();
+            usuario.setNombreUsuario("NoEncontroAdmin");
+            usuario.setFechaDeIngreso(Date.from(Instant.now()));
+            usuario.setRutaProfilePic(null);
+            usuarioRepository.save(usuario);
+            administrador.setUsuario(usuario);
+            administrador.setNombreCompleto("NoEncontroAdmin");
+            administradorRepository.save(administrador);
+        }
+        else {
+            administrador = administradorRepository.findAlAzar().get();
+        }
         solicitud.setAdminEncargado(administrador);
         solicitudEliminacionRepository.save(solicitud);
     }

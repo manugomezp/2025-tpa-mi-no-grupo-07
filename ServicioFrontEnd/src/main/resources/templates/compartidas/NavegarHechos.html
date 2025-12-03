@@ -80,9 +80,7 @@
                                     <input type="date" id="fecha-filter" name="fechaDelHecho" class="filter-date"
                                            th:value="${fechaDelHecho}">
                                 </div>
-                            </div>
 
-                            <div class="filters-compact-group">
                                 <div class="filter-group">
                                     <label for="fuente-filter">Fuente:</label>
                                     <select id="fuente-filter" name="fuente" class="filter-select">
@@ -98,24 +96,26 @@
                                 <input th:if="${coleccionId != null}" type="hidden" name="modoNav" th:value="${modoNav}" />
 
                                 <input type="hidden" name="page" value="0" />
+                            </div>
 
-                                <div class="filters-action-group-center">
+                            <div class="filters-action-group-form">
 
-                                    <button class="apply-filters-btn btn-primary" id="applyFiltersBtn" type="submit">
-                                        <i class="fas fa-search"></i> Aplicar Filtros
-                                    </button>
+                                <button class="apply-filters-btn btn-primary" id="applyFiltersBtn" type="submit">
+                                    <i class="fas fa-search"></i> Aplicar Filtros
+                                </button>
 
-                                    <button
-                                            class="clear-filters-btn"
-                                            id="clearFiltersBtn"
-                                            type="button"
-                                            th:attr="onclick=|window.location.href='${coleccionId != null ? '/hechos/coleccion/' + coleccionId + '?modoNav=IRRESTRICTA' : '/hechos/navegar-hechos'}'|">
-                                        <i class="fas fa-redo-alt"></i> Limpiar Filtros
-                                    </button>
+                                <button
+                                        class="clear-filters-btn"
+                                        id="clearFiltersBtn"
+                                        type="button"
+                                        th:attr="onclick=|window.location.href='${coleccionId != null ? '/hechos/coleccion/' + coleccionId + '?modoNav=IRRESTRICTA' : '/hechos/navegar-hechos'}'|">
+                                    <i class="fas fa-redo-alt"></i> Limpiar Filtros
+                                </button>
 
-                                </div>
+                            </div>
                         </form>
-                        <div class="filters-action-group-center">
+
+                        <div class="filters-action-group-map">
                             <button
                                     th:if="${coleccionId != null and modoNav == 'IRRESTRICTA'}"
                                     class="view-map-btn"
