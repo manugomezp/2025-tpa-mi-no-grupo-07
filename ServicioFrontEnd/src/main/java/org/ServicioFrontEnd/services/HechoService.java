@@ -114,7 +114,7 @@ public class HechoService {
     public Mono<Void> crearHecho(HechoDinamicoDTO hechoDTO) {
         return dinamicoWebClient
                 .post()
-                .uri("/api/publico/hecho")
+                .uri("/hecho")
                 .header("Authorization", "Bearer " + getAccessToken())
                 .contentType(MediaType.APPLICATION_JSON)
                 .bodyValue(hechoDTO)
