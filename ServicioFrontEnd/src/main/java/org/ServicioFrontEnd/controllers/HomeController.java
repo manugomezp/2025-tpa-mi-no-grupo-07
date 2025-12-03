@@ -29,35 +29,32 @@ public class HomeController {
 
     @GetMapping({"/", "/Index"})
     public String index(Model model) {
-        try {
-            // Obtener top 3 hechos
-            List<HechoDTO> topHechos = hechoService.obtenerTop3Hechos()
-                    .onErrorReturn(Collections.emptyList())
-                    .block();
+        // Obtener top 3 hechos - EXACTAMENTE como en HechoController
+        List<HechoDTO> topHechos = hechoService.obtenerTop3Hechos()
+                .onErrorReturn(Collections.emptyList())
+                .block();
 
-            // Obtener colección destacada
-            ColeccionDTO topColeccion = coleccionService.obtenerColeccionConMasHechos()
-                    .onErrorReturn(new ColeccionDTO())
-                    .block();
+        // Obtener colección destacada - EXACTAMENTE como en ColeccionController
+        ColeccionDTO topColeccion = coleccionService.obtenerColeccionConMasHechos()
+                .onErrorReturn(new ColeccionDTO())
+                .block();
 
-
-            // Agregar al modelo usando put si addAttribute no funciona
-            model.addAttribute("topHechos", topHechos);
-            model.addAttribute("topColeccion", topColeccion);
-
-
-
-
-
-        } catch (Exception e) {
-            // En caso de error, usar valores por defecto
-            model.addAttribute("topHechos", Collections.emptyList());
-            model.addAttribute("topColeccion", new ColeccionDTO());
-            System.err.println("Error en index: " + e.getMessage());
+        // Asegurar que no sean null - CRÍTICO
+        if (topHechos == null) {
+            topHechos = Collections.emptyList();
         }
+        if (topColeccion == null) {
+            topColeccion = new ColeccionDTO();
+        }
+
+        // Agregar al modelo - igual que en otros controladores
+        model.addAttribute("topHechos", topHechos);
+        model.addAttribute("topColeccion", topColeccion);
 
         return "compartidas/Index";
     }
+
+
     @GetMapping({"/Legal"})
     public String legal() {
         // Renderiza templates/compartidas/Index.html

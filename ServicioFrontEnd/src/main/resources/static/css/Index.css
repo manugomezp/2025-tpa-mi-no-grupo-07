@@ -138,6 +138,9 @@
     font-weight: 600;
 }
 
+/* --- CAMBIOS EN GRID DE FEATURES --- */
+
+/* Features Grid (para secciones de Colección y Propósito) */
 .features-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -145,6 +148,25 @@
     margin-top: 30px;
 }
 
+/* NUEVO: Grid específico para Hechos (una sola columna ancha) */
+.hechos-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Una sola columna para que se apilen */
+    gap: 20px; /* Separación más compacta entre hechos */
+    margin-top: 30px;
+}
+
+/* NUEVO: Clase para las cards de hechos, dándoles más ancho visualmente (al ser una columna, ocupan todo el ancho del .features-section) */
+.hechos-card {
+    padding: 25px;
+    background: #f8f9fa;
+    border-radius: 15px;
+    text-align: center;
+    transition: transform 0.3s ease;
+    /* Eliminar el hover de la card si no se desea */
+}
+
+/* Reutilizamos .feature-card para la Colección y Propósito si el grid es .features-grid */
 .feature-card {
     padding: 25px;
     background: #f8f9fa;
@@ -153,7 +175,8 @@
     transition: transform 0.3s ease;
 }
 
-.feature-card:hover {
+/* Aplicar el hover solo a las cards de .features-grid */
+.features-grid > .feature-card:hover {
     transform: translateY(-5px);
 }
 
@@ -228,7 +251,8 @@
         padding: 14px 30px;
     }
 
-    .features-grid {
+    /* Ajuste para ambos grids en mobile */
+    .features-grid, .hechos-grid {
         grid-template-columns: 1fr;
         gap: 20px;
     }
@@ -265,6 +289,7 @@
         font-size: 1.6rem;
     }
 
+    /* Usamos feature-card para hechos en el HTML */
     .feature-card {
         padding: 20px;
     }
@@ -409,11 +434,12 @@
     }
 }
 
-.feature-card:nth-child(odd) {
+/* Modificamos las animaciones para que se apliquen a .feature-card y .hechos-card */
+.feature-card:nth-child(odd), .hechos-grid > .feature-card:nth-child(odd) {
     animation: slideInFromLeft 0.5s ease-out;
 }
 
-.feature-card:nth-child(even) {
+.feature-card:nth-child(even), .hechos-grid > .feature-card:nth-child(even) {
     animation: slideInFromRight 0.5s ease-out;
 }
 
@@ -438,7 +464,7 @@
 }
 
 @media (max-width: 480px) {
-    .features-grid {
+    .features-grid, .hechos-grid { /* Ajuste en mobile para ambos */
         grid-template-columns: 1fr;
     }
 
