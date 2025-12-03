@@ -3,6 +3,7 @@ package org.ServicioFrontEnd.services;
 import jakarta.servlet.http.HttpServletRequest;
 import org.ServicioFrontEnd.dto.DomainDTO.ColeccionDTO;
 import org.ServicioFrontEnd.dto.DomainDTO.ColeccionAdminDTO;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
@@ -107,4 +108,17 @@ public class ColeccionService {
                 .retrieve()
                 .bodyToMono(Void.class);
     }
+
+    /**
+     * Obtener la colección con más hechos
+     */
+    public Mono<ColeccionDTO> obtenerColeccionConMasHechos(){
+        return coleccionWebClient
+                .get()
+                .uri("http://localhost:8001/api/publico/colecciones/top")
+                .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
+                .retrieve()
+                .bodyToMono(ColeccionDTO.class);
+    }
+
 }

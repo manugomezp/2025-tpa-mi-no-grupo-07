@@ -30,27 +30,65 @@
             </a>
         </div>
 
-        <!-- Sección de características (opcional) -->
-        <div class="features-section">
-            <h3 class="features-title">Hechos y Colecciones Destacadas</h3>
+        <!-- Sección de Hechos Destacados -->
+        <div class="features-section" th:if="${topHechos != null and !topHechos.isEmpty()}">
+            <h3 class="features-title">
+                <i class="fas fa-fire"></i> Hechos Más Populares
+            </h3>
             <div class="features-grid">
-                <div class="feature-card">
+                <div class="feature-card" th:each="hecho, stat : ${topHechos}">
                     <div class="feature-icon">
-                        <i class="fas fa-map-marked-alt"></i>
+                        <i th:class="${stat.count == 1} ? 'fas fa-trophy' : ${stat.count == 2} ? 'fas fa-medal' : 'fas fa-award'"
+                           th:style="${stat.count == 1} ? 'color: #FFD700;' : ${stat.count == 2} ? 'color: #C0C0C0;' : 'color: #CD7F32;'">
+                        </i>
                     </div>
-                    <h4 class="feature-title">Proximamente</h4>
-                    <p class="feature-description">Hechos y colecciones destacadas en la ultima semana</p>
+                    <h4 class="feature-title" th:text="${'#' + stat.count + ' - ' + hecho.titulo}"></h4>
+                    <p class="feature-description" th:text="${hecho.descripcion} ?: 'Sin descripción disponible'"></p>
+                    <div class="hecho-metadata">
+                        <span class="hecho-category" th:text="${hecho.categoria} ?: 'Sin categoría'"></span>
+                        <span class="hecho-province" th:text="${hecho.provincia} ?: 'Sin provincia'"></span>
+                        <span class="hecho-date" th:text="${hecho.fechaDelHecho} ?: 'Sin fecha'"></span>
+                    </div>
                 </div>
-
             </div>
         </div>
+
+        <!-- Sección de Colección Destacada -->
+        <div class="features-section" th:if="${topColeccion != null and topColeccion.titulo != null}">
+            <h3 class="features-title">
+                <i class="fas fa-crown"></i> Colección Destacada
+            </h3>
+            <div class="features-grid">
+                <div class="feature-card featured-collection">
+                    <div class="feature-icon">
+                        <i class="fas fa-star" style="color: #FFD700;"></i>
+                    </div>
+                    <h4 class="feature-title" th:text="${topColeccion.titulo} ?: 'Colección sin título'"></h4>
+                    <p class="feature-description" th:text="${topColeccion.descripcion} ?: 'Sin descripción disponible'"></p>
+                    <div class="collection-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-layer-group"></i>
+                            <span th:text="${topColeccion.hechos != null ? #lists.size(topColeccion.hechos) : 0} + ' hechos'"></span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-filter"></i>
+                            <span th:text="${topColeccion.criterioDePertenencia != null ? #lists.size(topColeccion.criterioDePertenencia) : 0} + ' criterios'"></span>
+                        </div>
+                    </div>
+                    <a class="view-collection-btn" th:href="@{'/hechos/coleccion/' + ${topColeccion.id} + '?modoNav=IRRESTRICTA'}" th:if="${topColeccion.id != null}">
+                        <i class="fas fa-external-link-alt"></i> Explorar Colección
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de características (opcional) -->
         <div class="features-section">
             <h3 class="features-title">Propósito y objetivos de MetaMapa</h3>
             <div class="features-grid">
                 <div class="feature-card">
                     <p class="feature-description">MetaMapa busca recolectar y centralizar información colaborativa de distintas fuentes para organizarla en tiempo y espacio, y facilitar la toma de decisiones y la acción colectiva ante problemáticas sociales, ambientales o comunitarias. Su objetivo es ofrecer una plataforma abierta y confiable que potencie la inteligencia colectiva, promueva la transparencia y respete la privacidad de quienes participan.</p>
                 </div>
-
             </div>
         </div>
     </div>

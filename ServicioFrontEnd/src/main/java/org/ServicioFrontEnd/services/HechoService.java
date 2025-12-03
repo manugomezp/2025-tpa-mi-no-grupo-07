@@ -325,4 +325,20 @@ public class HechoService {
                 .doOnNext(this::actualizarListasLocales)
                 .onErrorReturn(Collections.emptyList());
     }
+
+    /**
+     * Obtener los 3 hechos más pedidos
+     */
+
+    public Mono<List<HechoDTO>> obtenerTop3Hechos() {
+        return agregadorWebClient
+                .get()
+                .uri("/hechos/top")
+                .header("Authorization", "Bearer " + getAccessToken())
+                .accept(MediaType.APPLICATION_JSON)
+                .retrieve()
+                .bodyToMono(new ParameterizedTypeReference<List<HechoDTO>>() {})
+                .doOnNext(this::actualizarListasLocales)
+                .onErrorReturn(Collections.emptyList());
+    }
 }
