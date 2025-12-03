@@ -120,14 +120,17 @@
                                     th:if="${coleccionId != null and modoNav == 'IRRESTRICTA'}"
                                     class="view-map-btn"
                                     id="viewMapBtn"
+                                    type="button"
                                     th:attr="onclick=|window.location.href='/hechos/coleccion/${coleccionId}/mapa?modoNav=${modoNav}'|">
                                 <i class="fas fa-map-marked-alt"></i> Mapa Colección
                             </button>
+
                             <button
                                     th:if="${coleccionId == null}"
                                     class="view-map-btn"
                                     id="viewMapBtnTodos"
-                                    th:attr="onclick='window.location.href=&quot;/hechos/hechos-en-mapa&quot;'">
+                                    type="button"
+                                    th:onclick="'window.location.href=\'' + @{/hechos/hechos-en-mapa} + '\''">
                                 <i class="fas fa-map-marked-alt"></i> Mapa Todos
                             </button>
                         </div>

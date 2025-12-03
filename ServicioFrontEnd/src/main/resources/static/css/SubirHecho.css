@@ -185,6 +185,34 @@ header {
     min-height: 100px;
 }
 
+/* CONTADOR DE CARACTERES */
+.char-counter {
+    margin-top: 5px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#charCount {
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.counter-message {
+    font-size: 0.85rem;
+    font-style: italic;
+    transition: color 0.3s;
+}
+
+.counter-message.success {
+    color: #27ae60;
+}
+
+.counter-message.error {
+    color: #e74c3c;
+}
+
 .location-input {
     display: flex;
     gap: 10px;
@@ -320,13 +348,21 @@ header {
 .submit-btn {
     background: #35327D;
     color: white;
+    opacity: 1;
+    cursor: pointer;
 }
 
 .submit-btn:hover {
     background: #2a2764;
 }
 
-/* Modal */
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: #35327D;
+}
+
+/* Modal general */
 .modal {
     display: none;
     position: fixed;
@@ -344,9 +380,21 @@ header {
     background: white;
     border-radius: 15px;
     width: 90%;
-    max-width: 600px;
+    max-width: 500px;
     overflow: hidden;
     box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .modal-header {
@@ -369,6 +417,11 @@ header {
     color: white;
     font-size: 1.5rem;
     cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.close-modal:hover {
+    transform: scale(1.1);
 }
 
 .modal-body {
@@ -398,6 +451,98 @@ header {
 
 .confirm-location-btn:hover {
     background: #2a2764;
+}
+
+/* Modal de alerta específico */
+.alert-modal-content {
+    max-width: 400px;
+}
+
+.alert-header {
+    background: #e74c3c; /* Color por defecto para errores */
+}
+
+.alert-body {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.alert-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.alert-body p {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.confirm-btn {
+    padding: 12px 30px;
+    background: #35327D;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 120px;
+}
+
+.confirm-btn:hover {
+    background: #2a2764;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Alertas del formulario */
+.alert {
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.alert i {
+    font-size: 1.2rem;
+}
+
+.error-message {
+    color: #e74c3c;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    display: block;
+}
+
+.help-text {
+    display: block;
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 5px;
+    font-style: italic;
 }
 
 /* FOOTER */
@@ -460,6 +605,12 @@ footer {
     .header-right {
         justify-content: center;
     }
+
+    .char-counter {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -478,9 +629,102 @@ footer {
     .cancel-btn, .submit-btn {
         padding: 10px 20px;
         font-size: 0.9rem;
+        width: 100%;
+        justify-content: center;
     }
 
     .modal-content {
         width: 95%;
+        margin: 10px;
     }
+
+    .alert-modal-content {
+        max-width: 95%;
+    }
+    /* Estilos adicionales para el contador de caracteres */
+    #descCounter {
+        margin-top: 8px;
+        padding: 5px 10px;
+        border-radius: 4px;
+        background-color: #f8f9fa;
+        border-left: 3px solid #e74c3c;
+    }
+
+    #charCount {
+        font-weight: bold;
+        font-size: 1.1em;
+        transition: color 0.3s ease;
+    }
+
+    .counter-message {
+        font-size: 0.9em;
+        font-style: italic;
+        margin-left: 5px;
+        transition: color 0.3s ease;
+    }
+
+    .counter-message.error {
+        color: #e74c3c;
+    }
+
+    .counter-message.success {
+        color: #27ae60;
+    }
+
+    /* Estilo para cuando se alcanza el límite */
+    #descCounter.limit-reached {
+        border-left-color: #27ae60;
+        background-color: #f0fff4;
+    }
+
+    /* Estilos para el modal de alerta */
+    .alert-modal-content {
+        max-width: 400px;
+    }
+
+    .alert-header {
+        background-color: #e74c3c;
+    }
+
+    .alert-body {
+        text-align: center;
+        padding: 30px 20px;
+    }
+
+    .alert-icon {
+        font-size: 3rem;
+        margin-bottom: 20px;
+    }
+
+    .alert-body p {
+        font-size: 1.1rem;
+        line-height: 1.5;
+        margin-bottom: 25px;
+        color: #333;
+        white-space: pre-line;
+    }
+
+    .modal-actions {
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+    }
+
+    .confirm-btn {
+        padding: 12px 30px;
+        background: #35327D;
+        color: white;
+        border: none;
+        border-radius: 25px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        min-width: 120px;
+    }
+
+    .confirm-btn:hover {
+        background: #2a2764;
+    }
+
 }
