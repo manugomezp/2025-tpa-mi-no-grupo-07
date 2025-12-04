@@ -60,7 +60,7 @@ header {
     border: 2px solid rgba(255, 255, 255, 0.3);
 }
 
-/* BOTONES */
+/* BOTONES HEADER */
 .login-btn, .register-btn, .logout-btn {
     padding: 10px 20px;
     border: none;
@@ -202,7 +202,7 @@ header {
     display: flex;
     align-items: center;
     gap: 5px;
-    color: #666; /* Color por defecto */
+    color: #666;
 }
 
 #charCount {
@@ -218,8 +218,8 @@ header {
 }
 
 /* Estilos de estado (colores dinámicos manejados por JS) */
-.limit-reached #charCount { color: #27ae60; } /* Verde para completado */
-.limit-not-met #charCount { color: #e74c3c; } /* Rojo para incompleto */
+.limit-reached #charCount { color: #27ae60; }
+.limit-not-met #charCount { color: #e74c3c; }
 
 .location-input {
     display: flex;
@@ -246,8 +246,7 @@ header {
     background: #2a2764;
 }
 
-/* ... (Otras secciones como multimedia-upload, etc. que se mantienen igual) ... */
-
+/* ACCIONES FORMULARIO */
 .form-actions {
     display: flex;
     justify-content: flex-end;
@@ -295,7 +294,7 @@ header {
     background: #35327D;
 }
 
-/* Modal general */
+/* ========= MODALES ========= */
 .modal {
     display: none;
     position: fixed;
@@ -361,12 +360,46 @@ header {
     padding: 20px;
 }
 
-.map-actions {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 15px;
+/* ========= MODAL DEL MAPA ========= */
+
+/* este modal es más ancho y SIN animación con transform
+   para que Leaflet no se rompa */
+.map-modal-content {
+    max-width: 1000px;
+    animation: none;
 }
 
+.map-modal-body {
+    padding: 20px 20px 10px 20px;
+}
+
+/* wrapper que recorta cualquier desborde del mapa */
+.map-wrapper {
+    width: 100%;
+    height: 450px;
+    background: #e5e5e5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* contenedor del mapa que usa Leaflet */
+.leaflet-map-container {
+    width: 100%;
+    height: 100%;
+}
+
+/* por compatibilidad, id usado por Leaflet */
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+/* muy importante para que las tiles no se escalen raro */
+.leaflet-container img {
+    max-width: none !important;
+}
+
+/* BOTÓN CONFIRMAR UBICACIÓN */
 .confirm-location-btn {
     padding: 12px 25px;
     background: #35327D;
@@ -393,9 +426,9 @@ header {
     padding: 15px 20px;
 }
 
-.alert-header { background-color: #3498db; } /* Info/Default */
-.success-header { background-color: #27ae60; } /* Éxito */
-.error-header { background-color: #e74c3c; } /* Error */
+.alert-header { background-color: #3498db; }
+.success-header { background-color: #27ae60; }
+.error-header { background-color: #e74c3c; }
 
 .alert-body, .success-body, .error-body {
     padding: 30px;
@@ -409,18 +442,20 @@ header {
     font-size: 3rem;
 }
 
-.alert-icon i { color: #3498db; } /* Default */
-.success-icon i { color: #27ae60; } /* Éxito */
-.error-icon i { color: #e74c3c; } /* Error */
+.alert-icon i { color: #3498db; }
+.success-icon i { color: #27ae60; }
+.error-icon i { color: #e74c3c; }
 
 .alert-body p, .success-body p, .error-body p {
     font-size: 1.1rem;
     line-height: 1.4;
-    white-space: pre-wrap; /* Para respetar saltos de línea en el mensaje de error */
+    white-space: pre-wrap;
 }
 
 .modal-actions {
     margin-top: 30px;
+    display: flex;
+    justify-content: center;
 }
 
 .confirm-btn {
@@ -460,7 +495,8 @@ header {
         flex-direction: column;
     }
 
-    .location-input input, .map-btn {
+    .location-input input,
+    .map-btn {
         width: 100%;
     }
 
@@ -471,5 +507,9 @@ header {
     .cancel-btn, .submit-btn {
         width: 100%;
         justify-content: center;
+    }
+
+    .map-wrapper {
+        height: 350px;
     }
 }

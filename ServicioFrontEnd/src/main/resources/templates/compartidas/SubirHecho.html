@@ -28,7 +28,13 @@
                     <span th:text="${error}"></span>
                 </div>
 
-                <form class="upload-form" th:action="@{/hechos}" th:object="${hechoDTO}" method="post" id="uploadForm" novalidate>
+                <form class="upload-form"
+                      th:action="@{/hechos}"
+                      th:object="${hechoDTO}"
+                      method="post"
+                      id="uploadForm"
+                      novalidate>
+
                     <input type="hidden"
                            th:if="${_csrf != null}"
                            th:name="${_csrf.parameterName}"
@@ -39,7 +45,8 @@
                             <label for="titulo">Título <span class="required">(*)</span></label>
                             <input type="text" id="titulo" th:field="*{titulo}"
                                    placeholder="Ingresa un título descriptivo" required>
-                            <small class="error-message" th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></small>
+                            <small class="error-message" th:if="${#fields.hasErrors('titulo')}"
+                                   th:errors="*{titulo}"></small>
                         </div>
 
                         <div class="form-group">
@@ -50,9 +57,11 @@
                                           rows="6"
                                           required></textarea>
                             </div>
-                            <small class="error-message" th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}"></small>
+                            <small class="error-message" th:if="${#fields.hasErrors('descripcion')}"
+                                   th:errors="*{descripcion}"></small>
                             <small class="help-text">
-                                <i class="fas fa-info-circle"></i> Proporciona una descripción clara y precisa del acontecimiento.
+                                <i class="fas fa-info-circle"></i>
+                                Proporciona una descripción clara y precisa del acontecimiento.
                             </small>
                         </div>
                     </div>
@@ -66,13 +75,15 @@
                                     <option th:value="${cat.tipo}" th:text="${cat.tipo}"></option>
                                 </th:block>
                             </select>
-                            <small class="error-message" th:if="${#fields.hasErrors('categoria')}" th:errors="*{categoria}"></small>
+                            <small class="error-message" th:if="${#fields.hasErrors('categoria')}"
+                                   th:errors="*{categoria}"></small>
                         </div>
 
                         <div class="form-group">
                             <label for="fechaDelHecho">Fecha del acontecimiento</label>
                             <input type="date" id="fechaDelHecho" th:field="*{fechaDelHecho}">
-                            <small class="error-message" th:if="${#fields.hasErrors('fechaDelHecho')}" th:errors="*{fechaDelHecho}"></small>
+                            <small class="error-message" th:if="${#fields.hasErrors('fechaDelHecho')}"
+                                   th:errors="*{fechaDelHecho}"></small>
                         </div>
                     </div>
 
@@ -102,10 +113,13 @@
                                 <option value="Santa Cruz">Santa Cruz</option>
                                 <option value="Santa Fe">Santa Fe</option>
                                 <option value="Santiago del Estero">Santiago del Estero</option>
-                                <option value="Tierra del Fuego, Antártida e Islas del Atlántico Sur">Tierra del Fuego, Antártida e Islas del Atlántico Sur</option>
+                                <option value="Tierra del Fuego, Antártida e Islas del Atlántico Sur">
+                                    Tierra del Fuego, Antártida e Islas del Atlántico Sur
+                                </option>
                                 <option value="Tucumán">Tucumán</option>
                             </select>
-                            <small class="error-message" th:if="${#fields.hasErrors('provincia')}" th:errors="*{provincia}"></small>
+                            <small class="error-message" th:if="${#fields.hasErrors('provincia')}"
+                                   th:errors="*{provincia}"></small>
                         </div>
                     </div>
 
@@ -117,11 +131,13 @@
                                        placeholder="Latitud" class="coordinate-input">
                                 <input type="number" step="any" id="longitud" th:field="*{longitud}"
                                        placeholder="Longitud" class="coordinate-input">
-                                <button type="button" class="map-btn" id="openMapBtn">
+                                <button type="button" class="map-btn" id="openMapBtn" onclick="abrirMapa()">
                                     <i class="fas fa-map-marker-alt"></i> Seleccionar en mapa
                                 </button>
                             </div>
-                            <small class="help-text">Opcional: puedes seleccionar la ubicación exacta en el mapa</small>
+                            <small class="help-text">
+                                Opcional: puedes seleccionar la ubicación exacta en el mapa
+                            </small>
                         </div>
                     </div>
 
@@ -138,8 +154,30 @@
         </div>
     </div>
 
-    <div class="modal" id="mapModal"> ... </div>
+    <!-- Modal de selección en mapa -->
+    <div class="modal" id="mapModal">
+        <div class="modal-content map-modal-content">
+            <div class="modal-header">
+                <h3>Seleccionar ubicación en el mapa</h3>
+                <button class="close-modal" id="closeMapModal" onclick="cerrarMapa()">&times;</button>
+            </div>
+            <div class="modal-body map-modal-body">
+                <div class="map-wrapper">
+                    <div id="map" class="leaflet-map-container"></div>
+                </div>
+                <p class="help-text">
+                    Haz clic en el mapa para seleccionar la ubicación. Las coordenadas se completarán automáticamente.
+                </p>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="confirm-btn" id="confirmMapBtn" onclick="cerrarMapa()">
+                    <i class="fas fa-check"></i> Usar esta ubicación
+                </button>
+            </div>
+        </div>
+    </div>
 
+    <!-- Modal de alertas -->
     <div class="modal" id="alertModal">
         <div class="modal-content alert-modal-content">
             <div class="modal-header alert-header">
@@ -155,83 +193,151 @@
             </div>
         </div>
     </div>
-</div>
 
-<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <!-- Scripts DENTRO del fragmento -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
-<script>
-    // ========== Alert modal helper ==========
-    function showAlert(type, title, message, onConfirm) {
-        const alertModal = document.getElementById('alertModal');
-        const alertTitle = document.getElementById('alertTitle');
-        const alertIcon = document.getElementById('alertIcon');
-        const alertMessage = document.getElementById('alertMessage');
-        const alertHeader = alertModal.querySelector('.alert-header');
-        const confirmBtn = document.getElementById('confirmAlertBtn');
+    <script>
+        // ========== Alert modal helper ==========
+        function showAlert(type, title, message, onConfirm) {
+            const alertModal = document.getElementById('alertModal');
+            const alertTitle = document.getElementById('alertTitle');
+            const alertIcon = document.getElementById('alertIcon');
+            const alertMessage = document.getElementById('alertMessage');
+            const alertHeader = alertModal.querySelector('.alert-header');
+            const confirmBtn = document.getElementById('confirmAlertBtn');
 
-        alertTitle.textContent = title;
-        alertMessage.textContent = message;
+            alertTitle.textContent = title;
+            alertMessage.textContent = message;
 
-        if (type === 'error') {
-            alertIcon.className = 'fas fa-exclamation-circle';
-            alertIcon.style.color = '#e74c3c';
-            alertHeader.style.backgroundColor = '#e74c3c';
-        } else {
-            alertIcon.className = 'fas fa-check-circle';
-            alertIcon.style.color = '#27ae60';
-            alertHeader.style.backgroundColor = '#27ae60';
-        }
-
-        alertModal.style.display = 'flex';
-
-        // aseguramos reemplazar handler previo
-        confirmBtn.onclick = function() {
-            alertModal.style.display = 'none';
-            if (typeof onConfirm === 'function') onConfirm();
-        };
-    }
-
-    document.addEventListener('DOMContentLoaded', function () {
-        // Validación del formulario
-        const form = document.getElementById('uploadForm');
-        form.addEventListener('submit', function (e) {
-            e.preventDefault(); // controlamos envío manualmente
-
-            const titulo = (document.getElementById('titulo') || {}).value || '';
-            const categoria = (document.getElementById('categoria') || {}).value || '';
-            const provincia = (document.getElementById('provincia') || {}).value || '';
-
-            // NOTA: La validación de longitud de descripción ha sido ELIMINADA.
-            // Solo verificamos que los campos obligatorios (*) no estén vacíos.
-
-            if (!titulo.trim() || !categoria || !provincia) {
-                showAlert('error', 'Campos incompletos', 'Por favor completa todos los campos obligatorios (*)', function(){});
-                return;
+            if (type === 'error') {
+                alertIcon.className = 'fas fa-exclamation-circle';
+                alertIcon.style.color = '#e74c3c';
+                alertHeader.style.backgroundColor = '#e74c3c';
+            } else {
+                alertIcon.className = 'fas fa-check-circle';
+                alertIcon.style.color = '#27ae60';
+                alertHeader.style.backgroundColor = '#27ae60';
             }
 
-            // todo OK -> enviar form real (deja que Thymeleaf/Spring procese)
-            form.submit();
-        });
+            alertModal.style.display = 'flex';
 
-        // cerrar modal clic en X
-        const closeAlertModal = document.getElementById('closeAlertModal');
-        if (closeAlertModal) closeAlertModal.addEventListener('click', function(){ document.getElementById('alertModal').style.display = 'none'; });
+            confirmBtn.onclick = function() {
+                alertModal.style.display = 'none';
+                if (typeof onConfirm === 'function') onConfirm();
+            };
+        }
 
-        // cerrar modal al click fuera
-        window.addEventListener('click', function(e){
-            const alertModal = document.getElementById('alertModal');
-            if (e.target === alertModal) alertModal.style.display = 'none';
-        });
+        // ========== Leaflet map logic ==========
+        let map;
+        let marker;
 
-        // mapa: delego a tu código original (si lo tenías). Si falta, el botón no hace nada sin errores.
-        const openMapBtn = document.getElementById('openMapBtn');
-        if (openMapBtn) openMapBtn.addEventListener('click', function(){
+        function initMap() {
+            const latInput = document.getElementById('latitud');
+            const lngInput = document.getElementById('longitud');
+
+            let lat = parseFloat(latInput.value);
+            let lng = parseFloat(lngInput.value);
+
+            // si no hay coords, centramos en CABA
+            if (isNaN(lat) || isNaN(lng)) {
+                lat = -34.6037;
+                lng = -58.3816;
+            }
+
+            if (!map) {
+                map = L.map('map').setView([lat, lng], 13);
+
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    maxZoom: 19,
+                    attribution: '&copy; OpenStreetMap contributors'
+                }).addTo(map);
+
+                if (!isNaN(lat) && !isNaN(lng)) {
+                    marker = L.marker([lat, lng]).addTo(map);
+                }
+
+                map.on('click', function (e) {
+                    const clickedLat = e.latlng.lat.toFixed(6);
+                    const clickedLng = e.latlng.lng.toFixed(6);
+
+                    if (marker) {
+                        marker.setLatLng(e.latlng);
+                    } else {
+                        marker = L.marker(e.latlng).addTo(map);
+                    }
+
+                    latInput.value = clickedLat;
+                    lngInput.value = clickedLng;
+                });
+            } else {
+                map.setView([lat, lng], 13);
+                if (!isNaN(lat) && !isNaN(lng)) {
+                    if (marker) {
+                        marker.setLatLng([lat, lng]);
+                    } else {
+                        marker = L.marker([lat, lng]).addTo(map);
+                    }
+                }
+            }
+
+            // recalcular tamaño después de mostrar el modal
+            setTimeout(function () {
+                map.invalidateSize();
+            }, 100);
+        }
+
+        function abrirMapa() {
             const mapModal = document.getElementById('mapModal');
-            if (mapModal) { mapModal.style.display = 'flex'; /* y llamá initMap() si lo tenés */ }
-        });
+            if (mapModal) {
+                mapModal.style.display = 'flex';
+                setTimeout(initMap, 50);
+            }
+        }
 
-        // Se eliminó toda la lógica del contador de caracteres aquí.
-    });
-</script>
+        function cerrarMapa() {
+            const mapModal = document.getElementById('mapModal');
+            if (mapModal) {
+                mapModal.style.display = 'none';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Validación del formulario
+            const form = document.getElementById('uploadForm');
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                const titulo = (document.getElementById('titulo') || {}).value || '';
+                const categoria = (document.getElementById('categoria') || {}).value || '';
+                const provincia = (document.getElementById('provincia') || {}).value || '';
+
+                if (!titulo.trim() || !categoria || !provincia) {
+                    showAlert('error', 'Campos incompletos',
+                        'Por favor completa todos los campos obligatorios (*)',
+                        function(){});
+                    return;
+                }
+
+                form.submit();
+            });
+
+            const closeAlertModal = document.getElementById('closeAlertModal');
+            if (closeAlertModal) {
+                closeAlertModal.addEventListener('click', function(){
+                    document.getElementById('alertModal').style.display = 'none';
+                });
+            }
+
+            // cerrar modales al click fuera
+            window.addEventListener('click', function(e){
+                const alertModal = document.getElementById('alertModal');
+                const mapModal = document.getElementById('mapModal');
+                if (e.target === alertModal) alertModal.style.display = 'none';
+                if (e.target === mapModal) cerrarMapa();
+            });
+        });
+    </script>
+</div>
 </body>
 </html>
