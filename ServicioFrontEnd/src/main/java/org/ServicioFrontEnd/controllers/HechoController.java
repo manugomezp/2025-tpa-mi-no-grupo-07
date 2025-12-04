@@ -297,19 +297,59 @@ public class HechoController {
         }
     }
 
+//    @GetMapping("/mios")
+//    public String verHechosUsuario(Model model, HttpSession session) {
+//
+//        // Extrae el ID del usuario del JWT
+//        // String userId = extractUserIdFromJWT(token);
+//        Long userId = (Long)session.getAttribute("userId");
+//        List<HechoDTO> hechosUsuario = hechoService.obtenerHechosDelUsuario(userId).block();
+//        model.addAttribute("hechos", hechosUsuario);
+//        model.addAttribute("totalHechos",hechosUsuario.size());
+//
+//        return "contribuyentes/MisHechos";
+//    }
     @GetMapping("/mios")
     public String verHechosUsuario(Model model, HttpSession session) {
-        
-        // Extrae el ID del usuario del JWT
-        // String userId = extractUserIdFromJWT(token);
-        Long userId = (Long)session.getAttribute("userId");
-        List<HechoDTO> hechosUsuario = hechoService.obtenerHechosDelUsuario(userId).block();
+
+        // 1) Tomamos el userId de sesión de forma segura
+        Object userIdAttr = session.getAttribute("userId");
+        if (userIdAttr == null) {
+            // Si no hay usuario en sesión, redirigimos (ajustá esto a tu flujo real)
+            return "redirect:/login";
+        }
+
+        Long userId;
+        if (userIdAttr instanceof Long) {
+            userId = (Long) userIdAttr;
+        } else if (userIdAttr instanceof Integer) {
+            userId = ((Integer) userIdAttr).longValue();
+        } else {
+            userId = Long.valueOf(userIdAttr.toString());
+        }
+
+        // 2) Obtenemos los hechos del usuario de forma segura (sin null)
+        List<HechoDTO> hechosUsuario = hechoService
+                .obtenerHechosDelUsuario(userId)
+                .blockOptional()
+                .orElseGet(java.util.Collections::emptyList);
+
+        // 3) Atributos para la vista
         model.addAttribute("hechos", hechosUsuario);
-        model.addAttribute("totalHechos",hechosUsuario.size());
-        
+        model.addAttribute("totalHechos", hechosUsuario.size());
+
+        // 4) Paginación básica: evitamos que totalPaginas sea null
+        // Si todavía no tenés paginación implementada, usamos 1 página fija
+        int paginaActual = 1;
+        int totalPaginas = 1;
+
+        model.addAttribute("paginaActual", paginaActual);
+        model.addAttribute("totalPaginas", totalPaginas);
+
         return "contribuyentes/MisHechos";
     }
-    
+
+
     private String extractUserIdFromJWT(String token) {
         // Elimina el prefijo "Bearer "
         String jwt = token.replace("Bearer ", "");
