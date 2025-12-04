@@ -37,7 +37,7 @@ public class ColeccionService {
     public Mono<List<ColeccionDTO>> obtenerColecciones() {
         return coleccionWebClient
                 .get()
-                .uri("http://localhost:8001/api/publico/colecciones")
+                .uri("/api/publico/colecciones")
                 .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
                 .retrieve()
                 .bodyToFlux(ColeccionDTO.class)
@@ -47,7 +47,7 @@ public class ColeccionService {
     public Mono<Void> crearColeccion(ColeccionAdminDTO coleccionAdminDTO){
         return coleccionWebClient
                 .post()
-                .uri("http://localhost:8001/api/admin/coleccion")
+                .uri("/api/admin/coleccion")
                 .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
                 .bodyValue(coleccionAdminDTO)
                 .retrieve()
@@ -57,7 +57,7 @@ public class ColeccionService {
     public Mono<ColeccionAdminDTO> obtenerColeccion(Long idColeccion){
         return coleccionWebClient
                 .get()
-                .uri("http://localhost:8001/api/publico/coleccion/{idColeccion}", idColeccion)
+                .uri("/api/publico/coleccion/{idColeccion}", idColeccion)
                 .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
                 .retrieve()
                 .bodyToMono(ColeccionAdminDTO.class);
@@ -66,7 +66,7 @@ public class ColeccionService {
     public Mono<Void> eliminarColeccion(Long idColeccion){
         return coleccionWebClient
                 .method(HttpMethod.DELETE)
-                .uri("http://localhost:8001/coleccion/{idColeccion}", idColeccion)
+                .uri("/coleccion/{idColeccion}", idColeccion)
                 .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
                 .retrieve()
                 .bodyToMono(Void.class);
@@ -75,7 +75,7 @@ public class ColeccionService {
     public Mono<Void> editarColeccion(ColeccionAdminDTO coleccionDTO){
         return coleccionWebClient
                 .method(HttpMethod.PATCH)
-                .uri("http://localhost:8001/coleccion")
+                .uri("/coleccion")
                 .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
                 .bodyValue(coleccionDTO)
                 .retrieve()
@@ -85,7 +85,7 @@ public class ColeccionService {
     public Mono<Void> agregarFuente(Long idCol, Long idIntFuente){
         return coleccionWebClient
                 .post()
-                .uri("http://localhost:8001/colecciones/{idCol}/agregarFuente/{idIntFuente}", idCol, idIntFuente)
+                .uri("/colecciones/{idCol}/agregarFuente/{idIntFuente}", idCol, idIntFuente)
                 .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
                 .retrieve()
                 .bodyToMono(Void.class);
@@ -94,7 +94,7 @@ public class ColeccionService {
     public Mono<Void> eliminarFuente(Long idCol, Long idIntFuente){
         return coleccionWebClient
                 .post()
-                .uri("http://localhost:8001/colecciones/{idCol}/eliminarFuente/{idIntFuente}", idCol, idIntFuente)
+                .uri("/colecciones/{idCol}/eliminarFuente/{idIntFuente}", idCol, idIntFuente)
                 .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
                 .retrieve()
                 .bodyToMono(Void.class);
@@ -103,7 +103,7 @@ public class ColeccionService {
     public Mono<Void> cambiarConsenso(Long idCol, String algo_consenso){
         return coleccionWebClient
                 .post()
-                .uri("http://localhost:8001/colecciones/{identificador}/cambiarConsenso/{algo_consenso}", idCol, algo_consenso)
+                .uri("/colecciones/{identificador}/cambiarConsenso/{algo_consenso}", idCol, algo_consenso)
                 .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
                 .retrieve()
                 .bodyToMono(Void.class);
@@ -115,7 +115,7 @@ public class ColeccionService {
     public Mono<ColeccionDTO> obtenerColeccionConMasHechos(){
         return coleccionWebClient
                 .get()
-                .uri("http://localhost:8001/api/publico/colecciones/top")
+                .uri("/api/publico/colecciones/top")
                 .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
                 .retrieve()
                 .bodyToMono(ColeccionDTO.class);

@@ -40,7 +40,7 @@ public class AuxService {
     public Mono<List<CriterioDTO>> obtenerCriterios(){
         return auxWebClient
                 .get()
-                .uri("http://localhost:8001/criterio-de-pertenencia")
+                .uri("criterio-de-pertenencia")
                 .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
                 .retrieve()
                 .bodyToFlux(CriterioDTO.class)
@@ -49,7 +49,7 @@ public class AuxService {
     public Mono<List<CategoriaDTO>> obtenerCategorias(){
         return auxWebClient
                 .get()
-                .uri("http://localhost:8001/categorias")
+                .uri("/categorias")
                 .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
                 .retrieve()
                 .bodyToFlux(CategoriaDTO.class)

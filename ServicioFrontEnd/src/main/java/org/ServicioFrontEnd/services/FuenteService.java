@@ -37,7 +37,7 @@ public class FuenteService {
     public Mono<List<FuenteDTO>> obtenerFuentes() {
         return fuenteWebClient
                 .get()
-                .uri("http://localhost:8001/fuentes")
+                .uri("/fuentes")
                 .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
                 .retrieve()
                 .bodyToFlux(FuenteDTO.class)
@@ -47,7 +47,7 @@ public class FuenteService {
     public Mono<Void> cargarFuentes(FuenteDTO fuenteDTO){
         return fuenteWebClient
                 .post()
-                .uri("http://localhost:8001/fuentes")
+                .uri("/fuentes")
                 .bodyValue(fuenteDTO)
                 .retrieve()
                 .bodyToMono(Void.class);
@@ -56,7 +56,7 @@ public class FuenteService {
     public Mono<Void> eliminarFuente(Long idFuente){
         return fuenteWebClient
                 .method(HttpMethod.DELETE)
-                .uri("http://localhost:8001/fuentes/{idColeccion}", idFuente)
+                .uri("/fuentes/{idColeccion}", idFuente)
                 .retrieve()
                 .bodyToMono(Void.class);
     }

@@ -20,7 +20,7 @@ public class SolicitudEliminacionService {
     public Mono<List<SolicitudEliminacionDTO>> obtenerSolicitudes(){
         return solicitudWebClient
                 .get()
-                .uri("http://localhost:8001/solicitud")
+                .uri("/solicitud")
                 .retrieve()
                 .bodyToFlux(SolicitudEliminacionDTO.class)
                 .collectList();
