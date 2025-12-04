@@ -10,9 +10,8 @@
     <!-- FontAwesome -->
     <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 
-    <!-- Leaflet CSS (misma versión que HechosEnMapa) -->
-    <link rel="stylesheet"
-          href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"/>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"/>
 
     <!-- CSS -->
     <link rel="stylesheet" href="/css/base.css">
@@ -26,7 +25,6 @@
         <h2>Sistema de gestión de mapeos colaborativos</h2>
     </div>
     <div class="header-right">
-        <!-- Usuarios NO autenticados (sin dialecto de seguridad) -->
         <div sec:authorize="!isAuthenticated()">
             <button class="login-btn" th:onclick="|location.href='@{/auth/login}'|">
                 <i class="fas fa-user"></i> Iniciar Sesión
@@ -34,19 +32,22 @@
             <button class="register-btn" th:onclick="|location.href='@{/auth/register}'|">Registrarse</button>
         </div>
 
-        <!-- Usuarios autenticados con rol CONTRIBUYENTE (usando isUserInRole) -->
         <div sec:authorize="hasRole('CONTRIBUYENTE')">
-            <div class="user-profile-header" style="cursor:pointer;">
+            <div class="user-profile-header" onclick="location.href='/perfil'">
+                <img src="../../static/assets/images/Attack-on-Titan-in-real-life-4.png"
+                     alt="Foto de perfil" class="profile-pic-small">
                 <span sec:authentication="name">Usuario</span>
             </div>
             <button class="logout-btn" onclick="location.href='/logout'">
                 <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
             </button>
         </div>
-        <!-- Usuarios autenticados con rol ADMIN -->
+
         <div sec:authorize="hasRole('ADMIN')">
-            <div class="user-profile-header" style="cursor:pointer;">
-                <span sec:authentication="name">Administrador</span>
+            <div class="user-profile-header" onclick="location.href='/admin/perfil'">
+                <img th:src="@{/assets/images/admin-profile.png}"
+                     alt="Foto de perfil" class="profile-pic-small">
+                <span sec:authorize="hasRole('ADMIN')">Administrador</span>
             </div>
             <button class="logout-btn" onclick="location.href='/logout'">
                 <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
@@ -175,21 +176,23 @@
                     </div>
                 </div>
 
-                <!-- Coordenadas + botón mapa -->
+                <!-- MAPA FIJO + COORDENADAS -->
                 <div class="form-section">
                     <div class="form-group">
                         <label>Ubicación en Mapa (Coordenadas)</label>
-                        <div class="location-input">
+
+                        <!-- Mapa fijo, siempre visible -->
+                        <div id="map-subir-hecho" class="map-fixed-container"></div>
+
+                        <div class="location-input" style="margin-top:10px;">
                             <input type="number" step="any" id="latitud" th:field="*{latitud}"
                                    placeholder="Latitud" class="coordinate-input">
                             <input type="number" step="any" id="longitud" th:field="*{longitud}"
                                    placeholder="Longitud" class="coordinate-input">
-                            <button type="button" class="map-btn" onclick="abrirMapa()">
-                                <i class="fas fa-map-marker-alt"></i> Seleccionar en mapa
-                            </button>
                         </div>
                         <small class="help-text">
-                            Opcional: puedes seleccionar la ubicación exacta en el mapa
+                            Haz clic en el mapa para seleccionar la ubicación.
+                            Las coordenadas se completarán automáticamente.
                         </small>
                     </div>
                 </div>
@@ -216,28 +219,6 @@
         </div>
     </div>
 </footer>
-
-<!-- Modal mapa -->
-<div class="modal" id="mapModal">
-    <div class="modal-content map-modal-content">
-        <div class="modal-header">
-            <h3>Seleccionar ubicación en el mapa</h3>
-            <button class="close-modal" onclick="cerrarMapa()">&times;</button>
-        </div>
-        <div class="modal-body">
-            <!-- OJO: misma clase que en HechosEnMapa -->
-            <div id="map" class="leaflet-map-container"></div>
-            <p class="help-text map-help-text">
-                Haz clic en el mapa para seleccionar la ubicación. Las coordenadas se completarán automáticamente.
-            </p>
-        </div>
-        <div class="modal-actions">
-            <button type="button" class="confirm-btn" onclick="cerrarMapa()">
-                <i class="fas fa-check"></i> Usar esta ubicación
-            </button>
-        </div>
-    </div>
-</div>
 
 <!-- Modal alertas -->
 <div class="modal" id="alertModal">
@@ -290,11 +271,11 @@
         };
     }
 
-    // ===== MAPA LEAFLET EN MODAL =====
-    let map = null;
-    let marker = null;
+    // ===== MAPA FIJO EN FORMULARIO =====
+    function initMapSubirHecho() {
+        const mapContainer = document.getElementById('map-subir-hecho');
+        if (!mapContainer) return;
 
-    function initMapModal() {
         const latInput = document.getElementById('latitud');
         const lngInput = document.getElementById('longitud');
 
@@ -306,48 +287,31 @@
             lng = -58.3816;
         }
 
-        if (!map) {
-            map = L.map('map', {zoomControl: true}).setView([lat, lng], 13);
+        const map = L.map(mapContainer).setView([lat, lng], 13);
 
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                maxZoom: 19,
-                attribution: '&copy; OpenStreetMap contributors'
-            }).addTo(map);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
 
-            marker = L.marker([lat, lng]).addTo(map);
+        const marker = L.marker([lat, lng]).addTo(map);
 
-            map.on('click', function (e) {
-                const clickedLat = e.latlng.lat.toFixed(6);
-                const clickedLng = e.latlng.lng.toFixed(6);
+        map.on('click', function (e) {
+            const clickedLat = e.latlng.lat.toFixed(6);
+            const clickedLng = e.latlng.lng.toFixed(6);
 
-                marker.setLatLng(e.latlng);
+            marker.setLatLng(e.latlng);
+            latInput.value = clickedLat;
+            lngInput.value = clickedLng;
+        });
 
-                latInput.value = clickedLat;
-                lngInput.value = clickedLng;
-            });
-        } else {
-            map.setView([lat, lng], 13);
-            marker.setLatLng([lat, lng]);
-        }
-
-        // recalcular tamaño una vez visible
+        // Por las dudas, si el contenedor cambia de tamaño
         setTimeout(function () {
             map.invalidateSize();
         }, 200);
     }
 
-    function abrirMapa() {
-        const mapModal = document.getElementById('mapModal');
-        mapModal.style.display = 'flex';
-        initMapModal();
-    }
-
-    function cerrarMapa() {
-        const mapModal = document.getElementById('mapModal');
-        mapModal.style.display = 'none';
-    }
-
-    // ===== VALIDACIÓN FORM =====
+    // ===== INICIALIZACIÓN GENERAL =====
     document.addEventListener('DOMContentLoaded', function () {
         const form = document.getElementById('uploadForm');
         form.addEventListener('submit', function (e) {
@@ -375,10 +339,11 @@
 
         window.addEventListener('click', function (e) {
             const alertModal = document.getElementById('alertModal');
-            const mapModal = document.getElementById('mapModal');
             if (e.target === alertModal) alertModal.style.display = 'none';
-            if (e.target === mapModal) cerrarMapa();
         });
+
+        // Inicializar mapa fijo
+        initMapSubirHecho();
     });
 </script>
 </body>
