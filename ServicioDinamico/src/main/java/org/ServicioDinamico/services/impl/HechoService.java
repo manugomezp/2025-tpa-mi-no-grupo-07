@@ -181,10 +181,20 @@ public class HechoService implements IHechoService {
 
         @Override
         public List<HechoOutputDTO> devolverHechos(){
-            System.out.println(">>> ID HECHO X EN SERVICE " + hechosRepository.buscarATodos().get(0).getId());
-            System.out.println(">>> CANTIDAD HECHO X OUTPUT DTO EN SERVICE " + hechosRepository.buscarATodos().stream().map(this::hechoToDTO).toList().size());
-            System.out.println(">>> ID HECHO X OUTPUT DTO EN SERVICE " + hechosRepository.buscarATodos().stream().map(this::hechoToDTO).toList().get(0).getId());
-            return hechosRepository.buscarATodos().stream().map(this::hechoToDTO).toList();
+            // Buscar hechos validados y no procesados
+            List<Hecho> hechosNoProcesados = hechosRepository.buscarATodos().stream()
+                    .filter(h -> h.getProcesado() == null || !h.getProcesado())
+                    .toList();
+
+            System.out.println(">>> CANTIDAD DE HECHOS NO PROCESADOS: " + hechosNoProcesados.size());
+
+            // Marcar como procesados
+            hechosNoProcesados.forEach(h -> {
+                h.setProcesado(true);
+                hechosRepository.save(h);
+            });
+
+            return hechosNoProcesados.stream().map(this::hechoToDTO).toList();
         }
         @Override
         public List<HechoOutputDTO> devolverHechosEditables(Long idUsuario){
