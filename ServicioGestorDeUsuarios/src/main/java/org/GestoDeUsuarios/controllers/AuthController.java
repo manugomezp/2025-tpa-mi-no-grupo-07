@@ -95,6 +95,7 @@ public class AuthController {
                     .accessToken(accessToken)
                     .refreshToken(refreshToken)
                     .username(usuario.getNombreDeUsuario())
+                    .userId(usuario.getId())
                     .role(usuario.getRol().getNombre())
                     .permissions(usuario.getPermisos().stream().map(permiso -> permiso.toString()).toList())
                     .build();

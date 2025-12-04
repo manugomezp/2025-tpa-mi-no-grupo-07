@@ -62,5 +62,11 @@ public class HechoController {
         return hechoService.obtenerHechosPendientesDeValidacion();
     }
 
+    @PreAuthorize("hasRole('CONTRIBUYENTE')")
+    @GetMapping("/hechos/usuario/{idUsuario}")
+    public List<HechoOutputDTO> obtenerHechosDelUsuario(@PathVariable Long idUsuario) {
+        return hechoService.obtenerHechosDelUsuario(idUsuario);
+    }
+
 }
 

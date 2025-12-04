@@ -341,4 +341,19 @@ public class HechoService {
                 .doOnNext(this::actualizarListasLocales)
                 .onErrorReturn(Collections.emptyList());
     }
+
+
+    public Mono<List<HechoDTO>> obtenerHechosDelUsuario(Long userId) {
+        return dinamicoWebClient
+                .get()
+                .uri(uriBuilder -> uriBuilder
+                        .path("/hechos/usuario/{username}")
+                        .build(userId)
+                )
+                .header("Authorization", "Bearer " + getAccessToken())
+                .retrieve()
+                .bodyToMono(new ParameterizedTypeReference<List<HechoDTO>>() {})
+                .doOnNext(this::actualizarListasLocales)
+                .onErrorReturn(Collections.emptyList());
+    }
 }

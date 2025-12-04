@@ -191,6 +191,11 @@ public class HechoService implements IHechoService {
             return hechosRepository.buscarPorUsuario(idUsuario).stream().map(this::hechoToDTO).toList();
         }
 
+        @Override
+        public List<HechoOutputDTO> obtenerHechosDelUsuario(Long idUsuario) {
+            return hechosRepository.buscarPorUsuario(idUsuario).stream().map(this::hechoToDTO).toList();
+        }
+
 
 
 

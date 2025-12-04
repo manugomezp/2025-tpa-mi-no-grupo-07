@@ -14,6 +14,7 @@ import lombok.NoArgsConstructor;
 public class AuthResponseDTO {
     private String accessToken;
     private String refreshToken;
+    private Long userId;
     private String username;
     private String role;
     private List<String> permissions;

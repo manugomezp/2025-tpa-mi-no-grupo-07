@@ -10,6 +10,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import jakarta.servlet.http.HttpSession;
+
 import org.springframework.format.annotation.DateTimeFormat; // Importación necesaria si usas LocalDate
 
 import lombok.RequiredArgsConstructor;
@@ -292,5 +295,35 @@ public class HechoController {
                     "Error al cargar la fuente: " + e.getMessage());
             return "redirect:/hechos/cargar-csv";
         }
+    }
+
+    @GetMapping("/mios")
+    public String verHechosUsuario(Model model, HttpSession session) {
+        
+        // Extrae el ID del usuario del JWT
+        // String userId = extractUserIdFromJWT(token);
+        Long userId = (Long)session.getAttribute("userId");
+        List<HechoDTO> hechosUsuario = hechoService.obtenerHechosDelUsuario(userId).block();
+        model.addAttribute("hechos", hechosUsuario);
+        model.addAttribute("totalHechos",hechosUsuario.size());
+        
+        return "contribuyentes/MisHechos";
+    }
+    
+    private String extractUserIdFromJWT(String token) {
+        // Elimina el prefijo "Bearer "
+        String jwt = token.replace("Bearer ", "");
+        // Decodifica el payload (parte central del JWT)
+        String[] parts = jwt.split("\\.");
+        if (parts.length == 3) {
+            String payload = parts[1];
+            // Decodifica Base64
+            byte[] decodedBytes = java.util.Base64.getDecoder().decode(payload);
+            String decodedPayload = new String(decodedBytes);
+            // Extrae el claim "sub" (subject) que típicamente contiene el ID del usuario
+            // Considera usar una librería como io.jsonwebtoken:jjwt para parsing más robusto
+            return decodedPayload;
+        }
+        return null;
     }
 }

@@ -47,6 +47,7 @@ public class CustomAuthProvider implements AuthenticationProvider {
 
             request.getSession().setAttribute("accessToken", authResponse.getAccessToken());
             request.getSession().setAttribute("refreshToken", authResponse.getRefreshToken());
+            request.getSession().setAttribute("userId", authResponse.getUserId());
             request.getSession().setAttribute("username", username);
             request.getSession().setAttribute("rol", authResponse.getRole());
             request.getSession().setAttribute("permisos", authResponse.getPermissions());
