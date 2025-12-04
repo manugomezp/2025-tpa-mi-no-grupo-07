@@ -22,25 +22,27 @@
         <h2>Sistema de gestión de mapeos colaborativos</h2>
     </div>
     <div class="header-right">
+        <!-- Usuarios NO autenticados (sin dialecto de seguridad) -->
         <div sec:authorize="!isAuthenticated()">
             <button class="login-btn" th:onclick="|location.href='@{/auth/login}'|">
                 <i class="fas fa-user"></i> Iniciar Sesión
             </button>
             <button class="register-btn" th:onclick="|location.href='@{/auth/register}'|">Registrarse</button>
         </div>
+
+        <!-- Usuarios autenticados con rol CONTRIBUYENTE (usando isUserInRole) -->
         <div sec:authorize="hasRole('CONTRIBUYENTE')">
-            <div class="user-profile-header" onclick="location.href='/perfil'">
-                <img src="../../static/assets/images/Attack-on-Titan-in-real-life-4.png" alt="Foto de perfil" class="profile-pic-small">
+            <div class="user-profile-header" style="cursor:pointer;">
                 <span sec:authentication="name">Usuario</span>
             </div>
             <button class="logout-btn" onclick="location.href='/logout'">
                 <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
             </button>
         </div>
+        <!-- Usuarios autenticados con rol ADMIN -->
         <div sec:authorize="hasRole('ADMIN')">
-            <div class="user-profile-header" onclick="location.href='/admin/perfil'">
-                <img th:src="@{/assets/images/admin-profile.png}" alt="Foto de perfil" class="profile-pic-small">
-                <span sec:authorize="hasRole('ADMIN')">Administrador</span>
+            <div class="user-profile-header" style="cursor:pointer;">
+                <span sec:authentication="name">Administrador</span>
             </div>
             <button class="logout-btn" onclick="location.href='/logout'">
                 <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
