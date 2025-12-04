@@ -212,29 +212,38 @@ public class AgregadorService implements IAgregadorService {
 
     @Override
     public Mono<Void> refrescarColecciones() {
+        System.out.println(">>> Iniciando refrescarColecciones");
+
         Flux<Hecho> dinamicaFlux = serviceDinamica.obtenerHechosDinamica()
-                //.doOnNext(inputs -> System.out.println(">>> Llegaron inputs DINAMICA: " + inputs))
+                .doOnSubscribe(sub -> System.out.println(">>> Solicitando hechos a DINÁMICA"))
+                .doOnNext(inputs -> System.out.println(">>> Llegaron " + inputs.size() + " inputs de DINÁMICA"))
                 .flatMapMany(inputs -> InputsDinamicaToHechos(Mono.just(inputs), TipoOrigen.CARGA_CONTRIBUYENTE)
                         .flatMapMany(Flux::fromIterable))
                 .onErrorResume(e -> {
                     System.err.println("Error al obtener hechos DINÁMICA: " + e.getMessage());
+                    e.printStackTrace();
                     return Flux.empty(); // ignora error, no rompe
                 });
 
         Flux<Hecho> estaticaFlux = serviceEstatica.obtenerHechosEstatica()
-                //.doOnNext(inputs -> System.out.println(">>> Llegaron inputs ESTATICA: " + inputs))
+                .doOnSubscribe(sub -> System.out.println(">>> Solicitando hechos a ESTÁTICA"))
+                .doOnNext(inputs -> System.out.println(">>> Llegaron " + inputs.size() + " inputs de ESTÁTICA"))
                 .flatMapMany(inputs -> InputsEstaticaToHechos(Mono.just(inputs), TipoOrigen.CARGA_DATASET)
                         .flatMapMany(Flux::fromIterable))
                 .onErrorResume(e -> {
                     System.err.println("Error al obtener hechos ESTÁTICA: " + e.getMessage());
+                    e.printStackTrace();
                     return Flux.empty(); // ignora error, no rompe
                 });
 
         return Flux.concat(dinamicaFlux, estaticaFlux)
                 .collectList()
+                .doOnNext(hechos -> System.out.println(">>> Total de hechos a guardar: " + hechos.size()))
                 .flatMap(this::GuardarHechos)
+                .doOnSuccess(unused -> System.out.println(">>> GuardarHechos completado"))
                 .onErrorResume(e -> {
                     System.err.println("Error en refrescarColecciones: " + e.getMessage());
+                    e.printStackTrace();
                     return Mono.empty();
                 });
     }

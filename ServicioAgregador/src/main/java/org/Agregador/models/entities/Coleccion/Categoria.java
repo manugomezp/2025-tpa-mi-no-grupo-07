@@ -15,7 +15,7 @@ import lombok.Setter;
 public class Categoria {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(name="tipo")
+    @Column(name="tipo", unique = true)
     private String tipo;
 
     public Categoria(String tipo){this.tipo = tipo;}
