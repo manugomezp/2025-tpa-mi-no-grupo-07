@@ -59,18 +59,12 @@ public class HechoService implements IHechoService {
     }
 
     @Transactional
-    public void editarHecho(EdicionHechoInputDTO edicionHechoInputDTO, Long authenticatedUserId, String userRole) {
+    public void editarHecho(EdicionHechoInputDTO edicionHechoInputDTO) {
         int limite_dias_para_editar = 7;
-        var hecho = hechosRepository.findById(edicionHechoInputDTO.getId())
+        // var hecho = hechosRepository.findById(edicionHechoInputDTO.getId())
+        //         .orElseThrow(() -> new RuntimeException("Hecho no encontrado"));
+        Hecho hecho = hechosRepository.findById(edicionHechoInputDTO.getId())
                 .orElseThrow(() -> new RuntimeException("Hecho no encontrado"));
-
-        // AUTHORIZATION: Verify ownership (unless user is ADMIN)
-        if (!"ADMIN".equals(userRole)) {
-            if (!hecho.getIdUsuario().equals(authenticatedUserId)) {
-                throw new ForbiddenException("You can only edit your own Hechos");
-            }
-        }
-
         // Validar ventana de 7 días
         if (hecho.getFechaDeCarga().plusDays(limite_dias_para_editar).isAfter(LocalDateTime.now())) {
 

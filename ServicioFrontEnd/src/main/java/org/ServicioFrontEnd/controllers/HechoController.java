@@ -14,6 +14,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import jakarta.servlet.http.HttpSession;
 
 import org.springframework.format.annotation.DateTimeFormat; // Importación necesaria si usas LocalDate
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import lombok.RequiredArgsConstructor;
 import reactor.core.publisher.Mono;
@@ -31,10 +32,11 @@ public class HechoController {
     private final HechoService hechoService;
     private static final int PAGE_SIZE = 40;
 
-    @PutMapping
-    public String editarHecho(@RequestBody HechoDTO hechoDTO, RedirectAttributes redirectAttributes) {
-        // TODO: Implementar llamada edición de hecho
-        return null;
+    @PostMapping("/editar")
+    @PreAuthorize("hasRole('CONTRIBUYENTE')")
+    public String editarHecho(@ModelAttribute HechoDTO hechoDTO, RedirectAttributes redirectAttributes) {
+        hechoService.editarHecho(hechoDTO).block();
+        return "redirect:/hechos/mios";
     }
 
     /**
@@ -356,17 +358,21 @@ public class HechoController {
         return null;
     }
 
-    // @GetMapping("mios/{id}")
-    // public String verHechooDetalladoDinamica(@PathVariable Long id, Model model) {
+    @GetMapping("editar/{id}")
+    @PreAuthorize("hasRole('CONTRIBUYENTE')")
+    public String verHechooDetalladoDinamica(@PathVariable Long id, Model model) {
 
-    //     // 2) Obtenemos los hechos del usuario de forma segura (sin null)
-    //     Mono<HechoDTO> hechoMono = hechoService
-    //             .obtenerHechoDinamico(id);
-    //     HechoDTO hechoDinamico = hechoMono.onErrorReturn(new HechoDTO()).block();
+        // 2) Obtenemos los hechos del usuario de forma segura (sin null)
+        Mono<HechoDTO> hechoMono = hechoService
+                .obtenerHechoDinamico(id);
+        HechoDTO hechoDinamico = hechoMono.onErrorReturn(new HechoDTO()).block();
+        List<CategoriaDTO> categoriasDTO = hechoService
+                .obtenerCategoriasDesdeBackend()
+                .block();
+        // 3) Atributos para la vista
+        model.addAttribute("categorias",categoriasDTO);
+        model.addAttribute("hecho", hechoDinamico);
 
-    //     // 3) Atributos para la vista
-    //     model.addAttribute("hecho", hechoDinamico);
-
-    //     return "compartidas/HechoDetallado";
-    // }
+        return "contribuyentes/EditarHecho";
+    }
 }

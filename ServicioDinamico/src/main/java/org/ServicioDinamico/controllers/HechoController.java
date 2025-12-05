@@ -25,11 +25,10 @@ public class HechoController {
         this.hechoService.crearHecho(creacionHechoInputDTO, userId);
     }
 
-    @PutMapping("/hecho")
+    @PutMapping("/hecho/editar")
     public void editarHecho(@RequestBody EdicionHechoInputDTO edicionHechoInputDTO, HttpServletRequest request) {
-        Long userId = (Long) request.getAttribute("userId");
-        String role = (String) request.getAttribute("role");
-        this.hechoService.editarHecho(edicionHechoInputDTO, userId, role);
+      
+        this.hechoService.editarHecho(edicionHechoInputDTO);
     }
 
     @GetMapping("/hecho/{id}")

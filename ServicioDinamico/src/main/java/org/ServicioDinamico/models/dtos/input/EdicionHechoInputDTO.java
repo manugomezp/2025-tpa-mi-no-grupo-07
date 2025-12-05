@@ -18,7 +18,7 @@ public class EdicionHechoInputDTO {
     private Double latitud;
     private Double longitud;
     private List<ContenidoMultimediaDTO> contenidosMultimedia;
-    private LocalDateTime fechaDelHecho;
+    private String fechaDelHecho;
     private List<String> etiquetas;
 
 }

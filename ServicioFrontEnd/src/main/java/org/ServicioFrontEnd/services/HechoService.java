@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import lombok.Getter;
 import org.ServicioFrontEnd.dto.DomainDTO.*;
 import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.context.request.RequestContextHolder;
@@ -21,7 +22,7 @@ public class HechoService {
     private final WebClient agregadorWebClient;
     private final WebClient dinamicoWebClient;
     private final WebClient estaticoWebClient;
-
+    private final GetTokenService  getTokenService = new  GetTokenService();
     private final Set<String> categoriasGuardadas = Collections.synchronizedSet(new java.util.HashSet<>());
     private final Set<String> fuentesGuardadas = Collections.synchronizedSet(new java.util.HashSet<>());
 
@@ -368,5 +369,16 @@ public class HechoService {
                 .retrieve()
                 .bodyToMono(new ParameterizedTypeReference<HechoDTO>() {})
                 .onErrorReturn(new HechoDTO());
+    }
+
+
+    public Mono<Void> editarHecho(HechoDTO hecho){
+        return dinamicoWebClient
+                .method(HttpMethod.PUT)
+                .uri("/hecho/editar") 
+                .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
+                .bodyValue(hecho)
+                .retrieve()
+                .bodyToMono(Void.class);
     }
 }

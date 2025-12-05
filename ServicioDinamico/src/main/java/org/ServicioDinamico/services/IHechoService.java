@@ -10,7 +10,7 @@ import java.util.List;
 public interface IHechoService {
 
     void crearHecho(CreacionHechoInputDTO creacionHechoInputDTO, Long authenticatedUserId);
-    void editarHecho(EdicionHechoInputDTO edicionHechoInputDTO, Long authenticatedUserId, String userRole);
+    void editarHecho(EdicionHechoInputDTO edicionHechoInputDTO);
     void aprobarHecho(long id);
     List<HechoOutputDTO> devolverHechos();
     List<HechoOutputDTO> obtenerHechosPendientesDeValidacion();
