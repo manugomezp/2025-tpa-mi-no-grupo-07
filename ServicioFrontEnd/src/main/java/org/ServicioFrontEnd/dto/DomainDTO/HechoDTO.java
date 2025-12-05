@@ -7,6 +7,7 @@ import java.util.List;
 @Data
 public class HechoDTO {
     private Long idInterno;
+    private Long id;
     private String coleccion;
     private String titulo;
     private String descripcion;

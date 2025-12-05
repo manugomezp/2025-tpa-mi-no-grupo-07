@@ -297,18 +297,6 @@ public class HechoController {
         }
     }
 
-//    @GetMapping("/mios")
-//    public String verHechosUsuario(Model model, HttpSession session) {
-//
-//        // Extrae el ID del usuario del JWT
-//        // String userId = extractUserIdFromJWT(token);
-//        Long userId = (Long)session.getAttribute("userId");
-//        List<HechoDTO> hechosUsuario = hechoService.obtenerHechosDelUsuario(userId).block();
-//        model.addAttribute("hechos", hechosUsuario);
-//        model.addAttribute("totalHechos",hechosUsuario.size());
-//
-//        return "contribuyentes/MisHechos";
-//    }
     @GetMapping("/mios")
     public String verHechosUsuario(Model model, HttpSession session) {
 
@@ -330,9 +318,10 @@ public class HechoController {
 
         // 2) Obtenemos los hechos del usuario de forma segura (sin null)
         List<HechoDTO> hechosUsuario = hechoService
-                .obtenerHechosDelUsuario(userId)
+                .obtenerHechosEditablesDelUsuario(userId)
                 .blockOptional()
                 .orElseGet(java.util.Collections::emptyList);
+        
 
         // 3) Atributos para la vista
         model.addAttribute("hechos", hechosUsuario);
@@ -366,4 +355,18 @@ public class HechoController {
         }
         return null;
     }
+
+    // @GetMapping("mios/{id}")
+    // public String verHechooDetalladoDinamica(@PathVariable Long id, Model model) {
+
+    //     // 2) Obtenemos los hechos del usuario de forma segura (sin null)
+    //     Mono<HechoDTO> hechoMono = hechoService
+    //             .obtenerHechoDinamico(id);
+    //     HechoDTO hechoDinamico = hechoMono.onErrorReturn(new HechoDTO()).block();
+
+    //     // 3) Atributos para la vista
+    //     model.addAttribute("hecho", hechoDinamico);
+
+    //     return "compartidas/HechoDetallado";
+    // }
 }

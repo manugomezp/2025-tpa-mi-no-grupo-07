@@ -32,7 +32,13 @@ public class HechoController {
         this.hechoService.editarHecho(edicionHechoInputDTO, userId, role);
     }
 
-    @GetMapping("/hechos/{id}")
+    @GetMapping("/hecho/{id}")
+    public HechoOutputDTO editarHecho(@PathVariable Long id, HttpServletRequest request) {
+        return this.hechoService.obtenerHechoPorId(id);
+    }
+
+    @GetMapping("/hechos/usuario/{id}")
+    @PreAuthorize("hasRole('CONTRIBUYENTE')")
     public List<HechoOutputDTO> hechosEditables(@PathVariable Long id){
         return this.hechoService.devolverHechosEditables(id);
     }
@@ -62,11 +68,11 @@ public class HechoController {
         return hechoService.obtenerHechosPendientesDeValidacion();
     }
 
-    @PreAuthorize("hasRole('CONTRIBUYENTE')")
-    @GetMapping("/hechos/usuario/{idUsuario}")
-    public List<HechoOutputDTO> obtenerHechosDelUsuario(@PathVariable Long idUsuario) {
-        return hechoService.obtenerHechosDelUsuario(idUsuario);
-    }
+    
+    // @GetMapping("/hechos/usuario/{idUsuario}")
+    // public List<HechoOutputDTO> obtenerHechosDelUsuario(@PathVariable Long idUsuario) {
+    //     return hechoService.obtenerHechosDelUsuario(idUsuario);
+    // }
 
 }
 

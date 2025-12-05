@@ -79,12 +79,10 @@
                     </div>
                     <p class="fact-description" th:text="${hecho.descripcion}">Descripción del hecho</p>
                     <div class="fact-actions">
-                        <button class="edit-btn" th:onclick="|location.href='/hechos/editar/' + ${hecho.idInterno}|">
+                        <button class="edit-btn" th:onclick="|location.href='/hechos/editar/' + ${hecho.id}|">
                             <i class="fas fa-edit"></i> Editar
                         </button>
-                        <button class="view-btn" th:onclick="|location.href='/hechos/' + ${hecho.idInterno}|">
-                            <i class="fas fa-eye"></i> Ver Detalles
-                        </button>
+                       
                     </div>
                 </div>
             </div>

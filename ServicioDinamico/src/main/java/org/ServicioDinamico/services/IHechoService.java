@@ -17,6 +17,7 @@ public interface IHechoService {
     void eliminarHecho(Long hecho_id, Long authenticatedUserId, String userRole);
     List<HechoOutputDTO> devolverHechosEditables(Long idUsuario);
     List<HechoOutputDTO> obtenerHechosDelUsuario(Long idUsuario);
+    HechoOutputDTO obtenerHechoPorId(Long id);
 }
 
 

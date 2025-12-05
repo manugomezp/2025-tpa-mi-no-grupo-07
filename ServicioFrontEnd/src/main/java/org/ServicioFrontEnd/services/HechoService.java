@@ -343,11 +343,11 @@ public class HechoService {
     }
 
 
-    public Mono<List<HechoDTO>> obtenerHechosDelUsuario(Long userId) {
+    public Mono<List<HechoDTO>> obtenerHechosEditablesDelUsuario(Long userId) {
         return dinamicoWebClient
                 .get()
                 .uri(uriBuilder -> uriBuilder
-                        .path("/hechos/usuario/{username}")
+                        .path("/hechos/usuario/{userId}")
                         .build(userId)
                 )
                 .header("Authorization", "Bearer " + getAccessToken())
@@ -355,5 +355,18 @@ public class HechoService {
                 .bodyToMono(new ParameterizedTypeReference<List<HechoDTO>>() {})
                 .doOnNext(this::actualizarListasLocales)
                 .onErrorReturn(Collections.emptyList());
+    }
+
+    public Mono<HechoDTO> obtenerHechoDinamico(Long id) {
+        return dinamicoWebClient
+                .get()
+                .uri(uriBuilder -> uriBuilder
+                        .path("/hecho/{id}")
+                        .build(id)
+                )
+                .header("Authorization", "Bearer " + getAccessToken())
+                .retrieve()
+                .bodyToMono(new ParameterizedTypeReference<HechoDTO>() {})
+                .onErrorReturn(new HechoDTO());
     }
 }

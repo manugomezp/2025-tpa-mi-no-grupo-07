@@ -200,12 +200,19 @@ public class HechoService implements IHechoService {
 
         @Override
         public List<HechoOutputDTO> devolverHechosEditables(Long idUsuario){
-            return hechosRepository.buscarPorUsuario(idUsuario).stream().map(this::hechoToDTO).toList();
+            return hechosRepository.buscarHechosEditablesPorUsuario(idUsuario).stream().map(this::hechoToDTO).toList();
         }
 
         @Override
         public List<HechoOutputDTO> obtenerHechosDelUsuario(Long idUsuario) {
             return hechosRepository.buscarPorUsuario(idUsuario).stream().map(this::hechoToDTO).toList();
+        }
+
+        @Override
+        public HechoOutputDTO obtenerHechoPorId(Long id) {
+            Hecho hecho = hechosRepository.findById(id)
+                    .orElseThrow(() -> new RuntimeException("Hecho no encontrado"));
+            return hechoToDTO(hecho);
         }
 
 
