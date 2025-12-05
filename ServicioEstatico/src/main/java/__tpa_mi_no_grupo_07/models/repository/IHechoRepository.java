@@ -12,8 +12,10 @@ import org.springframework.stereotype.Repository;
 public interface IHechoRepository extends JpaRepository<Hecho, Long> {
    
     List<Hecho> findByFuenteId(Long fuente_id);
+    List<Hecho> findByProcesadoFalse();
 
-   
+
+
     // // public Hecho buscarPor(Long id);
     // public void guardar(Hecho hecho);
     // public void guardar(List<Hecho> listaHechos);

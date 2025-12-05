@@ -48,7 +48,7 @@ public class SeederServiceParaTesteo implements ISeederParaTesteo, CommandLineRu
 //            categoriaRepository.deleteAll();
 //            System.out.println(">>> SEEDER: Base de datos limpiada");
 //        }
-//
+
 //        // 1. Guardar categorías primero
 //        Categoria incendio = new Categoria("INCENDIO");
 //        Categoria rafagas = new Categoria("RAFAGAS DE MAS DE 100 KM/H");
@@ -105,7 +105,7 @@ public class SeederServiceParaTesteo implements ISeederParaTesteo, CommandLineRu
         NombreFuenteDTO desastre_nat_csv = new NombreFuenteDTO("desastres_naturales_argentina.csv", "ESTATICA");
         NombreFuenteDTO desastre_proxy_csv = new NombreFuenteDTO("este_titulo_no_deberia_llegar.csv", "PROXY");
         NombreFuenteDTO desastre_sanitario_csv = new NombreFuenteDTO("desastres_sanitarios_contaminacion_argentina.csv", "ESTATICA");
-        fuenteService.enviarFuentes(List.of(desastre_nat_csv, desastre_proxy_csv, desastre_sanitario_csv));
+        fuenteService.cargarFuentes(List.of(desastre_nat_csv, desastre_proxy_csv, desastre_sanitario_csv));
 
     }
 

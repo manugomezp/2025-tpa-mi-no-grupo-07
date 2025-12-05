@@ -52,15 +52,47 @@ public class FuenteService implements IFuenteService {
 
     @Override
     public void cargarFuentes(List<NombreFuenteDTO> nombresFuentes){
-        for(NombreFuenteDTO nombre: nombresFuentes){
-            TipoFuente tipoFuente = obtenerTipoFuente(normalizadorStrings.normalizar(nombre.getTipo()));
-            if(!fuenteRepository.existsByNombre(nombre.getNombre())){
-                Fuente fuente = new Fuente(tipoFuente, nombre.getNombre());
-                fuenteRepository.save(fuente);
+
+        System.out.println(">>> Iniciando carga de fuentes. Cantidad recibida: " + nombresFuentes.size());
+
+        for (NombreFuenteDTO nombreFuenteDTO : nombresFuentes) {
+
+            String nombreNormalizado = normalizadorStrings.normalizar(nombreFuenteDTO.getNombre());
+            String tipoNormalizado = normalizadorStrings.normalizar(nombreFuenteDTO.getTipo());
+
+            System.out.println("\n>>> Procesando fuente:");
+            System.out.println("    - Nombre recibido: " + nombreFuenteDTO.getNombre());
+            System.out.println("    - Nombre normalizado: " + nombreNormalizado);
+            System.out.println("    - Tipo normalizado: " + tipoNormalizado);
+
+            TipoFuente tipoFuente = obtenerTipoFuente(tipoNormalizado);
+
+            if (fuenteRepository.existsByNombre(nombreNormalizado)) {
+                System.out.println("    ⚠ La fuente YA EXISTE en BD → " + nombreNormalizado);
+                continue; // no la creamos de nuevo
             }
-           this.enviarFuentes(nombresFuentes);
+
+            try {
+                Fuente fuente = new Fuente(tipoFuente, nombreNormalizado);
+                fuenteRepository.save(fuente);
+
+                System.out.println("    ✅ Fuente creada con éxito:");
+                System.out.println("       - ID: " + fuente.getId());
+                System.out.println("       - Nombre: " + fuente.getNombre());
+                System.out.println("       - Tipo: " + fuente.getTipoFuente());
+
+            } catch (Exception e) {
+                System.out.println("    ❌ ERROR al crear la fuente: " + nombreNormalizado);
+                e.printStackTrace();
+            }
         }
+
+        System.out.println("\n>>> Enviando fuentes...");
+        this.enviarFuentes(nombresFuentes);
+
+        System.out.println(">>> Finalizó cargarFuentes()");
     }
+
 
     @Override
     public void eliminarFuente(Long id){

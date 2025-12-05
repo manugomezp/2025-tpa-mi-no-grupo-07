@@ -36,6 +36,12 @@ public class FuenteService implements IFuenteService{
     @Override
     public void importarHechosDeFuente(Fuente fuente){
         List<Hecho> hechos = fuente.getImportadorAdapter().importarFuente(fuente);
+
+        hechos.forEach(h -> {
+            h.setProcesado(false);
+            h.setEliminado(false);
+            h.setFuente(fuente);
+        });
         hechoRepository.saveAll(hechos);
     }
 
@@ -43,9 +49,18 @@ public class FuenteService implements IFuenteService{
     public Long cargarFuente(String nombre){
         Fuente fuente = new Fuente(nombre, nombre);
         fuente.setImportadorAdapter(new AdapterImportadorCSV());
-        Long fuente_id = fuenteRepository.save(fuente).getId();
-        hechoRepository.saveAll(fuente.importarFuente());
-        return fuente_id;
+
+        Fuente fuenteGuardada = fuenteRepository.save(fuente);
+
+        List<Hecho> hechos = fuenteGuardada.importarFuente();
+        hechos.forEach(h -> {
+            h.setProcesado(false);
+            h.setEliminado(false);     // opcional
+            h.setFuente(fuenteGuardada);
+        });
+
+        hechoRepository.saveAll(hechos);
+        return fuenteGuardada.getId();
     }
 
     @Override
@@ -58,9 +73,13 @@ public class FuenteService implements IFuenteService{
 
     @Override
     public List<HechoDTO> buscarHechos() {
-    //    System.out.println(">>> Spring está en el SERVICE.");
-        List<Hecho> hechos = hechoRepository.findAll();
-        System.out.println("hecho id en SERVICE" + hechos.get(0).getId());
+        List<Hecho> hechos = hechoRepository.findByProcesadoFalse();
+        if (hechos.isEmpty()) {
+            return List.of();
+        }
+        hechos.forEach(h -> h.setProcesado(true));
+        hechoRepository.saveAll(hechos);
+        System.out.println("hecho id en SERVICE " + hechos.get(0).getId());
         return hechos.stream().map(this::hechoToDTO).toList();
     }
 
