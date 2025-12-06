@@ -85,7 +85,7 @@ public class Hecho {
         this.origen = origen; 
         this.etiqueta = new ArrayList<>();
         this.fechaActualizacion = fechaDeCarga;
-        this.validado = false;
+        this.validado = true;
         this.eliminado = false;
         this.procesado = false;
         this.idUsuario = idUsuario;
@@ -102,7 +102,7 @@ public class Hecho {
         this.origen = origen; 
         this.etiqueta = new ArrayList<>();
         this.fechaActualizacion = fechaDeCarga;
-        this.validado = false;
+        this.validado = true;
         this.eliminado = false;
         this.procesado = false;
         this.idUsuario = idUsuario;
@@ -119,7 +119,7 @@ public class Hecho {
         this.origen = origen;
         this.etiqueta = new ArrayList<>();
         this.fechaActualizacion = fechaDeCarga;
-        this.validado = false;
+        this.validado = true;
         this.eliminado = false;
         this.procesado = false;
         this.idUsuario = idUsuario;

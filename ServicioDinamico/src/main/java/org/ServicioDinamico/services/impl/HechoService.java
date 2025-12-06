@@ -173,26 +173,50 @@ public class HechoService implements IHechoService {
 
 
 
-        @Override
-        public List<HechoOutputDTO> devolverHechos(){
-            // Buscar hechos validados y no procesados
-            List<Hecho> hechosNoProcesados = hechosRepository.buscarATodos().stream()
-                    .filter(h -> h.getProcesado() == null || !h.getProcesado())
-                    .toList();
+    @Override
+    public List<HechoOutputDTO> devolverHechos() {
 
-            System.out.println(">>> CANTIDAD DE HECHOS NO PROCESADOS: " + hechosNoProcesados.size());
+        // 1) Traer todos los hechos
+        List<Hecho> todos = hechosRepository.buscarATodos();
+        System.out.println(">>> TOTAL HECHOS EN BD (buscarATodos): " + todos.size());
 
-            // Marcar como procesados
-            hechosNoProcesados.forEach(h -> {
-                h.setProcesado(true);
-                hechosRepository.save(h);
-            });
+        // 2) Loguear estado de 'procesado' de cada uno
+        todos.forEach(h -> System.out.println(
+                "   - Hecho ID=" + h.getId()
+                        + " | titulo=" + h.getTitulo()
+                        + " | procesado=" + h.getProcesado()
+        ));
 
-            return hechosNoProcesados.stream().map(this::hechoToDTO).toList();
-        }
+        // 3) Filtrar no procesados
+        List<Hecho> hechosNoProcesados = todos.stream()
+                .filter(h -> h.getProcesado() == null || Boolean.FALSE.equals(h.getProcesado()))
+                .toList();
 
+        System.out.println(">>> CANTIDAD DE HECHOS NO PROCESADOS (según filtro): " + hechosNoProcesados.size());
 
-        @Override
+        hechosNoProcesados.forEach(h ->
+                System.out.println("   -> NO PROCESADO: ID=" + h.getId()
+                        + " | titulo=" + h.getTitulo()
+                        + " | procesado=" + h.getProcesado())
+        );
+
+        // 4) Marcar como procesados y guardar
+        hechosNoProcesados.forEach(h -> {
+            System.out.println("   -> MARCANDO COMO PROCESADO: ID=" + h.getId());
+            h.setProcesado(true);
+            hechosRepository.save(h);
+        });
+
+        // 5) Devolver DTOs
+        List<HechoOutputDTO> dtos = hechosNoProcesados.stream()
+                .map(this::hechoToDTO)
+                .toList();
+
+        System.out.println(">>> DEVUELVO " + dtos.size() + " HECHOS AL CONSUMIDOR");
+        return dtos;
+    }
+
+    @Override
         public List<HechoOutputDTO> devolverHechosEditables(Long idUsuario){
             return hechosRepository.buscarHechosEditablesPorUsuario(idUsuario).stream().map(this::hechoToDTO).toList();
         }

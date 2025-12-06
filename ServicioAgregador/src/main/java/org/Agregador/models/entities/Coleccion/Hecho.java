@@ -21,7 +21,7 @@ public class Hecho {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(name="id_externo")
+    @Column(name="id_externo", nullable = true)
     private Long idExterno;
 
 

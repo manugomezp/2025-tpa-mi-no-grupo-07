@@ -103,11 +103,29 @@ public class AgregadorService implements IAgregadorService {
           LocalDateTime fechaActualizacion = Optional.ofNullable(dto.getUpdated_at())
                   .map(LocalDateTime::parse)
                   .orElse(null);
-          Fuente fuente = fuenteRepository.findFuenteById(dto.getFuente_id(), TipoFuente.ESTATICA);
+          Fuente fuente = fuenteRepository.findByIdExternoAndTipoFuente(dto.getFuente_id(), TipoFuente.ESTATICA);
 
+
+          //TODO ELIMINAR CUANDO FUNCIONE
+
+          if (fuente == null) {
+              System.out.println(
+                      "[InputEstaticaToHecho] WARNING: No se encontró fuente ESTÁTICA con id="
+                              + dto.getFuente_id()
+                              + " para el hecho: '" + dto.getTitulo() + "'"
+              );
+          } else {
+              System.out.println(
+                      "[InputEstaticaToHecho] Fuente asignada:" +
+                              " id=" + fuente.getId() +
+                              " | nombre=" + fuente.getNombre() +
+                              " | tipo=" + fuente.getTipoFuente() +
+                              " | para hecho='" + dto.getTitulo() + "'"
+              );
+          }
 
           //System.out.println("NO ROMPO PORQUE ACEPTO NULLS, GIL" );
-          return new Hecho(dto.getId(),titulo, descr, categoriaRepository.findByTipo(tipoCategoria).get(), ubicacion, tipoOrigen, fechaDelHecho, fechaDeCarga, fechaActualizacion, fuente);
+          return new Hecho(null,titulo, descr, categoriaRepository.findByTipo(tipoCategoria).get(), ubicacion, tipoOrigen, fechaDelHecho, fechaDeCarga, fechaActualizacion, fuente);
 
       }
 
@@ -162,7 +180,24 @@ public class AgregadorService implements IAgregadorService {
         else
             usuario = usuarioRepository.findById(dto.getId()).get();
 
-        Fuente fuenteDinamica = fuenteRepository.obtenerFuenteDinamica();
+        Fuente fuenteDinamica = obtenerOCrearFuenteDinamica();
+
+        //TODO ELIMINAR CUANDO FUNCIONE
+        if (fuenteDinamica == null) {
+            System.out.println(
+                    "[InputDinamicaToHecho] ERROR: No se pudo obtener ni crear la fuente DINÁMICA " +
+                            "para el hecho dinámico con id=" + dto.getId() +
+                            " | título='" + dto.getTitulo() + "'"
+            );
+        } else {
+            System.out.println(
+                    "[InputDinamicaToHecho] Fuente dinámica asignada:" +
+                            " id=" + fuenteDinamica.getId() +
+                            " | nombre=" + fuenteDinamica.getNombre() +
+                            " | tipo=" + fuenteDinamica.getTipoFuente() +
+                            " | para hecho dinámico='" + dto.getTitulo() + "'"
+            );
+        }
 
         return new Hecho(dto.getId(), titulo, descr, categoriaRepository.findByTipo(tipoCategoria).get(), ubicacion ,tipoOrigen, fechaDelHecho, fechaDeCarga,  fechaActualizacion,  contenidosMultimedia, fuenteDinamica, usuario);
 
@@ -179,30 +214,31 @@ public class AgregadorService implements IAgregadorService {
 
 
     private Mono<Void> GuardarHechos(List<Hecho> hechos) {
-        //System.out.println("LA CANTIDAD DE HECHOS ES DE " + hechos.size());
+        final int LOG_EVERY = 50;  // loguear cuando id % 50 == 0
 
         return Flux.fromIterable(hechos)
-              //  .publishOn(Schedulers.boundedElastic())
                 .publishOn(Schedulers.boundedElastic())
-                // La línea de arriba es para cambiar el hilo de ejecución, pero creo no es necesario para nuestro propósito
                 .map(hecho -> {
 
-                    //     System.out.println("Guardando en thread: " + Thread.currentThread().getName());
                     Hecho hechoPersistido = hechoRepository.save(hecho);
-                   // Long id = hecho.getId();
-                    System.out.println("ID DEL HECHO: " + hechoPersistido.getId());
-                    System.out.println("FUENTE DEL HECHO: " + hechoPersistido.getFuente().getId());
-                    List<Coleccion> colecciones = coleccionesRepository.findAll();
-                    //System.out.println("FUENTE DE COLECCION: " + colecciones.get(0).getFuentes().get(0).getId());
-                    colecciones.forEach(coleccion -> coleccion.agregarHecho(hechoPersistido));
-                    coleccionesRepository.saveAll(colecciones);
-                    //System.out.println("Guardado: " + coleccionesRepository.findAll().get(0).getHechos().size());
-                    hechoPersistido.setProcesado(true);
-//                    System.out.println("SIZE HECHOS EN REPO: " + hechoRepository.buscarATodos().size());
-//                    System.out.println("Repo en GuardarHechos: " + hechoRepository.hashCode());
+                    Long id = hechoPersistido.getId();
 
+                    // SOLO LOGUEAR SI EL ID ES MÚLTIPLO DE 50
+                    if (id % LOG_EVERY == 0) {
+                        System.out.println(
+                                "[GuardarHechos] Persistido Hecho ID=" + id +
+                                        " | Fuente=" + hechoPersistido.getFuente().getId()
+                        );
+                    }
+
+                    List<Coleccion> colecciones = coleccionesRepository.findAll();
+                    colecciones.forEach(c -> c.agregarHecho(hechoPersistido));
+                    coleccionesRepository.saveAll(colecciones);
+
+                    hechoPersistido.setProcesado(true);
                     hechoRepository.save(hechoPersistido);
-                    return hecho;
+
+                    return hechoPersistido;
                 })
                 .then();
     }
@@ -268,6 +304,34 @@ public class AgregadorService implements IAgregadorService {
 
     return contenidoMultimedia;
   }
+
+
+  //AUX
+  private Fuente obtenerOCrearFuenteDinamica() {
+      // Intentamos buscar la fuente dinámica existente
+      Fuente fuente = fuenteRepository.obtenerFuenteDinamica();
+
+      if (fuente != null) {
+          System.out.println("[FuenteDinámica] Se encontró fuente dinámica existente. ID="
+                  + fuente.getId() + " | nombre=" + fuente.getNombre());
+          return fuente;
+      }
+
+      // Si no existe, la creamos
+      System.out.println("[FuenteDinámica] No existe fuente dinámica, creando una nueva...");
+
+      Fuente nueva = new Fuente(TipoFuente.DINAMICA, "FUENTE DINAMICA");
+      // si querés usar idExterno en algo, podés setearlo acá
+      // nueva.setIdExterno( ... );
+
+      nueva = fuenteRepository.save(nueva);
+
+      System.out.println("[FuenteDinámica] Fuente dinámica creada. ID="
+              + nueva.getId() + " | nombre=" + nueva.getNombre());
+
+      return nueva;
+  }
+
 
 
 
