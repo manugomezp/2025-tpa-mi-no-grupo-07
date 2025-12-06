@@ -30,6 +30,9 @@ public interface IHechoRepository extends JpaRepository<Hecho, Long> {
      Optional<Hecho> findByIdExternoAndFuente_TipoFuente(Long idExterno, TipoFuente tipoFuente);
 
 
+     // Método que busca en el listado de fuentes pasado:
+     @Query("SELECT h FROM Hecho h WHERE h.fuente.id IN :idFuentes AND (h.eliminado = false OR h.eliminado IS NULL)")
+     List<Hecho> buscarPorListadoDeFuentes(List<Long> idFuentes);
      // Methodo nuevo para replicar el viejo
      @Query("SELECT h.id FROM Hecho h WHERE h.idExterno = :idExterno AND h.fuente.tipoFuente = org.Agregador.models.entities.Coleccion.TipoFuente.DINAMICA AND (h.eliminado = false OR h.eliminado IS NULL)")
      Long obtenerIdHechoDinamico(Long idExterno);

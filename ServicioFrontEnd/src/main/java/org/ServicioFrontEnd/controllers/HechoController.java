@@ -34,7 +34,7 @@ public class HechoController {
 
     @PostMapping("/editar")
     @PreAuthorize("hasRole('CONTRIBUYENTE')")
-    public String editarHecho(@ModelAttribute HechoDTO hechoDTO, RedirectAttributes redirectAttributes) {
+    public String editarHecho(@RequestBody HechoDTO hechoDTO, RedirectAttributes redirectAttributes) {
         hechoService.editarHecho(hechoDTO).block();
         return "redirect:/hechos/mios";
     }
@@ -366,6 +366,7 @@ public class HechoController {
         Mono<HechoDTO> hechoMono = hechoService
                 .obtenerHechoDinamico(id);
         HechoDTO hechoDinamico = hechoMono.onErrorReturn(new HechoDTO()).block();
+        hechoDinamico.setId(id);
         List<CategoriaDTO> categoriasDTO = hechoService
                 .obtenerCategoriasDesdeBackend()
                 .block();

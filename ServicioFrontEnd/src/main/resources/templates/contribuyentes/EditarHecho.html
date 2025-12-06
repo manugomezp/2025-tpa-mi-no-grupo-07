@@ -83,6 +83,8 @@
                        th:if="${_csrf != null}"
                        th:name="${_csrf.parameterName}"
                        th:value="${_csrf.token}"/>
+                  <!-- Hidden id field to identify the model being edited -->
+                  <input type="hidden" id="id" th:field="*{id}" />
 
                 <!-- Título + descripción -->
                 <div class="form-section">
@@ -310,7 +312,8 @@
         cont.appendChild(inp);
     }
 
-    // ===== Construcción de inputs bindables para Spring =====
+    // ===== Construcción de inputs bindables para Spring ----
+    // Nota: esta función se deja disponible pero al usar envío JSON no es necesaria.
     function buildSpringBindableInputs(contenidos) {
         clearHiddenContainer();
         for (let i = 0; i < contenidos.length; i++) {
@@ -321,7 +324,7 @@
         }
     }
 
-    // ===== Previsualización simple y edición inline =====
+    // ===== Previsualización simple y edición inline ----
     function renderContenidosList(contenidos) {
         const ul = document.getElementById('contenidos-lista');
         ul.innerHTML = '';
@@ -368,7 +371,22 @@
         return 'OTRO';
     }
 
-    // ===== MAIN: manejo multimedia y submit ----
+    // ===== Helper CSRF ----
+    function readCsrfToken() {
+        // thymeleaf suele renderizar un input hidden con name _csrf o el parameterName configurado
+        const input = document.querySelector('form#uploadForm input[type="hidden"][name="_csrf"], form#uploadForm input[type="hidden"][name^="_csrf"]');
+        if (input) {
+            return { headerName: 'X-CSRF-TOKEN', token: input.value };
+        }
+        // fallback: buscar cualquier input hidden con token en el formulario
+        const anyHidden = document.querySelector('form#uploadForm input[type="hidden"][name]');
+        if (anyHidden && anyHidden.name && anyHidden.value && anyHidden.name.toLowerCase().includes('csrf')) {
+            return { headerName: 'X-CSRF-TOKEN', token: anyHidden.value };
+        }
+        return null;
+    }
+
+    // ===== MAIN: manejo multimedia y submit JSON ----
     document.addEventListener('DOMContentLoaded', function () {
         initMapSubirHecho();
 
@@ -408,35 +426,88 @@
             renderContenidosList(contenidos);
         });
 
-        // Form submit: validar y crear inputs bindables para Spring
+        // Form submit: enviar JSON con fetch para evitar 'application/x-www-form-urlencoded' si el backend espera JSON
         const form = document.getElementById('uploadForm');
-        form.addEventListener('submit', function (e) {
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
             // validaciones básicas
             const titulo = (document.getElementById('titulo') || {}).value || '';
             const categoria = (document.getElementById('categoria') || {}).value || '';
 
             if (!titulo.trim() || !categoria) {
-                e.preventDefault();
                 showAlert('error', 'Campos incompletos',
                     'Por favor completa todos los campos obligatorios (*)');
                 return;
             }
 
-            // Si no elegiste archivos, respetamos la lista manual (si existe)
-            // Tomamos la lista actual 'contenidos' desde el DOM
-            const listaDOM = [];
-            document.querySelectorAll('#contenidos-lista li').forEach((li) => {
-                const idx = parseInt(li.dataset.index, 10);
-                const text = li.firstChild.textContent || '';
-                // separamos tipo — ruta (tipo — ruta). Como las modificaciones actualizan contenidos[], mejor extraer ruta y tipo desde contenidos variable si disponible.
-            });
+            // construir payload JSON (incluye id del modelo a editar)
+            const payload = {
+                id: (function(){ const v = (document.getElementById('id') || {}).value; return v ? parseInt(v, 10) : null; })(),
+                titulo: titulo.trim(),
+                descripcion: (document.getElementById('descripcion') || {}).value || '',
+                categoria: categoria,
+                fechaDelHecho: (document.getElementById('fechaDelHecho') || {}).value || null,
+                latitud: (function () {
+                    const v = (document.getElementById('latitud') || {}).value;
+                    return v ? parseFloat(v) : null;
+                })(),
+                longitud: (function () {
+                    const v = (document.getElementById('longitud') || {}).value;
+                    return v ? parseFloat(v) : null;
+                })(),
+                contenidosMultimedia: contenidos.map(c => ({ ruta: c.ruta, tipo: c.tipo }))
+            };
 
-            // Pero usamos la variable 'contenidos' que llenamos al seleccionar archivos o editar manualmente
-            // Si no hay elementos, no añadimos inputs (lista vacía)
-            buildSpringBindableInputs(contenidos);
+            const csrf = readCsrfToken();
+            const headers = {
+                'Content-Type': 'application/json;charset=UTF-8'
+            };
+            if (csrf && csrf.token) {
+                headers[csrf.headerName] = csrf.token;
+            }
 
-            // Ahora el formulario tiene inputs contenidosMultimedia[i].ruta/.tipo y Spring los bindeará correctamente.
-            // Se continúa con submit normal (no preventDefault).
+            try {
+                const actionUrl = form.getAttribute('action') || window.location.pathname;
+                const resp = await fetch(actionUrl, {
+                    method: 'POST',
+                    headers: headers,
+                    body: JSON.stringify(payload),
+                    credentials: 'same-origin'
+                });
+
+                if (resp.ok) {
+                    // intentar obtener mensaje de éxito si el backend lo devuelve en JSON
+                    let msg = 'Hecho actualizado correctamente.';
+                    try {
+                        const json = await resp.json();
+                        if (json && json.message) msg = json.message;
+                    } catch (err) {
+                        // noop - no JSON devuelto
+                    }
+                    showAlert('success', 'Operación exitosa', msg, function () {
+                        // redirigir o recargar (si el backend no redirige automáticamente)
+                        // ajustar según flujo deseado; por defecto recargar la página
+                        window.location.reload();
+                    });
+                } else {
+                    // intentar leer mensaje de error JSON o texto
+                    let errorText = `Error al actualizar (status ${resp.status})`;
+                    try {
+                        const json = await resp.json();
+                        if (json && (json.error || json.message)) {
+                            errorText = json.error || json.message;
+                        }
+                    } catch (err) {
+                        const txt = await resp.text();
+                        if (txt) errorText = txt;
+                    }
+                    showAlert('error', 'Error en el servidor', errorText);
+                }
+            } catch (networkErr) {
+                showAlert('error', 'Error de red', 'No se pudo conectar con el servidor. Intenta nuevamente.');
+                console.error(networkErr);
+            }
         });
 
         // Alert modal close
