@@ -18,11 +18,11 @@ public class ContenidoMultimediaTest {
 
     @Test
     public void testConstructorAllArgs() {
-        ContenidoMultimedia contenido = new ContenidoMultimedia(1L, "/ruta/foto.jpg", TipoMultimedia.FOTO);
+        ContenidoMultimedia contenido = new ContenidoMultimedia(1L, "/ruta/foto.jpg", TipoMultimedia.IMAGEN);
         assertNotNull(contenido);
         assertEquals(1L, contenido.getId());
         assertEquals("/ruta/foto.jpg", contenido.getRuta());
-        assertEquals(TipoMultimedia.FOTO, contenido.getTipo());
+        assertEquals(TipoMultimedia.IMAGEN, contenido.getTipo());
     }
 
     @Test

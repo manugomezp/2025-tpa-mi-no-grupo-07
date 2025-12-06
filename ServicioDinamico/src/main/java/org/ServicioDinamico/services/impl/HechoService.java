@@ -42,7 +42,9 @@ public class HechoService implements IHechoService {
         String titulo = creacionHechoInputDTO.getTitulo();
         String descrp = creacionHechoInputDTO.getDescripcion();
         Ubicacion ubicacion = new Ubicacion(creacionHechoInputDTO.getLatitud(), creacionHechoInputDTO.getLongitud());
-        LocalDateTime fecha_del_hecho = creacionHechoInputDTO.getFechaDelHecho().atStartOfDay();
+        LocalDateTime fecha_del_hecho = Optional.ofNullable(creacionHechoInputDTO.getFechaDelHecho())
+                .map(java.time.LocalDate::atStartOfDay)
+                .orElse(LocalDateTime.now());
 
         List<ContenidoMultimedia> contenidosMultimedia =
                 Optional.ofNullable(creacionHechoInputDTO.getContenidosMultimedia())

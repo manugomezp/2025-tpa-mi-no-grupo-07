@@ -206,7 +206,7 @@ public class HechoServiceTest {
         // Arrange
         ContenidoMultimediaDTO dto = new ContenidoMultimediaDTO();
         dto.setRuta("/ruta/imagen.jpg");
-        dto.setTipo("FOTO");
+        dto.setTipo("IMAGEN");
 
         CreacionHechoInputDTO inputDTO = new CreacionHechoInputDTO();
         inputDTO.setTitulo("Test");
@@ -222,7 +222,7 @@ public class HechoServiceTest {
             assertNotNull(savedHecho.getContenidosMultimedia());
             assertEquals(1, savedHecho.getContenidosMultimedia().size());
             assertEquals("/ruta/imagen.jpg", savedHecho.getContenidosMultimedia().get(0).getRuta());
-            assertEquals(TipoMultimedia.FOTO, savedHecho.getContenidosMultimedia().get(0).getTipo());
+            assertEquals(TipoMultimedia.IMAGEN, savedHecho.getContenidosMultimedia().get(0).getTipo());
             return savedHecho;
         });
 
