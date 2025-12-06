@@ -6,19 +6,13 @@ import org.Agregador.models.entities.Coleccion.Hecho;
 import org.Agregador.models.entities.Coleccion.TipoFuente;
 import org.Agregador.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
 import org.Agregador.models.entities.SolicitudDeEliminacion.TipoEstado;
-import org.Agregador.models.entities.Usuario.Administrador;
-import org.Agregador.models.entities.Usuario.Usuario;
-import org.Agregador.models.repository.IAdministradorRepository;
 import org.Agregador.models.repository.IHechoRepository;
 import org.Agregador.models.repository.ISolicitudEliminacionRepository;
-import org.Agregador.models.repository.IUsuarioRepository;
 import org.Agregador.services.IAServiceSolicitudEliminacion;
 import org.springframework.stereotype.Service;
-import reactor.core.publisher.Mono;
 
-import java.time.Instant;
 import java.time.LocalDateTime;
-import java.util.Date;
+import java.util.List;
 import java.util.logging.Logger;
 
 @Service
@@ -26,24 +20,22 @@ public class AServiceSolicitudEliminacion implements IAServiceSolicitudEliminaci
 
     private final AServiceDinamica aServiceDinamica;
     public ISolicitudEliminacionRepository solicitudEliminacionRepository;
-    public IUsuarioRepository usuarioRepository;
-    public IAdministradorRepository administradorRepository;
     public IHechoRepository hechoRepository;
     private final IDetectorDeSpam detectorDeSpam;
     private final AServiceEstatica aServiceEstatica;
     private final AServiceProxy aServiceProxy;
+    private final AServiceGestorUsuarios aServiceGestorUsuarios;
 
-    public AServiceSolicitudEliminacion(ISolicitudEliminacionRepository solicitudEliminacionRepository, IUsuarioRepository usuarioRepository,
-                                        IAdministradorRepository administradorRepository, IHechoRepository hechoRepository, IDetectorDeSpam detectorDeSpam, AServiceDinamica aServiceDinamica,
-                                        AServiceEstatica aServiceEstatica, AServiceProxy aServiceProxy){
+    public AServiceSolicitudEliminacion(ISolicitudEliminacionRepository solicitudEliminacionRepository,
+                                        IHechoRepository hechoRepository, IDetectorDeSpam detectorDeSpam, AServiceDinamica aServiceDinamica,
+                                        AServiceEstatica aServiceEstatica, AServiceProxy aServiceProxy, AServiceGestorUsuarios aServiceGestorUsuarios){
         this.hechoRepository = hechoRepository;
-        this.usuarioRepository = usuarioRepository;
         this.detectorDeSpam = detectorDeSpam;
         this.solicitudEliminacionRepository = solicitudEliminacionRepository;
-        this.administradorRepository = administradorRepository;
         this.aServiceDinamica = aServiceDinamica;
         this.aServiceEstatica = aServiceEstatica;
         this.aServiceProxy = aServiceProxy;
+        this.aServiceGestorUsuarios = aServiceGestorUsuarios;
     }
 
 
@@ -51,32 +43,30 @@ public class AServiceSolicitudEliminacion implements IAServiceSolicitudEliminaci
 
     @Override
     public void recibirSolicitud(SolicitudInputDTO solicitudInputDTO){
-        logger.info("Llego Solicitud a service");
+        logger.info("Llegó solicitud de eliminación para hecho ID: " + solicitudInputDTO.getIdHecho());
+
         //VERIFICO SPAM. SI ES SPAM SE RECHAZA LA SOLICITUD (NO SE GUARDA)
         if (detectorDeSpam.esSpam(solicitudInputDTO.getDescripcion())) {
-            logger.warning("Solicitud detectada como SPAM: '" + solicitudInputDTO.getDescripcion() + "'");
+            logger.warning("Solicitud rechazada - detectada como SPAM");
             return;
         }
+
+        logger.info("Creando solicitud de eliminación...");
         SolicitudDeEliminacion solicitud = new SolicitudDeEliminacion(solicitudInputDTO.getIdHecho(),
                 solicitudInputDTO.getDescripcion(),solicitudInputDTO.getNombreUsuario());
 
-        Administrador administrador;  ;
-        if (administradorRepository.findAlAzar().isEmpty()) {
-            administrador = new Administrador();
-            Usuario usuario = new Usuario();
-            usuario.setNombreUsuario("NoEncontroAdmin");
-            usuario.setFechaDeIngreso(Date.from(Instant.now()));
-            usuario.setRutaProfilePic("noPhoto");
-            usuarioRepository.save(usuario);
-            administrador.setUsuario(usuario);
-            administrador.setNombreCompleto("NoEncontroAdmin");
-            administradorRepository.save(administrador);
+        logger.info("Obteniendo administrador al azar desde ServicioGestorDeUsuarios...");
+        Long adminId = aServiceGestorUsuarios.obtenerAdminIdAlAzar().block();
+
+        if (adminId == null) {
+            logger.warning("No se encontraron administradores disponibles - solicitud no guardada");
+            return;
         }
-        else {
-            administrador = administradorRepository.findAlAzar().get();
-        }
-        solicitud.setAdminEncargado(administrador);
+
+        logger.info("Administrador asignado - ID: " + adminId);
+        solicitud.setAdminId(adminId);
         solicitudEliminacionRepository.save(solicitud);
+        logger.info("Solicitud de eliminación guardada exitosamente - ID: " + solicitud.getId());
     }
 
 
@@ -116,5 +106,13 @@ public class AServiceSolicitudEliminacion implements IAServiceSolicitudEliminaci
 
         // LA CONSIGNA DICE QUE UNA VEZ RECHAZADA, SE ELIMINA POR COMPLETO.
         solicitudEliminacionRepository.deleteById(solicitudDeEliminacion.getId());
+    }
+
+    @Override
+    public List<SolicitudDeEliminacion> obtenerSolicitudesPendientesPorAdmin(Long adminId) {
+        logger.info("Obteniendo solicitudes pendientes para admin ID: " + adminId);
+        List<SolicitudDeEliminacion> solicitudes = solicitudEliminacionRepository.findByAdminIdAndEstado(adminId, TipoEstado.PENDIENTE);
+        logger.info("Se encontraron " + solicitudes.size() + " solicitudes pendientes");
+        return solicitudes;
     }
 }

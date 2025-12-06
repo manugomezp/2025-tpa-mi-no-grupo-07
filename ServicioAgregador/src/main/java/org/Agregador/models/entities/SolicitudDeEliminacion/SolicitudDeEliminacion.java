@@ -1,7 +1,6 @@
 package org.Agregador.models.entities.SolicitudDeEliminacion;
 
 import jakarta.persistence.*;
-import org.Agregador.models.entities.Usuario.Administrador;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -25,9 +24,8 @@ public class SolicitudDeEliminacion {
     @Column(name = "nombre_usuario")
     private String nombreUsuario;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "admin_id")
-    private Administrador adminEncargado;
+    @Column(name = "admin_id")
+    private Long adminId;
 
     @Enumerated(EnumType.STRING)
     private TipoEstado estado;

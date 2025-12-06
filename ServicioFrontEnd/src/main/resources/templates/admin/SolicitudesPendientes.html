@@ -32,20 +32,18 @@
                     <div th:each="solicitud : ${solicitudes}" class="request-card">
                         <div class="request-info">
                             <h3 class="request-title">
-                                Solicitud <span th:text="${solicitud.id}">ID</span> -
-                                <span th:text="${solicitud.usuario.nombre}">Usuario</span>
+                                Solicitud #<span th:text="${solicitud.id}">ID</span> -
+                                Usuario: <span th:text="${solicitud.nombreUsuario}">Usuario</span>
                             </h3>
-                            <p class="request-detail" th:text="${solicitud.descripcion}">Descripción de la solicitud</p>
+                            <p class="request-detail">
+                                <strong>Hecho:</strong> <span th:text="${solicitud.tituloHecho != null ? solicitud.tituloHecho : 'ID: ' + solicitud.idHecho}">Título del hecho</span><br/>
+                                <span th:text="${solicitud.descripcion}">Descripción de la solicitud</span>
+                            </p>
                             <div class="request-meta">
-                                <span class="request-date" th:text="${#temporals.format(solicitud.fechaCreacion, 'dd/MM/yyyy HH:mm')}">Fecha</span>
-                                <span class="request-type" th:text="${solicitud.tipo}">Tipo</span>
-                                <span class="request-priority" th:classappend="${solicitud.prioridad == 'ALTA'} ? 'priority-high' :
-                                                                              ${solicitud.prioridad == 'MEDIA'} ? 'priority-medium' :
-                                                                              'priority-low'"
-                                      th:text="${solicitud.prioridad}">Prioridad</span>
+                                <span class="request-type">Eliminación</span>
                             </div>
                         </div>
-                        <button class="manage-btn" th:onclick="'location.href=\'/gestionar-solicitud/' + ${solicitud.id} + '\''">
+                        <button class="manage-btn" th:onclick="'location.href=\'/solicitudes/' + ${solicitud.id} + '/gestionar\''">
                             <i class="fas fa-cog"></i> Gestionar Solicitud
                         </button>
                     </div>

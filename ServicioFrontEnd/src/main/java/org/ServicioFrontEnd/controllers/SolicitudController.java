@@ -30,16 +30,11 @@ public class SolicitudController {
     private final HechoService hechoService;
     private final SolicitudEliminacionService solicitudEliminacionService;
 
-    
-    @GetMapping
-    public Mono<List<SolicitudEliminacionDTO>> verSolicitudes(Model model) {
-        Mono<List<SolicitudEliminacionDTO>> solicitudes = solicitudEliminacionService.obtenerSolicitudes();
-        return solicitudes;
-    }
-
     @GetMapping("/navegar-solicitudes")
+    @PreAuthorize("hasRole('ADMIN')")
     public String navegarSolicitudes(Model model) {
-
+        List<SolicitudEliminacionDTO> solicitudes = solicitudEliminacionService.obtenerSolicitudesPendientes().block();
+        model.addAttribute("solicitudes", solicitudes != null ? solicitudes : List.of());
         return "admin/SolicitudesPendientes";
     }
 

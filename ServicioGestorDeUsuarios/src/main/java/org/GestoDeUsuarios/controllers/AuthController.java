@@ -9,6 +9,7 @@ import org.GestoDeUsuarios.dto.RegistroUsuarioDTO;
 import org.GestoDeUsuarios.dto.TokenResponse;
 import org.GestoDeUsuarios.dto.TokenValidationResponseDTO;
 import org.GestoDeUsuarios.models.entities.Usuario;
+import org.GestoDeUsuarios.services.AdminService;
 import org.GestoDeUsuarios.services.LoginService;
 import org.GestoDeUsuarios.services.SingUpService;
 import org.GestoDeUsuarios.utils.JwtUtil;
@@ -31,6 +32,7 @@ public class AuthController {
     private static final Logger log = LoggerFactory.getLogger(AuthController.class);
     private final LoginService loginService;
     private final SingUpService singUpService;
+    private final AdminService adminService;
 
     @PostMapping("/registro")
     public ResponseEntity<AuthResponseDTO> registroApi(
@@ -146,5 +148,12 @@ public class AuthController {
 
         log.info("Token validado exitosamente para usuario: {}", validacion_token_dto.getUsername());
         return ResponseEntity.ok(validacion_token_dto);
+    }
+
+    @GetMapping("/admins/ids")
+    public ResponseEntity<List<Long>> obtenerIdsDeAdmins() {
+        List<Long> adminIds = adminService.obtenerIdsDeAdmins();
+        log.info("Se encontraron {} administradores", adminIds.size());
+        return ResponseEntity.ok(adminIds);
     }
 }
