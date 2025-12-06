@@ -87,13 +87,15 @@ public class HechoService implements IHechoService {
             Ubicacion ubicacion = new Ubicacion(edicionHechoInputDTO.getLatitud(), edicionHechoInputDTO.getLongitud());
             hecho.setUbicacion(ubicacion);
 
-            // Update contenidosMultimedia collection (don't replace, clear and add for orphanRemoval)
             hecho.getContenidosMultimedia().clear();
-            List<ContenidoMultimedia> nuevosContenidos = edicionHechoInputDTO.getContenidosMultimedia()
-                    .stream()
-                    .map(this::mapperContenidoMultimedia)
-                    .collect(Collectors.toList());
-            hecho.getContenidosMultimedia().addAll(nuevosContenidos);
+           
+            //ToDo Multimedia
+
+            // List<ContenidoMultimedia> nuevosContenidos = edicionHechoInputDTO.getContenidosMultimedia()
+            //         .stream()
+            //         .map(this::mapperContenidoMultimedia)
+            //         .collect(Collectors.toList());
+            // hecho.getContenidosMultimedia().addAll(nuevosContenidos);
 
             hecho.setProcesado(false);
             hecho.setFechaActualizacion(LocalDateTime.now());

@@ -64,19 +64,17 @@ public class SeederServiceParaTesteo implements ISeederParaTesteo, CommandLineRu
 //        LocalDateTime fecha_inicial_2 = LocalDateTime.parse("2025-01-01T00:00:00");
 //        LocalDateTime fecha_final_2 = LocalDateTime.parse("2025-12-31T23:59:59");
 //        CriterioFecha criterioFecha_2 = new CriterioFecha(fecha_inicial_2, fecha_final_2);
-//
+
 //        LocalDateTime fecha_inicial = LocalDateTime.parse("2007-01-01T00:00:00");
 //        LocalDateTime fecha_final = LocalDateTime.parse("2007-12-31T23:59:59");
 //        CriterioFecha criterioFecha = new CriterioFecha(fecha_inicial, fecha_final);
-//
-//        CriterioCategoria criterioCategoria_incendio = new CriterioCategoria(incendio);
-//        CriterioCategoria criterioCategoria = new CriterioCategoria(rafagas);
+// //
 //
 //        CriterioCompuesto criterioCompuesto = new CriterioCompuesto();
 //        criterioCompuesto.addCriterio(criterioCategoria);
 //        criterioCompuesto.addCriterio(criterioFecha);
 //
-//        criterioDePertenenciaRepository.saveAll(List.of(criterioCategoria, criterioFecha, criterioFecha_2, criterioCategoria_incendio, criterioCompuesto));
+    //    criterioDePertenenciaRepository.saveAll(List.of(criterioFecha, criterioFecha_2));
 //
 //        // 4. Crear colecciones y agregar fuentes
 //        Coleccion coleccionUno = new Coleccion("Hechos- 2007", "Contiene todo tipo de hechos ocurridos en 2007 a nivel nacional", criterioFecha);

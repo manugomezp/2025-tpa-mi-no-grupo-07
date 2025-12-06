@@ -377,6 +377,7 @@ public class HechoService {
                 .method(HttpMethod.PUT)
                 .uri("/hecho/editar") 
                 .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
+                .contentType(MediaType.APPLICATION_JSON)
                 .bodyValue(hecho)
                 .retrieve()
                 .bodyToMono(Void.class);

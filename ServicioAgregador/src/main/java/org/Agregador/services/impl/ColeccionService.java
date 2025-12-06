@@ -48,7 +48,7 @@ public class ColeccionService implements IColeccionService {
     }
     @Override
     public void crearColeccion(ColeccionInputDTO coleccionInputDTO){
-        List<Hecho> hechos = this.hechoRepository.findAll();
+        List<Hecho> hechos = this.hechoRepository.buscarPorListadoDeFuentes(coleccionInputDTO.getFuentesId());
         Coleccion coleccion = this.dtoToColeccion(coleccionInputDTO);
         coleccion.agregarHechos(hechos);
         coleccionesRepository.save(coleccion);

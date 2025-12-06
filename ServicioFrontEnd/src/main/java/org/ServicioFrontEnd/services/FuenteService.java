@@ -37,7 +37,7 @@ public class FuenteService {
     public Mono<List<FuenteDTO>> obtenerFuentes() {
         return fuenteWebClient
                 .get()
-                .uri("/fuentes")
+                .uri("/api/publico/fuentes")
                 .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
                 .retrieve()
                 .bodyToFlux(FuenteDTO.class)
