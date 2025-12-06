@@ -12,19 +12,22 @@ import java.util.logging.Logger;
 @Service
 public class SolicitudEliminacionService {
     private final WebClient solicitudWebClient;
+    private final GetTokenService getTokenService = new GetTokenService();
 
     public SolicitudEliminacionService(WebClient.Builder webClientBuilder) {
         this.solicitudWebClient = webClientBuilder.baseUrl("http://localhost:8001").build();
     }
 
-    public Mono<List<SolicitudEliminacionDTO>> obtenerSolicitudes(){
+    public Mono<List<SolicitudEliminacionDTO>> obtenerSolicitudesPendientes(){
         return solicitudWebClient
                 .get()
-                .uri("/solicitud")
+                .uri("/api/admin/solicitudes/pendientes")
+                .header("Authorization", "Bearer " + getTokenService.getAccessToken("accessToken"))
                 .retrieve()
                 .bodyToFlux(SolicitudEliminacionDTO.class)
                 .collectList();
     }
+
     public Mono<Void> enviarSolicitud(SolicitudEliminacionDTO solicitud){
         return solicitudWebClient
                 .post() // Método: POST

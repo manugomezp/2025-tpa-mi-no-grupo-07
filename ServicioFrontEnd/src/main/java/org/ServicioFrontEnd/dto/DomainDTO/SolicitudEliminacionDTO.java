@@ -8,6 +8,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class SolicitudEliminacionDTO {
+    Long id;
     Long idHecho;
     String tituloHecho;
     String descripcion;

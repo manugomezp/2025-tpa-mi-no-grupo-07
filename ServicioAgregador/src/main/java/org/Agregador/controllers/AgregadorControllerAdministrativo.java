@@ -1,5 +1,6 @@
 package org.Agregador.controllers;
 
+import jakarta.servlet.http.HttpServletRequest;
 import org.Agregador.models.dtos.input.ColeccionInputDTO;
 import org.Agregador.models.dtos.input.QueryParamsHechoInputDTO;
 
@@ -7,7 +8,9 @@ import org.Agregador.models.dtos.output.ColeccionHechosDTO;
 import org.Agregador.models.dtos.output.ColeccionOutputDTO;
 import org.Agregador.models.dtos.output.CriterioDTO;
 import org.Agregador.models.dtos.output.HechoOutputDTO;
+import org.Agregador.models.dtos.output.SolicitudOutputDTO;
 import org.Agregador.models.entities.CriteriosPertenencia.*;
+import org.Agregador.models.entities.SolicitudDeEliminacion.SolicitudDeEliminacion;
 import org.Agregador.services.IAServiceSolicitudEliminacion;
 import org.Agregador.services.IColeccionService;
 import org.Agregador.services.IFuenteService;
@@ -17,6 +20,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping
@@ -108,6 +112,32 @@ public class AgregadorControllerAdministrativo {
 
 
     //SOLICITUDES
+    @GetMapping("/api/admin/solicitudes/pendientes")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    public List<SolicitudOutputDTO> obtenerSolicitudesPendientes(HttpServletRequest request) {
+        Long adminId = (Long) request.getAttribute("userId");
+
+        if (adminId == null) {
+            throw new RuntimeException("Usuario no autenticado");
+        }
+
+        List<SolicitudDeEliminacion> solicitudes = serviceSolicitudEliminacion.obtenerSolicitudesPendientesPorAdmin(adminId);
+
+        return solicitudes.stream()
+                .map(this::convertirASolicitudOutputDTO)
+                .collect(Collectors.toList());
+    }
+
+    private SolicitudOutputDTO convertirASolicitudOutputDTO(SolicitudDeEliminacion solicitud) {
+        SolicitudOutputDTO dto = new SolicitudOutputDTO();
+        dto.setId(solicitud.getId());
+        dto.setIdHecho(solicitud.getHecho_id());
+        dto.setDescripcion(solicitud.getDescripcion());
+        dto.setNombreUsuario(solicitud.getNombreUsuario());
+        dto.setAdminId(solicitud.getAdminId());
+        return dto;
+    }
+
     @PostMapping("/solicitudes/{identificador}/aceptar")
     public void aceptarSolicitud(
             @PathVariable("identificador") String idSolicitud){

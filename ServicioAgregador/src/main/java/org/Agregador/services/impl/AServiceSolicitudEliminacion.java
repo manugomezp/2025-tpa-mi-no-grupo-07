@@ -12,6 +12,7 @@ import org.Agregador.services.IAServiceSolicitudEliminacion;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.logging.Logger;
 
 @Service
@@ -105,5 +106,13 @@ public class AServiceSolicitudEliminacion implements IAServiceSolicitudEliminaci
 
         // LA CONSIGNA DICE QUE UNA VEZ RECHAZADA, SE ELIMINA POR COMPLETO.
         solicitudEliminacionRepository.deleteById(solicitudDeEliminacion.getId());
+    }
+
+    @Override
+    public List<SolicitudDeEliminacion> obtenerSolicitudesPendientesPorAdmin(Long adminId) {
+        logger.info("Obteniendo solicitudes pendientes para admin ID: " + adminId);
+        List<SolicitudDeEliminacion> solicitudes = solicitudEliminacionRepository.findByAdminIdAndEstado(adminId, TipoEstado.PENDIENTE);
+        logger.info("Se encontraron " + solicitudes.size() + " solicitudes pendientes");
+        return solicitudes;
     }
 }
