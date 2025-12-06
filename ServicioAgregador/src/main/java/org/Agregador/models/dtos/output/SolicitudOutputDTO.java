@@ -8,4 +8,5 @@ public class SolicitudOutputDTO {
     String tituloHecho;
     String descripcion;
     String nombreUsuario;
+    Long adminId;
 }
