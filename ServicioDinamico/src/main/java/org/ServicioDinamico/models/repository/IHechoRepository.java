@@ -35,4 +35,7 @@ public interface IHechoRepository extends JpaRepository<Hecho, Long> {
     @Query("SELECT h FROM Hecho h WHERE h.idUsuario = :idUsuario AND h.eliminado = false AND DATEDIFF(CURRENT_DATE, h.fechaDeCarga) <= 7")
     List<Hecho> buscarHechosEditablesPorUsuario(Long idUsuario);
 
+    @Query("SELECT h FROM Hecho h WHERE h.idAdminExterno = :adminId AND h.validado = false AND h.eliminado = false")
+    List<Hecho> buscarPendientesValidacionPorAdmin(Long adminId);
+
 }

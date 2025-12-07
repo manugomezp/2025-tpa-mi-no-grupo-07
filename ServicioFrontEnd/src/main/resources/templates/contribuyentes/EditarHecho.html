@@ -119,8 +119,8 @@
                 <div class="form-section">
                     <div class="form-group">
                         <label for="categoria">Categoría</label>
-                        <select id="categoria" name="categoria" class="form-select" required>
-                            <option value="" disabled selected>Seleccione una categoría</option>
+                        <select id="categoria" name="categoria" class="form-select" th:field="*{categoria}" required>
+                            <option value="" disabled>Seleccione una categoría</option>
                             <th:block th:each="cat : ${categorias}">
                                 <option th:value="${cat.tipo}" th:text="${cat.tipo}"></option>
                             </th:block>
@@ -132,8 +132,7 @@
 
                     <div class="form-group">
                         <label for="fechaDelHecho">Fecha del acontecimiento</label>
-                        <input type="date" id="fechaDelHecho" th:field="*{fechaDelHecho}"
-                               th:value="${#temporals.format(fechaDelHecho, 'yyyy-MM-dd')}">
+                        <input type="date" id="fechaDelHecho" th:field="*{fechaDelHecho}">
                         <small class="error-message"
                                th:if="${#fields.hasErrors('fechaDelHecho')}"
                                th:errors="*{fechaDelHecho}"></small>
@@ -389,6 +388,18 @@
     // ===== MAIN: manejo multimedia y submit JSON ----
     document.addEventListener('DOMContentLoaded', function () {
         initMapSubirHecho();
+
+        // Formatear la fecha correctamente para el input type="date"
+        const fechaInput = document.getElementById('fechaDelHecho');
+        if (fechaInput && fechaInput.value) {
+            // Si la fecha viene en formato ISO (2024-12-06T00:00:00), extraer solo la parte de fecha
+            let fechaValue = fechaInput.value;
+            if (fechaValue.includes('T')) {
+                fechaValue = fechaValue.split('T')[0];
+            }
+            // Asegurar formato yyyy-MM-dd
+            fechaInput.value = fechaValue;
+        }
 
         const filesInput = document.getElementById('multimedia');
         const preview = document.getElementById('preview-container');

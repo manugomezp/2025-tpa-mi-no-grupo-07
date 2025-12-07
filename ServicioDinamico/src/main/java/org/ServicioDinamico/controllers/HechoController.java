@@ -27,8 +27,8 @@ public class HechoController {
 
     @PutMapping("/hecho/editar")
     public void editarHecho(@RequestBody EdicionHechoInputDTO edicionHechoInputDTO, HttpServletRequest request) {
-      
-        this.hechoService.editarHecho(edicionHechoInputDTO);
+        Long userId = (Long) request.getAttribute("userId");
+        this.hechoService.editarHecho(edicionHechoInputDTO, userId);
     }
 
     @GetMapping("/hecho/{id}")
@@ -44,8 +44,9 @@ public class HechoController {
 
     @PreAuthorize("hasRole('ADMIN')")
     @PatchMapping("/hecho/{id}/aprobar")
-    public void aprobarHecho(@PathVariable Long id) {
-        this.hechoService.aprobarHecho(id);
+    public void aprobarHecho(@PathVariable Long id, HttpServletRequest request) {
+        Long adminId = (Long) request.getAttribute("userId");
+        this.hechoService.aprobarHecho(id, adminId);
     }
 
     @DeleteMapping("/hechos")
@@ -63,8 +64,9 @@ public class HechoController {
 
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/hechos/pendiente_validacion")
-    public List<HechoOutputDTO> devolverHechoPendientesDeValidacion(){
-        return hechoService.obtenerHechosPendientesDeValidacion();
+    public List<HechoOutputDTO> devolverHechoPendientesDeValidacion(HttpServletRequest request){
+        Long adminId = (Long) request.getAttribute("userId");
+        return hechoService.obtenerHechosPendientesDeValidacionPorAdmin(adminId);
     }
 
     

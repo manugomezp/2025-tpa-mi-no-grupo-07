@@ -73,6 +73,9 @@ public class Hecho {
     @Column(name="idUsuario")
     private Long idUsuario;
 
+    @Column(name="id_admin_externo")
+    private Long idAdminExterno;
+
     public Hecho(Long id, String titulo, String descripcion,String categoria, List<ContenidoMultimedia> contenidosMultimedia, Ubicacion ubicacion, TipoOrigen origen, LocalDateTime fechaDelHecho, LocalDateTime fechaDeCarga, Long idUsuario) {
         this.id = id;
         this.titulo = titulo;

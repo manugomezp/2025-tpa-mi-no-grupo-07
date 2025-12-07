@@ -22,6 +22,8 @@ import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import lombok.extern.slf4j.Slf4j;
+
 
 @Slf4j
 @Service
@@ -32,12 +34,14 @@ public class HechoService implements IHechoService {
 //    private ICategoriaRepository categoriaRepository;
     @Autowired
     private IHechoHistorialRepository hechoHistorialRepository;
+    @Autowired
+    private GestorUsuariosService gestorUsuariosService;
 
     public void crearHecho(CreacionHechoInputDTO creacionHechoInputDTO, Long authenticatedUserId) {
-        System.out.println(">>> HechoInputDto recibido: " + creacionHechoInputDTO);
-        System.out.println(">>> Titulo: " + creacionHechoInputDTO.getTitulo());
-        System.out.println(">>> CategoriaId: " + creacionHechoInputDTO.getCategoria());
-        System.out.println(">>> UserID: " + authenticatedUserId);
+        log.info(">>> HechoInputDto recibido: {}", creacionHechoInputDTO);
+        log.info(">>> Titulo: {}", creacionHechoInputDTO.getTitulo());
+        log.info(">>> CategoriaId: {}", creacionHechoInputDTO.getCategoria());
+        log.info(">>> UserID: {}", authenticatedUserId);
 
         String titulo = creacionHechoInputDTO.getTitulo();
         String descrp = creacionHechoInputDTO.getDescripcion();
@@ -57,16 +61,32 @@ public class HechoService implements IHechoService {
         Hecho hecho = new Hecho(titulo, descrp, creacionHechoInputDTO.getCategoria(),
                 contenidosMultimedia, ubicacion, TipoOrigen.CARGA_CONTRIBUYENTE,
                 fecha_del_hecho, authenticatedUserId);
+
+        // Assign random admin for validation
+        log.info("Obteniendo administrador al azar desde ServicioGestorDeUsuarios...");
+        Long adminId = gestorUsuariosService.obtenerAdminIdAlAzar().block();
+
+        if (adminId == null) {
+            log.warn("No se encontraron administradores disponibles - hecho guardado sin admin asignado");
+        } else {
+            log.info("Administrador asignado - ID: {}", adminId);
+            hecho.setIdAdminExterno(adminId);
+        }
+
         hechosRepository.save(hecho);
     }
 
     @Transactional
-    public void editarHecho(EdicionHechoInputDTO edicionHechoInputDTO) {
+    public void editarHecho(EdicionHechoInputDTO edicionHechoInputDTO, Long authenticatedUserId) {
         int limite_dias_para_editar = 7;
-        // var hecho = hechosRepository.findById(edicionHechoInputDTO.getId())
-        //         .orElseThrow(() -> new RuntimeException("Hecho no encontrado"));
         Hecho hecho = hechosRepository.findById(edicionHechoInputDTO.getId())
                 .orElseThrow(() -> new RuntimeException("Hecho no encontrado"));
+
+        // AUTHORIZATION: Verify ownership - only the creator can edit their own hecho
+        if (!hecho.getIdUsuario().equals(authenticatedUserId)) {
+            throw new ForbiddenException("Solo se pueden editar hechos propios");
+        }
+
         // Validar ventana de 7 días
         if (hecho.getFechaDeCarga().plusDays(limite_dias_para_editar).isAfter(LocalDateTime.now())) {
 
@@ -88,7 +108,7 @@ public class HechoService implements IHechoService {
             hecho.setUbicacion(ubicacion);
 
             hecho.getContenidosMultimedia().clear();
-           
+
             //ToDo Multimedia
 
             // List<ContenidoMultimedia> nuevosContenidos = edicionHechoInputDTO.getContenidosMultimedia()
@@ -97,6 +117,8 @@ public class HechoService implements IHechoService {
             //         .collect(Collectors.toList());
             // hecho.getContenidosMultimedia().addAll(nuevosContenidos);
 
+            // Al editar, el hecho debe volver a ser validado por un admin
+            hecho.setValidado(false);
             hecho.setProcesado(false);
             hecho.setFechaActualizacion(LocalDateTime.now());
 
@@ -105,9 +127,18 @@ public class HechoService implements IHechoService {
     }
 
     @Override
-    public void aprobarHecho(long hecho_id) {
+    public void aprobarHecho(long hecho_id, Long authenticatedAdminId) {
         Hecho hecho = hechosRepository.findById(hecho_id)
                 .orElseThrow(() -> new RuntimeException("Hecho no encontrado"));
+
+
+        if (hecho.getIdAdminExterno() == null) {
+            log.warn("Hecho {} no tiene admin asignado, permitiendo aprobación", hecho_id);
+        } else if (!hecho.getIdAdminExterno().equals(authenticatedAdminId)) {
+            throw new ForbiddenException("Solo el administrador asignado puede aprobar este hecho");
+        }
+
+        log.info("Admin {} aprobando hecho {}", authenticatedAdminId, hecho_id);
         hecho.setValidado(true);
         hechosRepository.save(hecho);
     }
@@ -154,6 +185,14 @@ public class HechoService implements IHechoService {
 
         public List<HechoOutputDTO> obtenerHechosPendientesDeValidacion(){
             return hechosRepository.buscarPendientesValidacion().stream().map(this::hechoToDTO).toList();
+        }
+
+        @Override
+        public List<HechoOutputDTO> obtenerHechosPendientesDeValidacionPorAdmin(Long adminId) {
+            log.info("Obteniendo hechos pendientes de validación para admin ID: {}", adminId);
+            List<Hecho> hechos = hechosRepository.buscarPendientesValidacionPorAdmin(adminId);
+            log.info("Se encontraron {} hechos pendientes", hechos.size());
+            return hechos.stream().map(this::hechoToDTO).toList();
         }
 
 
