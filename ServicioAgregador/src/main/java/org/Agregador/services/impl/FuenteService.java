@@ -107,11 +107,13 @@ public class FuenteService implements IFuenteService {
 
     }
 
+
+    //NO DEBE DEVOLVER PROXY
     @Override
     public List<FuenteDTO> buscar(){
        List<Fuente> fuentes = fuenteRepository.findAll();
 
-       return fuentes.stream().map(this::fuenteToDTO).toList();
+       return fuentes.stream().map(this::fuenteToDTO).filter(fuenteDTO -> !fuenteDTO.getTipo().equals("PROXY")).toList();
     }
 
     public FuenteDTO fuenteToDTO(Fuente fuente){
