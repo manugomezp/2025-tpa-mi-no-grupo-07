@@ -61,13 +61,15 @@ public class SeederServiceParaTesteo implements ISeederParaTesteo, CommandLineRu
 //        Fuente fuente_dinamica = new Fuente(TipoFuente.DINAMICA);
 //
 //        // 3. Crear criterios
-//        LocalDateTime fecha_inicial_2 = LocalDateTime.parse("2025-01-01T00:00:00");
-//        LocalDateTime fecha_final_2 = LocalDateTime.parse("2025-12-31T23:59:59");
-//        CriterioFecha criterioFecha_2 = new CriterioFecha(fecha_inicial_2, fecha_final_2);
+        LocalDateTime fecha_inicial_2 = LocalDateTime.parse("2025-01-01T00:00:00");
+        LocalDateTime fecha_final_2 = LocalDateTime.parse("2025-12-31T23:59:59");
+        CriterioFecha criterioFecha_2 = new CriterioFecha(fecha_inicial_2, fecha_final_2);
+        criterioDePertenenciaRepository.save(criterioFecha_2);
 
-//        LocalDateTime fecha_inicial = LocalDateTime.parse("2007-01-01T00:00:00");
-//        LocalDateTime fecha_final = LocalDateTime.parse("2007-12-31T23:59:59");
-//        CriterioFecha criterioFecha = new CriterioFecha(fecha_inicial, fecha_final);
+        LocalDateTime fecha_inicial = LocalDateTime.parse("2007-01-01T00:00:00");
+        LocalDateTime fecha_final = LocalDateTime.parse("2007-12-31T23:59:59");
+        CriterioFecha criterioFecha = new CriterioFecha(fecha_inicial, fecha_final);
+        criterioDePertenenciaRepository.save(criterioFecha);
 // //
 //
 //        CriterioCompuesto criterioCompuesto = new CriterioCompuesto();
@@ -100,6 +102,10 @@ public class SeederServiceParaTesteo implements ISeederParaTesteo, CommandLineRu
 //        // 5. Guardar colecciones
 //        coleccionesRepository.saveAll(List.of(coleccionUno, coleccionDos, coleccionTres, coleccionCuatro, coleccionCinco, coleccionSeis));
 
+
+
+
+        //ESTO ES FUNDAMENTAL PARA Q SE PRECARGUEN LAS FUNETES ESTATICAS Q ESTAN YA EN LA SCARPETAS
         NombreFuenteDTO desastre_nat_csv = new NombreFuenteDTO("desastres_naturales_argentina.csv", "ESTATICA");
         NombreFuenteDTO desastre_proxy_csv = new NombreFuenteDTO("este_titulo_no_deberia_llegar.csv", "PROXY");
         NombreFuenteDTO desastre_sanitario_csv = new NombreFuenteDTO("desastres_sanitarios_contaminacion_argentina.csv", "ESTATICA");

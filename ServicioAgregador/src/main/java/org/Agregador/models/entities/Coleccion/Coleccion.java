@@ -82,13 +82,13 @@ public class Coleccion {
             return fuentes.get(0).getId();
     }
     public void agregarHecho(Hecho hecho){
-        System.out.println("ESTOY POR GUARDAR UN HECHO JUJU.");
-        System.out.println("el criterio es: " + criterioDePertenencia.getId());
-
-        System.out.println("La fuente de la colección es: " + this.nroFuente());
-        System.out.println("La fuente del hecho es: " + hecho.getFuente().getId());
+//        System.out.println("ESTOY POR GUARDAR UN HECHO JUJU.");
+//        System.out.println("el criterio es: " + criterioDePertenencia.getId());
+//
+//        System.out.println("La fuente de la colección es: " + this.nroFuente());
+//        System.out.println("La fuente del hecho es: " + hecho.getFuente().getId());
         if(criterioDePertenencia.cumpleCriterio(hecho) && admiteFuente(hecho.getFuente())) {
-            System.out.println("VOY A GUARDAR UN HECHO JUJU.");
+//            System.out.println("VOY A GUARDAR UN HECHO JUJU.");
             this.hechos.add(hecho);
         }
 
