@@ -11,6 +11,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -44,14 +45,15 @@ public interface IHechoRepository extends JpaRepository<Hecho, Long> {
      void borrarPorIdDinamico(Long idExterno);
 
     @Query("""
-    SELECT h 
+    SELECT h
     FROM Hecho h
-    JOIN fuente f ON h.fuente.id = f.id
+    JOIN Fuente f ON h.fuente.id = f.id
     WHERE (:categoria IS NULL OR UPPER(h.categoria.tipo) = :categoria)
-      AND (:fechaReporteDesde IS NULL OR h.fechaDeCarga >= :fechaReporteDesde)
-      AND (:fechaReporteHasta IS NULL OR h.fechaDeCarga <= :fechaReporteHasta)
-      AND (:fechaAcontecimientoDesde IS NULL OR h.fechaDelHecho >= :fechaAcontecimientoDesde)
-      AND (:fechaAcontecimientoHasta IS NULL OR h.fechaDelHecho <= :fechaAcontecimientoHasta)
+      AND (:fechaReporteDesde IS NULL OR FUNCTION('DATE_FORMAT', h.fechaDeCarga, '%Y-%m-%d') >= :fechaReporteDesde)
+      AND (:fechaReporteHasta IS NULL OR FUNCTION('DATE_FORMAT', h.fechaDeCarga, '%Y-%m-%d') <= :fechaReporteHasta)
+      AND (:fechaAcontecimientoDesde IS NULL OR FUNCTION('DATE_FORMAT', h.fechaDelHecho, '%Y-%m-%d') >= :fechaAcontecimientoDesde)
+      AND (:fechaAcontecimientoHasta IS NULL OR FUNCTION('DATE_FORMAT', h.fechaDelHecho, '%Y-%m-%d') <= :fechaAcontecimientoHasta)
+      AND (:fechaDelHecho IS NULL OR FUNCTION('DATE_FORMAT', h.fechaDelHecho, '%Y-%m-%d') = :fechaDelHecho)
       AND (:provincia IS NULL OR UPPER(h.ubicacion.provincia) = :provincia)
       AND (:fuente IS NULL OR UPPER(f.nombre) = :fuente)
 """)
@@ -61,6 +63,7 @@ public interface IHechoRepository extends JpaRepository<Hecho, Long> {
             String fechaReporteHasta,
             String fechaAcontecimientoDesde,
             String fechaAcontecimientoHasta,
+            String fechaDelHecho,
             String provincia,
             String fuente,
             Pageable pageable

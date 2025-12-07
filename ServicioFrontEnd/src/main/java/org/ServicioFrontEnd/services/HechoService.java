@@ -158,6 +158,7 @@ public class HechoService {
             String fechaReporteHasta,
             String fechaAcontecimientoDesde,
             String fechaAcontecimientoHasta,
+            String fechaDelHecho,
             String provincia,
             String fuente,
             int page,
@@ -178,6 +179,7 @@ public class HechoService {
                         .queryParamIfPresent("fecha_reporte_hasta", Optional.ofNullable(fechaReporteHasta))
                         .queryParamIfPresent("fecha_acontecimiento_desde", Optional.ofNullable(fechaAcontecimientoDesde))
                         .queryParamIfPresent("fecha_acontecimiento_hasta", Optional.ofNullable(fechaAcontecimientoHasta))
+                        .queryParamIfPresent("fecha_del_hecho", Optional.ofNullable(fechaDelHecho))
                         .queryParamIfPresent("provincia", Optional.ofNullable(normalizedProvincia))
                         .queryParamIfPresent("fuente", Optional.ofNullable(normalizedFuente))
                         .queryParam("page", page)

@@ -75,6 +75,7 @@ public class HechoController {
                         null, null, // Sin filtro por fecha de reporte
                         fechaDesde,
                         fechaHasta,
+                        fechaDelHecho,
                         prov,
                         fue,
                         page, PAGE_SIZE)
