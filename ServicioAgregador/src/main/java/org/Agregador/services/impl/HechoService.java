@@ -123,6 +123,7 @@ public class HechoService implements IHechoService {
             hechosProxyPage = serviceProxy.obtenerHechosProxy(params, page, half)
                     .filter(Objects::nonNull)
                     .block();
+            System.out.println("LLEGARON LOS HECHOS DE PROXY");
         } catch (Exception ex) {
             System.err.println("Error al conectar con el servicio proxy: " + ex.getMessage());
         }
@@ -160,7 +161,7 @@ public class HechoService implements IHechoService {
                         .toList()
         );
 
-        long total = hechosPageBDD.getTotalElements() +
+        Long total = hechosPageBDD.getTotalElements() +
                 (hechosProxyPage != null ? hechosProxyPage.getTotalElements() : 0);
 
         int totalPages = (int) Math.ceil((double) total / size);
