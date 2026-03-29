@@ -12,6 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 public class EstadisticaTest {
+    //---
 
     @Mock
     private IHechoRepository hechoRepository;
